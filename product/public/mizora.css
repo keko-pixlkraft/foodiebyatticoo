@@ -313,19 +313,23 @@
 .gx-subtitle { margin-top:6px; }
 [data-restaurant="mizora"] .gx-sheet .icon-close { width:32px; height:32px; }
 .gx-scroll { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; padding:0 16px 16px; }
-.gx-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.gx-links { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
 .gx-categories button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:49px; padding:6px 2px; border:1px solid #e9d9c52c; border-radius:9px; background:#ede2d00a; color:#faf1e7; font:500 10px/1.2 'Instrument Sans',Arial,sans-serif; text-align:center; text-decoration:none; }
 .gx-categories button:hover { border-color:#e9d9c58a; }
 .gx-link { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; padding:0 2px 2px; border:0; background:none; color:#faf1e7; font:500 10px/1.25 'Instrument Sans',Arial,sans-serif; text-align:center; text-decoration:none; }
-.gx-link-icon { display:grid; place-items:center; width:50px; height:50px; border:1px solid #e9d9c52c; border-radius:9px; background:#ede2d00a; }
+.gx-link-icon { display:grid; place-items:center; width:48px; max-width:100%; height:48px; border:1px solid #e9d9c52c; border-radius:9px; background:#ede2d00a; }
 .gx-link[href]:hover .gx-link-icon { border-color:#e9d9c58a; background:#ede2d014; }
 .gx-link:disabled { color:#d3c1ae; opacity:1; cursor:default; }
 .gx-link:disabled .gx-link-icon { border-style:dashed; background:none; }
-.gx-link small { margin-top:-3px; color:#bca897; font-size:9px; }
+.gx-link small { margin-top:-3px; color:#bca897; font-size:9px; overflow-wrap:anywhere; }
 .gx-link-icon > :is(svg,img) { display:block; width:22px; height:22px; object-fit:contain; }
 .gx-google-inset { display:grid; place-items:center; width:31px; height:31px; overflow:hidden; position:relative; border-radius:6px; background:#fff; }
 /* The supplied Google PNG has a large transparent margin. Crop the margin at display time. */
 .gx-link-icon .google-brand-mark { position:absolute; inset:50% auto auto 50%; width:65px; height:65px; max-width:none; transform:translate(-50%,-50%); background:none; border-radius:0; }
+@media(max-width:350px) {
+  .restaurant-information-scroll { padding-inline:10px; }
+  .gx-links { gap:4px; }
+}
 .gx-feedback { margin:14px 0; padding:14px 0; border-block:1px solid #e9d9c52b; }
 .gx-feedback:first-child { margin-top:0; }
 #gx-feedback-form { display:grid; gap:10px; }
@@ -368,6 +372,7 @@
 .gx-line-actions button:hover,.gx-new-visit:hover { border-color:#e9d9c58a; }
 .gx-line-actions .ic { width:14px; height:14px; }
 .gx-new-visit { margin-top:10px; padding:4px 9px; font:inherit; font-size:11px; }
+.gx-wishlist-expired { margin:10px 0; padding:9px 11px; border:1px solid #b79a7055; border-radius:9px; color:#f5dec3; font-size:11px; line-height:1.5; }
 .gx-wishlist-footer { padding:10px 16px 12px; border-top:1px solid #e9d9c52b; }
 .gx-wishlist-footer p { margin:8px 0 0; text-align:center; color:#d3c1ae; font-size:10px; }
 .gx-wishlist-totals { display:flex; justify-content:space-between; gap:7px; margin-bottom:10px; color:#d3c1ae; font-size:11px; }
@@ -593,6 +598,188 @@
 [data-restaurant="mizora"] .guest-stage .guest-allergen-icons .allergen-icon-pill { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; min-width:0; padding:0; border:0; background:none; }
 .guest-allergen-icons .allergen-icon-pill em { font-weight:500; font-size:10px; line-height:1.25; letter-spacing:normal; text-align:center; white-space:normal; overflow-wrap:anywhere; hyphens:auto; }
 .guest-stage .guest-allergen-icons .foodie-filter-icon { width:24px; height:24px; }
+
+/* Shared artwork, applied only to MIZORA's Overview and presentation stage. */
+body:is([data-background="refresh"],[data-background="warm"]) {
+  --refresh-art:url('assets/background-refresh/mobile.webp');
+}
+body[data-background="refresh"][data-restaurant="mizora"] .phone-screen.overview {
+  background:linear-gradient(#201815d4,#1c1411e5), var(--refresh-art) center / cover no-repeat #28201c;
+}
+body[data-background="refresh"][data-surface="owner"] .owner-main {
+  background:linear-gradient(#201815e3,#161211ee), var(--refresh-art) center top / cover no-repeat #211915;
+}
+@media(min-width:761px) {
+  body:is([data-background="refresh"],[data-background="warm"]) { --refresh-art:url('assets/background-refresh/desktop.webp'); }
+  body[data-background="refresh"][data-restaurant="mizora"][data-surface="guest"] .guest-stage {
+    background:linear-gradient(#241913b8,#1b1411da), var(--refresh-art) center / cover no-repeat #2e211b;
+  }
+}
+
+body[data-type-preview="georgia-regular"] { --preview-heading-weight:400; }
+body[data-type-preview="georgia-bold"] { --preview-heading-weight:700; }
+body[data-type-preview][data-restaurant="mizora"] .phone-screen.explore .hero-content-minimal .hero-title-row h1,
+body[data-type-preview][data-restaurant="mizora"] .guest-stage :is(.venue-menu-heading h1,.gx-heading h2,.nutrition-card h2,.mizora-sheet h2,.restaurant-information-sheet h3),
+body[data-type-preview][data-surface="owner"] :is(.owner-page-head h1,.owner-main h2,.editor-head h2) {
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:var(--preview-heading-weight);
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+
+/* MIZORA's warm preview shares colors across the guest controls and sheets. */
+body[data-background="warm"][data-restaurant="mizora"] .guest-stage {
+  --warm-ink:#2b1911;
+  --warm-muted:#57392a;
+  --warm-border:#8a5e464f;
+  --warm-control:#f3dfcaad;
+  --warm-hover:#f6e3d0;
+  --warm-focus:#703b25;
+  --warm-selected:#edc59e;
+  --warm-selected-ink:#753c23;
+  --warm-selected-line:#99613f;
+  --warm-action:#f9ebdc;
+}
+body[data-background="warm"][data-restaurant="mizora"] .phone-screen.overview {
+  background:linear-gradient(180deg,#694939ec 0,#876047b3 84px,#b28b6a85 142px,#d4ab8a42 215px,#ae7d613d 100%),var(--refresh-art) center / cover no-repeat #e6ccb4;
+  color:var(--warm-ink);
+}
+@media(min-width:761px) {
+  body[data-background="warm"][data-restaurant="mizora"] .guest-stage {
+    background:linear-gradient(126deg,#86604ad0,#bf987abf),var(--refresh-art) center / cover no-repeat #a37b62;
+  }
+}
+body[data-background="warm"][data-restaurant="mizora"] .phone-screen :is(.quick-tab:not(.is-active),.language-flag-control,.guest-information-trigger,.guest-menu-return) {
+  background:#f0d9c2eb;
+  color:var(--warm-ink);
+  border-color:#fff0dc8c;
+  box-shadow:0 2px 6px #562f1b13;
+}
+body[data-background="warm"][data-restaurant="mizora"] .phone-screen .quick-tab.is-active {
+  border-color:#ecc2a4;
+}
+body[data-background="warm"][data-restaurant="mizora"] .phone-screen :is(.quick-tab:not(.is-active),.language-flag-control,.guest-information-trigger,.guest-menu-return):hover {
+  background:var(--warm-hover);
+  border-color:var(--warm-selected-line);
+}
+body[data-background="warm"][data-restaurant="mizora"] .compact-menu :is(.compact-menu-status,.compact-menu-status button,.dish-card-copy small) { color:var(--warm-muted); }
+body[data-background="warm"][data-restaurant="mizora"] .compact-menu :is(.dish-card-main,.dish-card-copy strong) { color:var(--warm-ink); }
+body[data-background="warm"][data-restaurant="mizora"] .phone-screen .mizora-dock {
+  background:#704d3a;
+  border-top-color:#f8dfc288;
+  color:#fff0df;
+}
+body[data-background="warm"][data-restaurant="mizora"] .mizora-dock button:not(.is-active) { color:inherit; background:#51352775; border-color:#e9c5a44d; }
+body[data-background="warm"][data-restaurant="mizora"] .mizora-dock button:not(.is-active):hover { background:#513527d9; }
+body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrition-peek {
+  background:var(--warm-action);
+  border-color:#fff0dc8c;
+  color:var(--warm-ink);
+}
+body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrition-peek:hover { background:var(--warm-hover); }
+body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrition-peek .food-icon {
+  stroke:#815211;
+  stroke-width:1.25;
+}
+body[data-background="warm"][data-restaurant="mizora"] .guest-modal-backdrop:has(> :is(.gx-sheet,.icon-filter-sheet)) {
+  background:#65463152;
+  backdrop-filter:blur(5px);
+}
+body[data-background="warm"][data-restaurant="mizora"] .guest-modal-backdrop:has(> .icon-filter-sheet) {
+  padding:12px 10px max(10px,env(safe-area-inset-bottom));
+}
+body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet,.icon-filter-sheet) {
+  color:var(--warm-ink);
+  color-scheme:light;
+  background:linear-gradient(135deg,#ebd3bd,#d5b79e);
+  border:1px solid #f4dfcb;
+  border-radius:18px;
+  box-shadow:0 16px 40px #41261c45;
+}
+body[data-background="warm"] :is(.gx-heading h2,.icon-filter-sheet .sheet-head h2) { color:var(--warm-ink); }
+body[data-background="warm"] .gx-sheet :is(.gx-eyebrow,.gx-subtitle,.gx-link small,.gx-copy,.gx-local-note,.gx-message-meta,.guest-events-empty,.guest-event time,.guest-event p) { color:var(--warm-muted); }
+body[data-background="warm"] .restaurant-information-sheet :is(.gx-link,.gx-link:disabled,.gx-stars label,.gx-categories button,.guest-events h3,.guest-event h4) { color:var(--warm-ink); }
+body[data-background="warm"] .restaurant-information-sheet :is(.gx-link-icon,.gx-stars label,.gx-categories button,.gx-feedback textarea,.guest-event) {
+  background:var(--warm-control);
+  border-color:var(--warm-border);
+}
+body[data-background="warm"] .restaurant-information-sheet .gx-link:disabled .gx-link-icon { background:none; }
+body[data-background="warm"] .restaurant-information-sheet .gx-link[href]:hover .gx-link-icon { background:var(--warm-hover); border-color:#996b50; }
+body[data-background="warm"] .restaurant-information-sheet .instagram-brand-mark { width:28px; height:28px; padding:4px; border-radius:7px; background:#533524; }
+body[data-background="warm"] .restaurant-information-sheet .gx-feedback { border-color:var(--warm-border); }
+body[data-background="warm"] .restaurant-information-sheet .gx-feedback textarea::placeholder { color:var(--warm-muted); }
+body[data-background="warm"] .restaurant-information-sheet .gx-feedback-error { color:#86291e; }
+body[data-background="warm"] .restaurant-information-sheet .gx-confirmation { background:#f5e3ce; }
+body[data-background="warm"] .restaurant-information-sheet .gx-confirmation .ic { color:#4e652e; }
+body[data-background="warm"] .restaurant-information-sheet :is(.gx-stars label:has(input:checked),.gx-stars label:has(~ label input:checked),.gx-categories button[aria-pressed="true"]) {
+  background:var(--warm-selected);
+  border-color:var(--warm-selected-line);
+  color:var(--warm-selected-ink);
+}
+body[data-background="warm"] .restaurant-information-sheet :is(.gx-categories button:hover,.gx-stars label:hover) { border-color:var(--warm-selected-line); }
+body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn) { background:var(--warm-action); border-color:#fff3e5; color:var(--warm-ink); }
+body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn):not(:disabled):hover { background:#fff4e7; }
+body[data-background="warm"] .restaurant-information-sheet .gx-primary:disabled { opacity:.84; color:#624533; }
+body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet,.icon-filter-sheet) .icon-close { background:#f6dfc9; color:var(--warm-ink); border-color:var(--warm-border); }
+body[data-background="warm"] :is(.gx-sheet,.icon-filter-sheet) :is(:focus-visible,.gx-stars label:has(input:focus-visible)) { outline:2px solid var(--warm-focus); outline-offset:2px; }
+
+body[data-background="warm"] .icon-filter-sheet .sheet-handle { background:var(--warm-border); }
+body[data-background="warm"] .icon-filter-sheet .filter-scroll { scrollbar-width:thin; scrollbar-color:#9b765f #ebd0b5; }
+body[data-background="warm"][data-restaurant="mizora"] .icon-filter-sheet :is(.filter-scroll,.sheet-head,.filter-sheet-actions) { padding-inline:16px; }
+body[data-background="warm"] .icon-filter-sheet .allergen-icon-grid .icon-filter { padding-inline:1px; }
+@media(max-width:350px) {
+  body[data-background="warm"][data-restaurant="mizora"] .icon-filter-sheet :is(.filter-scroll,.sheet-head,.filter-sheet-actions) { padding-inline:11px; }
+  body[data-background="warm"] .icon-filter-sheet .allergen-icon-grid .icon-filter > span { font-size:9px; }
+}
+body[data-background="warm"][data-restaurant="mizora"] .icon-filter-sheet :is(.icon-filter-group legend,.budget-note,.filter-warning,.filter-reset) {
+  color:var(--warm-muted);
+  font-size:11px;
+}
+body[data-background="warm"] .icon-filter-sheet .icon-filter-group legend { font-weight:600; }
+body[data-background="warm"] .icon-filter-sheet :is(.icon-filter,.budget-options button,.energy-options button,.chili-options button) {
+  background:var(--warm-control);
+  border-color:var(--warm-border);
+  color:var(--warm-ink);
+}
+body[data-background="warm"] .icon-filter-sheet :is(.icon-filter,.budget-options button,.energy-options button,.chili-options button)[aria-pressed="true"] {
+  background:var(--warm-selected);
+  border-color:var(--warm-selected-line);
+  color:var(--warm-selected-ink);
+  box-shadow:inset 0 0 0 1px var(--warm-selected-line);
+}
+body[data-background="warm"] .icon-filter-sheet .icon-filter > span { color:inherit; }
+body[data-background="warm"] .icon-filter-sheet .icon-filter.is-selected::after { background:var(--warm-selected-ink); }
+body[data-background="warm"] .icon-filter-sheet :is(.icon-filter,.budget-options button,.energy-options button,.chili-options button)[aria-pressed="false"]:hover {
+  background:var(--warm-hover);
+  border-color:var(--warm-selected-line);
+}
+body[data-background="warm"][data-restaurant="mizora"] .icon-filter-sheet .filter-sheet-actions {
+  background:#e7cdb8;
+  border-top-color:var(--warm-border);
+}
+body[data-background="warm"] .icon-filter-sheet .filter-reset { text-decoration:underline; text-underline-offset:3px; }
+
+body[data-background="warm"] .wishlist-sheet :is(.gx-wishlist-item small,.gx-wishlist-empty,.gx-wishlist-footer p,.gx-wishlist-totals) { color:var(--warm-muted); }
+body[data-background="warm"] .wishlist-sheet :is(.gx-wishlist-totals strong,.gx-line-total) { color:var(--warm-ink); }
+body[data-background="warm"] .wishlist-sheet .gx-wishlist-items { display:grid; gap:8px; margin-top:12px; }
+body[data-background="warm"] .wishlist-sheet :is(.gx-wishlist-item,.gx-wishlist-empty) {
+  padding:11px;
+  background:var(--warm-control);
+  border:1px solid var(--warm-border);
+  border-radius:11px;
+}
+body[data-background="warm"] .wishlist-sheet .gx-wishlist-empty { margin-top:12px; padding-block:18px; }
+body[data-background="warm"] .wishlist-sheet :is(.gx-line-actions button,.gx-new-visit,.gx-wishlist-expired) {
+  background:var(--warm-control);
+  border-color:var(--warm-border);
+  color:var(--warm-ink);
+}
+body[data-background="warm"] .wishlist-sheet :is(.gx-line-actions button:not(:disabled),.gx-new-visit):hover {
+  background:var(--warm-hover);
+  border-color:var(--warm-selected-line);
+}
+body[data-background="warm"] .wishlist-sheet .gx-wishlist-footer { border-top-color:var(--warm-border); }
+
 .confirmed-preference-title { margin:18px 0 9px; font-size:13px; }
 .guest-preference-details { display:flex; flex-wrap:wrap; gap:8px; }
 .guest-preference-details > span { display:flex; align-items:center; gap:7px; font-size:11px; }

@@ -273,3 +273,111 @@ html:has(body[data-surface="owner"]) { scrollbar-gutter:stable; }body[data-surfa
 .gx-owner-feedback-status { display:grid; gap:4px; }
 .gx-owner-feedback-status select { padding:5px 8px; border-radius:7px; background:#28201c; color:#f4e6d8; border:1px solid #d6b69944; font:inherit; font-size:12px; }
 .gx-owner-feedback-message { margin:8px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.5; }
+
+/* Sand and copper palette shared by every restaurant workspace. */
+[data-background="warm"][data-surface="owner"] {
+  --owner-bg:#71513e;
+  --owner-paper:#ead1bb;
+  --owner-raised:#f2ddc9;
+  --owner-ink:#2a1810;
+  --owner-muted:#4a3124;
+  --owner-faint:#6e4d3a;
+  --owner-line:#99715786;
+  --owner-focus:#713b24;
+  --owner-action:#8f4c2f;
+  --owner-panel-fill:#f2dcc7dd;
+  --owner-control-fill:#f8e3d097;
+  --owner-control-hover:#f3d5ba;
+  --owner-active-fill:#955134;
+  --owner-inverse:#fff4e7;
+  --owner-sidebar-fill:linear-gradient(155deg,#664531,#77533e 68%,#5d3e2c);
+}
+[data-background="warm"] .owner-main {
+  color-scheme:light;
+  background:linear-gradient(112deg,#c2917070,#8f6249a3),var(--refresh-art) center top / cover no-repeat #c3a087;
+}
+[data-background="warm"][data-surface="owner"] :is(.owner-sidebar,.owner-mobile-bar,.topbar) {
+  --owner-ink:#fff4e7;
+  --owner-muted:#f3dcc7;
+  color:var(--owner-ink);
+  background:var(--owner-sidebar-fill);
+  border-color:#efd3b855;
+  --owner-focus:#fff4e7;
+}
+[data-background="warm"] .owner-sidebar :is(.owner-logo small,.owner-nav .ic) { color:#fae6d2; }
+[data-background="warm"] .owner-sidebar .sidebar-bottom { border-color:#eed3b754; }
+[data-background="warm"] .owner-sidebar .owner-nav button:hover { background:#4e301e55; }
+[data-background="warm"] .owner-shell :is(.owner-nav button.active,.owner-mobile-bar button.active,.owner-filter-tabs button.active,.status-tabs button.active,.layout-switch button[aria-pressed="true"],.analytics-view-switch button[aria-pressed="true"]) {
+  background:var(--owner-active-fill);
+  border-color:#e9b793;
+  color:var(--owner-inverse);
+  box-shadow:inset 0 1px #ffe3ca40;
+}
+[data-background="warm"] .owner-shell .owner-filter-tabs button.active .ic { color:inherit; }
+[data-background="warm"] .owner-main .owner-mobile-brand { color:var(--owner-ink); }
+[data-background="warm"] .owner-main .owner-mobile-brand img { filter:brightness(0) saturate(100%); }
+[data-background="warm"] .owner-shell :is(.owner-breadcrumb,.micro-overline,.dish-row-name small,.event-row-copy small,.event-guest-preview .guest-event p,.gx-owner-feedback-record p,.gx-owner-feedback-status span) { color:var(--owner-muted); }
+[data-background="warm"] .owner-shell :is(.panel,.menu-summary,.analytics-metrics) {
+  background:var(--owner-panel-fill);
+  border-color:#fae6d0a3;
+  box-shadow:0 4px 16px #583a2410;
+}
+[data-background="warm"] .owner-shell .menu-main { background:none; border:0; box-shadow:none; }
+[data-background="warm"] .owner-shell :is(.owner-metric > .ic,.settings-card-heading > .ic,.qr-intro-title > .ic,.qr-stats .ic,.analytics-empty .ic,.events-empty > .ic,.request-form-heading > .ic,.translation-entry > div > .ic,.gx-owner-feedback-record .ic,.owner-filter-tabs button .ic) { color:#71432d; }
+[data-background="warm"] .owner-shell :is(.owner-filter-tabs button:not(.active),.search-wrap,.form-field input,.form-field select,.form-field textarea,select.row-category,.dish-row-price label,.request-priority select,.status-tabs button:not(.active),.media-thumbnails button,.media-change-options label,.event-guest-preview,.owner-event-row,.table-activity > div,.gx-owner-feedback-status select,.settings-layout .language-summary span,.layout-switch button[aria-pressed="false"],.analytics-view-switch,.editor-language-panel,.editor-language-group,.allergen-editor,.nutrition-editor,.owner-allergen-options label,.owner-shell .icon-close) {
+  background:var(--owner-control-fill);
+  border-color:var(--owner-line);
+  color:var(--owner-ink);
+}
+[data-background="warm"] .owner-shell :is(.owner-filter-tabs button:not(.active):hover,.media-change-options label:has(input:checked),.owner-allergen-options label:has(input:checked),.owner-event-row.is-selected,.table-activity .has-activity) {
+  background:var(--owner-control-hover);
+  border-color:#985c3b;
+}
+[data-background="warm"] .owner-shell :is(.form-field option,.editor-head,.editor-drawer) { background:#ecd4bf; }
+[data-background="warm"] .owner-shell :is(input,textarea)::placeholder { color:#614536; }
+[data-background="warm"] .owner-shell .owner-breadcrumb > * { color:inherit; }
+[data-background="warm"] .owner-shell .primary-btn { background:#faead8; border-color:#fff0e0; }
+[data-background="warm"] .owner-shell .primary-btn:hover { background:#fff4e8; }
+[data-background="warm"] .owner-shell .copper-btn { background:var(--owner-active-fill); border-color:#e8b28b; color:var(--owner-inverse); }
+[data-background="warm"] .owner-shell :is(.secondary-btn,.outline-btn,.tiny-action) { background:#77513b; border-color:#c89d7d; color:var(--owner-inverse); }
+[data-background="warm"] .owner-shell :is(.secondary-btn,.outline-btn,.tiny-action):hover { background:#633e2a; }
+[data-background="warm"] .owner-menu-table th { background:#cfae95; color:var(--owner-ink); }
+[data-background="warm"] .owner-menu-table td { background:#ead0badc; border-color:var(--owner-line); }
+[data-background="warm"] .owner-menu-table tr:nth-child(even) td { background:#f0d8c4dd; }
+[data-background="warm"] .owner-menu-table tr:hover td { background:#f6dfcb; }
+[data-background="warm"] .owner-shell :is(.row-edit,.qr-pause,.analytics-view-switch button:not([aria-pressed="true"]),.event-guest-preview .guest-event time) { color:var(--owner-muted); }
+[data-background="warm"] .owner-shell .chart-axis { fill:var(--owner-muted); }
+[data-background="warm"] .owner-shell :is(.form-error,.text-danger) { color:#852e21; }
+[data-background="warm"] .owner-shell .owner-event-form :is(input[type="date"],input[type="time"]) { color-scheme:light; }
+
+/* Opaque Settings cards keep form and data text readable over the workspace art. */
+[data-background="warm"] .settings-layout > .panel {
+  background:var(--owner-raised);
+  color:var(--owner-ink);
+}
+[data-background="warm"] .settings-layout :is(.settings-card-heading > div,.settings-action-row > span,.preferences-list dd) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+[data-background="warm"] .settings-layout .settings-action-row {
+  background:#fae9d9;
+  border-color:var(--owner-line);
+  color:var(--owner-ink);
+}
+[data-background="warm"] .settings-action-row b { font-weight:600; }
+[data-background="warm"] .settings-layout :is(.settings-action-row > .ic,.preferences-list dt > .ic) { color:var(--owner-action); }
+[data-background="warm"] .settings-layout :is(.workspace-note,.settings-action-row .data-tag) {
+  background:var(--owner-paper);
+  border-color:var(--owner-line);
+  color:var(--owner-muted);
+}
+[data-background="warm"] .settings-layout .settings-action-row .secondary-btn {
+  background:var(--owner-raised);
+  border-color:var(--owner-line);
+  color:var(--owner-ink);
+}
+[data-background="warm"] .settings-layout .settings-action-row .secondary-btn:hover {
+  background:var(--owner-control-hover);
+  border-color:var(--owner-action);
+}
+[data-background="warm"] .settings-layout .preferences-list dd { color:var(--owner-muted); }

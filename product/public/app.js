@@ -1,7 +1,7 @@
 /* Foodie by Atticoo — self-contained local UX prototype.
    No network APIs, no real orders, no shared table state, no AI processing.
    All menus/prices/content are fictional and illustrative. */
-import { createGuestFeedback, guestFeedbackCategories, guestFeedbackStatuses, summarizeGuestFeedback, createMediaRequest, eventPhase, defaultTheme as aurelTheme, matchesCalorieLimit, matchesDeclaredGuestFilters, formatGuestPriceLimit, hasVerifiedAllergenDeclaration, mediaStatus, nextMediaStatus, normalizeTheme, nutritionFields, parseNutrition, readableInk, guestLink, legacyTableItems, selectionTotal, tableVisitLifetime, publicGuestOrigin, refreshDefaultDishNames, themePresets as sharedPresets, viewCartRate } from './prototype.js';
+import { createGuestFeedback, guestFeedbackCategories, guestFeedbackStatuses, summarizeGuestFeedback, createMediaRequest, eventPhase, defaultTheme as aurelTheme, matchesCalorieLimit, matchesDeclaredGuestFilters, formatGuestPriceLimit, hasVerifiedAllergenDeclaration, mediaStatus, nextMediaStatus, normalizeTheme, nutritionFields, parseNutrition, readableInk, guestLink, legacyTableItems, selectionTotal, tableVisitIsActive, tableVisitLastActivity, tableVisitLifetime, publicGuestOrigin, refreshDefaultDishNames, themePresets as sharedPresets, viewCartRate } from './prototype.js';
 
 const restaurantId = new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora';
 const restaurantProfile = restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
@@ -12,7 +12,7 @@ const iconManifest=restaurantProfile?await fetch('./assets/icons-v2/ICON_MANIFES
 const defaultTheme = restaurantProfile?.theme || aurelTheme;
 const themePresets = restaurantProfile ? [{name:'MIZORA',theme:defaultTheme},...sharedPresets.slice(1)] : sharedPresets;
 
-(() => {
+await (async () => {
 'use strict';
 const DB_KEY = restaurantProfile ? 'foodie:attico:mizora:demo:v1' : 'foodie.menu:aurel:demo:v8';
 const M0_DB_KEY = 'foodie.menu:aurel:demo:v1';
@@ -231,7 +231,7 @@ const DEFAULT_DB = {
   dishes: SEED.map(d => ({ ...d, nutrition: d.nutrition || SAMPLE_NUTRITION[d.id] || null })),
   menuRevision: restaurantProfile?.menuRevision || 0,
   tables: Array.from({ length: 12 }, (_, i) => ({ number: i + 1, active: true })),
-  carts: {}, mediaRequests: {}, mediaRequestLog: [], guestLang: 'en', reviewUrl: '', reviewEnabled: true, instagramUrl:'', websiteUrl:'', restaurantEvents:[],
+  carts: {}, mediaRequests: {}, mediaRequestLog: [], guestLang: 'en', reviewUrl: '', reviewEnabled: true, instagramUrl:'', websiteUrl:'', tiktokUrl:'', facebookUrl:'', restaurantEvents:[],
   events: { byLanguage:{}, byDay:{}, views: 0, opens: 0, adds: 0, cartViews: 0, qrPreviews: 0, byDish: {}, byTable: {}, measuredViews: 0, viewsWithAdd: 0, dishViews: {} },
 };
 function loadDB() {
@@ -270,6 +270,10 @@ const queryTable=(()=>{try{return new URLSearchParams(location.search).get('tabl
 const embedMode=(()=>{try{const x=new URLSearchParams(location.search).get('embed');return x==='guest'||x==='owner'?x:location.pathname==='/guest'?'guest':location.pathname==='/owner'?'owner':''}catch{return ''}})();
 document.body.dataset.embed=embedMode;
 document.body.dataset.restaurant=restaurantId;
+const backgroundPreview=entryParams.get('background');
+document.body.dataset.background=['original','refresh'].includes(backgroundPreview)?backgroundPreview:'warm';
+const typePreview=entryParams.get('type');
+if(typePreview!=='current')document.body.dataset.typePreview=typePreview==='georgia-regular'?'georgia-regular':'georgia-bold';
 document.title='Foodie by Atticoo · '+(restaurantProfile?.name || 'Aurel House');
 let ui = {
   lang: entryLanguage || (['en','de','es'].includes(db.guestLang) ? db.guestLang : 'en'), guestFilters: emptyFilters(),
@@ -322,57 +326,108 @@ const WISHLIST_VISIT_COPY={
  es:{title:'Nuestros favoritos',shared:'Selección compartida de la mesa',items:'Platos seleccionados',total:'Total estimado',explore:'Seguir explorando',note:'Solo para planificar · No se realiza ningún pedido ni pago',newVisit:'Nueva visita',confirm:'¿Iniciar una nueva visita y borrar la selección actual de esta mesa?',local:'Compartida entre pestañas de este navegador',empty:'Todavía no hay platos seleccionados',plus:'Añadir uno',minus:'Quitar uno',remove:'Eliminar plato',error:'No se pudo guardar la selección.'},
 };
 let currentTableVisit=null;
+let visitTimer=null, expiredWishlistId=null;
+const wishlistExpiredCopy={
+ en:'This wishlist expired after 30 minutes of inactivity. You can start a fresh selection.',
+ de:'Die Merkliste ist nach 30 Minuten Inaktivität abgelaufen. Du kannst eine neue Auswahl beginnen.',
+ es:'La lista caducó tras 30 minutos de inactividad. Puedes empezar una nueva selección.',
+};
 function readTableVisits(){
  const stored=JSON.parse(localStorage.getItem(tableWishlistKey));
  return stored?.visits?stored:{visits:{},personalMigrated:false};
 }
-function newTableVisit(table,items={}){
- return {id:crypto.randomUUID?.()||uid(),restaurantId,table,currency:restaurantProfile.currency,updatedAt:Date.now(),items};
+function visitMatchesTable(visit,table){
+ return visit?.restaurantId===restaurantId&&visit.table===table;
 }
-function activeTableVisit(state,table){
- const visit=state.visits[table];
- return visit?.restaurantId===restaurantId&&visit.table===table&&Date.now()-visit.updatedAt<tableVisitLifetime?visit:null;
+function newTableVisit(table,now,items={}){
+ return {id:crypto.randomUUID?.()||uid(),restaurantId,table,currency:restaurantProfile.currency,updatedAt:now,lastActivityAt:now,items};
 }
-function ensureTableVisit(state,table){
- const active=activeTableVisit(state,table);
- if(active)return active;
- // Each legacy table is imported only on its first visit. A personal list belongs to the first selected table.
- const items=state.visits[table]?{}:legacyTableItems(db.carts?.[pad(table)],state.personalMigrated?[]:db.wishlist??[],db.dishes.map(item=>item.id));
- state.personalMigrated=true;
- return state.visits[table]=newTableVisit(table,items);
+function acceptTableVisit(visit,expired){
+ if(ui.surface!=='guest'||ui.table!==visit.table)return;
+ if(currentTableVisit?.id!==visit.id){
+  ui.feedbackSaved=false;
+  expiredWishlistId=expired?visit.id:null;
+ }
+ currentTableVisit=visit;
+ clearTimeout(visitTimer);
+ if(Object.keys(visit.items).length){
+  const remaining=tableVisitLastActivity(visit)+tableVisitLifetime-Date.now();
+  visitTimer=setTimeout(refreshGuestVisit,Math.max(1,remaining));
+ }
 }
-function syncTableVisit(){
- if(!restaurantProfile||ui.table===null)return null;
+async function reconcileTableVisit({activity=false,mutate}={}){
+ const table=ui.table,expectedId=currentTableVisit?.id;
+ if(!restaurantProfile||ui.surface!=='guest'||table===null)return;
+ const reconcile=()=>{
+  if(ui.surface!=='guest'||ui.table!==table)return;
+  const state=readTableVisits(),stored=state.visits[table],now=Date.now();
+  const belongs=visitMatchesTable(stored,table);
+  const active=belongs&&tableVisitIsActive(stored,now);
+  const shouldUpdate=active&&stored.id===expectedId&&(mutate||activity);
+  let visit=stored;
+  if(!active){
+   // A legacy selection can be imported once, before this table has a visit record.
+   const items=stored?{}:legacyTableItems(db.carts?.[pad(table)],state.personalMigrated?[]:db.wishlist??[],db.dishes.map(item=>item.id));
+   visit=newTableVisit(table,now,items);
+   state.personalMigrated=true;
+  }else if(shouldUpdate){
+   if(mutate)visit=mutate(visit,now);
+   visit.updatedAt=visit.lastActivityAt=now;
+  }
+  if(!active||shouldUpdate){
+   state.visits[table]=visit;
+   localStorage.setItem(tableWishlistKey,JSON.stringify(state));
+  }
+  const earlier=currentTableVisit?.table===table?currentTableVisit:null;
+  const expired=(belongs&&!active&&Object.keys(stored.items).length>0)||
+   (earlier&&earlier.id!==visit.id&&!tableVisitIsActive(earlier,now)&&Object.keys(earlier.items).length>0);
+  const changed=currentTableVisit?.id!==visit.id||JSON.stringify(currentTableVisit?.items)!==JSON.stringify(visit.items);
+  acceptTableVisit(visit,expired);
+  return changed;
+ };
+ return navigator.locks?navigator.locks.request(tableWishlistKey,reconcile):reconcile();
+}
+async function refreshGuestVisit(){
  try{
-  const state=readTableVisits(),active=activeTableVisit(state,ui.table);
-  if(active)return active;
-  const visit=ensureTableVisit(state,ui.table);
-  localStorage.setItem(tableWishlistKey,JSON.stringify(state));
-  return visit;
- }catch{return null;}
+  const changed=await reconcileTableVisit();
+  // Keep an in-progress feedback form, language picker or filter sheet in place.
+  if(changed&&ui.surface==='guest'&&(!ui.modal||ui.modal==='wishlist'))render();
+ }catch{/* Keep the last usable view if browser storage is unavailable. */}
+}
+function trackGuestActivity(){
+ void reconcileTableVisit({activity:true}).then(changed=>{
+  if(changed&&ui.surface==='guest'&&(!ui.modal||ui.modal==='wishlist'))render();
+ }).catch(()=>{});
 }
 async function updateTableWishlist(action,id){
- const table=ui.table,expectedId=currentTableVisit?.id;
- if(ui.surface!=='guest'||!restaurantProfile||table===null||!expectedId)return;
+ if(ui.surface!=='guest'||!restaurantProfile||ui.table===null)return;
  const d=dish(id);
  if(action!=='reset'&&(!d||(!d.live&&action==='increase')))return;
  const copy=WISHLIST_VISIT_COPY[ui.lang];
  if(action==='reset'&&!confirm(copy.confirm))return;
- const update=()=>{
-  const state=readTableVisits(),visit=activeTableVisit(state,table);
-  if(!visit||visit.id!==expectedId)return;
-  if(action==='reset')state.visits[table]=newTableVisit(table);
-  else{
+ try{
+  await reconcileTableVisit({mutate:(visit,now)=>{
+   if(action==='reset')return newTableVisit(visit.table,now);
    const quantity=Object.hasOwn(visit.items,id)?visit.items[id]:0;
    if(action==='remove'||(action==='decrease'&&quantity<=1))delete visit.items[id];
    else visit.items[id]=quantity+(action==='increase'?1:-1);
-   visit.updatedAt=Date.now();
-  }
-  localStorage.setItem(tableWishlistKey,JSON.stringify(state));
- };
- try{if(navigator.locks)await navigator.locks.request(tableWishlistKey,update);else update();}
+   expiredWishlistId=null;
+   return visit;
+  }});
+  if(expiredWishlistId&&ui.modal!=='wishlist')setToast(wishlistExpiredCopy[ui.lang]);
+ }
  catch{setToast(copy.error);}
  render();
+}
+async function openWishlist(){
+ try{
+  const stored=readTableVisits().visits[ui.table];
+  if(visitMatchesTable(stored,ui.table)&&tableVisitIsActive(stored,Date.now())){
+   acceptTableVisit(stored,false);
+   trackGuestActivity();
+  }else await reconcileTableVisit();
+ }catch{/* The sheet remains available when storage is unavailable. */}
+ ui.modal='wishlist';render();
 }
 function wishlistButton(d,className){
  const quantity=currentTableVisit?.items[d.id]||0;
@@ -637,8 +692,22 @@ function validWebsiteUrl(value){
 function guestExperienceSheet(title,eyebrow,body,variant,subtitle=''){
  return `<div class="guest-modal-backdrop nutrition-backdrop gx-backdrop" data-act="close-modal"><section class="nutrition-card gx-sheet ${variant}" role="dialog" aria-modal="true" aria-labelledby="gx-title"><header class="gx-heading"><div><p class="gx-eyebrow">${e(eyebrow)}</p><h2 id="gx-title">${e(title)}</h2>${subtitle?`<p class="gx-subtitle">${e(subtitle)}</p>`:''}</div><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button></header>${body}</section></div>`;
 }
-function validInstagramUrl(value) {
-  try {const url=new URL(value);return url.protocol==='https:'&&['instagram.com','www.instagram.com'].includes(url.hostname)&&!url.username&&!url.password&&!url.port;}catch{return false;}
+function validSocialUrl(value,domain) {
+  try {
+    const url=new URL(value);
+    return validWebsiteUrl(value)&&!url.port&&[domain,'www.'+domain].includes(url.hostname);
+  }catch{return false;}
+}
+const guestLinkSettings={
+ websiteUrl:['Website URL','https://…',validWebsiteUrl],
+ instagramUrl:['Instagram profile','https://www.instagram.com/…/',value=>validSocialUrl(value,'instagram.com')],
+ tiktokUrl:['TikTok profile','https://www.tiktok.com/@…',value=>validSocialUrl(value,'tiktok.com')],
+ facebookUrl:['Facebook page','https://www.facebook.com/…',value=>validSocialUrl(value,'facebook.com')],
+ reviewUrl:['Google review link','Paste your official Google review URL',validReviewUrl],
+};
+function linkSettingField(name){
+ const [label,placeholder]=guestLinkSettings[name];
+ return `<label class="form-field">${e(label)}<input name="${name}" type="url" placeholder="${e(placeholder)}" value="${e(db[name]||'')}" ${name==='reviewUrl'?'aria-describedby="review-link-hint"':''}></label>`;
 }
 function eventDateLabel(item) {
   const date=new Date(item.date+'T12:00:00');
@@ -648,11 +717,15 @@ function mizoraInformation() {
  const copy=INFORMATION_COPY[ui.lang];
  const events=db.restaurantEvents.filter(item=>item.published&&['today','upcoming'].includes(eventTiming(item))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
  const unavailable={en:'Unavailable',de:'Nicht verfügbar',es:'No disponible'}[ui.lang];
- const instagram='<img src="assets/brands/instagram-glyph-white.svg" width="22" height="22" alt="">';
+ const instagram='<img class="instagram-brand-mark" src="assets/brands/instagram-glyph-white.svg" width="22" height="22" alt="">';
+ const facebook='<img src="assets/brands/facebook-logo-primary.png" width="22" height="22" alt="">';
  const review=reviewLink();
+ const destination=key=>guestLinkSettings[key][2](db[key])?db[key]:'';
  const links=[
-  [validWebsiteUrl(db.websiteUrl)?db.websiteUrl:'',copy.website,icon('globe')],
-  [validInstagramUrl(db.instagramUrl)?db.instagramUrl:'','Instagram',instagram],
+  [destination('websiteUrl'),copy.website,icon('globe')],
+  [destination('instagramUrl'),'Instagram',instagram],
+  [destination('tiktokUrl'),'TikTok',icon('video')],
+  [destination('facebookUrl'),'Facebook',facebook],
   [validReviewUrl(review)?review:'',copy.reviews,`<span class="gx-google-inset">${googleBrandMark()}</span>`],
  ];
  const linkRow=links.map(([url,name,mark])=>{
@@ -728,7 +801,8 @@ function mizoraWishlist(){
   <button class="wishlist-item-open" data-act="open" data-id="${e(d.id)}" ${d.live?'':'disabled'}>${dishPhoto(d,'overview',{alt:''})}<span><strong>${e(dishText(d,'name'))}</strong><small>${e(fmt(d.price))} · ${e(tr('each'))}</small></span></button><strong class="gx-line-total">${e(fmt(selectionTotal({[d.id]:quantity},prices,visit.currency)))}</strong>
   <div class="gx-line-actions"><div class="gx-quantity" role="group" aria-label="${e(dishText(d,'name'))}">${quantityButton('wishlist-decrease',copy.minus,d,'minus')}<output>${quantity}</output>${quantityButton('wishlist-increase',copy.plus,d,'plus',!d.live)}</div>${quantityButton('wishlist-remove',copy.remove,d,'trash')}</div>
  </li>`).join('')}</ul>`:`<div class="empty-wishlist gx-wishlist-empty">${icon('heart')}<p>${e(copy.empty)}</p></div>`;
- const body=`<div class="gx-scroll gx-wishlist-scroll"><p class="gx-local-note">${e(copy.local)}</p>${selected}${visit?`<button class="gx-new-visit" data-act="wishlist-reset">${e(copy.newVisit)}</button>`:''}</div>
+ const expiry=visit&&expiredWishlistId===visit.id?`<p class="gx-wishlist-expired" role="status">${e(wishlistExpiredCopy[ui.lang])}</p>`:'';
+ const body=`<div class="gx-scroll gx-wishlist-scroll"><p class="gx-local-note">${e(copy.local)}</p>${expiry}${selected}${visit?`<button class="gx-new-visit" data-act="wishlist-reset">${e(copy.newVisit)}</button>`:''}</div>
  <footer class="gx-wishlist-footer"><div class="gx-wishlist-totals" role="status"><span>${e(copy.items)} <strong>${count}</strong></span><span>${e(copy.total)} <strong>${e(fmt(total))}</strong></span></div><button class="gx-primary" data-act="close-modal">${e(copy.explore)} ${icon('arrow')}</button><p>${e(copy.note)}</p></footer>`;
  return guestExperienceSheet(copy.title,db.restaurant+table,body,'wishlist-sheet',copy.shared);
 }
@@ -965,7 +1039,7 @@ function analytics() {
     </div>`;
 }
 function settings(){return `${ownerToolbar('Settings','Manage reviews, guest languages, local data and restaurant preferences.')}<div class="settings-layout">
- <section class="panel feedback-settings"><div class="settings-card-heading">${icon('star')}<div><h2>Guest feedback & review links</h2><p>Optional ways for guests to connect with your restaurant.</p></div></div><form id="profile-form">${restaurantProfile?`<label class="form-field">Website URL<input name="websiteUrl" type="url" placeholder="https://…" value="${e(db.websiteUrl||'')}"></label>`:''}<label class="form-field">Instagram profile<input name="instagramUrl" type="url" placeholder="https://www.instagram.com/…/" value="${e(db.instagramUrl||'')}"></label><label class="form-field">Google review link<input name="reviewUrl" type="url" placeholder="Paste your official Google review URL" value="${e(db.reviewUrl||'')}" aria-describedby="review-link-hint"></label><label class="review-enabled"><input type="checkbox" name="reviewEnabled" ${db.reviewEnabled!==false?'checked':''}> Show review link in guest menu</label><p class="settings-hint" id="review-link-hint">HTTPS Google links only. Reviews are voluntary, with no incentives, ratings gate or automatic pop-up.</p><button class="primary-btn" type="submit">${icon('check')} Save feedback settings</button></form></section>
+ <section class="panel feedback-settings"><div class="settings-card-heading">${icon('star')}<div><h2>Guest feedback & review links</h2><p>Optional ways for guests to connect with your restaurant.</p></div></div><form id="profile-form">${(restaurantProfile?['websiteUrl','instagramUrl','tiktokUrl','facebookUrl','reviewUrl']:['instagramUrl','reviewUrl']).map(linkSettingField).join('')}<label class="review-enabled"><input type="checkbox" name="reviewEnabled" ${db.reviewEnabled!==false?'checked':''}> Show review link in guest menu</label><p class="settings-hint" id="review-link-hint">HTTPS Google links only. Reviews are voluntary, with no incentives, ratings gate or automatic pop-up.</p><button class="primary-btn" type="submit">${icon('check')} Save feedback settings</button></form></section>
  <section class="panel language-settings"><div class="settings-card-heading">${icon('globe')}<div><h2>Guest languages</h2><p>Three languages, included in your guest menu.</p></div></div><div class="language-summary" aria-label="Included guest languages">${GUEST_LANGUAGES.map(l=>`<span>${languageFlag(l.id)}${l.id.toUpperCase()}</span>`).join('')}</div><p class="helper-copy">English, Deutsch and Español are bundled offline. The guest language button changes the interface, categories and available menu descriptions.</p><div class="translation-entry"><div>${icon('globe')}<span><b>Dish translations in Menu Editing</b><small>Edit names and descriptions for each language.</small></span></div><button class="secondary-btn" data-act="owner-translations">${icon('pencil')} Open translations</button></div></section>
  <section class="panel data-settings"><div class="settings-card-heading">${icon('layers')}<div><h2>Local workspace data</h2><p>Your browser workspace for ${e(db.restaurant)}.</p></div></div><div class="settings-action-row">${icon('layers')}<span><b>Selected restaurant</b><small>${e(db.restaurant)} · ${db.dishes.length} dishes · ${db.tables.length} tables</small></span><span class="data-tag">Browser only</span></div><div class="settings-action-row">${icon('clock')}<span><b>Reset to sample menu</b><small>Restore this restaurant’s original prototype content.</small></span><button class="secondary-btn" data-act="reset">Reset demo</button></div><div class="settings-action-row">${icon('download')}<span><b>Export local data</b><small>Download menu, tables, events, requests and settings.</small></span><button class="secondary-btn" data-act="export">${icon('download')} Export</button></div><p class="workspace-note">Changes affect this browser only. No live orders or shared restaurant data are connected.</p></section>
  <section class="panel preferences-settings"><div class="settings-card-heading">${icon('settings')}<div><h2>Restaurant preferences</h2><p>The current configuration of your guest experience.</p></div></div><dl class="preferences-list"><div><dt>${icon('dish')} Menu profile</dt><dd>${e(db.restaurant)}</dd></div><div><dt>${icon('image')} Photography</dt><dd>9:16 Explore · 4:3 Overview</dd></div><div><dt>${icon('qr')} QR destinations</dt><dd>Demo placeholders</dd></div><div><dt>${icon('leaf')} Dietary information</dt><dd>${db.dishes.every(d=>d.dietaryVerified)?'Restaurant checked':'Confirmation required'}</dd></div></dl><p class="settings-hint">Dietary and allergen estimates require restaurant confirmation. Cross-contact cannot be checked here.</p>${ownerGuestPreview('Open guest menu')}</section></div>`;}
@@ -1061,12 +1135,7 @@ function findAction(description, scope = root) {
 }
 
 function render({resetOverview=false}={}) {
-  if (ui.surface === 'guest') {
-    ensureGuestSelected();
-    const priorVisit=currentTableVisit?.id;
-    currentTableVisit=syncTableVisit();
-    if(priorVisit&&priorVisit!==currentTableVisit?.id)ui.feedbackSaved=false;
-  }
+  if (ui.surface === 'guest') ensureGuestSelected();
   const previousDialog = root.querySelector('[role="dialog"]');
   const active = describeAction(document.activeElement);
   const overview = root.querySelector('#overview-scroll');
@@ -1112,16 +1181,23 @@ function renderToastOnly(message) {
   if(existing) existing.textContent=message;
   else container.insertAdjacentHTML('beforeend',`<div class="floating-toast" role="status">${e(message)}</div>`);
 }
-function flipSurface(name){window.scrollTo({top:0,behavior:'instant'});ui.surface=name;ui.modal=null;ui.editor=null;if(name==='guest')event('views');render()}
+function flipSurface(name){
+ window.scrollTo({top:0,behavior:'instant'});ui.surface=name;ui.modal=null;ui.editor=null;
+ if(name==='guest'){event('views');void refreshGuestVisit();}
+ else clearTimeout(visitTimer);
+ render();
+}
 function restoreOverviewFilters(){if(ui.overviewReturn){Object.assign(ui,ui.overviewReturn);ui.overviewReturn=null;}}
-function turnDish(dir){const l=listed();if(l.length<2)return;let i=l.findIndex(x=>x.id===ui.selected);ui.selected=l[((i===-1?0:i)+dir+l.length)%l.length].id;event('opens',ui.selected);render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.querySelector('.explore-hero')?.animate([{transform:`translate3d(0,${dir*14}px,0)`,opacity:.94},{transform:'translate3d(0,0,0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.7,.3,1)'})}
+function turnDish(dir){const l=listed();if(l.length<2)return;trackGuestActivity();let i=l.findIndex(x=>x.id===ui.selected);ui.selected=l[((i===-1?0:i)+dir+l.length)%l.length].id;event('opens',ui.selected);render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.querySelector('.explore-hero')?.animate([{transform:`translate3d(0,${dir*14}px,0)`,opacity:.94},{transform:'translate3d(0,0,0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.7,.3,1)'})}
 function showCategory(id){ui.overviewReturn=null;ui.category=id;const first=listed()[0];if(first)ui.selected=first.id;render({resetOverview:true});const t=document.querySelector(`.quick-tab[data-value="${id}"]`);t?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
 function downloadJSON(){downloadPayload(db,'Foodie_Atticoo_'+restaurantId+'_LocalDemo.json');}
 function downloadPayload(payload,filename){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function copyText(s){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s);const input=document.createElement('textarea');input.value=s;input.style.position='fixed';input.style.opacity=0;document.body.appendChild(input);input.select();const ok=document.execCommand('copy');input.remove();return Promise.resolve(ok)}
 
+const guestActivityActions=new Set(['guest-information','guest-back','menu-return','open','mode','category','language','set-language','filters','toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price','nutrition','details','share-dish','feedback-category']);
 const handleActions=async(act,node)=>{
 const val=node.dataset.value, id=node.dataset.id;
+if(ui.surface==='guest'&&guestActivityActions.has(act))trackGuestActivity();
 if(['toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price'].includes(act))ui.overviewReturn=null;
 
 switch(act){
@@ -1159,7 +1235,7 @@ switch(act){
  case 'wishlist-decrease':await updateTableWishlist('decrease',id);break;
  case 'wishlist-remove':await updateTableWishlist('remove',id);break;
  case 'wishlist-reset':await updateTableWishlist('reset');break;
- case 'wishlist':ui.modal='wishlist';render();break;
+ case 'wishlist':await openWishlist();break;
  case 'share-dish':await shareDish();break;
  case 'mode':if(val==='overview')restoreOverviewFilters();ui.mode=val;ui.modal=null;render();break;
  case 'open':
@@ -1176,7 +1252,8 @@ switch(act){
  case 'tables':ui.modal='tables';render();break;
  case 'set-table':
   if (db.tables.some(t => t.active && t.number === Number(val)) && ui.table !== Number(val)) {
-    ui.table=Number(val);event('views');
+    ui.table=Number(val);currentTableVisit=null;expiredWishlistId=null;ui.feedbackSaved=false;
+    await reconcileTableVisit().catch(()=>{});event('views');
   }
   ui.modal=null;render();break;
  case 'close-modal':ui.modal=null;render();break;
@@ -1297,7 +1374,25 @@ root.addEventListener('input',ev=>{if(['event-form','profile-form'].includes(ev.
 root.addEventListener('click',async ev=>{const node=ev.target.closest('[data-act]');if(!node)return;const act=node.dataset.act;if(['close-modal','close-editor'].includes(act)&&ev.target!==node && (node.classList.contains('guest-modal-backdrop')||node.classList.contains('editor-backdrop')))return;ev.preventDefault();if(!root.querySelector('[role="dialog"]'))dialogTrigger=describeAction(node);await handleActions(act,node)});
 root.addEventListener('input',ev=>{if(ev.target.form?.id==='appearance-form'){updateAppearancePreview(ev.target);return}if(ev.target.getAttribute('aria-invalid')){ev.target.removeAttribute('aria-invalid');ev.target.removeAttribute('aria-describedby');document.getElementById('nutrition-error').hidden=true}if(ev.target.id==='table-search'){const input=ev.target,a=input.selectionStart,b=input.selectionEnd;ui.qrSearch=input.value;render();const next=document.getElementById('table-search');next?.focus();try{next?.setSelectionRange(a,b)}catch{}}if(ev.target.id==='owner-search'){const input=ev.target;const a=input.selectionStart,b=input.selectionEnd;ui.search=input.value;render();const next=document.getElementById('owner-search');next?.focus();try{next?.setSelectionRange(a,b)}catch{}}});
 
-root.addEventListener('submit',ev=>{if(ev.target.id==='appearance-form'){ev.preventDefault();saveAppearance(ev.target);return}if(ev.target.id==='dish-form'){ev.preventDefault();const fd=new FormData(ev.target),name=String(fd.get('name')||'').trim(),summary=String(fd.get('summary')||'').trim(),price=Number(fd.get('price')),components=String(fd.get('components')||'').split(',').map(s=>s.trim()).filter(Boolean);if(!name||!summary||!Number.isFinite(price)||price<0)return;const existing=ui.editor==='new'?null:dish(ui.editor),id=existing?.id||uid();const nutrition=readNutritionForm(ev.target,fd);if(nutrition===undefined)return;const record={...(existing||{}),nutrition,...(restaurantProfile ? {menuMatched:!!existing?.menuMatched && existing.name===name && existing.summary===summary && existing.price===price} : {}),id,name,summary,price,components,category:fd.get('category'),live:fd.has('live'),featured:fd.has('featured'),allergens:fd.getAll('allergen'),allergensVerified:fd.has('verified'),dietaryVerified:fd.has('dietaryVerified'),dietary:{...Object.fromEntries(DIET_KEYS.map(k=>[k,fd.has('diet_'+k)])),...(fd.get('spice')!=='' ? {spice:Number(fd.get('spice')||0)} : {})},translations:Object.fromEntries(['de','es'].map(lang=>[lang,{name:String(fd.get(lang+'_name')||'').trim(),summary:String(fd.get(lang+'_summary')||'').trim()}])),customPhoto:existing?.customPhoto||null,source:existing?.source||'Local menu entry'};if(existing)Object.assign(existing,record);else db.dishes.push(record);ui.selected=id;ui.editor=null;save();render();return}if(ev.target.id==='profile-form'){ev.preventDefault();const fd=new FormData(ev.target);const websiteUrl=String(fd.get('websiteUrl')||'').trim();if(websiteUrl&&!validWebsiteUrl(websiteUrl)){ev.target.elements.websiteUrl.setCustomValidity('Enter an HTTPS website URL.');ev.target.elements.websiteUrl.reportValidity();return;}const instagramUrl=String(fd.get('instagramUrl')||'').trim();if(instagramUrl&&!validInstagramUrl(instagramUrl)){ev.target.elements.instagramUrl.setCustomValidity('Enter an HTTPS Instagram profile URL.');ev.target.elements.instagramUrl.reportValidity();return;}const reviewUrl=String(fd.get('reviewUrl')||'').trim();if(reviewUrl&&!validReviewUrl(reviewUrl)){ev.target.elements.reviewUrl.setCustomValidity('Enter an HTTPS Google review link (google.com, g.page or maps.app.goo.gl).');ev.target.elements.reviewUrl.reportValidity();return;}db.websiteUrl=websiteUrl;db.instagramUrl=instagramUrl;db.reviewUrl=reviewUrl;db.reviewEnabled=fd.has('reviewEnabled');save();render();renderToastOnly('Feedback settings saved locally')}});
+root.addEventListener('submit',ev=>{if(ev.target.id==='appearance-form'){ev.preventDefault();saveAppearance(ev.target);return}if(ev.target.id==='dish-form'){ev.preventDefault();const fd=new FormData(ev.target),name=String(fd.get('name')||'').trim(),summary=String(fd.get('summary')||'').trim(),price=Number(fd.get('price')),components=String(fd.get('components')||'').split(',').map(s=>s.trim()).filter(Boolean);if(!name||!summary||!Number.isFinite(price)||price<0)return;const existing=ui.editor==='new'?null:dish(ui.editor),id=existing?.id||uid();const nutrition=readNutritionForm(ev.target,fd);if(nutrition===undefined)return;const record={...(existing||{}),nutrition,...(restaurantProfile ? {menuMatched:!!existing?.menuMatched && existing.name===name && existing.summary===summary && existing.price===price} : {}),id,name,summary,price,components,category:fd.get('category'),live:fd.has('live'),featured:fd.has('featured'),allergens:fd.getAll('allergen'),allergensVerified:fd.has('verified'),dietaryVerified:fd.has('dietaryVerified'),dietary:{...Object.fromEntries(DIET_KEYS.map(k=>[k,fd.has('diet_'+k)])),...(fd.get('spice')!=='' ? {spice:Number(fd.get('spice')||0)} : {})},translations:Object.fromEntries(['de','es'].map(lang=>[lang,{name:String(fd.get(lang+'_name')||'').trim(),summary:String(fd.get(lang+'_summary')||'').trim()}])),customPhoto:existing?.customPhoto||null,source:existing?.source||'Local menu entry'};if(existing)Object.assign(existing,record);else db.dishes.push(record);ui.selected=id;ui.editor=null;save();render();return}});
+root.addEventListener('submit',ev=>{
+ if(ev.target.id!=='profile-form')return;
+ ev.preventDefault();
+ const form=ev.target,values={};
+ for(const [name,[label,,valid]] of Object.entries(guestLinkSettings)){
+  const input=form.elements.namedItem(name);
+  if(!input)continue;
+  const value=input.value.trim();
+  if(value&&!valid(value)){
+   input.setCustomValidity('Enter a valid HTTPS URL for '+label.toLowerCase()+'.');
+   input.reportValidity();
+   return;
+  }
+  values[name]=value;
+ }
+ Object.assign(db,values,{reviewEnabled:form.elements.reviewEnabled.checked});
+ save();render();renderToastOnly('Feedback settings saved locally');
+});
 root.addEventListener('scroll',ev=>{if(ev.target.id==='overview-scroll')ui.overviewScroll=ev.target.scrollTop;if(ev.target.id==='quick-tabs')ui.categoryScroll=ev.target.scrollLeft},true);
 let exploreTouch=null,lastWheel=0;
 const isExploreGestureTarget=target=>ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&target.closest('.explore-hero')&&!target.closest('button,a,input,select,textarea,[contenteditable]');
@@ -1342,9 +1437,25 @@ document.addEventListener('keydown',ev=>{
   }
   if(ev.key==='Escape'){if(ui.modal){ui.modal=null;render()}else if(ui.editor){ui.editor=null;render()}return}if(ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&['ArrowUp','ArrowDown'].includes(ev.key)&&!document.activeElement?.closest('input,select,textarea,[contenteditable],#quick-tabs')){ev.preventDefault();turnDish(ev.key==='ArrowDown'?1:-1)}});
 window.addEventListener('storage',ev=>{
- if(ev.key===tableWishlistKey&&ui.surface==='guest'&&!['guest-information','language','filters'].includes(ui.modal))render();
+ if(ev.key===tableWishlistKey)void refreshGuestVisit();
  if(ev.key===feedbackKey&&ui.surface==='owner'&&ui.ownerTab==='analytics')render();
 });
-if (ui.surface === 'guest') event('views');
+window.addEventListener('focus',refreshGuestVisit);
+window.addEventListener('pageshow',refreshGuestVisit);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshGuestVisit();});
+root.addEventListener('change',ev=>{if(ev.target.form?.id==='gx-feedback-form')trackGuestActivity();});
+let lastOverviewActivity=-Infinity;
+function trackOverviewScroll(ev){
+ if(!ev.isTrusted||!ev.target.closest?.('#overview-scroll')||ev.ctrlKey||ev.touches?.length>1)return;
+ const now=performance.now();
+ if(now-lastOverviewActivity<1000)return;
+ lastOverviewActivity=now;
+ trackGuestActivity();
+}
+for(const gesture of ['wheel','touchmove'])root.addEventListener(gesture,trackOverviewScroll,{passive:true});
+if (ui.surface === 'guest') {
+  await reconcileTableVisit().catch(()=>{});
+  event('views');
+}
 render();
 })();

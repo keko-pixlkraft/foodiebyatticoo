@@ -37,8 +37,8 @@ await send('Page.navigate',{url:base+(process.env.FOODIE_BASE_URL&&path.startsWi
 for(let i=0;i<80;i++){if(await run(()=>!!document.querySelector('.phone-screen,.owner-main')))return;await new Promise(r=>setTimeout(r,100));}throw Error('App boot timeout '+errors);
 };
 const size=async(w,h=900)=>send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<500});
-const screenshot=async(name)=>{
-await run(async()=>{await Promise.all([...document.images].filter(i=>i.getClientRects().length).map(i=>{i.loading='eager';return i.decode();}));window.scrollTo(0,0);await document.fonts.ready;await Promise.all(document.getAnimations().map(animation=>animation.finished.catch(()=>{})));await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+const screenshot=async(name,anchor=null)=>{
+await run(async selector=>{await Promise.all([...document.images].filter(i=>i.getClientRects().length).map(i=>{i.loading='eager';return i.decode();}));if(selector)document.querySelector(selector).scrollIntoView({behavior:'instant'});else window.scrollTo(0,0);await document.fonts.ready;await Promise.all(document.getAnimations().map(animation=>animation.finished.catch(()=>{})));await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));},anchor);
 await new Promise(resolve=>setTimeout(resolve,200));
 const r=await send('Page.captureScreenshot',{format:'png'});
 await writeFile(join(process.env.FOODIE_SCREENSHOTS||process.env.TEMP,'mizora-'+name+'.png'),Buffer.from(r.data,'base64'));
@@ -54,12 +54,202 @@ window.closeDialog=()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'
 const guest = '/?restaurant=mizora&embed=guest&table=';
 const owner = '/?restaurant=mizora&embed=owner';
 const shot = async name => {if(process.env.FOODIE_SCREENSHOTS)await screenshot('gx-'+name);};
-if(process.argv.includes('--links')){
- const values={websiteUrl:'https://example.com/mizora',instagramUrl:'https://www.instagram.com/mizora_fixture/',reviewUrl:'https://g.page/r/test-fixture/review'};
+if(process.argv.includes('--warm-settings')){
+ for(const width of [320,390,768,1197,1440]){
+  await size(width,width===1440?1290:844);await goto(owner);await run(setup);
+  await run(()=>{
+   tap('owner-tab','settings');
+   const parse=color=>color.match(/[\d.]+/g).map(Number);
+   const luma=rgb=>rgb.slice(0,3).reduce((sum,value,i)=>{
+    const channel=value/255,linear=channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4;
+    return sum+linear*[0.2126,0.7152,0.0722][i];
+   },0);
+   const background=node=>{
+    const fill=parse(getComputedStyle(node).backgroundColor),alpha=fill[3]??1;
+    if(alpha===1||!node.parentElement)return fill;
+    return background(node.parentElement).map((channel,i)=>fill[i]*alpha+channel*(1-alpha));
+   };
+   const contrast=(node,color=getComputedStyle(node).color)=>{
+    const text=luma(parse(color)),surface=luma(background(node));
+    return (Math.max(text,surface)+0.05)/(Math.min(text,surface)+0.05);
+   };
+   const text=$$('.settings-layout :is(h2,p,small,dt,dd,label,.data-tag,.primary-btn,.secondary-btn,.settings-action-row b,.translation-entry b,.language-summary span)');
+   for(const node of text)check(contrast(node)>=4.5,'low contrast in Settings: '+node.textContent.trim());
+   for(const input of $$('#profile-form input[type=url]'))check(contrast(input,getComputedStyle(input,'::placeholder').color)>=4.5,'URL placeholder contrast');
+   for(const mark of $$('.settings-layout .ic'))check(contrast(mark)>=3,'Settings icon contrast');
+   check(document.documentElement.scrollWidth<=innerWidth&&$$('.settings-layout .panel').every(panel=>panel.scrollWidth<=panel.clientWidth+1),'Settings stay within the viewport');
+   check($$('.settings-action-row').every(row=>row.scrollWidth<=row.clientWidth+1),'workspace controls fit');
+  });
+  if(process.env.FOODIE_SCREENSHOTS&&[390,1440].includes(width))await screenshot(`warm-settings-${width}`,width===390?'.data-settings':null);
+ }
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ console.log('Settings passed: text, placeholder and icon contrast, and responsive containment at five widths.');
+}else if(process.argv.includes('--warm-guest')){
+ for(const width of [320,390,430,768,1440]){
+  await size(width,width===1440?960:844);await goto(guest+7);await run(setup);
+  await run(()=>{
+   const overviewTile=$('.quick-tab:not(.is-active)');
+   window.warmCategory=getComputedStyle(overviewTile).backgroundColor;
+   window.warmDock=()=>['.mizora-dock','.mizora-dock button.is-active','.mizora-dock button:not(.is-active)'].map(selector=>{
+    const {backgroundColor,borderColor,color}=getComputedStyle($(selector));
+    return [backgroundColor,borderColor,color];
+   });
+   window.overviewDock=JSON.stringify(warmDock());
+   tap('guest-information');
+   window.warmSheet=getComputedStyle($('.restaurant-information-sheet')).backgroundImage;
+   closeDialog();tap('filters');
+   const panel=$('.icon-filter-sheet'),scroll=$('.filter-scroll');
+   window.warmAction=getComputedStyle($('.filter-sheet-actions .primary-btn')).backgroundColor;
+   check(getComputedStyle(panel).backgroundImage===warmSheet,'Filters share the Your Experience surface');
+   check(getComputedStyle($('.icon-filter-sheet h2')).fontWeight==='700','Filters heading uses Georgia Bold');
+   check(getComputedStyle($('.allergen-icon-grid')).gridTemplateColumns.split(' ').length===5,'allergen tiles retain five columns');
+   check(scroll.scrollWidth<=scroll.clientWidth+1,'filter sheet fits the viewport');
+   check($$('.icon-filter > span').every(label=>label.scrollWidth<=label.clientWidth+1),'filter tile labels fit');
+   tap('set-price','40');check($('.budget-options [data-value="40"]').getAttribute('aria-pressed')==='true','budget tile selects');
+  });
+  if(width===390)await shot('warm-filters-390');
+  await run(async()=>{
+   tap('apply-filters');check($('[data-act=open]:disabled'),'budget changes Overview results');
+   tap('clear-filters');tap('open',undefined,'mizora-03');
+   check(getComputedStyle($('.quick-tab:not(.is-active)')).backgroundColor===warmCategory,'Explore and Overview category tiles match');
+   check(JSON.stringify(warmDock())===overviewDock,'Explore and Overview use the same dock palette');
+   check(getComputedStyle($('.nutrition-peek')).backgroundColor===warmAction,'energy uses the shared warm action surface');
+   const categories=$('.quick-tabs');check(categories.scrollWidth>categories.clientWidth,'category strip still scrolls');
+   await $('.hero-image').decode();
+   tap('nutrition');check($('.nutrition-card'),'energy tile still opens Nutrition');closeDialog();
+  });
+  if(width===390)await shot('warm-explore-390');
+  await run(async()=>{
+   tap('wishlist-toggle',undefined,'mizora-03');
+   await waitFor(()=>$('.dock-badge')?.textContent==='1','wishlist badge updates');
+   tap('wishlist');await waitFor(()=>$('.wishlist-sheet'),'wishlist opens from Explore');
+   check(getComputedStyle($('.wishlist-sheet')).backgroundImage===warmSheet,'Wishlist shares the Your Experience surface');
+   const scroll=$('.gx-wishlist-scroll');check(scroll.scrollWidth<=scroll.clientWidth+1,'wishlist fits the viewport');
+   tap('wishlist-increase',undefined,'mizora-03');await waitFor(()=>$('.gx-wishlist-totals')?.textContent.includes('$64'),'quantity and total increase');
+   tap('wishlist-decrease',undefined,'mizora-03');await waitFor(()=>$('.gx-wishlist-totals')?.textContent.includes('$32'),'quantity and total decrease');
+  });
+  if(width===390)await shot('warm-wishlist-390');
+  await run(async()=>{
+   tap('wishlist-remove',undefined,'mizora-03');await waitFor(()=>$('.gx-wishlist-empty'),'removal reaches the empty state');
+  });
+ }
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ console.log('Warm guest controls passed at five widths: shared dialog surfaces, responsive tiles, price filtering, Explore category rail and wishlist controls.');
+}else if(process.argv.includes('--refresh-visuals')){
+ for(const width of [320,390,430,768,1440]){
+  const capture=[390,1440].includes(width);
+  await size(width,width===1440?1000:844);await goto(guest+7);await run(setup);
+  await run(async desktop=>{
+   const name=desktop?'desktop.webp':'mobile.webp',screen=$('.phone-screen');
+   check(getComputedStyle(screen).backgroundImage.includes(name),'responsive Overview artwork');
+   const art=new Image();art.src='/assets/background-refresh/'+name;await art.decode();
+   check(document.documentElement.scrollWidth<=innerWidth&&$('#overview-scroll').scrollWidth<=$('#overview-scroll').clientWidth+1,'Overview fits');
+   tap('filters');tap('set-price','40');tap('apply-filters');
+   check($('[data-act=open]:not(:disabled)')&&$('[data-act=open]:disabled'),'price filter still separates matches');
+   tap('clear-filters');
+  },width>=761);
+  if(capture)await shot(`after-overview-${width}`);
+  await run(()=>{
+   tap('guest-information');
+   const sheet=$('.restaurant-information-sheet'),title=getComputedStyle($('#gx-title'));
+   check(document.body.dataset.background==='warm'&&getComputedStyle(sheet).backgroundImage.includes('linear-gradient'),'warm guest sheet is the local default');
+   check(title.fontFamily.startsWith('Georgia')&&title.fontWeight==='700','Georgia Bold appears without URL parameters');
+   check($$('.gx-link').length===5&&$('.restaurant-information-scroll').scrollWidth<=$('.restaurant-information-scroll').clientWidth+1,'all social actions fit');
+   $('.gx-stars input[value="4"]').click();
+   tap('feedback-category','food');
+   check($('.gx-stars input:checked')?.value==='4'&&$('[data-act=feedback-category][data-value=food]').getAttribute('aria-pressed')==='true','feedback tiles react');
+  });
+  if(width===390)await shot('warm-experience-390');
+  await goto(owner);await run(setup);
+  await run(desktop=>{
+   check(getComputedStyle($('.owner-main')).backgroundImage.includes(desktop?'desktop.webp':'mobile.webp'),'responsive Owner background');
+   check(document.documentElement.scrollWidth<=innerWidth,'Owner fits');
+   const title=getComputedStyle($('.owner-page-head h1')),row=getComputedStyle($('.owner-menu-table td'));
+   check(title.fontFamily.startsWith('Georgia')&&title.fontWeight==='700','Owner headings default to Georgia Bold');
+   check(row.backgroundColor.startsWith('rgba(234, 208, 186,'),'Owner menu tiles use the warm palette');
+  },width>=761);
+  if(capture)await shot(`after-owner-${width}`);
+  for(const variant of ['current','georgia-regular','georgia-bold']){
+   const suffix=`&type=${variant}`;
+   await goto(guest+7+'&dish=mizora-03'+suffix);await run(setup);
+   await run(async variant=>{
+    const title=$('.hero-title-row h1'),price=$('.hero-price'),photo=$('.hero-image');
+    const style=getComputedStyle(title);
+    check(style.fontFamily.startsWith('Georgia')===(variant!=='current'),'Explore heading variant');
+    if(variant!=='current')check(style.fontWeight===(variant==='georgia-bold'?'700':'400'),'Explore weight');
+    check(getComputedStyle(price).fontFamily.includes('Instrument Sans'),'price remains sans-serif');
+    check(title.getBoundingClientRect().right<=price.getBoundingClientRect().left,'heading and price fit');
+    await photo.decode();check(photo.src.includes('dish-')&&photo.naturalWidth>0,'original dish photograph');
+    tap('nutrition');check($('.nutrition-card'),'Nutrition opens');closeDialog();
+   },variant);
+   if(capture)await shot(`type-${variant}-explore-${width}`);
+   if(capture){
+    await goto(owner+suffix);await run(setup);
+    await run(variant=>{
+     const style=getComputedStyle($('.owner-page-head h1'));
+     check(style.fontFamily.startsWith('Georgia')===(variant!=='current'),'Owner heading variant');
+     if(variant!=='current')check(style.fontWeight===(variant==='georgia-bold'?'700':'400'),'Owner weight');
+    },variant);
+    await shot(`type-${variant}-owner-${width}`);
+   }
+  }
+ }
+ await goto(guest+7+'&background=original');await run(()=>{if(!getComputedStyle(document.querySelector('.phone-screen')).backgroundImage.includes('slate-background.png'))throw Error('original backdrop option');});
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ console.log('Refresh visuals passed: Georgia Bold by default, all three heading variants, warm backgrounds and tiles, guest links, feedback controls, Explore photography, Filters and Nutrition across five widths.');
+}else if(process.argv.includes('--refresh-contract')){
+ await size(390,844);await goto(guest+7);await run(setup);
+ await run(async()=>{
+  const {tableVisitLifetime,tableVisitIsActive}=await import('/prototype.js');
+  check(tableVisitLifetime===30*60_000,'wishlist idle lifetime must be 30 minutes');
+  check(tableVisitIsActive({updatedAt:1},tableVisitLifetime),'legacy timestamp survives until the edge');
+  check(!tableVisitIsActive({updatedAt:1},tableVisitLifetime+1),'expires at exactly 30 minutes');
+  const key='foodie:attico:mizora:demo:v1:table-visits:v1';
+  window.visitAt=(table=7)=>JSON.parse(localStorage.getItem(key)).visits[table];
+  window.ageVisit=(age,table=7)=>{
+   const state=JSON.parse(localStorage.getItem(key)),visit=state.visits[table];
+   visit.updatedAt=visit.lastActivityAt=Date.now()-age;
+   localStorage.setItem(key,JSON.stringify(state));return visit;
+  };
+  tap('wishlist-toggle',undefined,'mizora-03');await waitFor(()=>visitAt().items['mizora-03']===1,'initial quantity');
+  const aged=ageVisit(tableVisitLifetime-10_000);
+  window.dispatchEvent(new Event('focus'));
+  tap('category','all');await waitFor(()=>visitAt().lastActivityAt>aged.lastActivityAt,'meaningful browsing updates activity');
+  check(visitAt().id===aged.id&&visitAt().items['mizora-03']===1,'active browse preserves id and items');
+  tap('wishlist');await waitFor(()=>$('.gx-wishlist-totals')?.textContent.includes('$32'),'active wishlist total');
+  ageVisit(tableVisitLifetime+1);
+  window.dispatchEvent(new Event('focus'));
+  await waitFor(()=>$('.gx-wishlist-expired')&&$('.gx-wishlist-totals').textContent.includes('$0'),'focus expires wishlist kindly');
+  check(visitAt().id!==aged.id,'expiry rotates visit id');
+  closeDialog();tap('wishlist-toggle',undefined,'mizora-03');await waitFor(()=>visitAt().items['mizora-03']===1,'new visit accepts items');
+  ageVisit(tableVisitLifetime+1);
+  tap('wishlist-toggle',undefined,'mizora-03');
+  await waitFor(()=>$('.floating-toast')?.textContent.includes('expired'),'an expired add reports why');
+  check(Object.keys(visitAt().items).length===0,'stale add cannot cross visits');
+  tap('wishlist-toggle',undefined,'mizora-03');await waitFor(()=>visitAt().items['mizora-03']===1,'fresh add');
+  const beforeVisibility=ageVisit(tableVisitLifetime+1).id;
+  document.dispatchEvent(new Event('visibilitychange'));
+  await waitFor(()=>visitAt().id!==beforeVisibility,'visible tab expires its stale visit');
+  tap('wishlist-toggle',undefined,'mizora-03');await waitFor(()=>visitAt().items['mizora-03']===1,'save after visibility return');
+  const beforeReset=visitAt().id;
+  tap('wishlist');window.confirm=()=>true;tap('wishlist-reset');
+  await waitFor(()=>visitAt().id!==beforeReset,'reset creates a fresh visit id');
+  check(Object.keys(visitAt().items).length===0,'reset clears selection');
+ });
+ await goto(guest+8);await run(setup);
+ await run(async()=>{tap('wishlist-toggle',undefined,'mizora-20');await waitFor(()=>$('.dock-badge')?.textContent==='1','separate table saves');});
+ await goto('/?restaurant=aurel-house&embed=guest&table=8');await run(setup);
+ await run(()=>{check($('[data-act=cart]')&&!$('[data-act=wishlist]'),'Aurel House uses its independent cart');});
+ await goto(guest+7);await run(setup);
+ await run(()=>{tap('wishlist');check($('.gx-wishlist-totals').textContent.includes('$0'),'other restaurant and table cannot refill reset visit');});
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ console.log('Visit safety passed: exact timeout, legacy timestamps, active browsing, focus and visibility return, stale writes, reset and table/restaurant isolation.');
+}else if(process.argv.includes('--links')){
+ const values={websiteUrl:'https://example.com/mizora',instagramUrl:'https://www.instagram.com/mizora_fixture/',tiktokUrl:'https://www.tiktok.com/@mizora_fixture',facebookUrl:'https://www.facebook.com/mizora_fixture',reviewUrl:'https://g.page/r/test-fixture/review'};
  await size(390,844);await goto(guest+7);await run(setup);
  await run(async()=>{
   tap('guest-information');
-  check($$('.gx-links button:disabled').length===3&&!$('.gx-links a'),'all missing URLs render disabled buttons');
+  check($$('.gx-links button:disabled').length===5&&!$('.gx-links a'),'all missing URLs render disabled buttons');
   check($$('.gx-links button').every(button=>button.textContent.includes('Unavailable')),'disabled state is visible');
   await Promise.all($$('.gx-links img').map(image=>image.decode()));
  });
@@ -71,27 +261,30 @@ if(process.argv.includes('--links')){
  },values.websiteUrl);
  await goto(guest+7);await run(setup);
  await run(website=>{
-  tap('guest-information');check($$('.gx-links button:disabled').length===2&&$('.gx-links a')?.href===website,'configuring Website leaves the other two inactive');
+  tap('guest-information');check($$('.gx-links button:disabled').length===4&&$('.gx-links a')?.href===website,'configuring Website leaves the other actions inactive');
  },values.websiteUrl);
  await shot('links-mixed-390');
  await goto(owner);await run(setup);
  await run(values=>{
   tap('owner-tab','settings');const form=$('#profile-form');
   check(form.elements.websiteUrl.value===values.websiteUrl,'saved website survives reload');
+  form.elements.tiktokUrl.value='https://tiktok.com.example.org/@mizora';form.requestSubmit();
+  check(!form.elements.tiktokUrl.validity.valid,'TikTok lookalike domain is rejected');
+  form.elements.tiktokUrl.dispatchEvent(new Event('input',{bubbles:true}));
   for(const [field,url] of Object.entries(values))form.elements[field].value=url;
   form.requestSubmit();
  },values);
  await goto(guest+7);await run(setup);
- for(const width of [320,390,430,1440]){
+ for(const width of [320,390,430,768,1440]){
   await size(width,width===1440?960:844);
   await run(async urls=>{
    closeDialog();tap('guest-information');await document.fonts.ready;
    const controls=$$('.gx-links a'),rects=controls.map(link=>link.getBoundingClientRect());
-   check(controls.map(link=>link.href).join('|')===urls.join('|'),'owner settings activate the three destinations after navigation');
+   check(controls.map(link=>link.href).join('|')===urls.join('|'),'owner settings activate the five destinations after navigation');
    check(controls.every(link=>link.rel==='noopener noreferrer'&&link.target==='_blank'),'safe new-tab navigation');
    check(rects.every(rect=>rect.width>=48&&rect.height>=48&&Math.abs(rect.top-rects[0].top)<1),'equal row alignment and touch targets');
    const body=$('.gx-scroll');check(body.scrollWidth<=body.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth,'no overflow');
-   check(controls.every(link=>Math.abs(link.querySelector('.gx-link-icon').getBoundingClientRect().width-50)<1),'50px icon wells');
+   check(controls.every(link=>link.querySelector('.gx-link-icon').getBoundingClientRect().height>=48),'48px icon wells');
    await Promise.all($$('.gx-links img').map(image=>image.decode()));
    check(document.activeElement.classList.contains('icon-close'),'close control receives focus');
    body.scrollTop=body.scrollHeight;
@@ -108,11 +301,11 @@ if(process.argv.includes('--links')){
   check($('.gx-confirmation')&&link()===review,'local feedback works and review stays available');
  },values.reviewUrl);
  assert.deepEqual(errors,[],'browser exceptions');assert.deepEqual(network,[],'failed asset requests');
- console.log('GX-01.1 passed: empty, mixed and configured links; saved settings; official assets; four viewports; feedback and independent Google link.');
+ console.log('Restaurant links passed: missing and configured destinations, URL settings, five viewports and independent Google reviews.');
 }else{
 await size(390,844);await goto(guest+7);await run(setup);
 await run(()=>{
- tap('guest-information');check($$('.gx-links button:disabled').length===3&&$('.guest-events-empty').textContent==='No upcoming events announced','unconfigured links stay disabled and events show the empty state');
+ tap('guest-information');check($$('.gx-links button:disabled').length===5&&$('.guest-events-empty').textContent==='No upcoming events announced','unconfigured links stay disabled and events show the empty state');
 });
 await goto(owner);await run(setup);
 await run(()=>{
@@ -208,7 +401,7 @@ await goto(guest+8);await run(setup);
 await run(()=>{tap('wishlist');check($('.gx-eyebrow').textContent.includes('08')&&$('.gx-wishlist-totals').textContent.includes('$57'),'other table retains independent selection');});
 await run(()=>{
  const key='foodie:attico:mizora:demo:v1:table-visits:v1',state=JSON.parse(localStorage.getItem(key));
- window.expiredId=state.visits[8].id;state.visits[8].updatedAt=Date.now()-5*60*60*1000;localStorage.setItem(key,JSON.stringify(state));
+ state.visits[8].lastActivityAt=state.visits[8].updatedAt=Date.now()-31*60_000;localStorage.setItem(key,JSON.stringify(state));
 });
 await goto(guest+8);await run(setup);
 await run(()=>{tap('wishlist');check($('.empty-wishlist'),'expired visit does not inherit earlier guests or reimport legacy data');});

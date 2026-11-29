@@ -35,9 +35,18 @@ export function summarizeGuestFeedback(records: readonly GuestFeedback[]) {
 
 export type TableVisit = {
   id: string; restaurantId: string; table: number; currency: string;
-  updatedAt: number; items: Record<string,number>;
+  updatedAt: number; lastActivityAt?: number; items: Record<string,number>;
 };
-export const tableVisitLifetime = 4 * 60 * 60 * 1000;
+export const tableVisitLifetime = 30 * 60_000;
+
+export function tableVisitLastActivity(visit: Pick<TableVisit,'updatedAt'|'lastActivityAt'>) {
+  return visit.lastActivityAt ?? visit.updatedAt;
+}
+
+export function tableVisitIsActive(visit: Pick<TableVisit,'updatedAt'|'lastActivityAt'>, now: number) {
+  const idle = now - tableVisitLastActivity(visit);
+  return idle >= 0 && idle < tableVisitLifetime;
+}
 
 export function legacyTableItems(cart: Record<string,number> | undefined, saved: readonly string[], knownDishes: readonly string[]) {
   const items = Object.fromEntries(Object.entries(cart??{}).filter(([id,quantity])=>knownDishes.includes(id)&&Number.isSafeInteger(quantity)&&quantity>0));
