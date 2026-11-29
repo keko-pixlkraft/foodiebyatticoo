@@ -110,14 +110,27 @@ if(process.argv.includes('--warm-settings')){
   if(width===390)await shot('warm-filters-390');
   await run(async()=>{
    tap('apply-filters');check($('[data-act=open]:disabled'),'budget changes Overview results');
+   tap('clear-filters');tap('category','salads');
+   const salads=$('.quick-tab[data-value="salads"]');
+   check(salads.getAttribute('aria-pressed')==='true','Overview selection is announced');
+   window.selectedCategoryColor=getComputedStyle(salads).backgroundColor;
+   check(selectedCategoryColor==='rgb(149, 81, 52)','selected category uses copper');
    tap('clear-filters');tap('open',undefined,'mizora-03');
    check(getComputedStyle($('.quick-tab:not(.is-active)')).backgroundColor===warmCategory,'Explore and Overview category tiles match');
    check(JSON.stringify(warmDock())===overviewDock,'Explore and Overview use the same dock palette');
    check(getComputedStyle($('.nutrition-peek')).backgroundColor===warmAction,'energy uses the shared warm action surface');
    const categories=$('.quick-tabs');check(categories.scrollWidth>categories.clientWidth,'category strip still scrolls');
+   tap('category','tapas');
+   const tapas=$('.quick-tab[data-value="tapas"]');
+   check(tapas.getAttribute('aria-pressed')==='true'&&getComputedStyle(tapas).backgroundColor===selectedCategoryColor,'Explore uses the same active category color');
    await $('.hero-image').decode();
-   tap('nutrition');check($('.nutrition-card'),'energy tile still opens Nutrition');closeDialog();
+   tap('nutrition');
+   const nutrition=$('.nutrition-card');
+   check(getComputedStyle(nutrition).backgroundImage===warmSheet,'Nutrition shares the warm dialog surface');
+   check($$('.nutrition-values dd').length===3&&$('.nutrition-source').textContent==='Estimate','macros and estimate are preserved');
   });
+  if(width===390)await shot('warm-nutrition-390');
+  await run(()=>{closeDialog();tap('menu-return');tap('clear-filters');tap('open',undefined,'mizora-03');});
   if(width===390)await shot('warm-explore-390');
   await run(async()=>{
    tap('wishlist-toggle',undefined,'mizora-03');

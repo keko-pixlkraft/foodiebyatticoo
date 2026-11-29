@@ -656,6 +656,8 @@ body[data-background="warm"][data-restaurant="mizora"] .phone-screen :is(.quick-
   box-shadow:0 2px 6px #562f1b13;
 }
 body[data-background="warm"][data-restaurant="mizora"] .phone-screen .quick-tab.is-active {
+  background:#955134;
+  color:#fff4e7;
   border-color:#ecc2a4;
 }
 body[data-background="warm"][data-restaurant="mizora"] .phone-screen :is(.quick-tab:not(.is-active),.language-flag-control,.guest-information-trigger,.guest-menu-return):hover {
@@ -677,18 +679,18 @@ body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrit
   color:var(--warm-ink);
 }
 body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrition-peek:hover { background:var(--warm-hover); }
-body[data-background="warm"][data-restaurant="mizora"] .dish-information .nutrition-peek .food-icon {
+body[data-background="warm"][data-restaurant="mizora"] :is(.dish-information .nutrition-peek,.nutrition-total) .food-icon {
   stroke:#815211;
   stroke-width:1.25;
 }
-body[data-background="warm"][data-restaurant="mizora"] .guest-modal-backdrop:has(> :is(.gx-sheet,.icon-filter-sheet)) {
+body[data-background="warm"][data-restaurant="mizora"] .guest-modal-backdrop:has(> :is(.nutrition-card,.icon-filter-sheet)) {
   background:#65463152;
   backdrop-filter:blur(5px);
 }
 body[data-background="warm"][data-restaurant="mizora"] .guest-modal-backdrop:has(> .icon-filter-sheet) {
   padding:12px 10px max(10px,env(safe-area-inset-bottom));
 }
-body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet,.icon-filter-sheet) {
+body[data-background="warm"][data-restaurant="mizora"] :is(.nutrition-card,.icon-filter-sheet) {
   color:var(--warm-ink);
   color-scheme:light;
   background:linear-gradient(135deg,#ebd3bd,#d5b79e);
@@ -720,8 +722,12 @@ body[data-background="warm"] .restaurant-information-sheet :is(.gx-categories bu
 body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn) { background:var(--warm-action); border-color:#fff3e5; color:var(--warm-ink); }
 body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn):not(:disabled):hover { background:#fff4e7; }
 body[data-background="warm"] .restaurant-information-sheet .gx-primary:disabled { opacity:.84; color:#624533; }
-body[data-background="warm"][data-restaurant="mizora"] :is(.gx-sheet,.icon-filter-sheet) .icon-close { background:#f6dfc9; color:var(--warm-ink); border-color:var(--warm-border); }
-body[data-background="warm"] :is(.gx-sheet,.icon-filter-sheet) :is(:focus-visible,.gx-stars label:has(input:focus-visible)) { outline:2px solid var(--warm-focus); outline-offset:2px; }
+body[data-background="warm"][data-restaurant="mizora"] :is(.nutrition-card,.icon-filter-sheet) .icon-close { background:#f6dfc9; color:var(--warm-ink); border-color:var(--warm-border); }
+body[data-background="warm"] :is(.nutrition-card,.icon-filter-sheet) :is(:focus-visible,.gx-stars label:has(input:focus-visible)) { outline:2px solid var(--warm-focus); outline-offset:2px; }
+
+body[data-background="warm"][data-restaurant="mizora"] .nutrition-card :is(.nutrition-source,.nutrition-values div) { color:var(--warm-muted); }
+body[data-background="warm"][data-restaurant="mizora"] .nutrition-card .nutrition-values dd { color:var(--warm-ink); font-weight:600; }
+body[data-background="warm"] .nutrition-card:not(.gx-sheet) > p { color:var(--warm-muted); }
 
 body[data-background="warm"] .icon-filter-sheet .sheet-handle { background:var(--warm-border); }
 body[data-background="warm"] .icon-filter-sheet .filter-scroll { scrollbar-width:thin; scrollbar-color:#9b765f #ebd0b5; }
