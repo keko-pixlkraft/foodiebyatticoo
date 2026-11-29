@@ -514,12 +514,29 @@
 .mizora-cart-sheet .cart-table-link strong { color:#eee0cd; font-size:12px; font-weight:500; font-variant-numeric:tabular-nums; }
 .mizora-cart-sheet .cart-table-link .ic { width:10px; height:10px; margin-left:2px; color:#bda994; }
 .mizora-cart-sheet .cart-table-link:hover { color:#f3e6d4; }
-[data-restaurant="mizora"] .language-sheet .language-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:2px 20px max(24px,env(safe-area-inset-bottom)); overflow-y:auto; }
-[data-restaurant="mizora"] .language-sheet .language-choices button { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; width:100%; min-height:101px; padding:18px 8px; border:1px solid #e6d8c729; border-radius:12px; background:#e6d8c708; color:#e6d8c7; font:500 11px/1.3 'Instrument Sans',Arial,sans-serif; }
-.language-sheet .language-choices .language-flag { width:36px; height:27px; }
-.language-sheet .language-code { display:block; font-size:11px; font-weight:500; line-height:1.3; letter-spacing:.08em; }
-[data-restaurant="mizora"] .language-sheet .language-choices button[aria-pressed="true"] { background:#e6d8c7; border-color:#f3e6d4; color:#211918; box-shadow:none; }
-.language-sheet .language-choices button:hover { border-color:#e6d8c777; }
+[data-restaurant="mizora"] .language-sheet .sheet-head { align-items:center; padding:12px 16px; }
+[data-restaurant="mizora"] .language-sheet .sheet-head h2 { margin:0; text-wrap:balance; }
+[data-restaurant="mizora"] .language-sheet .icon-close { width:44px; height:44px; min-width:44px; padding:12px; }
+[data-restaurant="mizora"] .language-sheet .language-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:2px 16px max(20px,env(safe-area-inset-bottom)); overflow-y:auto; }
+[data-restaurant="mizora"] .language-sheet .language-choices button {
+  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:11px; width:100%; min-width:0; min-height:104px; padding:20px 6px 15px;
+  border:1px solid var(--warm-border,#8a5e464f); border-radius:12px;
+  background:var(--warm-control,#f3dfcaad); color:var(--warm-ink,#2b1911); box-shadow:none;
+  font:600 13px/1.3 'Instrument Sans',Arial,sans-serif; opacity:1;
+  transition:background-color 120ms ease-out,border-color 120ms ease-out;
+}
+.language-sheet .language-choices .language-flag { width:36px; height:27px; flex:none; object-fit:contain; }
+.language-sheet .language-choices .language-label { flex:none; max-width:100%; font:inherit; text-align:center; }
+.language-sheet .language-choices button > .ic { position:absolute; top:8px; right:8px; width:13px; height:13px; color:inherit; }
+[data-restaurant="mizora"] .language-sheet .language-choices button[aria-pressed="true"] {
+  background:var(--warm-action,#f9ebdc); border-color:var(--warm-selected-line,#99613f); color:var(--warm-ink,#2b1911);
+}
+[data-restaurant="mizora"] .language-sheet .language-choices button:focus-visible { outline:2px solid var(--warm-focus,#703b25); outline-offset:2px; }
+@media(hover:hover) {
+  [data-restaurant="mizora"] .language-sheet .language-choices button:hover { background:var(--warm-hover,#f6e3d0); border-color:var(--warm-selected-line,#99613f); }
+}
+@media(prefers-reduced-motion:reduce) { [data-restaurant="mizora"] .language-sheet .language-choices button { transition:none; } }
 .guest-information { padding:17px 20px max(20px,env(safe-area-inset-bottom)); border-top:1px solid #f3e6d418; }
 .guest-information > span { display:block; margin-bottom:9px; color:#b6a18f; font-size:9px; }
 .guest-information button { display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; padding:8px 0; border:0; border-radius:4px; background:none; color:#d9c5ac; text-align:left; font:400 11px/1.4 'Instrument Sans',Arial,sans-serif; }

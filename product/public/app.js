@@ -856,10 +856,9 @@ function ownerEvents() {
 }
 
 function mizoraLanguage() {
-  const copy=MIZORA_SHEET_COPY[ui.lang];
-  return `<div class="guest-modal-backdrop" data-act="close-modal"><section class="guest-sheet filters-sheet icon-filter-sheet mizora-sheet language-sheet" role="dialog" aria-modal="true" aria-label="${e(tr('switchLanguage'))}">
-    <div class="sheet-handle"></div><header class="sheet-head"><h2>${e(tr('switchLanguage'))}</h2><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button></header>
-    <div class="language-choices" role="group" aria-label="${e(tr('language'))}">${GUEST_LANGUAGES.map(({id,name})=>`<button data-act="set-language" data-value="${id}" aria-label="${e(name)}" title="${e(name)}" aria-pressed="${ui.lang===id}">${languageFlag(id)}<span class="language-code" aria-hidden="true">${id}</span></button>`).join('')}</div>
+  return `<div class="guest-modal-backdrop" data-act="close-modal"><section class="guest-sheet filters-sheet icon-filter-sheet mizora-sheet language-sheet" role="dialog" aria-modal="true" aria-labelledby="guest-language-title">
+    <div class="sheet-handle" aria-hidden="true"></div><header class="sheet-head"><h2 id="guest-language-title">${e(tr('switchLanguage'))}</h2><button type="button" class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button></header>
+    <div class="language-choices" role="group" aria-label="${e(tr('language'))}">${GUEST_LANGUAGES.map(({id,name})=>`<button type="button" data-act="set-language" data-value="${id}" lang="${id}" aria-label="${e(name)}" aria-pressed="${ui.lang===id}">${languageFlag(id)}<span class="language-label">${e(name)}</span>${ui.lang===id?icon('check'):''}</button>`).join('')}</div>
   </section></div>`;
 }
 
