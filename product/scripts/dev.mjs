@@ -29,7 +29,7 @@ export function createPreviewServer({ built = false } = {}) {
 
     const [pathname] = request.url.split('?');
     const path = built && (pathname === '/guest' || pathname === '/owner') ? 'app.html' : pathname === '/' ? 'index.html' : pathname.slice(1);
-    const extraFile = built && ['app.html', 'demo.css', 'assets/demo/owner-preview.png'].includes(path);
+    const extraFile = built && ['app.html', 'demo.css', 'assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
     if (!pathname.startsWith('/') || (!entryFiles.has(path) && !mediaPath.test(path) && !extraFile)) {
       response.writeHead(404).end();
       return;

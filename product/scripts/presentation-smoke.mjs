@@ -51,25 +51,37 @@ window.tap=(a,v,id)=>{const s='[data-act="'+a+'"]'+(v===undefined?'':'[data-valu
 window.closeDialog=()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
 };
 
-for(const width of [320,390,430,1280,1440,1586,1920]) {
+const capturePreviews=process.argv.includes('--capture-previews');
+const entryOnly=process.argv.includes('--landing');
+if(capturePreviews){
+ await size(390,740);await goto('/guest?restaurant=mizora');await run(setup);
+ await run(()=>check(document.body.dataset.background==='warm'&&$('.phone-screen.overview'),'current guest overview'));
+ await screenshot('landing-guest-source');
+ await size(1440,960);await goto('/owner?restaurant=mizora');await run(setup);
+ await run(()=>check(document.body.dataset.background==='warm'&&$('.owner-menu-table'),'current owner menu editor'));
+ await screenshot('landing-owner-source');
+}else for(const width of (entryOnly?[320,390,1440]:[320,390,430,1280,1440,1586,1920])) {
   await size(width);await goto('/');await run(setup);
   await run(()=>{
     check($('.experiences'),'entry choice');
     check(document.querySelectorAll('h1').length===1,'one editorial page heading');
-    check($('.owner-visual img').alt.includes('2026'),'current owner preview');
+    check(!/[↗→]/.test($('.experiences').textContent)&&!$('.experience .arrow'),'card actions are text-only');
+    check($('.guest-visual img[src$="guest-preview.webp"]')&&$('.owner-visual img[src$="owner-preview.webp"]'),'both previews show the current product');
     check(getComputedStyle($('h1')).fontFamily.includes('Libre Caslon'),'shared serif heading');
     check($('a.guest').getAttribute('href')==='/guest?restaurant=mizora','guest route');
     check($('a.owner').getAttribute('href')==='/owner?restaurant=mizora','owner route');
     check(document.documentElement.scrollWidth<=innerWidth,'entry overflow');
   });
   await screenshot('presentation-'+width);
+  if(entryOnly&&width!==390)continue;
   await goto('/guest?restaurant=mizora');await run(setup);
   await run(async()=>{
     await Promise.all([...document.images].filter(i=>i.getClientRects().length).map(i=>i.decode()));
     check(document.body.dataset.embed==='guest','standalone guest route');
     check(!$('.topbar')?.getClientRects().length,'no prototype toolbar');
     check(document.documentElement.scrollWidth<=innerWidth,'guest overflow');
-    tap('mode','overview');check($$('.dish-card').length===24,'all 24 dishes');
+    if(!document.querySelector('.phone-screen.overview'))tap('mode','overview');
+    check($$('.dish-card').length===24,'all 24 dishes');
     tap('category','tapas');check($$('.dish-card:not(.is-muted)').length===3,'category filter');
     tap('clear-filters');tap('wishlist-toggle',undefined,'mizora-03');await new Promise(r=>setTimeout(r,60));tap('wishlist');
     check($('.wishlist-item').textContent.includes('32'),'wishlist');closeDialog();
@@ -87,10 +99,12 @@ for(const width of [320,390,430,1280,1440,1586,1920]) {
   });
   await screenshot('public-owner-'+width);
 }
-await goto('/guest?restaurant=aurel-house');await run(setup);
-await run(()=>check(document.title.includes('Aurel'),'Aurel House preserved'));
+if(!capturePreviews&&!entryOnly){
+ await goto('/guest?restaurant=aurel-house');await run(setup);
+ await run(()=>check(document.title.includes('Aurel'),'Aurel House preserved'));
+}
 assert.deepEqual(errors,[],'browser exceptions');assert.deepEqual(network,[],'failed requests');
-console.log('Presentation passed: root, guest, owner; 320/390/430/1280/1440/1586/1920px; images, cart, filters, language, analytics, Aurel House; no console exceptions or failed requests.');
+console.log(capturePreviews?'Captured current Guest Overview and Owner Menu Editing.':entryOnly?'Landing passed: current previews, text-only links, entry routes and layout at 320/390/1440px.':'Presentation passed: root, guest, owner; 320/390/430/1280/1440/1586/1920px; images, cart, filters, language, analytics, Aurel House; no console exceptions or failed requests.');
  } finally {
   if(ws?.readyState===WebSocket.OPEN){ws.send(JSON.stringify({id:999999,method:'Browser.close'}));await Promise.race([once(chrome,'exit'),new Promise(resolve=>setTimeout(resolve,1500))]);}
   ws?.close();if(chrome.exitCode===null)chrome.kill();server.close();
