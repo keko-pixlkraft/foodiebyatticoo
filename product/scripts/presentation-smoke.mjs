@@ -33,8 +33,10 @@ const send=(method,params={})=>new Promise((ok,fail)=>{pending.set(++id,{ok,fail
 const run=async(fn,data=null)=>{const r=await send('Runtime.evaluate',{expression:'('+fn+')('+JSON.stringify(data)+')',awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception.description);return r.result.value;};
 await send('Runtime.enable');await send('Page.enable');await send('Network.enable');
 const goto=async(path)=>{
-await send('Page.navigate',{url:base+path});
-for(let i=0;i<80;i++){if(await run(()=>document.readyState==='complete'&&!!document.querySelector('.phone-screen,.owner-main,.experiences')))return;await new Promise(r=>setTimeout(r,100));}throw Error('App boot timeout '+errors);
+const navigation=await send('Page.navigate',{url:base+path});
+if(navigation.errorText)throw Error(`${path}: ${navigation.errorText}`);
+for(let i=0;i<80;i++){if(await run(()=>document.readyState==='complete'&&!!document.querySelector('.phone-screen,.owner-main,.experiences')))return;await new Promise(r=>setTimeout(r,100));}
+throw Error(`App boot timeout at ${path}: ${JSON.stringify({errors,network})}`);
 };
 const size=async(w,h=900)=>send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<500});
 const screenshot=async(name)=>{
@@ -60,20 +62,31 @@ if(capturePreviews){
  await size(1440,960);await goto('/owner?restaurant=mizora');await run(setup);
  await run(()=>check(document.body.dataset.background==='warm'&&$('.owner-menu-table'),'current owner menu editor'));
  await screenshot('landing-owner-source');
-}else for(const width of (entryOnly?[320,390,1440]:[320,390,430,1280,1440,1586,1920])) {
+}else for(const width of (entryOnly?[320,390,768,1024,1440]:[320,390,430,1280,1440,1586,1920])) {
   await size(width);await goto('/');await run(setup);
   await run(()=>{
     check($('.experiences'),'entry choice');
     check(document.querySelectorAll('h1').length===1,'one editorial page heading');
     check(!/[↗→]/.test($('.experiences').textContent)&&!$('.experience .arrow'),'card actions are text-only');
     check($('.guest-visual img[src$="guest-preview.webp"]')&&$('.owner-visual img[src$="owner-preview.webp"]'),'both previews show the current product');
-    check(getComputedStyle($('h1')).fontFamily.includes('Libre Caslon'),'shared serif heading');
+    check(getComputedStyle(document.body).colorScheme==='light','landing uses light chrome');
+    const luminance=color=>color.match(/\d+/g).slice(0,3).reduce((sum,value,index)=>{
+      const channel=Number(value)/255;
+      return sum+(channel<0.04045?channel/12.92:((channel+0.055)/1.055)**2.4)*[0.2126,0.7152,0.0722][index];
+    },0);
+    const page=getComputedStyle(document.body),card=getComputedStyle($('.experience'));
+    check(luminance(page.backgroundColor)>.75&&luminance(card.backgroundColor)>.85,'page and cards are light');
+    for(const node of $$('h2,.card-copy > p,.entry-cta')){
+      check((luminance(card.backgroundColor)+.05)/(luminance(getComputedStyle(node).color)+.05)>=4.5,'readable card text');
+    }
+    check(getComputedStyle($('h1')).fontFamily.startsWith('Instrument'),'Foodie display heading');
+    check(getComputedStyle($('h2')).fontFamily.includes('Libre Caslon'),'editorial card headings');
     check($('a.guest').getAttribute('href')==='/guest?restaurant=mizora','guest route');
     check($('a.owner').getAttribute('href')==='/owner?restaurant=mizora','owner route');
     check(document.documentElement.scrollWidth<=innerWidth,'entry overflow');
   });
-  await screenshot('presentation-'+width);
-  if(entryOnly&&width!==390)continue;
+  if(!entryOnly||[390,1440].includes(width))await screenshot('presentation-'+width);
+  if(entryOnly)continue;
   await goto('/guest?restaurant=mizora');await run(setup);
   await run(async()=>{
     await Promise.all([...document.images].filter(i=>i.getClientRects().length).map(i=>i.decode()));
@@ -99,12 +112,18 @@ if(capturePreviews){
   });
   await screenshot('public-owner-'+width);
 }
+if(entryOnly){
+ await goto('/guest?restaurant=mizora');await run(setup);
+ await run(()=>check(document.body.dataset.embed==='guest'&&$('.phone-screen.overview'),'guest entry opens Overview'));
+ await goto('/owner?restaurant=mizora');await run(setup);
+ await run(()=>check(document.body.dataset.embed==='owner'&&$('.owner-menu-table'),'owner entry opens Menu Editing'));
+}
 if(!capturePreviews&&!entryOnly){
  await goto('/guest?restaurant=aurel-house');await run(setup);
  await run(()=>check(document.title.includes('Aurel'),'Aurel House preserved'));
 }
 assert.deepEqual(errors,[],'browser exceptions');assert.deepEqual(network,[],'failed requests');
-console.log(capturePreviews?'Captured current Guest Overview and Owner Menu Editing.':entryOnly?'Landing passed: current previews, text-only links, entry routes and layout at 320/390/1440px.':'Presentation passed: root, guest, owner; 320/390/430/1280/1440/1586/1920px; images, cart, filters, language, analytics, Aurel House; no console exceptions or failed requests.');
+console.log(capturePreviews?'Captured current Guest Overview and Owner Menu Editing.':entryOnly?'Light landing passed: contrast, current previews, text-only links, entry routes and layout at 320/390/768/1024/1440px.':'Presentation passed: root, guest, owner; 320/390/430/1280/1440/1586/1920px; images, cart, filters, language, analytics, Aurel House; no console exceptions or failed requests.');
  } finally {
   if(ws?.readyState===WebSocket.OPEN){ws.send(JSON.stringify({id:999999,method:'Browser.close'}));await Promise.race([once(chrome,'exit'),new Promise(resolve=>setTimeout(resolve,1500))]);}
   ws?.close();if(chrome.exitCode===null)chrome.kill();server.close();
