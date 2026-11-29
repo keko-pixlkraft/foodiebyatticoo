@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 const publicDirectory = new URL('../public/', import.meta.url);
-const entryFiles = new Set(['index.html', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'mizora.json', 'mizora.css']);
+const entryFiles = new Set(['index.html', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'analytics.js', 'analytics-browser.js', 'analytics-view.js', 'analytics.css', 'mizora.json', 'mizora.css']);
 const mediaPath = /^assets\/(?:background-refresh\/(?:mobile|desktop)\.webp|icons-v2\/(?:ICON_MANIFEST\.json|licenses\/MenuDesign_README_UNMODIFIED\.txt|(?:allergens|preferences|utility)\/[a-z0-9-]+\.svg)|(?:explore|overview)\/[a-z0-9-]+\.webp|mizora\/(?:dish-[0-9]{2}-(?:explore|overview)\.jpg|logo(?:-transparent)?\.png|(?:establishment|slate-background)\.png)|qr-mizora\/table-[0-9]{2}\.svg|brands\/(?:google-g\.png|facebook-logo-primary\.png|instagram-glyph-white\.svg|(?:instagram|tiktok)-round\.webp)|flags\/(?:gb|de|es)\.svg|fonts\/(?:(?:geist|instrument-sans)\.woff2|libre-caslon-text\.ttf)|qr\/table-[0-9]{2}\.(?:png|svg))$/;
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -36,8 +36,9 @@ export function createPreviewServer({ built = false } = {}) {
     }
 
     try {
-      const contents = path === 'prototype.js' && !built
-        ? await readFile(new URL('../src/prototype.ts', import.meta.url), 'utf8')
+      const typedModule = ['prototype.js','analytics.js','analytics-browser.js','analytics-view.js'].includes(path);
+      const contents = typedModule && !built
+        ? await readFile(new URL('../src/'+path.replace('.js','.ts'), import.meta.url), 'utf8')
           .then((source) => Buffer.from(stripTypeScriptTypes(source)))
         : await readFile(new URL(path, built ? new URL('../dist/', import.meta.url) : publicDirectory));
       response.writeHead(200, {

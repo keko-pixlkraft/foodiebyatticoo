@@ -3,6 +3,10 @@
    All menus/prices/content are fictional and illustrative. */
 import { createGuestFeedback, guestFeedbackCategories, guestFeedbackStatuses, summarizeGuestFeedback, createMediaRequest, eventPhase, defaultTheme as aurelTheme, matchesCalorieLimit, matchesDeclaredGuestFilters, formatGuestPriceLimit, hasVerifiedAllergenDeclaration, mediaStatus, nextMediaStatus, normalizeTheme, nutritionFields, parseNutrition, readableInk, guestLink, legacyTableItems, selectionTotal, tableVisitIsActive, tableVisitLastActivity, tableVisitLifetime, publicGuestOrigin, refreshDefaultDishNames, themePresets as sharedPresets, viewCartRate } from './prototype.js';
 
+import {AnalyticsRecorder, LocalAnalyticsRepository, aggregateAnalytics, analyticsPeriod, currentWishlistValue, exampleAnalytics} from './analytics.js';
+import {QualifiedImpressions} from './analytics-browser.js';
+import {renderAnalyticsView} from './analytics-view.js';
+
 const restaurantId = new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora';
 const restaurantProfile = restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
   if (!response.ok) throw new Error('Unable to load MIZORA menu');
@@ -286,6 +290,35 @@ if (!db.tables.some(t => t.active && t.number === ui.table)) ui.table = db.table
 if(embedMode)ui.surface=embedMode;
 const root=document.getElementById('app');
 let storageEnabled=true,toastTimer=null;
+const analyticsStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key),key:index=>localStorage.key(index),get length(){return localStorage.length;}};
+const analyticsSessionStorage={getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value)};
+const analyticsRepository=new LocalAnalyticsRepository(analyticsStorage,restaurantId);
+const analyticsRecorder=new AnalyticsRecorder(analyticsRepository,analyticsSessionStorage,restaurantId);
+const analyticsImpressions=new QualifiedImpressions((id,mode)=>{
+  if(syncAnalyticsContext())analyticsRecorder.impression(id,mode);
+});
+function syncAnalyticsContext(){
+  if(ui.surface!=='guest')return false;
+  if(restaurantProfile&&ui.table!==null&&(!currentTableVisit||currentTableVisit.table!==ui.table||!tableVisitIsActive(currentTableVisit,Date.now())))return false;
+  const prior=analyticsRecorder.session?.id;
+  const visit=ui.table!==null?currentTableVisit:null;
+  const changed=analyticsRecorder.context(visit?String(visit.table):null,visit?.id??null);
+  if(prior&&changed)analyticsRecorder.record('menu_open',null,{language:ui.lang});
+  return true;
+}
+function recordGuestAnalytics(type,id,metadata){
+  if(ui.surface!=='guest')return;
+  if(syncAnalyticsContext())analyticsRecorder.record(type,id,metadata);
+  else {
+    const table=ui.table;
+    void reconcileTableVisit().then(()=>{if(ui.table===table&&syncAnalyticsContext())analyticsRecorder.record(type,id,metadata);}).catch(()=>{});
+  }
+}
+function observeAnalyticsImpressions(){
+  if(ui.surface!=='guest'||ui.modal||document.hidden){analyticsImpressions.stop();return;}
+  if(!syncAnalyticsContext()){analyticsImpressions.stop();return;}
+  analyticsImpressions.observe(root,ui.mode,analyticsRecorder.session.id,()=>ui.surface==='guest'&&!ui.modal);
+}
 function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex)}}
 function dish(id){return db.dishes.find(d=>d.id===id)}
 function allLive(){return db.dishes.filter(d=>d.live)}
@@ -296,6 +329,8 @@ function cartCount(){return Object.values(currentCart()).reduce((s,n)=>s+Number(
 function cartAmount(cart){return Object.entries(cart).reduce((cents,[id,qty])=>cents+Math.round((dish(id)?.price||0)*100)*qty,0)/100;}
 function cartTotal(){return cartAmount(currentCart());}
 function event(key,dishId) {
+  const type={views:'menu_open',language:'language_selected',opens:'dish_interaction'}[key];
+  if(type)recordGuestAnalytics(type,dishId||null,key==='opens'?{kind:'open'}:{language:ui.lang});
   db.events[key] = (db.events[key] || 0) + 1;
   if (key === 'views' || key === 'language') {
     db.events.byLanguage ??= {};
@@ -342,20 +377,22 @@ function visitMatchesTable(visit,table){
 function newTableVisit(table,now,items={}){
  return {id:crypto.randomUUID?.()||uid(),restaurantId,table,currency:restaurantProfile.currency,updatedAt:now,lastActivityAt:now,items};
 }
-function acceptTableVisit(visit,expired){
+function acceptTableVisit(visit,expired,reason='initial'){
  if(ui.surface!=='guest'||ui.table!==visit.table)return;
  if(currentTableVisit?.id!==visit.id){
   ui.feedbackSaved=false;
   expiredWishlistId=expired?visit.id:null;
  }
  currentTableVisit=visit;
+ syncAnalyticsContext();
+ analyticsRecorder.record('visit_started',null,{reason:expired?'inactivity':reason},'visit:'+visit.id);
  clearTimeout(visitTimer);
  if(Object.keys(visit.items).length){
   const remaining=tableVisitLastActivity(visit)+tableVisitLifetime-Date.now();
   visitTimer=setTimeout(refreshGuestVisit,Math.max(1,remaining));
  }
 }
-async function reconcileTableVisit({activity=false,mutate}={}){
+async function reconcileTableVisit({activity=false,mutate,onCommitted,reason='initial'}={}){
  const table=ui.table,expectedId=currentTableVisit?.id;
  if(!restaurantProfile||ui.surface!=='guest'||table===null)return;
  const reconcile=()=>{
@@ -382,7 +419,8 @@ async function reconcileTableVisit({activity=false,mutate}={}){
   const expired=(belongs&&!active&&Object.keys(stored.items).length>0)||
    (earlier&&earlier.id!==visit.id&&!tableVisitIsActive(earlier,now)&&Object.keys(earlier.items).length>0);
   const changed=currentTableVisit?.id!==visit.id||JSON.stringify(currentTableVisit?.items)!==JSON.stringify(visit.items);
-  acceptTableVisit(visit,expired);
+  acceptTableVisit(visit,expired,!active&&belongs?'inactivity':reason);
+  if(shouldUpdate&&mutate&&onCommitted)onCommitted(visit);
   return changed;
  };
  return navigator.locks?navigator.locks.request(tableWishlistKey,reconcile):reconcile();
@@ -392,9 +430,11 @@ async function refreshGuestVisit(){
   const changed=await reconcileTableVisit();
   // Keep an in-progress feedback form, language picker or filter sheet in place.
   if(changed&&ui.surface==='guest'&&(!ui.modal||ui.modal==='wishlist'))render();
+  else if(ui.surface==='guest')observeAnalyticsImpressions();
  }catch{/* Keep the last usable view if browser storage is unavailable. */}
 }
 function trackGuestActivity(){
+ if(syncAnalyticsContext()&&analyticsRecorder.session){analyticsRecorder.session.activity=Date.now();analyticsRecorder.saveSession();}
  void reconcileTableVisit({activity:true}).then(changed=>{
   if(changed&&ui.surface==='guest'&&(!ui.modal||ui.modal==='wishlist'))render();
  }).catch(()=>{});
@@ -406,13 +446,20 @@ async function updateTableWishlist(action,id){
  const copy=WISHLIST_VISIT_COPY[ui.lang];
  if(action==='reset'&&!confirm(copy.confirm))return;
  try{
-  await reconcileTableVisit({mutate:(visit,now)=>{
+  let change=null;
+  await reconcileTableVisit({reason:action==='reset'?'reset':'initial',mutate:(visit,now)=>{
    if(action==='reset')return newTableVisit(visit.table,now);
    const quantity=Object.hasOwn(visit.items,id)?visit.items[id]:0;
+   if(action!=='increase'&&quantity===0)return visit;
    if(action==='remove'||(action==='decrease'&&quantity<=1))delete visit.items[id];
    else visit.items[id]=quantity+(action==='increase'?1:-1);
+   const after=visit.items[id]||0;
+   change={type:after===0?'wishlist_remove':quantity===0?'wishlist_add':after>quantity?'wishlist_increase':'wishlist_decrease',
+     metadata:{quantity_before:quantity,quantity_after:after,unit_price:d.price,currency:visit.currency}};
    expiredWishlistId=null;
    return visit;
+  },onCommitted:visit=>{
+    if(change)recordGuestAnalytics(change.type,id,change.metadata);
   }});
   if(expiredWishlistId&&ui.modal!=='wishlist')setToast(wishlistExpiredCopy[ui.lang]);
  }
@@ -563,7 +610,7 @@ function heroExplore(){
  const d=chosen();
  if(!d) return `<div class="guest-hero-empty"><h2>${e(tr('noMatches'))}</h2><button class="outline-pill" data-act="clear-filters">${e(tr('resetFilters'))}</button></div>`;
  const qty=Number(currentCart()[d.id]||0);
- return `<div class="explore-hero">
+ return `<div class="explore-hero" data-impression-dish="${e(d.id)}">
    ${dishPhoto(d,'explore',{className:'hero-image',alt:dishText(d,'name'),position:EXPLORE_FOCUS[d.id] || 'center center'})}
    <div class="hero-shade"></div>
    ${restaurantProfile?'':`<div class="hero-fab-stack"><button class="fab-cart-add" ${ui.table === null ? 'disabled' : ''} data-act="add" data-id="${e(d.id)}" aria-label="${e(tr('add'))} ${e(dishText(d,'name'))}">${icon('cart')}<span class="fab-plus">+</span>${qty?`<b>${qty}</b>`:''}</button></div>`}
@@ -583,7 +630,7 @@ function mizoraCard(d) {
   const disabled=matches?'':'disabled';
   const kcal=d.nutrition?.kcal;
   return `<article class="dish-card menu-photo-card ${matches?'':'is-muted'}" ${matches?'':'aria-describedby="muted-dish-note"'}>
-    <button class="dish-card-main" data-act="open" data-id="${e(d.id)}" ${disabled} aria-label="${e(tr('explore')+' '+dishText(d,'name'))}">
+    <button class="dish-card-main" data-act="open" data-id="${e(d.id)}" ${matches?`data-impression-dish="${e(d.id)}"`:''} ${disabled} aria-label="${e(tr('explore')+' '+dishText(d,'name'))}">
       <span class="menu-card-photo">${dishPhoto(d,'overview',{lazy:true})}<em>${fmt(d.price)}</em></span>
       <span class="dish-card-copy"><strong>${e(dishText(d,'name'))}${d.raw?'<sup class="raw-mark">*</sup>':''}</strong>${Number.isFinite(kcal)?`<small>≈ ${e(kcal)} kcal</small>`:''}</span>
     </button>${matches?wishlistButton(d,'card-quick-add'):`<button class="card-quick-add" disabled aria-label="${e(tr('saveDish')+' · '+dishText(d,'name'))}">${icon('heart')}</button>`}
@@ -1006,73 +1053,25 @@ function qrPage() {
     <div class="owner-section-tools qr-tools"><nav class="status-tabs" aria-label="Table status">${[['all','All tables',db.tables.length],['active','Active',active],['paused','Paused',db.tables.length-active]].map(([key,label,count])=>`<button data-act="qr-filter" data-value="${key}" aria-pressed="${filter===key}">${label}<small>${count}</small></button>`).join('')}</nav><div class="qr-search-tools"><div class="search-wrap">${icon('search')}<input id="table-search" type="search" placeholder="Search tables…" aria-label="Search tables" value="${e(ui.qrSearch||'')}"></div><div class="layout-switch" aria-label="Table layout"><button data-act="qr-layout" data-value="grid" aria-pressed="${ui.qrLayout!=='list'}" aria-label="Table grid">${icon('grid')}</button><button data-act="qr-layout" data-value="list" aria-pressed="${ui.qrLayout==='list'}" aria-label="Table list">${icon('menu')}</button></div></div></div>
     <div class="qr-grid ${ui.qrLayout==='list'?'qr-list-layout':''}">${tables.map(t=>{const cart=db.carts[pad(t.number)]||{},count=Object.values(cart).reduce((sum,quantity)=>sum+quantity,0);return `<article class="table-qr panel"><div class="table-qr-head"><span class="table-number">Table ${pad(t.number)}</span><span class="status-pill ${t.active?'':'paused'}"><i></i>${t.active?'Active':'Paused'}</span></div><img class="qr-image" src="${tableQrAsset(t.number)}" alt="${e(db.restaurant)} · Table ${pad(t.number)} · ${restaurantProfile?'menu QR':'placeholder QR'}"><div class="qr-stats"><span>${icon('layers')}<span>Local items <b>${count}</b></span></span><span>${icon('table')}<span>Subtotal <b>${fmt(cartAmount(cart))}</b></span></span></div><div class="qr-actions"><button class="tiny-action" data-act="test-table" data-value="${t.number}" ${t.active?'':'disabled'}>${icon('eye')} Preview</button><button class="tiny-action" data-act="download-qr" data-value="${t.number}" aria-label="Download table ${pad(t.number)} QR as PNG">${icon('download')} PNG</button><a class="tiny-action" href="${tableQrAsset(t.number)}" download="${restaurantId}_Table_${pad(t.number)}_DEMO.${restaurantProfile?'svg':'png'}" aria-label="Download original table QR">${icon('download')} ${restaurantProfile?'SVG':'File'}</a><button class="tiny-action" data-act="copy-qr" data-value="${t.number}" aria-label="${restaurantProfile?'Copy guest menu link':'Copy placeholder destination'}">${icon('copy')} Copy</button><button class="qr-pause" data-act="toggle-table" data-value="${t.number}">${icon('pause')} ${t.active?'Pause table':'Activate table'}</button></div></article>`;}).join('')}</div>${!tables.length?'<p class="owner-empty">No tables match your selection.</p>':''}`;
 }
-const sampleDays = [130,160,154,190,214,180,250,235,280,305,290,342,370,401];
-const sampleDishViews = {'roasted-salmon':642,'margherita-pizza':521,'aurel-steak':416,'yuzu-spritz':328,'espresso-martini':296,'lychee-highball':284};
-
-
-function rankList(title,items) {
- const all=items.map(d=>({d,count:db.events.dishViews[d.id]||0})).filter(x=>x.count).sort((a,b)=>b.count-a.count);
- const total=all.reduce((sum,x)=>sum+x.count,0);
- return `<section class="panel popular-panel"><div class="panel-top"><div><h2>${title}</h2><p>Recorded dish interactions in this browser.</p></div><span class="data-tag">Local views</span></div>${all.slice(0,5).map(({d,count})=>`<div class="rank-item">${dishPhoto(d,'overview')}<div class="rank-copy"><b>${e(d.name)}</b><small>${e(d.summary)}</small></div><div class="rank-count"><span>${count} interactions <b>${Math.round(count/total*100)}%</b></span><span class="rank-track" role="img" aria-label="${Math.round(count/total*100)} percent of recorded dish interactions"><i style="width:${count/total*100}%"></i></span></div></div>`).join('')||'<div class="analytics-empty">'+icon('chart')+'<p>No dish interactions yet.</p><small>Activity appears as guests explore the local menu.</small></div>'}</section>`;
-}
-function trafficDataset() {
- const sample=ui.analyticsMode==='sample';
- const days=Array.from({length:14},(_,index)=>{const date=new Date();date.setDate(date.getDate()-13+index);return [date.getFullYear(),pad(date.getMonth()+1),pad(date.getDate())].join('-');});
- const values=sample?sampleDays:days.map(day=>Number(db.events.byDay?.[day])||0);
- const previous=values.slice(0,7).reduce((a,b)=>a+b,0),current=values.slice(7).reduce((a,b)=>a+b,0);
- return {restaurantId,source:sample?'illustrative sample':'local browser activity',metric:'menu opens',daily:days.map((date,index)=>({date,value:values[index]})),total:values.reduce((a,b)=>a+b,0),previousWeek:previous,currentWeek:current,changePercent:previous?(current/previous-1)*100:null};
-}
-
-function trafficChart() {
- const data=trafficDataset(),sample=ui.analyticsMode==='sample';
- const values=data.daily.map(d=>d.value),maximum=Math.max(4,...values),step=10**Math.floor(Math.log10(maximum)),max=Math.ceil(maximum/step)*step;
- const points=values.map((value,index)=>[48+index*566/13,170-value/max*144]);
- const line=points.map(([x,y],index)=>(index?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
- const delta=data.changePercent===null?'No previous-week comparison':new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:1,signDisplay:'always'}).format(data.changePercent/100)+' over previous 7 days';
- return `<section class="panel traffic-panel"><div class="panel-top"><div><h2>Menu traffic</h2><p>${sample?'Illustrative data · 14 days':'Recorded menu opens · last 14 days'}</p></div><div class="analytics-view-switch" aria-label="Traffic data source">${[['local','Local'],['sample','Example']].map(([key,label])=>`<button data-act="analytics-view" data-value="${key}" aria-pressed="${(sample?'sample':'local')===key}">${label}</button>`).join('')}</div></div><div class="traffic-summary"><strong>${new Intl.NumberFormat('en').format(data.total)}</strong><span>${sample?'example menu opens · illustrative':'local menu opens'}</span><small class="sample-delta">${e(delta)}</small></div>
- <svg class="traffic-chart" viewBox="0 0 640 205" preserveAspectRatio="none" role="group" aria-label="${sample?'Illustrative':'Local'} menu opens by day"><defs><linearGradient id="traffic-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef9861" stop-opacity=".3"/><stop offset="100%" stop-color="#ef9861" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3,4].map(t=>`<path d="M48 ${170-t*36}H614" stroke="#dfb78d28" stroke-dasharray="4 6"/><text x="37" y="${174-t*36}" text-anchor="end" class="chart-axis">${new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(max*t/4)}</text>`).join('')}<path d="${line}L614 170H48Z" fill="url(#traffic-fill)"/><path d="${line}" fill="none" stroke="#ef9861" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${points.map(([x,y],index)=>`<g class="chart-point" tabindex="0" role="img" aria-label="${e(data.daily[index].date)}: ${values[index]} menu opens"><line class="chart-cross" x1="${x}" y1="24" x2="${x}" y2="170"/><circle cx="${x}" cy="${y}" r="8" fill="transparent"/><circle class="chart-dot" cx="${x}" cy="${y}" r="3"/><g class="chart-callout" transform="translate(${Math.min(518,Math.max(48,x-44))},${Math.max(5,y-55)})"><rect width="98" height="44" rx="8"/><text x="10" y="17">${sample?'Day '+(index+1):data.daily[index].date.slice(5)}</text><text x="10" y="33">${values[index]} opens</text></g></g>`).join('')}${[0,6,13].map(index=>`<text x="${48+index*566/13}" y="198" text-anchor="${index===0?'start':index===13?'end':'middle'}" class="chart-axis">${sample?'Day '+(index+1):data.daily[index].date.slice(5)}</text>`).join('')}</svg></section>`;
-}
-
-function languageAnalytics() {
-  const counts=GUEST_LANGUAGES.map(language=>({...language,count:Number(db.events.byLanguage?.[language.id])||0}));
-  const total=counts.reduce((sum,item)=>sum+item.count,0);
-  return `<section class="panel language-analytics"><div class="panel-top"><h2>Languages</h2><span class="data-tag">Local</span></div><p class="analytics-subtitle">Menu opens and language choices</p>${counts.map(({id,name,count})=>{
-    const percent=total?count/total*100:0;
-    return `<div class="language-stat"><div>${languageFlag(id)}<span>${name}</span><b>${total?Math.round(percent)+'%':'—'}</b></div><span class="language-track"><i style="width:${percent}%"></i></span><small>${count} ${count===1?'interaction':'interactions'}</small></div>`;
-  }).join('')}<p class="analytics-footnote">${total?total+' recorded interactions. Not unique guests.':'New menu opens and language selections will appear here.'}</p></section>`;
-}
-
-const FEEDBACK_STATUS_LABELS={new:'New',review:'In review',resolved:'Resolved'};
-function guestFeedbackAnalytics(){
- const records=readFeedback(),summary=summarizeGuestFeedback(records);
- const average=summary.average===null?'—':new Intl.NumberFormat('en',{maximumFractionDigits:1,minimumFractionDigits:1}).format(summary.average)+' / 5';
- const topic=key=>INFORMATION_COPY.en.topics[guestFeedbackCategories.indexOf(key)];
- return `<section class="panel gx-owner-feedback" aria-labelledby="gx-owner-feedback-title">
-  <div class="panel-top"><div><h2 id="gx-owner-feedback-title">Guest feedback</h2><p>Private feedback from this demo browser.</p></div><span class="data-tag">Local responses</span></div>
-  <div class="gx-owner-feedback-summary">${ownerMetric('Total responses',summary.total,'eye')}${ownerMetric('Average rating',average,'star')}</div>
-  ${summary.total?`<div class="gx-owner-feedback-insights"><section><h3>Rating distribution</h3><ul>${summary.distribution.map((count,i)=>`<li><span>${i+1} star${i?'s':''}</span><meter min="0" max="${summary.total}" value="${count}" aria-label="${i+1} star responses"></meter><b>${count}</b></li>`).join('')}</ul></section><section><h3>Top categories</h3>${summary.categories.length?`<ul>${summary.categories.map(([key,count])=>`<li><span>${e(topic(key))}</span><b>${count}</b></li>`).join('')}</ul>`:'<p class="analytics-footnote">Guests have left category selection open.</p>'}</section></div>
-  <ul class="gx-owner-feedback-list">${records.map(record=>`<li><div class="gx-owner-feedback-record"><div><strong>${icon('star')} ${record.rating} / 5${record.category&&topic(record.category)?' · '+e(topic(record.category)):''}</strong><p><time datetime="${e(record.createdAt)}">${e(new Date(record.createdAt).toLocaleString('en',{dateStyle:'medium',timeStyle:'short'}))}</time>${record.table?' · Table '+pad(record.table):''}</p></div><label class="gx-owner-feedback-status"><span>Review status</span><select id="feedback-status-${e(record.id)}" data-feedback-status="${e(record.id)}">${guestFeedbackStatuses.map(key=>`<option value="${key}" ${record.status===key?'selected':''}>${FEEDBACK_STATUS_LABELS[key]}</option>`).join('')}</select></label></div>${record.message?`<p class="gx-owner-feedback-message">${e(record.message)}</p>`:''}</li>`).join('')}</ul><p class="analytics-footnote gx-feedback-status-error" role="alert" hidden>Could not save the review status.</p>`:`<div class="analytics-empty">${icon('star')}<p>No private feedback yet.</p><small>Responses from Your experience appear here after a guest saves feedback in this browser.</small></div>`}
- </section>`;
+function analyticsSnapshot(){
+ const now=Date.now(),timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const period=analyticsPeriod(ui.analyticsDays||30,now,timeZone),source=ui.analyticsSource||'local';
+ let events=[],unavailable=source==='local'&&!analyticsRecorder.available,value=null;
+ try{events=source==='example'?exampleAnalytics(db.dishes,restaurantId,now,timeZone):analyticsRepository.list();}
+ catch{unavailable=true;}
+ if(source==='local')try{
+  const visits=restaurantProfile?Object.values(readTableVisits().visits):[];
+  value=currentWishlistValue(visits,db.dishes,restaurantId,restaurantProfile?.currency||'EUR',now);
+ }catch{value=null;}
+ return {events,period,source,unavailable,summary:aggregateAnalytics(events,db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
 }
 function analytics() {
-  const rate = viewCartRate(db.events.measuredViews,db.events.viewsWithAdd);
-  const cartValue = Object.values(db.carts).reduce((sum,cart) => sum + Math.round(cartAmount(cart)*100),0) / 100;
-  const metrics = [
-    ['Menu views',db.events.views,'eye'], ['Dish interactions',db.events.opens,'spark'], ['Cart additions',db.events.adds,'cart'],
-    ['Add-to-cart rate',rate === null ? '—' : new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(rate) + '%','percent'],
-    ['Estimated cart value',fmt(cartValue),'layers'],
-  ];
-  return `${ownerToolbar('Analytics','A clear view of how guests explore your menu.',`<button class="secondary-btn" data-act="analytics-export">${icon('download')} Export data</button>`)}
-    <section aria-label="Local activity"><div class="section-heading"><h2>Local activity</h2><span>This browser only</span></div>
-      <div class="analytics-metrics">${metrics.map(([label,value,symbol]) => ownerMetric(label,value,symbol)).join('')}</div>
-      <p class="analytics-footnote">${db.events.viewsWithAdd} of ${db.events.measuredViews} measured menu opens included a cart addition. Cart value reflects local selections, not orders or revenue.</p>
-    </section>
-    ${restaurantProfile?guestFeedbackAnalytics():''}
-    <div class="analytics-grid">${trafficChart()}${languageAnalytics()}
-      ${rankList('Popular dishes',db.dishes.filter(d => d.category !== 'drinks'))}
-      <section class="panel"><div class="panel-top"><h2>Table activity</h2><span class="data-tag">${db.events.qrPreviews} QR previews</span></div><div class="table-activity">${db.tables.map(t => `<div class="${db.events.byTable[pad(t.number)]?'has-activity':''}"><span>Table ${pad(t.number)}</span><b>${db.events.byTable[pad(t.number)] || 0}</b><small>${t.active?'Active':'Paused'}</small></div>`).join('')}</div><p class="analytics-footnote">Local menu opens and interactions attributed to each table.</p></section>
-      ${db.dishes.some(d=>d.category==='drinks')?rankList('Popular drinks',db.dishes.filter(d=>d.category==='drinks')):''}
-    </div>`;
+ const snapshot=analyticsSnapshot();
+ return ownerToolbar('Analytics','Understand how guests discover and engage with your menu.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
+  ...snapshot,categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
+  feedback:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
+  escape:e,icon,money:fmt,photo:dishPhoto,
+ });
 }
 function settings(){return `${ownerToolbar('Settings','Manage reviews, guest languages, local data and restaurant preferences.')}<div class="settings-layout">
  <section class="panel feedback-settings"><div class="settings-card-heading">${icon('star')}<div><h2>Guest feedback & review links</h2><p>Optional ways for guests to connect with your restaurant.</p></div></div><form id="profile-form">${(restaurantProfile?['websiteUrl','instagramUrl','tiktokUrl','facebookUrl','reviewUrl']:['instagramUrl','reviewUrl']).map(linkSettingField).join('')}<label class="review-enabled"><input type="checkbox" name="reviewEnabled" ${db.reviewEnabled!==false?'checked':''}> Show review link in guest menu</label><p class="settings-hint" id="review-link-hint">HTTPS Google links only. Reviews are voluntary, with no incentives, ratings gate or automatic pop-up.</p><button class="primary-btn" type="submit">${icon('check')} Save feedback settings</button></form></section>
@@ -1211,6 +1210,7 @@ function render({resetOverview=false}={}) {
     if (previousDialog) dialogTrigger = null;
     following?.focus({preventScroll:true});
   }
+  observeAnalyticsImpressions();
 }
 
 function renderToastOnly(message) {
@@ -1220,9 +1220,9 @@ function renderToastOnly(message) {
   if(existing) existing.textContent=message;
   else container.insertAdjacentHTML('beforeend',`<div class="floating-toast" role="status">${e(message)}</div>`);
 }
-function flipSurface(name){
+async function flipSurface(name){
  window.scrollTo({top:0,behavior:'instant'});ui.surface=name;ui.modal=null;ui.editor=null;
- if(name==='guest'){event('views');void refreshGuestVisit();}
+ if(name==='guest'){await reconcileTableVisit().catch(()=>{});event('views');}
  else clearTimeout(visitTimer);
  render();
 }
@@ -1286,8 +1286,8 @@ switch(act){
  case 'add':addToCart(id,1);break;
  case 'decrease':addToCart(id,-1);break;
  case 'cart':ui.modal='cart';event('cartViews');render();break;
- case 'nutrition':ui.detailTab='nutrition';ui.modal='details';render();break;
- case 'details':ui.detailTab='allergens';ui.modal='details';render();break;
+ case 'nutrition':if(chosen())recordGuestAnalytics('dish_interaction',chosen().id,{kind:'nutrition'});ui.detailTab='nutrition';ui.modal='details';render();break;
+ case 'details':if(chosen())recordGuestAnalytics('dish_interaction',chosen().id,{kind:'allergens'});ui.detailTab='allergens';ui.modal='details';render();break;
  case 'tables':ui.modal='tables';render();break;
  case 'set-table':
   if (db.tables.some(t => t.active && t.number === Number(val)) && ui.table !== Number(val)) {
@@ -1328,7 +1328,10 @@ switch(act){
     save();render();
   }
   break;
- case 'analytics-view':ui.analyticsMode=val==='local'?'local':'sample';render();break;
+ case 'analytics-retry':analyticsRecorder.available=true;render();break;
+ case 'analytics-source':ui.analyticsSource=val==='example'?'example':'local';ui.analyticsDish=null;render();break;
+ case 'engineering-dish':ui.analyticsDish=id;render();root.querySelector('.ai-dish-insight')?.focus({preventScroll:true});root.querySelector('.ai-dish-insight')?.scrollIntoView({block:'nearest',behavior:'instant'});break;
+ case 'engineering-close':ui.analyticsDish=null;render();break;
  case 'toggle-dish':{const item=dish(id);if(item){item.live=!item.live;save();render();}break;}
  case 'download-qr':downloadQr(val);break;
  case 'filter':ui.filter=val;ui.search='';render();break;
@@ -1353,19 +1356,26 @@ switch(act){
  }
  case 'test-table':{const table=db.tables.find(t=>t.number===Number(val));if(!table?.active){alert('This table is paused. Activate it to open the guest preview.');break;}ui.table=Number(val);ui.mode=restaurantProfile?'overview':ui.mode;ui.modal=null;db.events.qrPreviews++;save();flipSurface('guest');break}
  case 'copy-qr':{const link=restaurantProfile?guestLink(publicGuestOrigin,restaurantId,{table:Number(val)}):`https://example.com/${restaurantId}?table=${pad(val)}`;try{const copied=await copyText(link);renderToastOnly(copied===false?'Unable to copy the link':restaurantProfile?'Copied guest menu link':'Copied placeholder link');}catch{renderToastOnly('Unable to copy the link');}break}
- case 'analytics-export':downloadPayload(trafficDataset(),'Foodie_Atticoo_'+restaurantId+'_'+(ui.analyticsMode==='sample'?'Example':'Local')+'_Traffic.json');break;
+ case 'analytics-export':{const snapshot=analyticsSnapshot();downloadPayload({schema_version:1,restaurant_id:restaurantId,exported_at:new Date().toISOString(),...snapshot},'Foodie_Atticoo_'+restaurantId+'_'+snapshot.source+'_Analytics.json');break;}
  case 'owner-translations':ui.editor=db.dishes[0]?.id||'new';render();root.querySelector('.editor-language-group')?.scrollIntoView({block:'start'});break;
  case 'export':downloadJSON();break;
- case 'reset':if(confirm('Reset all saved menu edits, feedback, selections, events, requests and interactions for '+db.restaurant+' in this browser? Other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
+ case 'reset':if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
  default:break;
 }}
 root.addEventListener('change',ev=>{
   const input=ev.target;
+  if(input.dataset.analyticsControl&&ui.surface==='owner'&&ui.ownerTab==='analytics'){
+   const control=input.dataset.analyticsControl;
+   if(control==='days'&&[7,14,30].includes(Number(input.value)))ui.analyticsDays=Number(input.value);
+   if(control==='category'&&CATS.some(c=>c.id===input.value)){ui.analyticsCategory=input.value;ui.analyticsDish=null;}
+   if(control==='sort'&&['views','interactions','uniqueAdds','addRate'].includes(input.value))ui.analyticsSort=input.value;
+   render();root.querySelector('[data-analytics-control="'+control+'"]')?.focus({preventScroll:true});return;
+  }
   if(input.dataset.feedbackStatus&&ui.surface==='owner'&&ui.ownerTab==='analytics'){
     const records=readFeedback(),record=records.find(item=>item.id===input.dataset.feedbackStatus);
     if(record&&guestFeedbackStatuses.includes(input.value)){
       const prior=record.status;
-      try{record.status=input.value;localStorage.setItem(feedbackKey,JSON.stringify(records));}
+      try{record.status=input.value;localStorage.setItem(feedbackKey,JSON.stringify(records));root.querySelectorAll('[data-feedback-status]').forEach(select=>{if(select.dataset.feedbackStatus===record.id)select.value=record.status;});}
       catch{input.value=prior;root.querySelector('.gx-feedback-status-error').hidden=false;}
     }
     return;
@@ -1479,9 +1489,9 @@ window.addEventListener('storage',ev=>{
  if(ev.key===tableWishlistKey)void refreshGuestVisit();
  if(ev.key===feedbackKey&&ui.surface==='owner'&&ui.ownerTab==='analytics')render();
 });
-window.addEventListener('focus',refreshGuestVisit);
+window.addEventListener('focus',()=>{if(ui.surface==='owner'&&ui.ownerTab==='analytics')render();else void refreshGuestVisit();});
 window.addEventListener('pageshow',refreshGuestVisit);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshGuestVisit();});
+document.addEventListener('visibilitychange',()=>{analyticsImpressions.stop();if(!document.hidden)void refreshGuestVisit().then(observeAnalyticsImpressions);});
 root.addEventListener('change',ev=>{if(ev.target.form?.id==='gx-feedback-form')trackGuestActivity();});
 let lastOverviewActivity=-Infinity;
 function trackOverviewScroll(ev){
