@@ -279,7 +279,7 @@ let ui = {
   lang: entryLanguage || (['en','de','es'].includes(db.guestLang) ? db.guestLang : 'en'), guestFilters: emptyFilters(),
   surface: 'guest', mode: restaurantProfile&&!entryDish?'overview':'explore', category: 'all', selected: entryDish?.id || (restaurantProfile ? 'mizora-03' : 'roasted-salmon'), table: Number(queryTable) || 7,
   ownerTab: 'menu', filter: 'all', search: '', editor: null, modal: null,
-  overviewScroll: 0, categoryScroll: 0, toast: '', filterScroll: 0,
+  overviewScroll: 0, categoryScroll: 0, toast: '', filterScroll: 0, filterResetOverview: false,
   appearanceDraft: null, appearanceStatus: '', mediaDish: null, detailTab: 'allergens', viewAdded: false,
 };
 if (!db.tables.some(t => t.active && t.number === ui.table)) ui.table = db.tables.find(t => t.active)?.number ?? null;
@@ -634,18 +634,53 @@ function nutritionPanel(d) {
 
 
 
+function mizoraFilterPressed(action,value) {
+  const filters=ui.guestFilters;
+  switch(action){
+    case 'toggle-diet':return !!filters[value];
+    case 'toggle-allergen':return filters.exclude.includes(value);
+    case 'set-price':return String(filters.price??'any')===String(value);
+    case 'set-calorie':return String(filters.calorie??'any')===String(value);
+    case 'set-spice':return String(filters.spice??'any')===String(value);
+    default:return false;
+  }
+}
+
+function filterClearLabel(){
+  const count=activeFilterCount();
+  return tr('clear')+(count?` (${count})`:'');
+}
+
+function refreshFilterControls({resetOverview=false}={}){
+  const sheet=restaurantProfile&&ui.modal==='filters'?root.querySelector('.icon-filter-sheet'):null;
+  if(!sheet){render({resetOverview});return;}
+  if(resetOverview)ui.filterResetOverview=true;
+  for(const button of sheet.querySelectorAll('button[aria-pressed]')){
+    const pressed=mizoraFilterPressed(button.dataset.act,button.dataset.value);
+    if(button.getAttribute('aria-pressed')!==String(pressed))button.setAttribute('aria-pressed',String(pressed));
+    if(button.classList.contains('icon-filter'))button.classList.toggle('is-selected',pressed);
+  }
+  const clear=sheet.querySelector('.filter-reset'),label=filterClearLabel();
+  if(clear.textContent!==label)clear.textContent=label;
+  const count=sheet.querySelector('[data-act="apply-filters"] span'),matches=String(listed().length);
+  if(count.textContent!==matches)count.textContent=matches;
+}
+
 function mizoraFilters() {
-  const option=(action,value,label,glyph,selected,fullLabel=label)=>`<button type="button" class="icon-filter ${selected?'is-selected':''}" data-act="${action}" data-value="${e(value)}" aria-pressed="${selected}" aria-label="${e(fullLabel===label?label:`${label} · ${fullLabel}`)}" title="${e(fullLabel)}">${glyph}<span>${e(label)}</span></button>`;
+  const option=(action,value,label,glyph,fullLabel=label)=>{
+    const selected=mizoraFilterPressed(action,value);
+    return `<button type="button" class="icon-filter ${selected?'is-selected':''}" data-act="${action}" data-value="${e(value)}" aria-pressed="${selected}" aria-label="${e(fullLabel===label?label:`${label} · ${fullLabel}`)}" title="${e(fullLabel)}">${glyph}<span>${e(label)}</span></button>`;
+  };
   return `<div class="guest-modal-backdrop" data-act="close-modal"><section class="guest-sheet filters-sheet icon-filter-sheet mizora-sheet" role="dialog" aria-modal="true" aria-label="${e(tr('filters'))}">
     <div class="sheet-handle"></div><header class="sheet-head"><h2>${e(tr('filters'))}</h2><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button></header>
     <div class="filter-scroll">
-      <fieldset class="icon-filter-group"><legend>${e(tr('preferences'))}</legend><div class="diet-icon-grid">${DIET_KEYS.map(key=>option('toggle-diet',key,guestIconEntry(key).full[ui.lang],guestIconImage(key),!!ui.guestFilters[key])).join('')}</div></fieldset>
-      <fieldset class="icon-filter-group budget-filter"><legend>${guestIconImage('budget')}<span>${e(guestIconEntry('budget').full[ui.lang])}</span></legend><p class="budget-note">${e(tr('priceHint'))}</p><div class="budget-options">${iconManifest.budget_thresholds_major.map(value=>{const label=formatGuestPriceLimit(value,restaurantProfile.currency||'EUR',ui.lang,tr('any'));return `<button type="button" data-act="set-price" data-value="${value??'any'}" aria-pressed="${ui.guestFilters.price===value}" aria-label="${e(tr('priceHint')+': '+label)}">${e(label)}</button>`;}).join('')}</div></fieldset>
-      <div class="energy-heat-grid"><fieldset class="icon-filter-group"><legend>${e(tr('calorieLimit'))}</legend><div class="energy-options">${[null,...CALORIE_LIMITS].map(value=>`<button data-act="set-calorie" data-value="${value??'any'}" aria-pressed="${ui.guestFilters.calorie===value}" aria-label="${e(value===null?tr('anyCalories'):tr('underCalories').replace('{limit}',value))}">${value===null?'∞':'< '+value}</button>`).join('')}</div></fieldset>
-      <fieldset class="icon-filter-group"><legend>${e(tr('spiceLevel'))}</legend><div class="chili-options">${[[null,'noSpiceLimit'],[0,'mild'],[1,'medium'],[2,'hot']].map(([value,key])=>`<button data-act="set-spice" data-value="${value??'any'}" aria-pressed="${ui.guestFilters.spice===value}" aria-label="${e(tr(key))}" title="${e(tr(key))}"><span class="spice-icon-row">${value===null?'':Array.from({length:value+1},()=>guestIconImage('spice')).join('')}</span><span>${e(tr(value===null?'any':key))}</span></button>`).join('')}</div></fieldset></div>
-      <fieldset class="icon-filter-group"><legend>${e(tr('allergyExclude'))}</legend><div class="allergen-icon-grid">${MIZORA_ALLERGENS.map(a=>option('toggle-allergen',a,filterAllergenLabel(a),guestIconImage(a),ui.guestFilters.exclude.includes(a),guestAllergenName(a))).join('')}</div></fieldset>
+      <fieldset class="icon-filter-group"><legend>${e(tr('preferences'))}</legend><div class="diet-icon-grid">${DIET_KEYS.map(key=>option('toggle-diet',key,guestIconEntry(key).full[ui.lang],guestIconImage(key))).join('')}</div></fieldset>
+      <fieldset class="icon-filter-group budget-filter"><legend>${guestIconImage('budget')}<span>${e(guestIconEntry('budget').full[ui.lang])}</span></legend><p class="budget-note">${e(tr('priceHint'))}</p><div class="budget-options">${iconManifest.budget_thresholds_major.map(value=>{const label=formatGuestPriceLimit(value,restaurantProfile.currency||'EUR',ui.lang,tr('any'));return `<button type="button" data-act="set-price" data-value="${value??'any'}" aria-pressed="${mizoraFilterPressed('set-price',value??'any')}" aria-label="${e(tr('priceHint')+': '+label)}">${e(label)}</button>`;}).join('')}</div></fieldset>
+      <div class="energy-heat-grid"><fieldset class="icon-filter-group"><legend>${e(tr('calorieLimit'))}</legend><div class="energy-options">${[null,...CALORIE_LIMITS].map(value=>`<button data-act="set-calorie" data-value="${value??'any'}" aria-pressed="${mizoraFilterPressed('set-calorie',value??'any')}" aria-label="${e(value===null?tr('anyCalories'):tr('underCalories').replace('{limit}',value))}">${value===null?'∞':'< '+value}</button>`).join('')}</div></fieldset>
+      <fieldset class="icon-filter-group"><legend>${e(tr('spiceLevel'))}</legend><div class="chili-options">${[[null,'noSpiceLimit'],[0,'mild'],[1,'medium'],[2,'hot']].map(([value,key])=>`<button data-act="set-spice" data-value="${value??'any'}" aria-pressed="${mizoraFilterPressed('set-spice',value??'any')}" aria-label="${e(tr(key))}" title="${e(tr(key))}"><span class="spice-icon-row">${value===null?'':Array.from({length:value+1},()=>guestIconImage('spice')).join('')}</span><span>${e(tr(value===null?'any':key))}</span></button>`).join('')}</div></fieldset></div>
+      <fieldset class="icon-filter-group"><legend>${e(tr('allergyExclude'))}</legend><div class="allergen-icon-grid">${MIZORA_ALLERGENS.map(a=>option('toggle-allergen',a,filterAllergenLabel(a),guestIconImage(a),guestAllergenName(a))).join('')}</div></fieldset>
       <p class="filter-warning">${e(tr('declarationWarning'))}</p><p class="filter-warning">${e(tr('demoWarning'))} ${e(tr('lactoseNote'))}</p>
-    </div><footer class="filter-sheet-actions"><button class="filter-reset" data-act="clear-filters">${e(tr('clear'))}${activeFilterCount()?` (${activeFilterCount()})`:''}</button><button class="primary-btn" data-act="apply-filters">${e(tr('apply'))}<span>${listed().length}</span>${icon('arrow')}</button></footer>
+    </div><footer class="filter-sheet-actions"><button class="filter-reset" data-act="clear-filters">${e(filterClearLabel())}</button><button class="primary-btn" data-act="apply-filters">${e(tr('apply'))}<span aria-live="polite">${listed().length}</span>${icon('arrow')}</button></footer>
   </section></div>`;
 }
 function mizoraNutrition(d) {
@@ -717,14 +752,15 @@ function mizoraInformation() {
  const copy=INFORMATION_COPY[ui.lang];
  const events=db.restaurantEvents.filter(item=>item.published&&['today','upcoming'].includes(eventTiming(item))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
  const unavailable={en:'Unavailable',de:'Nicht verfügbar',es:'No disponible'}[ui.lang];
- const instagram='<img class="instagram-brand-mark" src="assets/brands/instagram-glyph-white.svg" width="22" height="22" alt="">';
- const facebook='<img src="assets/brands/facebook-logo-primary.png" width="22" height="22" alt="">';
+ const instagram='<img src="assets/brands/instagram-round.webp" width="36" height="36" alt="">';
+ const tiktok='<img src="assets/brands/tiktok-round.webp" width="36" height="36" alt="">';
+ const facebook='<img class="facebook-brand-mark" src="assets/brands/facebook-logo-primary.png" width="40" height="40" alt="">';
  const review=reviewLink();
  const destination=key=>guestLinkSettings[key][2](db[key])?db[key]:'';
  const links=[
   [destination('websiteUrl'),copy.website,icon('globe')],
   [destination('instagramUrl'),'Instagram',instagram],
-  [destination('tiktokUrl'),'TikTok',icon('video')],
+  [destination('tiktokUrl'),'TikTok',tiktok],
   [destination('facebookUrl'),'Facebook',facebook],
   [validReviewUrl(review)?review:'',copy.reviews,`<span class="gx-google-inset">${googleBrandMark()}</span>`],
  ];
@@ -1143,7 +1179,10 @@ function render({resetOverview=false}={}) {
   const filters = root.querySelector('.filter-scroll');
   const mediaScroll = root.querySelector('.media-list')?.scrollTop;
   const sheetScroll = previousDialog?.querySelector('.gx-scroll')?.scrollTop;
-  if (resetOverview) ui.overviewScroll=0;
+  if (resetOverview || (ui.filterResetOverview && ui.modal!=='filters')) {
+    ui.overviewScroll=0;
+    ui.filterResetOverview=false;
+  }
   else if (overview) ui.overviewScroll = overview.scrollTop;
   if (categories) ui.categoryScroll = categories.scrollLeft;
   if (filters) ui.filterScroll = filters.scrollTop;
@@ -1221,10 +1260,10 @@ switch(act){
  case 'set-language':ui.lang=['en','de','es'].includes(val)?val:'en';db.guestLang=ui.lang;ui.modal=null;event('language');render();break;
 
  case 'filters':ui.modal='filters';ui.filterScroll=0;render();break;
- case 'toggle-diet':if(DIET_KEYS.includes(val))ui.guestFilters[val]=!ui.guestFilters[val];ensureGuestSelected();render();break;
- case 'set-spice':ui.guestFilters.spice=val==='any'?null:Math.max(0,Math.min(2,Number(val)));ensureGuestSelected();render();break;
- case 'toggle-allergen':if((restaurantProfile?MIZORA_ALLERGENS:FILTER_ALLERGENS).includes(val)){const a=ui.guestFilters.exclude;ui.guestFilters.exclude=a.includes(val)?a.filter(x=>x!==val):[...a,val]}ensureGuestSelected();render();break;
- case 'clear-filters':ui.guestFilters=emptyFilters();if(restaurantProfile)ui.category='all';ensureGuestSelected();render({resetOverview:true});break;
+ case 'toggle-diet':if(DIET_KEYS.includes(val))ui.guestFilters[val]=!ui.guestFilters[val];refreshFilterControls();break;
+ case 'set-spice':ui.guestFilters.spice=val==='any'?null:Math.max(0,Math.min(2,Number(val)));refreshFilterControls();break;
+ case 'toggle-allergen':if((restaurantProfile?MIZORA_ALLERGENS:FILTER_ALLERGENS).includes(val)){const a=ui.guestFilters.exclude;ui.guestFilters.exclude=a.includes(val)?a.filter(x=>x!==val):[...a,val]}refreshFilterControls();break;
+ case 'clear-filters':ui.guestFilters=emptyFilters();if(restaurantProfile)ui.category='all';refreshFilterControls({resetOverview:true});break;
  case 'apply-filters':ui.modal=null;ensureGuestSelected();render({resetOverview:true});break;
  case 'review':ui.modal='review';render();break;
  case 'open-review':if(validReviewUrl(reviewLink()))window.open(reviewLink(),'_blank','noopener,noreferrer');break;
@@ -1262,10 +1301,10 @@ switch(act){
   if(!ownerNav.some(([key])=>key===val))break;
   if (ui.ownerTab !== val) window.scrollTo({top:0,behavior:'instant'});
   ui.ownerTab=val;ui.editor=null;render();break;
- case 'set-price':ui.guestFilters.price=iconManifest.budget_thresholds_major.includes(Number(val))&&val!=='any'?Number(val):null;ensureGuestSelected();render();break;
+ case 'set-price':ui.guestFilters.price=iconManifest.budget_thresholds_major.includes(Number(val))&&val!=='any'?Number(val):null;refreshFilterControls();break;
  case 'set-calorie':
   ui.guestFilters.calorie=CALORIE_LIMITS.includes(Number(val)) ? Number(val) : null;
-  ensureGuestSelected();render();break;
+  refreshFilterControls();break;
  case 'detail-tab':ui.detailTab=val;render();break;
  case 'theme-preset':
   appearanceDraft().theme=normalizeTheme(themePresets[Number(val)].theme);

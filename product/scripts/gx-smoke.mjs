@@ -87,7 +87,7 @@ if(process.argv.includes('--warm-settings')){
 }else if(process.argv.includes('--warm-guest')){
  for(const width of [320,390,430,768,1440]){
   await size(width,width===1440?960:844);await goto(guest+7);await run(setup);
-  await run(()=>{
+  await run(async()=>{
    const overviewTile=$('.quick-tab:not(.is-active)');
    window.warmCategory=getComputedStyle(overviewTile).backgroundColor;
    window.warmDock=()=>['.mizora-dock','.mizora-dock button.is-active','.mizora-dock button:not(.is-active)'].map(selector=>{
@@ -105,7 +105,16 @@ if(process.argv.includes('--warm-settings')){
    check(getComputedStyle($('.allergen-icon-grid')).gridTemplateColumns.split(' ').length===5,'allergen tiles retain five columns');
    check(scroll.scrollWidth<=scroll.clientWidth+1,'filter sheet fits the viewport');
    check($$('.icon-filter > span').every(label=>label.scrollWidth<=label.clientWidth+1),'filter tile labels fit');
-   tap('set-price','40');check($('.budget-options [data-value="40"]').getAttribute('aria-pressed')==='true','budget tile selects');
+   await Promise.all(panel.getAnimations().map(animation=>animation.finished));
+   const price=$('.budget-options [data-value="40"]'),card=$('[data-act=open]:not(:disabled)');
+   scroll.scrollTop=110;
+   price.focus({preventScroll:true});
+   const top=panel.getBoundingClientRect().top,scrollTop=scroll.scrollTop;
+   tap('set-price','40');
+   check(price.getAttribute('aria-pressed')==='true'&&$('[data-act=apply-filters] span').textContent==='11','price selection and count update immediately');
+   check(panel===$('.icon-filter-sheet')&&card===$('[data-act=open]:not(:disabled)'),'filter and menu stay mounted during selection');
+   check(panel.getBoundingClientRect().top===top&&scroll.scrollTop===scrollTop&&document.activeElement===price,'filter position, scroll and focus stay stable');
+   scroll.scrollTop=0;
   });
   if(width===390)await shot('warm-filters-390');
   await run(async()=>{
@@ -264,6 +273,8 @@ if(process.argv.includes('--warm-settings')){
   tap('guest-information');
   check($$('.gx-links button:disabled').length===5&&!$('.gx-links a'),'all missing URLs render disabled buttons');
   check($$('.gx-links button').every(button=>button.textContent.includes('Unavailable')),'disabled state is visible');
+  check($$('.gx-link-icon').every(mark=>getComputedStyle(mark).borderStyle==='none'),'social marks have no surrounding tile border');
+  check($$('.gx-links img').length===4,'Instagram, TikTok, Facebook and Google all show their logos');
   await Promise.all($$('.gx-links img').map(image=>image.decode()));
  });
  await shot('links-unconfigured-390');
@@ -297,7 +308,7 @@ if(process.argv.includes('--warm-settings')){
    check(controls.every(link=>link.rel==='noopener noreferrer'&&link.target==='_blank'),'safe new-tab navigation');
    check(rects.every(rect=>rect.width>=48&&rect.height>=48&&Math.abs(rect.top-rects[0].top)<1),'equal row alignment and touch targets');
    const body=$('.gx-scroll');check(body.scrollWidth<=body.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth,'no overflow');
-   check(controls.every(link=>link.querySelector('.gx-link-icon').getBoundingClientRect().height>=48),'48px icon wells');
+   check(getComputedStyle($('.gx-google-inset')).borderRadius==='50%','Google is round');
    await Promise.all($$('.gx-links img').map(image=>image.decode()));
    check(document.activeElement.classList.contains('icon-close'),'close control receives focus');
    body.scrollTop=body.scrollHeight;
