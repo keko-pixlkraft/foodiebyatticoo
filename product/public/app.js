@@ -531,7 +531,8 @@ function icon(name){const paths={
  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',table:'<path d="M4 9h16M6 9v11M18 9v11M5 5h14v4H5z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};return `<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.spark}</svg>`}
 
-function topbar(){return `<header class="topbar"><div class="topbar-mark"><div class="topbar-brand">Foodie<small>by Atticoo</small></div></div><a class="restaurant-link" href="?restaurant=${restaurantProfile ? 'aurel-house' : 'mizora'}">${restaurantProfile ? 'Aurel House demo' : 'MIZORA demo'}</a><nav class="workspace-switch" aria-label="Preview workspace"><button class="${ui.surface==='guest'?'is-on':''}" data-act="surface" data-value="guest">Guest View</button><button class="${ui.surface==='owner'?'is-on':''}" data-act="surface" data-value="owner">Owner Control</button></nav><div class="topbar-status"><span class="status-dot"></span> Local preview <span class="desktop-only">· no live service</span></div></header>`}
+function platformLogo(){return '<img class="platform-logo" src="assets/brand/foodie-logo-final-transparent.png" width="2022" height="778" alt="Foodie by Atticoo">';}
+function topbar(){return `<header class="topbar"><div class="topbar-mark">${platformLogo()}</div><a class="restaurant-link" href="?restaurant=${restaurantProfile ? 'aurel-house' : 'mizora'}">${restaurantProfile ? 'Aurel House demo' : 'MIZORA demo'}</a><nav class="workspace-switch" aria-label="Preview workspace"><button class="${ui.surface==='guest'?'is-on':''}" data-act="surface" data-value="guest">Guest View</button><button class="${ui.surface==='owner'?'is-on':''}" data-act="surface" data-value="owner">Owner Control</button></nav><div class="topbar-status"><span class="status-dot"></span> Local preview <span class="desktop-only">· no live service</span></div></header>`}
 
 const MIZORA_ALLERGENS = ['Gluten','Crustaceans','Eggs','Fish','Peanuts','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'];
 
@@ -673,10 +674,23 @@ function calorieFilter() {
     <p>${e(tr('calorieNote'))}</p></fieldset>`;
 }
 
+// Bars compare the displayed gram amounts, not daily targets or nutritional adequacy.
+function macroRows(data) {
+  const format=new Intl.NumberFormat(ui.lang,{maximumFractionDigits:1});
+  const keys=['protein','carbs','fat'];
+  const known=value=>Number.isFinite(value)&&value>=0;
+  const scale=Math.max(0,...keys.map(key=>known(data?.[key])?data[key]:0));
+  return keys.map(key=>{
+    const value=data?.[key],available=known(value);
+    const width=available&&scale>0?value/scale*100:0;
+    return `<div class="macro-row ${available?'':'is-unavailable'}"><dt>${e(tr(key))}</dt><dd><span class="macro-track" aria-hidden="true"><i style="width:${width.toFixed(2)}%"></i></span><span>${available?e(format.format(value))+' g':e(tr('unavailable'))}</span></dd></div>`;
+  }).join('');
+}
+function macroNote(){return {en:'Bars compare grams, not daily targets.',de:'Balken vergleichen Gramm, keine Tagesziele.',es:'Las barras comparan gramos, no metas diarias.'}[ui.lang];}
 function nutritionPanel(d) {
   const data = d.nutrition;
   const format = new Intl.NumberFormat(ui.lang, { maximumFractionDigits: 1 });
-  const rows = nutritionFields.map(({key,unit}) => {
+  const rows = nutritionFields.filter(({key})=>key==='kcal').map(({key,unit}) => {
     const value = data?.[key];
     return `<div><dt>${e(tr(key))}</dt><dd>${Number.isFinite(value) ? e(format.format(value) + ' ' + unit) : e(tr('unavailable'))}</dd></div>`;
   });
@@ -685,8 +699,8 @@ function nutritionPanel(d) {
       : ({en:'1 assumed menu portion',de:'1 angenommene Menüportion',es:'1 ración supuesta del menú'}[ui.lang]))
     : data?.serving;
   return `${data ? `<p class="nutrition-source">${e(tr(data.source === 'sample' ? 'sampleNutrition' : 'enteredNutrition'))}</p>` : ''}
-    <dl class="nutrition-values">${rows.join('')}<div><dt>${e(tr('serving'))}</dt><dd>${e(serving || tr('unavailable'))}</dd></div></dl>
-    <p class="allergen-card-note">${e(tr('nutritionNote'))}</p>`;
+    <dl class="nutrition-values macro-values">${rows.join('')}${macroRows(data)}<div><dt>${e(tr('serving'))}</dt><dd>${e(serving || tr('unavailable'))}</dd></div></dl>
+    <p class="allergen-card-note">${e(tr('nutritionNote'))} ${e(macroNote())}</p>`;
 }
 
 
@@ -748,7 +762,7 @@ function mizoraNutrition(d) {
   const note=d.id==='mizora-14'?{en:'Approximate values · whole fish, for sharing',de:'Ungefähre Werte · ganzer Fisch zum Teilen',es:'Valores aproximados · pescado entero para compartir'}[ui.lang]:{en:'Approximate values per portion',de:'Ungefähre Werte pro Portion',es:'Valores aproximados por ración'}[ui.lang];
   return `<div class="guest-modal-backdrop nutrition-backdrop" data-act="close-modal"><section class="nutrition-card" role="dialog" aria-modal="true" aria-label="${e(tr('nutrition')+' · '+dishText(d,'name'))}">
     <header><strong class="nutrition-total">${foodIcon('energy')}${Number.isFinite(data?.kcal)?'≈ '+e(format.format(data.kcal))+' kcal':e(tr('unavailable'))}</strong><span class="nutrition-source">${e(estimated)}</span><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button></header>
-    <dl class="nutrition-values">${['protein','carbs','fat'].map(key=>`<div><dt>${e(tr(key))}</dt><dd>${Number.isFinite(data?.[key])?e(format.format(data[key]))+' g':e(tr('unavailable'))}</dd></div>`).join('')}</dl><p>${e(note)}</p>
+    <dl class="nutrition-values macro-values">${macroRows(data)}</dl><p>${e(note)}<br>${e(macroNote())}</p>
   </section></div>`;
 }
 
@@ -834,7 +848,7 @@ function mizoraInformation() {
   <p class="gx-local-note">${e(copy.local)}</p><p class="gx-feedback-error" role="alert" hidden></p><button type="submit" class="gx-primary" disabled>${e(copy.send)} ${icon('arrow')}</button>
  </form>`;
  const body=`<div class="gx-scroll restaurant-information-scroll"><nav class="gx-links" aria-label="${e(copy.title)}">${linkRow}</nav>
-  <section class="gx-feedback">${form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section></div>`;
+  <section class="gx-feedback">${form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section><footer class="guest-platform-brand">${platformLogo()}</footer></div>`;
  return guestExperienceSheet(copy.title,db.restaurant,body,'restaurant-information-sheet');
 }
 function submitGuestFeedback(form){
@@ -954,7 +968,7 @@ function ownerNavigation(mobile = false) {
 }
 
 function ownerSide() {
-  return `<aside class="owner-sidebar"><div class="owner-logo"><span>Foodie<i aria-hidden="true">.</i><small>by Atticoo</small></span></div>
+  return `<aside class="owner-sidebar"><div class="owner-logo">${platformLogo()}</div>
     ${ownerNavigation()}
     <div class="sidebar-bottom"><div class="restaurant-tile">${restaurantProfile?'<img src="assets/mizora/logo-transparent.png" alt="MIZORA">':`<b>${e(db.restaurant)}</b>`}<small>${e(db.tagline)}</small></div>${ownerGuestPreview('Guest menu','sidebar-preview')}</div>
   </aside>`;
@@ -1160,7 +1174,7 @@ function editor(){if(!ui.editor)return '';const d=ui.editor==='new'?{id:'',name:
 function owner() {
   const sections = {menu:ownerMenu, media:mediaRequests, events:ownerEvents, qr:qrPage, analytics, settings};
   if(!sections[ui.ownerTab])ui.ownerTab='menu';
-  return `<div class="owner-shell">${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand"><span>Foodie<i>.</i><small>by Atticoo</small></span>${restaurantProfile?'<img src="assets/mizora/logo-transparent.png" alt="MIZORA">':`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}</main>${ownerNavigation(true)}${editor()}</div>`;
+  return `<div class="owner-shell">${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand">${platformLogo()}${restaurantProfile?'<img src="assets/mizora/logo-transparent.png" alt="MIZORA">':`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}</main>${ownerNavigation(true)}${editor()}</div>`;
 }
 
 let dialogTrigger = null;

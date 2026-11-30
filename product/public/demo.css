@@ -30,6 +30,7 @@ a { color:inherit; text-decoration:none; }
 .wordmark { display:flex; align-items:baseline; min-height:44px; padding-block:4px; font-size:31px; font-weight:650; letter-spacing:-.05em; }
 .wordmark > span { color:var(--brand-mark); }
 .wordmark small { margin-left:10px; color:var(--muted); font-size:12px; font-weight:500; letter-spacing:.02em; }
+.wordmark img { display:block; width:156px; height:auto; }
 .edition { color:var(--muted); font-size:13px; text-align:right; }
 .intro { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; padding-block:clamp(32px,4.5vw,64px) 32px; }
 .intro > img { width:clamp(160px,19vw,238px); height:auto; object-fit:contain; filter:brightness(0); }
@@ -75,6 +76,7 @@ a:focus-visible { outline:3px solid var(--accent-hover); outline-offset:4px; }
   :root { --landing-art:url('assets/background-refresh/mobile.webp'); }
   .masthead,main,footer { width:calc(100% - 36px); }
   .wordmark { font-size:28px; }
+  .wordmark img { width:132px; }
   .wordmark small { margin-left:8px; }
   .edition { font-size:11px; max-width:84px; }
   .intro { flex-direction:column; align-items:flex-start; gap:16px; padding-block:28px 24px; }

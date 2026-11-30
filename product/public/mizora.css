@@ -743,6 +743,16 @@ body[data-background="warm"] :is(.nutrition-card,.icon-filter-sheet) :is(:focus-
 body[data-background="warm"][data-restaurant="mizora"] .nutrition-card :is(.nutrition-source,.nutrition-values div) { color:var(--warm-muted); }
 body[data-background="warm"][data-restaurant="mizora"] .nutrition-card .nutrition-values dd { color:var(--warm-ink); font-weight:600; }
 body[data-background="warm"] .nutrition-card:not(.gx-sheet) > p { color:var(--warm-muted); }
+.nutrition-card:not(.gx-sheet) { width:340px; padding:18px; }
+.nutrition-card:not(.gx-sheet) header { flex-wrap:wrap; gap:7px; }
+[data-restaurant="mizora"] .nutrition-card:not(.gx-sheet) .nutrition-source { text-transform:uppercase; font-size:8px; }
+.macro-values { --macro-fill:#b57649; --macro-track:#875d3b24; }
+[data-restaurant] .nutrition-values.macro-values .macro-row { display:grid; grid-template-columns:minmax(82px,1fr) minmax(0,1.55fr); align-items:center; gap:10px; padding:0; border:0; font-size:12px; }
+[data-restaurant] .macro-values .macro-row dd { display:grid; grid-template-columns:minmax(24px,1fr) auto; align-items:center; gap:10px; min-width:0; font-variant-numeric:tabular-nums; }
+.macro-row dd > span:last-child { min-width:35px; text-align:right; }
+.macro-track { display:block; height:4px; background:var(--macro-track); border-radius:4px; overflow:hidden; }
+.macro-track i { display:block; height:100%; max-width:100%; background:var(--macro-fill); border-radius:inherit; }
+.macro-row.is-unavailable .macro-track { background:transparent; border-bottom:1px dashed #875d3b50; }
 
 body[data-background="warm"] .icon-filter-sheet .sheet-handle { background:var(--warm-border); }
 body[data-background="warm"] .icon-filter-sheet .filter-scroll { scrollbar-width:thin; scrollbar-color:#9b765f #ebd0b5; }

@@ -65,6 +65,14 @@ body[data-surface="owner"] {
 [data-surface="owner"][data-embed="owner"] .owner-sidebar { top:0; height:100dvh; }
 .owner-sidebar .owner-logo { color:var(--owner-ink); padding:0 24px; font:650 34px/1.05 var(--sans); letter-spacing:-1.7px; }
 .owner-logo i { color:#ed8149; font-style:normal; }
+.platform-logo { display:block; width:156px; max-width:100%; height:auto; object-fit:contain; }
+.topbar-mark:has(.platform-logo) { padding:3px 9px; border-radius:6px; background:#faeddf; }
+.topbar-mark .platform-logo { width:116px; }
+.owner-sidebar .owner-logo:has(.platform-logo) { margin:0 8px; padding:10px 12px; background:#faeddf; border-radius:9px; }
+.owner-logo .platform-logo { width:160px; margin-inline:auto; }
+body[data-background="warm"] .owner-main .owner-mobile-brand .platform-logo { width:128px; filter:none; }
+.guest-platform-brand { display:flex; justify-content:center; padding:20px 0 4px; margin-top:20px; border-top:1px solid #8a5e4630; }
+.guest-platform-brand .platform-logo { width:100px; }
 .owner-sidebar .owner-logo small { display:block; color:#d5c1ac; font:400 14px/1.4 var(--sans); letter-spacing:1.4px; margin-top:6px; }
 .owner-sidebar .owner-nav { gap:6px; }
 .owner-nav button { min-height:49px; padding:10px 19px; gap:16px; color:var(--owner-ink); font:450 15px/1.3 var(--sans); border:1px solid transparent; border-radius:12px; }
