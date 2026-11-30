@@ -6,6 +6,7 @@ import { createGuestFeedback, guestFeedbackCategories, guestFeedbackStatuses, su
 import {AnalyticsRecorder, LocalAnalyticsRepository, aggregateAnalytics, analyticsPeriod, currentWishlistValue, exampleAnalytics} from './analytics.js';
 import {QualifiedImpressions} from './analytics-browser.js';
 import {renderAnalyticsView} from './analytics-view.js';
+import {browserStorage,resolveSalesContext} from './sales-session.js';
 
 const restaurantId = new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora';
 const restaurantProfile = restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
@@ -18,6 +19,15 @@ const themePresets = restaurantProfile ? [{name:'MIZORA',theme:defaultTheme},...
 
 await (async () => {
 'use strict';
+let salesContext;
+try { salesContext=resolveSalesContext(window); }
+catch {
+  document.getElementById('app').innerHTML='<main class="sales-unavailable"><h1>This presentation has ended</h1><p>Open a new interactive demo to continue.</p><a href="/sales-demo">Launch Interactive Demo</a></main>';
+  return;
+}
+const localStorage=salesContext?salesContext.storage:browserStorage(window,'localStorage');
+const sessionStorage=salesContext?salesContext.sessionStorage:browserStorage(window,'sessionStorage');
+if(salesContext)document.body.dataset.salesDemo='true';
 const DB_KEY = restaurantProfile ? 'foodie:attico:mizora:demo:v1' : 'foodie.menu:aurel:demo:v8';
 const M0_DB_KEY = 'foodie.menu:aurel:demo:v1';
 const AUREL_CATS = [
@@ -277,7 +287,7 @@ document.body.dataset.restaurant=restaurantId;
 const backgroundPreview=entryParams.get('background');
 document.body.dataset.background=['original','refresh'].includes(backgroundPreview)?backgroundPreview:'warm';
 const typePreview=entryParams.get('type');
-if(typePreview!=='current')document.body.dataset.typePreview=typePreview==='georgia-regular'?'georgia-regular':'georgia-bold';
+if(typePreview!=='current')document.body.dataset.typePreview=typePreview==='georgia-bold'?'georgia-bold':'georgia-regular';
 document.title='Foodie by Atticoo · '+(restaurantProfile?.name || 'Aurel House');
 let ui = {
   lang: entryLanguage || (['en','de','es'].includes(db.guestLang) ? db.guestLang : 'en'), guestFilters: emptyFilters(),
@@ -423,7 +433,8 @@ async function reconcileTableVisit({activity=false,mutate,onCommitted,reason='in
   if(shouldUpdate&&mutate&&onCommitted)onCommitted(visit);
   return changed;
  };
- return navigator.locks?navigator.locks.request(tableWishlistKey,reconcile):reconcile();
+ const lockKey=salesContext?salesContext.sessionId+':'+tableWishlistKey:tableWishlistKey;
+ return navigator.locks?navigator.locks.request(lockKey,reconcile):reconcile();
 }
 async function refreshGuestVisit(){
  try{
@@ -951,13 +962,14 @@ function ownerSide() {
 
 function ownerGuestPreview(label='Preview menu',className='secondary-btn') {
   const content=icon('eye')+' '+e(label);
+  if(salesContext)return `<button class="${className}" data-act="sales-guest-preview">${content}</button>`;
   return embedMode==='owner'
     ? `<a class="${className}" href="?restaurant=${restaurantId}&embed=guest&table=${ui.table===null?'':pad(ui.table)}" target="_blank" rel="noopener noreferrer">${content}</a>`
     : `<button class="${className}" data-act="surface" data-value="guest">${content}</button>`;
 }
 
 function ownerToolbar(name, description, actions = '') {
-  return `<header class="owner-page-head"><div><p class="owner-breadcrumb">${e(db.restaurant)} <span>/ Owner Control</span></p><h1>${name}</h1><p>${description}</p></div><div class="head-buttons"><span class="owner-workspace-status"><i></i>Local workspace</span>${actions}${ownerGuestPreview()}</div></header>`;
+  return `<header class="owner-page-head"><div><p class="owner-breadcrumb">${e(db.restaurant)} <span>/ Owner Control</span></p><h1>${name}</h1><p>${description}</p></div><div class="head-buttons"><span class="owner-workspace-status"><i></i>${salesContext?'Demo workspace':'Local workspace'}</span>${actions}${ownerGuestPreview()}</div></header>`;
 }
 
 function ownerDishTiles(dishes) {
@@ -1239,6 +1251,7 @@ if(ui.surface==='guest'&&guestActivityActions.has(act))trackGuestActivity();
 if(['toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price'].includes(act))ui.overviewReturn=null;
 
 switch(act){
+ case 'sales-guest-preview':salesContext?.openGuestPreview();break;
  case 'surface':flipSurface(val);break;
  case 'guest-back':ui.mode='overview';ui.modal=null;render();break;
  case 'guest-information':db=loadDB();ui.modal='guest-information';render();break;
@@ -1485,6 +1498,7 @@ document.addEventListener('keydown',ev=>{
   }
   if(ev.key==='Escape'){if(ui.modal){ui.modal=null;render()}else if(ui.editor){ui.editor=null;render()}return}if(ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&['ArrowUp','ArrowDown'].includes(ev.key)&&!document.activeElement?.closest('input,select,textarea,[contenteditable],#quick-tabs')){ev.preventDefault();turnDish(ev.key==='ArrowDown'?1:-1)}});
 window.addEventListener('storage',ev=>{
+ if(salesContext)return;
  if(ev.key===tableWishlistKey)void refreshGuestVisit();
  if(ev.key===feedbackKey&&ui.surface==='owner'&&ui.ownerTab==='analytics')render();
 });
@@ -1501,6 +1515,36 @@ function trackOverviewScroll(ev){
  trackGuestActivity();
 }
 for(const gesture of ['wheel','touchmove'])root.addEventListener(gesture,trackOverviewScroll,{passive:true});
+if(salesContext){
+ let queuedRender=0;
+ const menuSignature=({events,carts,guestLang,...content})=>JSON.stringify(content);
+ const queueRender=()=>{
+  if(queuedRender)return;
+  queuedRender=requestAnimationFrame(()=>{
+   queuedRender=0;
+   const form=root.querySelector('#gx-feedback-form'),draft=form?new FormData(form):null;
+   const focused=form?.contains(document.activeElement)?document.activeElement:null;
+   const field=focused?{name:focused.name,value:focused.value,start:focused.selectionStart,end:focused.selectionEnd}:null;
+   render();
+   const next=root.querySelector('#gx-feedback-form');
+   if(draft&&next){
+    for(const name of ['rating','category','message'])if(draft.has(name))next.elements[name].value=draft.get(name);
+    next.querySelector('[type="submit"]').disabled=!draft.get('rating');
+    next.querySelector('#gx-feedback-count').value=String(draft.get('message')||'').length+' / 500';
+    next.querySelectorAll('[data-act="feedback-category"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.value===draft.get('category'))));
+    if(field){const input=next.querySelector('[name="'+CSS.escape(field.name)+'"]'+(field.name==='rating'?'[value="'+CSS.escape(field.value)+'"]':''));input?.focus({preventScroll:true});if(field.start!==null)input?.setSelectionRange(field.start,field.end);}
+   }
+  });
+ };
+ const unsubscribe=salesContext.subscribe(change=>{
+  if(change.kind==='reset'){cancelAnimationFrame(queuedRender);location.reload();return;}
+  if(change.kind==='ended'){cancelAnimationFrame(queuedRender);analyticsImpressions.stop();root.innerHTML='<main class="sales-unavailable"><h1>This presentation has ended</h1><p>Open a new interactive demo to continue.</p><a href="/sales-demo">Launch Interactive Demo</a></main>';return;}
+  if(change.key===DB_KEY){const before=menuSignature(db);db=loadDB();if(before!==menuSignature(db))queueRender();}
+  if(change.key===tableWishlistKey)void refreshGuestVisit();
+  if(ui.surface==='owner'&&ui.ownerTab==='analytics'&&(change.key===feedbackKey||change.key===tableWishlistKey||change.key.startsWith(analyticsRepository.prefix)))queueRender();
+ });
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(queuedRender);unsubscribe();salesContext.release();},{once:true});
+}
 if (ui.surface === 'guest') {
   await reconcileTableVisit().catch(()=>{});
   event('views');

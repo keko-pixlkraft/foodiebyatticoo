@@ -51,7 +51,7 @@ body[data-surface="owner"] {
   --owner-space:24px; --owner-control-radius:11px; --owner-control-height:44px;
   --owner-icon-size:21px; --owner-focus:#f1ac75; --owner-sidebar-width:232px;
   --owner-panel-fill:linear-gradient(115deg,#2a211b,#211a16);
-  --sans:'Instrument Sans',Arial,sans-serif; --serif:'Libre Caslon Text',Georgia,serif;
+  --sans:'Instrument Sans',Arial,sans-serif; --serif:Georgia,'Times New Roman',serif;
   --text:var(--owner-ink); --muted:var(--owner-muted); --line:var(--owner-line);
   --softline:var(--owner-line); --gold:var(--owner-action); --lightgold:var(--owner-ink);
   background:var(--owner-bg); color:var(--owner-ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;

@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 const publicDirectory = new URL('../public/', import.meta.url);
-const entryFiles = new Set(['index.html', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'analytics.js', 'analytics-browser.js', 'analytics-view.js', 'analytics.css', 'mizora.json', 'mizora.css']);
+const entryFiles = new Set(['index.html', 'demo.html', 'demo.css', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'analytics.js', 'analytics-browser.js', 'analytics-view.js', 'analytics.css', 'mizora.json', 'mizora.css', 'sales-demo.html', 'sales-demo.css', 'sales-demo.js', 'sales-session.js']);
 const mediaPath = /^assets\/(?:background-refresh\/(?:mobile|desktop)\.webp|icons-v2\/(?:ICON_MANIFEST\.json|licenses\/MenuDesign_README_UNMODIFIED\.txt|(?:allergens|preferences|utility)\/[a-z0-9-]+\.svg)|(?:explore|overview)\/[a-z0-9-]+\.webp|mizora\/(?:dish-[0-9]{2}-(?:explore|overview)\.jpg|logo(?:-transparent)?\.png|(?:establishment|slate-background)\.png)|qr-mizora\/table-[0-9]{2}\.svg|brands\/(?:google-g\.png|facebook-logo-primary\.png|instagram-glyph-white\.svg|(?:instagram|tiktok)-round\.webp)|flags\/(?:gb|de|es)\.svg|fonts\/(?:(?:geist|instrument-sans)\.woff2|libre-caslon-text\.ttf)|qr\/table-[0-9]{2}\.(?:png|svg))$/;
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -28,7 +28,7 @@ export function createPreviewServer({ built = false } = {}) {
     }
 
     const [pathname] = request.url.split('?');
-    const path = built && (pathname === '/guest' || pathname === '/owner') ? 'app.html' : pathname === '/' ? 'index.html' : pathname.slice(1);
+    const path = pathname === '/sales-demo' ? 'sales-demo.html' : (pathname === '/guest' || pathname === '/owner') ? (built?'app.html':'index.html') : pathname === '/' ? 'index.html' : pathname.slice(1);
     const extraFile = built && ['app.html', 'demo.css', 'assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
     if (!pathname.startsWith('/') || (!entryFiles.has(path) && !mediaPath.test(path) && !extraFile)) {
       response.writeHead(404).end();
@@ -36,7 +36,7 @@ export function createPreviewServer({ built = false } = {}) {
     }
 
     try {
-      const typedModule = ['prototype.js','analytics.js','analytics-browser.js','analytics-view.js'].includes(path);
+      const typedModule = ['prototype.js','analytics.js','analytics-browser.js','analytics-view.js','sales-demo.js','sales-session.js'].includes(path);
       const contents = typedModule && !built
         ? await readFile(new URL('../src/'+path.replace('.js','.ts'), import.meta.url), 'utf8')
           .then((source) => Buffer.from(stripTypeScriptTypes(source)))

@@ -1,0 +1,89 @@
+import {SalesSession,exposeSalesSession} from './sales-session.js';
+
+const owner=document.querySelector<HTMLIFrameElement>('#studio-owner')!;
+const guest=document.querySelector<HTMLIFrameElement>('#studio-guest')!;
+const status=document.querySelector<HTMLOutputElement>('#studio-status')!;
+const previewStage=document.querySelector<HTMLElement>('.studio-preview-stage')!;
+const device=document.querySelector<HTMLElement>('.sales-device')!;
+const fullBleed=matchMedia('(max-width:700px)');
+// Keep native mobile typography on small previews; enlarge the entire mobile viewport on larger screens.
+const previewSizing=new ResizeObserver(entries=>{
+  const {width,height}=entries[0].contentRect;
+  if(width<=0||height<=0)return;
+  const bezel=fullBleed.matches?0:8;
+  const screenHeight=fullBleed.matches?height:Math.max(1,Math.min(height-2*bezel,(width-2*bezel)*844/390));
+  const screenWidth=fullBleed.matches?width:screenHeight*390/844;
+  const viewportWidth=fullBleed.matches?screenWidth:Math.min(390,screenWidth);
+  const scale=screenWidth/viewportWidth;
+  device.style.width=screenWidth+'px';device.style.height=screenHeight+'px';
+  guest.style.width=viewportWidth+'px';guest.style.height=screenHeight/scale+'px';guest.style.transform=`scale(${scale})`;
+});
+previewSizing.observe(previewStage);
+let popup:Window|null=null;
+const session=new SalesSession(crypto.randomUUID(),()=>openGuest());
+exposeSalesSession(window,session);
+
+function frameUrl(surface:'owner'|'guest') {
+  const url=new URL(surface,location.href);
+  url.search=new URLSearchParams({restaurant:'mizora',embed:surface,table:'07',salesSession:session.id}).toString();
+  return url.href;
+}
+function openGuest() {
+  popup=window.open(frameUrl('guest'),'foodie-sales-popup-'+session.id);
+  if(popup)popup.focus();else status.textContent='Allow pop-ups to open the separate guest preview.';
+}
+owner.name='foodie-sales-owner-'+session.id;
+guest.name='foodie-sales-guest-'+session.id;
+owner.src=frameUrl('owner');guest.src=frameUrl('guest');
+const ready=new Set<string>();
+const readiness=new Map<HTMLIFrameElement,MutationObserver>();
+for(const frame of [owner,guest])frame.addEventListener('load',()=>{
+  readiness.get(frame)?.disconnect();ready.delete(frame.id);
+  const doc=frame.contentDocument;
+  const inspect=()=>{
+    if(doc!==frame.contentDocument){readiness.get(frame)?.disconnect();return;}
+    if(doc?.querySelector('.owner-main,.phone-screen')){
+      ready.add(frame.id);readiness.get(frame)?.disconnect();
+      status.textContent=ready.size===2?'Live preview connected':'Preparing your presentation…';
+    }else if(doc?.querySelector('.sales-unavailable')){
+      readiness.get(frame)?.disconnect();status.textContent='The preview could not be opened. Reset Demo to try again.';
+    }
+  };
+  const observer=new MutationObserver(inspect);readiness.set(frame,observer);
+  if(doc?.body)observer.observe(doc.body,{childList:true,subtree:true});
+  inspect();
+});
+document.querySelector('#studio-reset')!.addEventListener('click',()=>{
+  ready.clear();status.textContent='Restoring the original menu…';session.reset();
+});
+document.querySelector('#studio-open')!.addEventListener('click',openGuest);
+const fullscreen=document.querySelector<HTMLButtonElement>('#studio-fullscreen')!;
+if(!document.documentElement.requestFullscreen)fullscreen.hidden=true;
+fullscreen.addEventListener('click',async()=>{
+  try {if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+  catch{status.textContent='Fullscreen is unavailable in this browser.';}
+});
+document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';});
+const tabs=[...document.querySelectorAll<HTMLButtonElement>('button[data-studio-view]')];
+const narrow=matchMedia('(max-width:1279px)');
+function selectView(view:string) {
+  document.body.dataset.studioView=view;
+  for(const tab of tabs){
+    const selected=tab.dataset.studioView===view;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+    const panel=document.getElementById(tab.getAttribute('aria-controls')!)!;
+    panel.hidden=narrow.matches&&!selected;
+    panel.setAttribute('role',narrow.matches?'tabpanel':'region');
+    panel.setAttribute('aria-labelledby',narrow.matches?tab.id:panel.querySelector('h2')!.id);
+  }
+}
+selectView('owner');
+narrow.addEventListener('change',()=>selectView(document.body.dataset.studioView||'owner'));
+for(const tab of tabs){
+  tab.addEventListener('click',()=>selectView(tab.dataset.studioView!));
+  tab.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    event.preventDefault();const index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(tabs.indexOf(tab)+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    selectView(tabs[index].dataset.studioView!);tabs[index].focus();
+  });
+}
+window.addEventListener('pagehide',()=>{previewSizing.disconnect();for(const observer of readiness.values())observer.disconnect();session.destroy();},{once:true});

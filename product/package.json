@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
-    "check": "node --check public/app.js && node --check src/prototype.ts && node --check scripts/dev.mjs && node --check scripts/generate-owner-qr.mjs && node --check scripts/owner-smoke.mjs && node --check scripts/owner-2026-smoke.mjs && node --check scripts/build.mjs && node --check src/analytics.ts && node --check src/analytics-browser.ts && node --check src/analytics-view.ts && node --check scripts/analytics-smoke.mjs && node --check scripts/language-smoke.mjs",
+    "check": "node --check public/app.js && node --check src/prototype.ts && node --check scripts/dev.mjs && node --check scripts/generate-owner-qr.mjs && node --check scripts/owner-smoke.mjs && node --check scripts/owner-2026-smoke.mjs && node --check scripts/build.mjs && node --check src/analytics.ts && node --check src/analytics-browser.ts && node --check src/analytics-view.ts && node --check scripts/analytics-smoke.mjs && node --check scripts/language-smoke.mjs && node --check src/sales-session.ts && node --check src/sales-demo.ts && node --check scripts/sales-smoke.mjs",
     "test": "node --test",
     "test:browser": "node scripts/browser-smoke.mjs",
     "test:gestures": "node scripts/gestures-smoke.mjs",
@@ -24,6 +24,7 @@
     "qr:generate": "node scripts/generate-owner-qr.mjs",
     "test:owner-2026": "node scripts/owner-2026-smoke.mjs",
     "test:analytics": "node scripts/analytics-smoke.mjs",
-    "test:language": "node scripts/language-smoke.mjs"
+    "test:language": "node scripts/language-smoke.mjs",
+    "test:sales": "node scripts/sales-smoke.mjs"
   }
 }

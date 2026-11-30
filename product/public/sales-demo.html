@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f2e7">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="sales-demo.css">
+  <script type="module" src="sales-demo.js"></script>
+  <title>Interactive Demo · Foodie by Atticoo</title>
+</head>
+<body class="sales-studio" data-studio-view="owner">
+  <header class="studio-toolbar">
+    <div class="studio-identity"><a class="wordmark" href="demo.html" aria-label="Foodie by Atticoo home">Foodie<span>.</span><small>by Atticoo</small></a><span class="studio-divider" aria-hidden="true"></span><div><h1>Interactive Demo</h1><p>MIZORA</p></div></div>
+    <div class="studio-controls"><button id="studio-reset" type="button">Reset Demo</button><button id="studio-open" type="button">Open Guest Preview</button><button id="studio-fullscreen" type="button">Fullscreen</button></div>
+  </header>
+  <div class="studio-context"><p>Edit the menu. See the guest experience respond.</p><output id="studio-status" role="status" aria-live="polite">Preparing your presentation…</output></div>
+  <nav class="studio-tabs" role="tablist" aria-label="Presentation view">
+    <button type="button" role="tab" id="studio-owner-tab" data-studio-view="owner" aria-controls="studio-owner-panel" aria-selected="true" tabindex="0">Owner Control</button>
+    <button type="button" role="tab" id="studio-guest-tab" data-studio-view="guest" aria-controls="studio-guest-panel" aria-selected="false" tabindex="-1">Guest Preview</button>
+  </nav>
+  <main class="studio-workspace">
+    <section class="studio-panel studio-owner-panel" id="studio-owner-panel" aria-labelledby="studio-owner-title"><header class="studio-panel-heading"><h2 id="studio-owner-title">Owner Control</h2><span>Restaurant workspace</span></header><iframe id="studio-owner" title="MIZORA Owner Control — isolated presentation" allow="clipboard-write"></iframe></section>
+    <section class="studio-panel studio-guest-panel" id="studio-guest-panel" aria-labelledby="studio-guest-title"><header class="studio-panel-heading"><h2 id="studio-guest-title">Live Guest Preview</h2><span>MIZORA</span></header><div class="studio-preview-stage"><div class="sales-device"><div class="sales-screen"><iframe id="studio-guest" title="MIZORA interactive guest menu — isolated presentation" allow="clipboard-write; web-share"></iframe></div></div></div></section>
+  </main>
+</body>
+</html>
