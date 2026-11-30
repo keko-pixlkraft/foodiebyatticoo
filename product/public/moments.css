@@ -1,0 +1,94 @@
+/* FM-01 extends the approved warm MIZORA surfaces. Source photography remains intact. */
+.drink-photo { display:grid; place-items:center; position:relative; width:100%; height:100%; overflow:hidden; isolation:isolate; background:#291a14; border-radius:inherit; }
+.drink-photo::before { content:''; position:absolute; inset:-12%; background-image:var(--drink-backdrop); background-size:cover; background-position:var(--drink-position); filter:blur(12px) brightness(.66); z-index:-1; }
+.phone-screen .drink-photo .drink-subject,.owner-shell .drink-photo .drink-subject { display:block; width:100%; height:100%; padding:3%; object-fit:contain; object-position:var(--drink-position); transform:none; }
+[data-restaurant="mizora"] .phone-screen.explore .hero-image.drink-photo { position:absolute; inset:0; transform:none; width:100%; height:100%; }
+.phone-screen .hero-image.drink-photo .drink-subject { position:absolute; left:var(--drink-x,50%); top:18%; width:auto; max-width:88%; height:44%; padding:0; object-fit:contain; transform:translateX(-50%); mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent); mask-composite:intersect; }
+.phone-screen .drink-photo.drink-overview .drink-subject,.owner-shell .drink-photo.drink-overview .drink-subject { width:auto; max-width:94%; height:94%; padding:0; object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent); mask-composite:intersect; }
+.menu-card-photo>.drink-photo { position:absolute; inset:0; border-radius:10px; }
+.dish-row-name>.drink-photo { width:86px; height:62px; border-radius:9px; }
+.dish-row-name .drink-photo .drink-subject { width:100%; height:100%; }
+.wishlist-item-open>.drink-photo { width:64px; height:64px; border-radius:10px; flex:none; }
+.ai-dish-marker>.drink-photo { border-radius:50%; }
+.drink-disclosure { font:400 10px/1.4 'Instrument Sans',Arial,sans-serif; color:#e2bd91; margin:0; }
+/* FM-02: actual full-frame photography/video; no floating rectangular foreground. */
+[data-restaurant="mizora"] .phone-screen.explore .hero-image.explore-full-image,
+[data-restaurant="mizora"] .phone-screen .explore-media {
+ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto;
+ transform:none; mask-image:none; -webkit-mask-image:none; filter:none;
+}
+[data-restaurant="mizora"] .phone-screen.explore .hero-image.explore-full-image,
+.explore-poster,.explore-video {
+ display:block; object-fit:cover; object-position:var(--explore-position,50% 50%)!important;
+ transform:scale(var(--explore-scale,1)); transform-origin:var(--explore-position,50% 50%);
+}
+.explore-media { overflow:hidden; pointer-events:none; isolation:isolate; z-index:0; }
+.explore-full-image { z-index:0; }
+[data-restaurant="mizora"] .has-full-media>.hero-shade { z-index:1; background:linear-gradient(180deg,#211918cf 0%,#21191850 18%,transparent 35%,transparent 54%,#211918a6 79%,#211918f5 100%); }
+.explore-poster,.explore-video { position:absolute; inset:0; width:100%; height:100%; }
+.explore-video { opacity:0; }
+.explore-video.is-playing { opacity:1; }
+.phone-screen .drink-price-label { color:#77503a; font-size:8px; line-height:1.3; }
+.foodie-moments { margin:5px 0 13px; color:#382116; }
+.moments-title { display:flex; align-items:center; gap:8px; min-height:28px; margin-bottom:7px; }
+.moments-title h2 { font:400 23px/1.1 Georgia,serif; margin:0; white-space:nowrap; }
+.moments-title>.ic { width:18px; height:18px; color:#ad763b; flex:none; }
+.moment-chip { display:flex; align-items:center; flex:none; min-height:26px; padding:5px 8px; margin-left:auto; border:1px solid #fff4dfb3; border-radius:15px; background:#f1d8beaa; color:#593824; font:400 9px/1.2 'Instrument Sans',Arial,sans-serif; }
+.moment-hero { display:block; position:relative; width:100%; height:116px; padding:12px; overflow:hidden; border-radius:14px; border:1px solid #e8c79e; color:#fff0d9; text-align:left; background:linear-gradient(115deg,#61422e,#34261f); box-shadow:0 3px 10px #663c2317; isolation:isolate; }
+.moment-hero::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(120deg,#ddba7d12,transparent 70%); }
+.moment-hero-copy { display:flex; position:relative; flex-direction:column; align-items:start; gap:4px; width:40%; z-index:1; }
+.moment-hero-copy>strong { width:100%; font:italic 21px/1.15 Georgia,serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.moment-hero-copy>small { font-size:9px; line-height:1.3; }
+.moment-hero-copy>span { font-size:10px; line-height:1.4; margin-top:1px; }
+.moment-hero-copy>.moment-status { color:#e4c6a5; font-size:9px; margin-top:1px; }
+.moment-drinks { position:absolute; inset:7px 10px 8px 41%; display:grid; grid-template-columns:repeat(var(--moment-count,3),minmax(0,1fr)); align-items:end; gap:5px; }
+.moment-drinks>span { display:flex; flex-direction:column; align-items:center; justify-content:end; text-align:center; min-width:0; gap:3px; }
+.moment-drinks img { display:block; width:100%; height:58px; object-fit:contain; filter:drop-shadow(0 2px 3px #24150c4d); }
+.moment-drinks span>span { width:100%; height:20px; font-size:9px; line-height:10px; overflow:hidden; }
+.moment-drinks b { font-size:12px; line-height:15px; font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.moment-drinks del { opacity:.7; font-size:9px; }
+.moment-text-only .moment-drinks { align-items:center; }
+.moment-text-only .moment-drinks>span { gap:8px; }
+.moment-featured { position:absolute; top:5px; left:5px; right:5px; display:flex; align-items:center; justify-content:center; gap:3px; padding:4px 5px; border:1px solid #e0bb7c; border-radius:16px; background:#f4d7a8f0; color:#3c2517; font-size:7px; line-height:1.2; z-index:2; }
+.moment-featured .ic { width:10px; height:10px; }
+.moment-filter-status { display:flex; justify-content:space-between; gap:10px; padding:10px 0; font-size:11px; color:#673d25; }
+.moment-filter-status button { background:none; border:0; color:inherit; text-decoration:underline; font:inherit; }
+.compact-pairing { width:100%; height:58px; min-height:58px; display:flex; align-items:center; gap:10px; padding:6px 11px; border:1px solid #d0ac79; border-radius:17px; color:#faead4; background:linear-gradient(110deg,#62422cce,#322219e8); box-shadow:inset 0 1px #ffffff14; text-align:left; }
+.compact-pairing>img { flex:none; width:34px; height:44px; object-fit:contain; border-radius:5px; }
+.compact-pairing>span { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.compact-pairing small { font:400 9px/1.2 'Instrument Sans',Arial,sans-serif; color:#e2c5a1; }
+.compact-pairing strong { font:500 13px/1.2 'Instrument Sans',Arial,sans-serif; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.compact-pairing>.ic { width:15px; height:15px; flex:none; }
+.moment-price-note { margin:8px 0 14px; color:#67432c; font-size:11px; line-height:1.5; }
+.offers-mode { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 20px; margin-bottom:20px; background:#eed9c4; border:1px solid #fff1dfb3; border-radius:12px; color:#382316; }
+.offers-mode p { margin:5px 0 0; font-size:12px; line-height:1.5; }
+.offers-layout { display:grid; grid-template-columns:minmax(270px,.8fr) minmax(0,1.2fr); gap:24px; align-items:start; }
+.offer-templates { display:flex; flex-wrap:wrap; gap:7px; margin-block:20px; }
+.owner-shell .offer-templates button { padding:9px 10px; font-size:11px; }
+.offer-list { display:grid; gap:10px; }
+.offer-list-item { width:100%; display:flex; justify-content:space-between; gap:10px; text-align:left; padding:15px; border:1px solid #ba9374; border-radius:10px; background:#f2dfcc; color:#3a2416; }
+.offer-list-item.is-selected { border-color:#965231; box-shadow:inset 3px 0 #965231; }
+.offer-list-item strong { display:block; font:400 22px/1.1 Georgia,serif; }
+.offer-list-item small { display:block; margin-top:7px; font-size:10px; line-height:1.4; }
+.offer-list-item b { font-size:10px; font-weight:500; text-transform:capitalize; }
+.offer-form .panel-top { margin-bottom:18px; }
+.offer-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:5px 0 18px; }
+.offer-weekdays label { min-width:0; position:relative; }
+.offer-weekdays input { position:absolute; opacity:0; }
+.offer-weekdays span { display:block; text-align:center; font-size:11px; padding:10px 0; border:1px solid #bd987a; border-radius:7px; background:#f3e1cf; }
+.offer-weekdays input:checked+span { background:#955231; border-color:#955231; color:#fff0de; }
+.offer-weekdays input:focus-visible+span { outline:2px solid #7d4325; outline-offset:2px; }
+.offer-items { border:1px solid #c29e82; border-radius:10px; padding:10px; margin:8px 0 18px; min-width:0; }
+.offer-items legend { font-size:13px; padding:0 5px; }
+.offer-items legend small { display:block; font-size:10px; margin-top:3px; }
+.offer-items>div { max-height:275px; overflow:auto; scrollbar-width:thin; }
+.offer-items label { display:grid; grid-template-columns:16px minmax(0,1fr) 80px; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid #bc95734d; font-size:12px; }
+.offer-items label span { overflow-wrap:anywhere; }
+.offer-items label small { display:block; font-size:10px; margin-top:3px; opacity:.8; }
+.offer-items input[type=number] { width:80px; min-width:0; padding:8px; border:1px solid #bb9474; border-radius:7px; background:#f8e8d7; color:#382316; }
+.offer-save { display:flex; gap:10px; margin-top:18px; }
+[data-restaurant="mizora"] .owner-shell .owner-mobile-bar { grid-template-columns:repeat(7,minmax(0,1fr)); gap:0; }
+@media(max-width:1000px) { .offers-layout { grid-template-columns:1fr; }.offers-mode { align-items:start; flex-direction:column; gap:12px; } }
+@media(max-width:760px) { .dish-row-name>.drink-photo { width:48px; height:48px; }.offers-mode { padding:14px; }.offer-weekdays span { font-size:10px; } }
+@media(max-width:350px) { .moments-title h2 { font-size:22px; }.moment-chip { padding-inline:7px; }.moment-hero { height:112px; padding:11px; }.moment-hero-copy>strong { font-size:19px; }.moment-drinks { left:41%; right:8px; }.moment-drinks img { height:54px; }.phone-screen .hero-image.drink-photo .drink-subject { height:40%; } }
+@media(max-height:680px) { .compact-pairing { height:44px; min-height:44px; }.compact-pairing>img { height:32px; }.compact-pairing small:first-child { display:none; }.phone-screen .hero-image.drink-photo .drink-subject { top:20%; height:30%; } }

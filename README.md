@@ -7,6 +7,17 @@ Interactive restaurant presentation with a mobile guest menu, responsive Owner C
 - Entry: https://foodiebyatticoo.vercel.app
 - Guest View: https://foodiebyatticoo.vercel.app/guest?restaurant=mizora
 - Owner Control: https://foodiebyatticoo.vercel.app/owner?restaurant=mizora
+- Interactive Sales Demo: https://foodiebyatticoo.vercel.app/sales-demo
+
+## Moments, drinks and cinematic Explore
+
+Foodie Moments adds compact Happy Hour and Chef’s Pick previews to the normal MIZORA menu and the isolated Sales Studio. Owner Control includes Offers & Specials with schedules, timezones, selected items and optional promotional prices, plus curated dish/drink pairings.
+
+The supplied drink inventory has 24 published presentation entries and two serving-format drafts. Explore uses full-scene drink photography with localized descriptions and approximate nutrition based on stated serving assumptions. House recipes, servings and allergen declarations require restaurant review; source status remains separate from verified data.
+
+Yuzu Cheesecake, Champagne, Wagyu Skirt Steak and Miso Black Cod use supplied videos exclusively in Explore. The active clip plays silently inline and loops; Overview retains still photos. Reduced-motion/data-saving settings and playback failures use the existing photographs. Video assets are optimized H.264 playback derivatives; original source footage remains in the private local workspace.
+
+The menu, media, campaign, pairing and event structures include stable IDs and provider boundaries for future backend integration. Supabase, authentication and shared server persistence are not connected.
 
 ## Owner Control 2026
 

@@ -946,7 +946,20 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-16-explore.jpg",
-        "overview": "assets/mizora/dish-16-overview.jpg"
+        "overview": "assets/mizora/dish-16-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-16.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-16-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "translations": {
         "de": {
@@ -1008,7 +1021,20 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-17-explore.jpg",
-        "overview": "assets/mizora/dish-17-overview.jpg"
+        "overview": "assets/mizora/dish-17-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-17.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-17-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "translations": {
         "de": {
@@ -1285,7 +1311,20 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-20-explore.jpg",
-        "overview": "assets/mizora/dish-20-overview.jpg"
+        "overview": "assets/mizora/dish-20-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-20.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-20-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "translations": {
         "de": {

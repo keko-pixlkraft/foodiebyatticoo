@@ -1,0 +1,88 @@
+export type ExploreFrame={image:string;position:string;scale:number};
+export type ExploreVideo={src:string;type:'video/mp4';poster:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
+export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo};
+type PresentationItem={id:string;kind?:string;media?:MenuMedia;summary?:string;nutrition?:unknown;translations?:Record<string,{name?:string;summary?:string}>;presentationSource?:unknown};
+
+/** Update supplied presentation assets without replacing owner-authored menu data. */
+export function refreshMenuPresentation<T extends PresentationItem>(items:T[],baseline:readonly T[],fillDrinkContent:boolean):T[]{
+ return items.map(item=>{
+  const source=baseline.find(seed=>seed.id===item.id);
+  if(!source)return item;
+  const next={...item,media:{...source.media,...item.media,
+   ...(source.media?.exploreFrame?{exploreFrame:source.media.exploreFrame}:{}),
+   ...(source.media?.exploreVideo?{exploreVideo:source.media.exploreVideo}:{}),
+  }};
+  if(fillDrinkContent&&item.kind==='drink'){
+   if(!item.summary)next.summary=source.summary;
+   if(!item.nutrition)next.nutrition=source.nutrition;
+   next.translations={...item.translations};
+   for(const [lang,text] of Object.entries(source.translations??{}))next.translations[lang]={...text,...item.translations?.[lang],summary:item.translations?.[lang]?.summary||text.summary};
+   next.presentationSource=item.presentationSource??source.presentationSource;
+  }
+  return next;
+ });
+}
+
+type DataConnection=EventTarget&{saveData?:boolean;effectiveType?:string};
+/** A single active Explore element, never a preloaded carousel of players. */
+export class ExploreMediaController{
+ private root:HTMLElement;
+ private video:HTMLVideoElement|null=null;
+ private allowed=false;
+ private failed=false;
+ private motion:MediaQueryList;
+ private connection:DataConnection|undefined;
+ constructor(root:HTMLElement){
+  this.root=root;
+  this.motion=matchMedia('(prefers-reduced-motion: reduce)');
+  this.connection=(navigator as Navigator&{connection?:DataConnection}).connection;
+  this.motion.addEventListener('change',this.sync);
+  this.connection?.addEventListener('change',this.sync);
+  document.addEventListener('visibilitychange',this.sync);
+  window.addEventListener('pagehide',this.pause);
+  window.addEventListener('pageshow',this.sync);
+ }
+ prepareRender(){this.video?.pause();}
+ update(allowed:boolean){
+  this.allowed=allowed;
+  const candidate=this.root.querySelector<HTMLVideoElement>('[data-explore-video]');
+  if(candidate!==this.video){
+   if(candidate&&this.video&&candidate.dataset.src===this.video.dataset.src){
+    candidate.replaceWith(this.video);
+   }else{
+    if(this.video){this.video.pause();this.video.removeAttribute('src');this.video.load();}
+    this.video=candidate;
+    this.failed=false;
+    if(candidate){
+     candidate.muted=true;candidate.defaultMuted=true;candidate.volume=0;
+     candidate.addEventListener('playing',()=>{
+      if(this.eligible())candidate.classList.add('is-playing');else candidate.pause();
+     });
+     candidate.addEventListener('error',()=>this.fallback(candidate));
+    }
+   }
+  }
+  this.sync();
+ }
+ private eligible(){return this.allowed&&!document.hidden&&!this.motion.matches&&!this.connection?.saveData&&!['slow-2g','2g'].includes(this.connection?.effectiveType??'')&&!this.failed;}
+ private fallback(video:HTMLVideoElement){
+  if(this.video!==video)return;
+  this.failed=true;video.pause();video.classList.remove('is-playing');
+ }
+ private pause=()=>{this.video?.pause();};
+ private sync=()=>{
+  const video=this.video;
+  if(!video)return;
+  video.autoplay=this.eligible();
+  if(!this.eligible()){
+   video.pause();
+   if(this.motion.matches||this.connection?.saveData||['slow-2g','2g'].includes(this.connection?.effectiveType??'')){
+    video.classList.remove('is-playing');
+    if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
+   }
+   return;
+  }
+  if(!video.hasAttribute('src')){video.src=video.dataset.src!;video.load();}
+  if(video.paused)void video.play().catch(error=>{if(error?.name!=='AbortError')this.fallback(video);});
+ };
+}

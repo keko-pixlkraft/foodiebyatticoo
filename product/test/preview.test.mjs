@@ -15,8 +15,9 @@ test('the local preview uses Foodie by Atticoo branding and its own storage key'
 
   assert.match(html, /<title>Foodie by Atticoo<\/title>/);
   assert.match(html, /<meta name="description" content="Foodie by Atticoo/);
-  assert.match(app, /class="topbar-brand">Foodie/);
-  assert.match(app, /class="owner-logo"><span>Foodie/);
+  assert.match(app, /alt="Foodie by Atticoo"/);
+  assert.match(app, /assets\/brand\/foodie-logo-final-transparent\.png/);
+  assert.ok((await readFile(publicFile('assets/brand/foodie-logo-final-transparent.png'))).length > 0);
   assert.match(app, /restaurantProfile\?\.name \|\| 'Aurel House'/);
   assert.match(app, /foodie:attico:mizora:demo:v1/);
   assert.doesNotMatch(html + app, /dishfolio/i);

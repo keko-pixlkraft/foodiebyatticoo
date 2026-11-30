@@ -1,0 +1,2156 @@
+{
+  "restaurantId": "mizora",
+  "importVersion": 1,
+  "declaredAssetCount": 25,
+  "actualAssetCount": 26,
+  "currency": "USD",
+  "categories": [
+    {
+      "id": "cocktails",
+      "name": "Cocktails",
+      "de": "Cocktails",
+      "es": "Cócteles"
+    },
+    {
+      "id": "wine",
+      "name": "Wine",
+      "de": "Wein",
+      "es": "Vinos"
+    },
+    {
+      "id": "spirits",
+      "name": "Spirits",
+      "de": "Spirituosen",
+      "es": "Destilados"
+    },
+    {
+      "id": "beer",
+      "name": "Beer",
+      "de": "Bier",
+      "es": "Cervezas"
+    },
+    {
+      "id": "soft-drinks",
+      "name": "Soft Drinks & Juices",
+      "de": "Softdrinks & Säfte",
+      "es": "Refrescos y zumos"
+    },
+    {
+      "id": "house-drinks",
+      "name": "Drinks",
+      "de": "Getränke",
+      "es": "Bebidas"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "mizora-drink-01",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Amber Mirage cocktail",
+      "category": "cocktails",
+      "price": 22,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2200,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Amber cocktail over ice, finished with a citrus twist",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 180,
+        "protein": 0,
+        "carbs": 14,
+        "fat": 0,
+        "serving": "120 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Bernsteinfarbener Cocktail auf Eis mit Zitruszeste"
+        },
+        "es": {
+          "summary": "Cóctel ámbar con hielo y un toque de cítricos"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-01-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-01-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-01-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-01-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-01-backdrop.jpg",
+          "position": "58% 45%",
+          "scale": 1
+        },
+        "momentCutout": "assets/mizora-drinks/mizora-drink-01-moment.png",
+        "exploreObjectPosition": "58% 45%",
+        "overviewObjectPosition": "58% 50%",
+        "subjectCrop": [
+          0.25,
+          0.27,
+          0.56,
+          0.55
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Amber Mirage cocktail.png",
+        "sha256": "1b3bab7775f19e6ed9bf4f2fa004399e3ab227b856d1da9dbaecb8ed7d9ebd3d",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-02",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Bordeaux wine",
+      "category": "wine",
+      "price": 22,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2200,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Bordeaux red wine, served by the glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 125,
+        "protein": 0.1,
+        "carbs": 4,
+        "fat": 0,
+        "serving": "150 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Bordeaux-Rotwein, im Glas serviert"
+        },
+        "es": {
+          "summary": "Vino tinto de Burdeos, servido por copa"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-02-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-02-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-02-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-02-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-02-backdrop.jpg",
+          "position": "50% 42%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "50% 42%",
+        "overviewObjectPosition": "50% 50%",
+        "subjectCrop": [
+          0.25,
+          0.04,
+          0.53,
+          0.9
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Bordeaux wine.png",
+        "sha256": "1054ef4733796a22270911b7bc52e3ef4b98acd5c27e400983df8572d3ae3c33",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-03",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Casa Dragones Blanco",
+      "category": "spirits",
+      "price": 0,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": null,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [
+        {
+          "format": "pour",
+          "priceCents": 2800
+        },
+        {
+          "format": "bottle",
+          "priceCents": 37500
+        }
+      ],
+      "serving": {
+        "format": null,
+        "status": "needs_review",
+        "volume": null
+      },
+      "summary": "",
+      "components": [],
+      "live": false,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": null,
+      "media": {
+        "id": "mizora-drink-03-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-03-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-03-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-03-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-03-backdrop.jpg",
+          "position": "51% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "51% 43%",
+        "overviewObjectPosition": "51% 50%",
+        "subjectCrop": [
+          0.38,
+          0.28,
+          0.27,
+          0.49
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Casa Dragones Blanco.png",
+        "sha256": "036048ce3f39586a99b2f2f4d200176129e3b8a267f8798068607642432cd274",
+        "width": 1760,
+        "height": 2352,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-04",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Champagne",
+      "category": "wine",
+      "price": 29,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2900,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Champagne with a fine, lively mousse",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 90,
+        "protein": 0.1,
+        "carbs": 2,
+        "fat": 0,
+        "serving": "125 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Champagner mit feiner, lebendiger Perlage"
+        },
+        "es": {
+          "summary": "Champán con burbuja fina y viva"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-04-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-04-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-04-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-04-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-04-backdrop.jpg",
+          "position": "53% 43%",
+          "scale": 1
+        },
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-drink-04.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-drinks/mizora-drink-04-backdrop.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        },
+        "exploreObjectPosition": "53% 43%",
+        "overviewObjectPosition": "53% 50%",
+        "subjectCrop": [
+          0.28,
+          0.07,
+          0.49,
+          0.91
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Champagne.png",
+        "sha256": "5bb88f49fcccf7c0eb24c80c4e2c1c1339d49389b91f77421c853e7e069ca85d",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-05",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Clase azul Alta bottle service",
+      "category": "spirits",
+      "price": 650,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 65000,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "bottle",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Tequila bottle service, presented with a tasting glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 100,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 0,
+        "serving": "45 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Tequila-Flaschenservice mit Verkostungsglas"
+        },
+        "es": {
+          "summary": "Servicio de botella de tequila con copa de degustación"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-05-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-05-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-05-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-05-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-05-backdrop.jpg",
+          "position": "52% 42%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "52% 42%",
+        "overviewObjectPosition": "52% 50%",
+        "subjectCrop": [
+          0.3,
+          0.08,
+          0.43,
+          0.86
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Clase azul Alta bottle service.png",
+        "sha256": "913309274769c55fd30a54fffd76e44b92673d316daaaa32db8150d1e8cdf181",
+        "width": 1760,
+        "height": 2352,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-06",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "cocacola",
+      "category": "soft-drinks",
+      "price": 7,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 700,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "can",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Coca-Cola served chilled, with a glass of ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 140,
+        "protein": 0,
+        "carbs": 35,
+        "fat": 0,
+        "serving": "330 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Coca-Cola, gekühlt mit einem Glas Eis serviert"
+        },
+        "es": {
+          "summary": "Coca-Cola fría con un vaso de hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-06-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-06-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-06-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-06-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-06-backdrop.jpg",
+          "position": "52% 46%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "52% 46%",
+        "overviewObjectPosition": "52% 50%",
+        "subjectCrop": [
+          0.14,
+          0.16,
+          0.75,
+          0.62
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "cocacola.png",
+        "sha256": "d683b9684b6b59910dbd4b34bf94c6f8c034e8fec0f7e2bde28a024c150fd689",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-07",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "coedo beer",
+      "category": "beer",
+      "price": 11,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 1100,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Coedo beer with a freshly poured glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 145,
+        "protein": 1.5,
+        "carbs": 12,
+        "fat": 0,
+        "serving": "330 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Coedo-Bier mit frisch eingeschenktem Glas"
+        },
+        "es": {
+          "summary": "Cerveza Coedo con un vaso recién servido"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-07-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-07-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-07-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-07-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-07-backdrop.jpg",
+          "position": "55% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "55% 43%",
+        "overviewObjectPosition": "55% 50%",
+        "subjectCrop": [
+          0.25,
+          0.18,
+          0.66,
+          0.79
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "coedo beer .png",
+        "sha256": "885a8e01f53028a8e44bf5f2ba0e85b56c450f43ffd6eba3b193f66bfef1356a",
+        "width": 1792,
+        "height": 2400,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-08",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "cranberry juice",
+      "category": "soft-drinks",
+      "price": 8,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 800,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Cranberry juice, served chilled over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 115,
+        "protein": 0,
+        "carbs": 28,
+        "fat": 0,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Cranberrysaft, gekühlt auf Eis serviert"
+        },
+        "es": {
+          "summary": "Zumo de arándano rojo, frío y con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-08-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-08-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-08-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-08-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-08-backdrop.jpg",
+          "position": "52% 46%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "52% 46%",
+        "overviewObjectPosition": "52% 50%",
+        "subjectCrop": [
+          0.24,
+          0.28,
+          0.57,
+          0.59
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "cranberry juice.png",
+        "sha256": "69c4dd50522a4417a1ea23137b71e308eba89ef00280a19a4adce3a549803143",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-09",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Don Julio bottle service",
+      "category": "spirits",
+      "price": 325,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 32500,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "bottle",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Don Julio tequila bottle service with a tasting glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 100,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 0,
+        "serving": "45 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Don-Julio-Tequila als Flaschenservice mit Verkostungsglas"
+        },
+        "es": {
+          "summary": "Servicio de botella de tequila Don Julio con copa"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-09-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-09-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-09-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-09-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-09-backdrop.jpg",
+          "position": "49% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "49% 43%",
+        "overviewObjectPosition": "49% 50%",
+        "subjectCrop": [
+          0.12,
+          0.11,
+          0.74,
+          0.8
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Don Julio bottle service.png",
+        "sha256": "05b64bb22cc23a8666c2ff8f5ceab47fdd12ce0917ee7125de2846f7628ea3c9",
+        "width": 1760,
+        "height": 2352,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-10",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "fever tree soda",
+      "category": "soft-drinks",
+      "price": 7,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 700,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Fever-Tree soda water, served over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 0,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 0,
+        "serving": "200 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Fever-Tree-Sodawasser, auf Eis serviert"
+        },
+        "es": {
+          "summary": "Agua con gas Fever-Tree, servida con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-10-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-10-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-10-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-10-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-10-backdrop.jpg",
+          "position": "51% 42%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "51% 42%",
+        "overviewObjectPosition": "51% 50%",
+        "subjectCrop": [
+          0.28,
+          0.12,
+          0.46,
+          0.81
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "fever tree soda.png",
+        "sha256": "7a9e5e72ed9f314658f4a1e07bc5e3b53938b15f8ccd66333f85cd85a5d5a025",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-11",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Fever-Tree Ginger Beer",
+      "category": "soft-drinks",
+      "price": 8,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 800,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Fever-Tree ginger beer, served chilled over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 80,
+        "protein": 0,
+        "carbs": 20,
+        "fat": 0,
+        "serving": "200 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Fever-Tree-Ginger-Beer, gekühlt auf Eis"
+        },
+        "es": {
+          "summary": "Ginger beer Fever-Tree, frío y con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-11-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-11-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-11-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-11-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-11-backdrop.jpg",
+          "position": "50% 42%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "50% 42%",
+        "overviewObjectPosition": "50% 50%",
+        "subjectCrop": [
+          0.2,
+          0.08,
+          0.6,
+          0.9
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Fever-Tree Ginger Beer.png",
+        "sha256": "c85afe42f1a31431a78e510524890945c0cd163b03216d617df78432a2ce1a93",
+        "width": 1744,
+        "height": 2336,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-12",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Gin & Tonic",
+      "category": "cocktails",
+      "price": 19,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 1900,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Gin and tonic over ice, with cucumber and citrus",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 160,
+        "protein": 0,
+        "carbs": 14,
+        "fat": 0,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Gin und Tonic auf Eis mit Gurke und Zitrus"
+        },
+        "es": {
+          "summary": "Gin-tonic con hielo, pepino y cítricos"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-12-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-12-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-12-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-12-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-12-backdrop.jpg",
+          "position": "54% 43%",
+          "scale": 1
+        },
+        "momentCutout": "assets/mizora-drinks/mizora-drink-12-moment.png",
+        "exploreObjectPosition": "54% 43%",
+        "overviewObjectPosition": "54% 50%",
+        "subjectCrop": [
+          0.24,
+          0,
+          0.65,
+          0.98
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Gin & Tonic.png",
+        "sha256": "5542a0dfe65f202ff9c16c32b8d1e9abbd5f6fa6ffca013542493c87b591854e",
+        "width": 1744,
+        "height": 2336,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Straw reaches the original source edge; no missing photograph content has been fabricated."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-13",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "ginger ale",
+      "category": "soft-drinks",
+      "price": 7,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 700,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Ginger ale, served chilled over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 85,
+        "protein": 0,
+        "carbs": 21,
+        "fat": 0,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Ginger Ale, gekühlt auf Eis serviert"
+        },
+        "es": {
+          "summary": "Ginger ale, frío y con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-13-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-13-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-13-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-13-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-13-backdrop.jpg",
+          "position": "51% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "51% 43%",
+        "overviewObjectPosition": "51% 50%",
+        "subjectCrop": [
+          0.24,
+          0.08,
+          0.52,
+          0.9
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "ginger ale.png",
+        "sha256": "e68b54ac022aa6fd5c125a54630c7a8f9038c99c5a2246979cf00e0b7749fdb4",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-14",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "grapefruit juice",
+      "category": "soft-drinks",
+      "price": 9,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 900,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Grapefruit juice, served chilled with a citrus garnish",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 100,
+        "protein": 1,
+        "carbs": 23,
+        "fat": 0.2,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Grapefruitsaft, gekühlt mit Zitrusgarnitur"
+        },
+        "es": {
+          "summary": "Zumo de pomelo frío con un toque cítrico"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-14-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-14-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-14-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-14-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-14-backdrop.jpg",
+          "position": "46% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "46% 43%",
+        "overviewObjectPosition": "46% 50%",
+        "subjectCrop": [
+          0.08,
+          0.15,
+          0.69,
+          0.82
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "grapefruit juice .png",
+        "sha256": "274399a20b62171542c71b640f28c7b08e5b26164186b80d2c8b63c76d060d54",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-15",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Grapefruit Soda",
+      "category": "soft-drinks",
+      "price": 8,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 800,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Sparkling grapefruit soda, served over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 100,
+        "protein": 0,
+        "carbs": 25,
+        "fat": 0,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Prickelnde Grapefruitlimonade auf Eis"
+        },
+        "es": {
+          "summary": "Refresco de pomelo con burbujas y hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-15-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-15-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-15-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-15-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-15-backdrop.jpg",
+          "position": "52% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "52% 43%",
+        "overviewObjectPosition": "52% 50%",
+        "subjectCrop": [
+          0.25,
+          0.13,
+          0.53,
+          0.82
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Grapefruit Soda .png",
+        "sha256": "0e3ce1ddd9279f4ddcb218cd7e4ba7ef96316f1ff1b09bf528e54a0db2671eae",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-16",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "green Margarita cocktail",
+      "category": "cocktails",
+      "price": 21,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2100,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "A lime-forward Margarita, served over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 190,
+        "protein": 0,
+        "carbs": 18,
+        "fat": 0,
+        "serving": "180 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Margarita mit frischer Limettennote, auf Eis"
+        },
+        "es": {
+          "summary": "Margarita de notas de lima, servida con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-16-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-16-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-16-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-16-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-16-backdrop.jpg",
+          "position": "47% 44%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "47% 44%",
+        "overviewObjectPosition": "47% 50%",
+        "subjectCrop": [
+          0.12,
+          0.02,
+          0.67,
+          0.93
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "green Margarita cocktail.png",
+        "sha256": "50fb114691d697210f02b2806bd40c061d4382f37e94d62909efef0ae9564f2a",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-17",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Longevity",
+      "category": "house-drinks",
+      "price": 22,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2200,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "A long, chilled serve with cucumber ribbons and citrus",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 120,
+        "protein": 0.3,
+        "carbs": 29,
+        "fat": 0.1,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus"
+        },
+        "es": {
+          "summary": "Bebida larga y fría con cintas de pepino y cítricos"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-17-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-17-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-17-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-17-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-17-backdrop.jpg",
+          "position": "54% 44%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "54% 44%",
+        "overviewObjectPosition": "54% 50%",
+        "subjectCrop": [
+          0.28,
+          0,
+          0.6,
+          0.98
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Longevity.png",
+        "sha256": "7d601f4f409bc03e1578a9c4b01a8db51a3ac8d5a9ce13f671de1213882fb101",
+        "width": 1744,
+        "height": 2336,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Beverage type and alcohol status unknown; generic Drinks category pending confirmation.",
+          "Straw reaches the original source edge; no missing photograph content has been fabricated."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-18",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "orange juice",
+      "category": "soft-drinks",
+      "price": 8,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 800,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Orange juice, served chilled with fresh orange",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 110,
+        "protein": 1.5,
+        "carbs": 25,
+        "fat": 0.3,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Orangensaft, gekühlt mit frischer Orange"
+        },
+        "es": {
+          "summary": "Zumo de naranja frío con naranja fresca"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-18-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-18-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-18-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-18-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-18-backdrop.jpg",
+          "position": "53% 45%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "53% 45%",
+        "overviewObjectPosition": "53% 50%",
+        "subjectCrop": [
+          0.22,
+          0.12,
+          0.64,
+          0.77
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "orange juice.png",
+        "sha256": "b011acbb6e0435f569d8ae17c090cc2c275394049cd7c60d778b0c0ea2b7d4a1",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-19",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Paloma cocktail",
+      "category": "cocktails",
+      "price": 20,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2000,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Pink citrus cocktail with a fresh grapefruit garnish",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 170,
+        "protein": 0,
+        "carbs": 18,
+        "fat": 0,
+        "serving": "180 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Rosafarbener Zitruscocktail mit frischer Grapefruit"
+        },
+        "es": {
+          "summary": "Cóctel cítrico rosado con pomelo fresco"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-19-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-19-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-19-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-19-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-19-backdrop.jpg",
+          "position": "51% 43%",
+          "scale": 1
+        },
+        "momentCutout": "assets/mizora-drinks/mizora-drink-19-moment.png",
+        "exploreObjectPosition": "51% 43%",
+        "overviewObjectPosition": "51% 50%",
+        "subjectCrop": [
+          0.27,
+          0.07,
+          0.46,
+          0.86
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Paloma cocktail.png",
+        "sha256": "e0506e1f0b558e4dbcbca7bd4c4b8990214217a54e070aa596e3e4a02d322beb",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-20",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Patrón Reposado",
+      "category": "spirits",
+      "price": 0,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": null,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [
+        {
+          "format": "pour",
+          "priceCents": 2000
+        },
+        {
+          "format": "bottle",
+          "priceCents": 27500
+        }
+      ],
+      "serving": {
+        "format": null,
+        "status": "needs_review",
+        "volume": null
+      },
+      "summary": "",
+      "components": [],
+      "live": false,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": null,
+      "media": {
+        "id": "mizora-drink-20-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-20-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-20-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-20-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-20-backdrop.jpg",
+          "position": "48% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "48% 43%",
+        "overviewObjectPosition": "48% 50%",
+        "subjectCrop": [
+          0.12,
+          0.01,
+          0.72,
+          0.88
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Patrón Reposado.png",
+        "sha256": "9e390ebab64db5a83d0fc74d0caaab9d91260c364958fe795357d55f2c9cd960",
+        "width": 1760,
+        "height": 2352,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-21",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "pienapple juice",
+      "category": "soft-drinks",
+      "price": 9,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 900,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Pineapple juice, served chilled over ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 130,
+        "protein": 0.5,
+        "carbs": 31,
+        "fat": 0.2,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Ananassaft, gekühlt auf Eis serviert"
+        },
+        "es": {
+          "summary": "Zumo de piña, frío y con hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-21-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-21-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-21-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-21-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-21-backdrop.jpg",
+          "position": "51% 46%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "51% 46%",
+        "overviewObjectPosition": "51% 50%",
+        "subjectCrop": [
+          0.23,
+          0.2,
+          0.6,
+          0.66
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "pienapple juice.png",
+        "sha256": "a181db1b188445785e9fe990f669b61cc184b93d68eb85cddd4a68fd04848199",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Source spelling preserved; confirm intended product spelling."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-22",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Provence rosé wine",
+      "category": "wine",
+      "price": 19,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 1900,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Provence rosé wine, served chilled by the glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 120,
+        "protein": 0.1,
+        "carbs": 4,
+        "fat": 0,
+        "serving": "150 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Provence-Rosé, gekühlt im Glas serviert"
+        },
+        "es": {
+          "summary": "Vino rosado de Provenza, frío y por copa"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-22-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-22-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-22-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-22-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-22-backdrop.jpg",
+          "position": "50% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "50% 43%",
+        "overviewObjectPosition": "50% 50%",
+        "subjectCrop": [
+          0.23,
+          0,
+          0.53,
+          0.94
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Provence rosé wine.png",
+        "sha256": "185149f8e0d82d994ccfe13fcbfd713f1058eead1aa52b201750233923e22ef8",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-23",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Redbull",
+      "category": "soft-drinks",
+      "price": 8,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 800,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "can",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Red Bull served chilled, with a glass of ice",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 110,
+        "protein": 0,
+        "carbs": 27,
+        "fat": 0,
+        "serving": "250 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Red Bull, gekühlt mit einem Glas Eis serviert"
+        },
+        "es": {
+          "summary": "Red Bull frío con un vaso de hielo"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-23-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-23-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-23-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-23-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-23-backdrop.jpg",
+          "position": "56% 45%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "56% 45%",
+        "overviewObjectPosition": "56% 50%",
+        "subjectCrop": [
+          0.06,
+          0.14,
+          0.92,
+          0.8
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Redbull.png",
+        "sha256": "aa7daf9c7e2f01c34b947d0a1f03b3431eb289f5f975d4da6531a9048bf65fa6",
+        "width": 1792,
+        "height": 2400,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
+          "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-24",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Saint-Émilion red wine",
+      "category": "wine",
+      "price": 26,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2600,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Saint-Émilion red wine, served by the glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 125,
+        "protein": 0.1,
+        "carbs": 4,
+        "fat": 0,
+        "serving": "150 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Saint-Émilion-Rotwein, im Glas serviert"
+        },
+        "es": {
+          "summary": "Vino tinto de Saint-Émilion, servido por copa"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-24-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-24-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-24-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-24-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-24-backdrop.jpg",
+          "position": "53% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "53% 43%",
+        "overviewObjectPosition": "53% 50%",
+        "subjectCrop": [
+          0.25,
+          0.02,
+          0.56,
+          0.9
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Saint-Émilion red wine.png",
+        "sha256": "0cbbed27b9363b2dfe29f3124847d8fa3b75b93dfebfbd9fa863d9ebcc281210",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-25",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "Sapporo Beer",
+      "category": "beer",
+      "price": 10,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 1000,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Sapporo beer, served chilled with a poured glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 140,
+        "protein": 1,
+        "carbs": 11,
+        "fat": 0,
+        "serving": "330 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Sapporo-Bier, gekühlt mit eingeschenktem Glas"
+        },
+        "es": {
+          "summary": "Cerveza Sapporo fría con un vaso servido"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-25-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-25-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-25-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-25-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-25-backdrop.jpg",
+          "position": "52% 44%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "52% 44%",
+        "overviewObjectPosition": "52% 50%",
+        "subjectCrop": [
+          0.25,
+          0.18,
+          0.53,
+          0.77
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "Sapporo Beer.png",
+        "sha256": "2ea85d015a07b21a3512c41c3e03e4d9676ffd334078607f8de115377aaf165e",
+        "width": 1792,
+        "height": 2400,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    },
+    {
+      "id": "mizora-drink-26",
+      "restaurantId": "mizora",
+      "kind": "drink",
+      "name": "white wine sancerre",
+      "category": "wine",
+      "price": 24,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2400,
+        "source": "proposed_demo",
+        "verified": false
+      },
+      "proposedFormats": [],
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "summary": "Sancerre white wine, served chilled by the glass",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "allergens": [],
+      "allergensVerified": false,
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 120,
+        "protein": 0.1,
+        "carbs": 3,
+        "fat": 0,
+        "serving": "150 ml",
+        "source": "sample"
+      },
+      "translations": {
+        "de": {
+          "summary": "Sancerre-Weißwein, gekühlt im Glas serviert"
+        },
+        "es": {
+          "summary": "Vino blanco de Sancerre, frío y por copa"
+        }
+      },
+      "presentationSource": {
+        "description": "source_name_and_visible_service",
+        "nutrition": "illustrative_serving_assumption",
+        "restaurantVerified": false
+      },
+      "media": {
+        "id": "mizora-drink-26-media",
+        "restaurantId": "mizora",
+        "explore": "assets/mizora-drinks/mizora-drink-26-subject.jpg",
+        "overview": "assets/mizora-drinks/mizora-drink-26-subject.jpg",
+        "backdrop": "assets/mizora-drinks/mizora-drink-26-backdrop.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-drinks/mizora-drink-26-backdrop.jpg",
+          "position": "49% 43%",
+          "scale": 1
+        },
+        "exploreObjectPosition": "49% 43%",
+        "overviewObjectPosition": "49% 50%",
+        "subjectCrop": [
+          0.23,
+          0.04,
+          0.55,
+          0.92
+        ]
+      },
+      "source": "Restaurant-supplied drink image",
+      "importSource": {
+        "filename": "white wine sancerre.png",
+        "sha256": "5d23e1c1285c59d083b5c17f0bfe3e7457fe3dea8d62cc27f1cc47c29fc277de",
+        "width": 1536,
+        "height": 2048,
+        "nameStatus": "source_filename",
+        "descriptionStatus": "missing",
+        "issues": [
+          "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
+        ]
+      }
+    }
+  ]
+}
