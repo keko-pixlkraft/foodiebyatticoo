@@ -1,0 +1,25 @@
+/* QR entry — restaurant first, the platform signature deliberately secondary. */
+.mizora-welcome { position:absolute; inset:0; isolation:isolate; overflow:hidden; background:#191614; color:#ede2d0; z-index:12; }
+.welcome-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:51% 58%; filter:saturate(.58) brightness(.88); animation:welcome-photo-in 1100ms ease-out both,welcome-drift 18s linear 1100ms both; }
+.welcome-atmosphere { position:absolute; inset:0; background:linear-gradient(180deg,#141311b8 0%,#18151142 35%,#1815110d 57%,#14131191 100%); box-shadow:inset 0 0 90px #0e0d0b38; }
+.welcome-identity { position:absolute; top:clamp(112px,21%,210px); left:7%; right:7%; display:flex; flex-direction:column; align-items:center; gap:26px; pointer-events:none; }
+.welcome-restaurant { width:100%; max-width:320px; margin:0; line-height:0; animation:welcome-brand-in 850ms ease-out 230ms both; }
+.welcome-restaurant img { display:block; width:100%; height:auto; }
+.welcome-platform { position:relative; display:block; width:100px; opacity:.78; animation:welcome-signature-in 750ms ease-out 430ms both; }
+.welcome-platform img { display:block; width:100%; height:auto; filter:brightness(0) invert(1); }
+/* Reveal the supplied logo's actual orange dot above the light wordmark. */
+.welcome-platform .welcome-platform-accent { position:absolute; inset:0; filter:none; clip-path:inset(48% 6% 30% 85%); }
+.welcome-enter { position:absolute; inset:0; width:100%; height:100%; padding:0 24px max(66px,calc(46px + env(safe-area-inset-bottom))); display:flex; align-items:flex-end; justify-content:center; border:0; border-radius:0; background:transparent; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.welcome-guidance { display:flex; flex-direction:column; align-items:center; gap:18px; font:400 12px/1.5 'Instrument Sans',Arial,sans-serif; text-align:center; text-wrap:balance; animation:welcome-brand-in 700ms ease-out 650ms both; }
+.welcome-hairline { display:block; width:44px; height:1px; background:#ede2d08f; transform-origin:center; animation:welcome-line-in 900ms ease-out 800ms both; }
+[data-restaurant="mizora"] .welcome-enter:focus-visible { outline:1px solid #ede2d0b3; outline-offset:-14px; }
+.mizora-welcome.is-leaving { animation:welcome-leave 380ms ease-out both; pointer-events:none; }
+.mizora-welcome.is-suspended * { animation-play-state:paused!important; }
+@keyframes welcome-photo-in { from {opacity:0;} to {opacity:1;} }
+@keyframes welcome-drift { from {transform:scale(1.015);} to {transform:scale(1.055) translateY(-.5%);} }
+@keyframes welcome-brand-in { from {opacity:0;transform:translateY(7px);} to {opacity:1;transform:translateY(0);} }
+@keyframes welcome-signature-in { from {opacity:0;transform:translateY(5px);} to {opacity:.78;transform:translateY(0);} }
+@keyframes welcome-line-in { from {transform:scaleX(.4);opacity:0;} to {transform:scaleX(1);opacity:1;} }
+@keyframes welcome-leave { from {opacity:1;} to {opacity:0;} }
+@media(max-height:650px) { .welcome-identity { top:max(100px,18%); gap:20px; }.welcome-restaurant { max-width:270px; }.welcome-enter { padding-bottom:max(42px,calc(28px + env(safe-area-inset-bottom))); } }
+@media(prefers-reduced-motion:reduce) { .mizora-welcome,.mizora-welcome * { animation:none!important; }.welcome-photo { opacity:1;transform:none; } }

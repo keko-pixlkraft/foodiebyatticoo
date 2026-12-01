@@ -8,6 +8,7 @@ import {QualifiedImpressions} from './analytics-browser.js';
 import {renderAnalyticsView} from './analytics-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation} from './explore-media.js';
+import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
 import {LocalMomentsRepository,initialMoments,activeCampaigns,campaignStatus,campaignConflicts,validateCampaign,validatePairing,pairingFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
 
 const restaurantId = new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora';
@@ -329,6 +330,7 @@ let ui = {
 };
 if (!db.tables.some(t => t.active && t.number === ui.table)) ui.table = db.tables.find(t => t.active)?.number ?? null;
 if(embedMode)ui.surface=embedMode;
+ui.welcome=!!restaurantProfile&&!salesContext&&ui.surface==='guest';
 const root=document.getElementById('app');
 const exploreMedia=new ExploreMediaController(root);
 let storageEnabled=true,toastTimer=null;
@@ -340,7 +342,7 @@ const analyticsImpressions=new QualifiedImpressions((id,mode)=>{
   if(syncAnalyticsContext())analyticsRecorder.impression(id,mode);
 });
 function syncAnalyticsContext(){
-  if(ui.surface!=='guest')return false;
+  if(ui.surface!=='guest'||ui.welcome)return false;
   if(restaurantProfile&&ui.table!==null&&(!currentTableVisit||currentTableVisit.table!==ui.table||!tableVisitIsActive(currentTableVisit,Date.now())))return false;
   const prior=analyticsRecorder.session?.id;
   const visit=ui.table!==null?currentTableVisit:null;
@@ -349,7 +351,7 @@ function syncAnalyticsContext(){
   return true;
 }
 function recordGuestAnalytics(type,id,metadata){
-  if(ui.surface!=='guest')return;
+  if(ui.surface!=='guest'||ui.welcome)return;
   if(syncAnalyticsContext())analyticsRecorder.record(type,id,metadata);
   else {
     const table=ui.table;
@@ -357,7 +359,7 @@ function recordGuestAnalytics(type,id,metadata){
   }
 }
 function observeAnalyticsImpressions(){
-  if(ui.surface!=='guest'||ui.modal||document.hidden){analyticsImpressions.stop();momentObserver.disconnect();return;}
+  if(ui.surface!=='guest'||ui.welcome||ui.modal||document.hidden){analyticsImpressions.stop();momentObserver.disconnect();return;}
   if(!syncAnalyticsContext()){analyticsImpressions.stop();momentObserver.disconnect();return;}
   analyticsImpressions.observe(root,ui.mode,analyticsRecorder.session.id,()=>ui.surface==='guest'&&!ui.modal);observeMoments();
 }
@@ -438,6 +440,7 @@ function acceptTableVisit(visit,expired,reason='initial'){
  }
 }
 async function reconcileTableVisit({activity=false,mutate,onCommitted,reason='initial'}={}){
+ if(ui.welcome)return false;
  const table=ui.table,expectedId=currentTableVisit?.id;
  if(!restaurantProfile||ui.surface!=='guest'||table===null)return;
  const reconcile=()=>{
@@ -687,7 +690,9 @@ function mizoraCard(d) {
 function mizoraOverview() {
   const matchingIds=new Set(listed().map(d=>d.id));
   const live=allLive();
-  const dishes=[...live.filter(d=>matchingIds.has(d.id)),...live.filter(d=>!matchingIds.has(d.id))];
+  const hasVideo=d=>!!d.media?.exploreVideo?.src&&!d.customPhoto;
+  const ordered=ui.category==='all'&&!ui.momentFilter?[...live.filter(hasVideo),...live.filter(d=>!hasVideo(d))]:live;
+  const dishes=[...ordered.filter(d=>matchingIds.has(d.id)),...ordered.filter(d=>!matchingIds.has(d.id))];
   const matches=matchingIds.size;
   const labels={
     en:{count:'matching dishes',muted:'Black-and-white dishes do not match the selected filters. Clear filters to select them.'},
@@ -989,7 +994,7 @@ function guestThemeAttributes(theme) {
   if (accent === defaultTheme.accent && surface === defaultTheme.surface && button === defaultTheme.button) return '';
   return `data-guest-theme="${button}" style="--guest-accent:${accent};--guest-surface:${surface};--guest-accent-ink:${readableInk(accent)};--guest-surface-ink:${readableInk(surface)}"`;
 }
-function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='overview'?guestOverview():''}${guestCartBar()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}</div></div></main>`}
+function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='overview'?guestOverview():''}${guestCartBar()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
 
 const MOMENT_COPY={
  en:{heading:'Foodie Moments',happy:'Happy Hour',pick:"Chef’s Pick",active:'Active',scheduled:'Scheduled',demo:'Demo preview',demoPrice:'Proposed demo price',pair:'Pairs beautifully with',suggestion:'Curated suggestion · unverified',back:'Back to dish',view:'View selection',regular:'Current menu prices apply. Offers are not locked.',expired:'An offer has ended or changed. Your estimated total uses current prices.',clear:'Full menu',glass:'Glass',bottle:'Bottle',can:'Can',pour:'Pour'},
@@ -1385,7 +1390,7 @@ function renderToastOnly(message) {
 }
 async function flipSurface(name){
  window.scrollTo({top:0,behavior:'instant'});ui.surface=name;ui.modal=null;ui.editor=null;
- if(name==='guest'){await reconcileTableVisit().catch(()=>{});event('views');}
+ if(name==='guest'&&!ui.welcome){await reconcileTableVisit().catch(()=>{});event('views');}
  else clearTimeout(visitTimer);
  render();
 }
@@ -1404,6 +1409,20 @@ if(ui.surface==='guest'&&guestActivityActions.has(act))trackGuestActivity();
 if(['toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price'].includes(act))ui.overviewReturn=null;
 
 switch(act){
+ case 'welcome-enter':{
+  if(!ui.welcome||ui.welcomeEntering)return;
+  ui.welcomeEntering=true;
+  const layer=root.querySelector('.mizora-welcome');
+  ui.welcome=false;
+  render();
+  const transition=fadeWelcome(layer,root.querySelector('.phone-screen'));
+  await reconcileTableVisit().catch(()=>{});
+  event('views');observeAnalyticsImpressions();
+  await transition;
+  const target=root.querySelector('#overview-scroll,.hero-title-row h1');
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
+  break;
+ }
  case 'sales-guest-preview':salesContext?.openGuestPreview();break;
  case 'surface':flipSurface(val);break;
  case 'guest-back':ui.mode='overview';ui.modal=null;render();break;
@@ -1665,7 +1684,7 @@ document.addEventListener('keydown',ev=>{
     }
     return;
   }
-  if(ev.key==='Escape'){if(ui.modal){ui.modal=null;render()}else if(ui.editor){ui.editor=null;render()}return}if(ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&['ArrowUp','ArrowDown'].includes(ev.key)&&!document.activeElement?.closest('input,select,textarea,[contenteditable],#quick-tabs')){ev.preventDefault();turnDish(ev.key==='ArrowDown'?1:-1)}});
+  if(ev.key==='Escape'){if(ui.modal){ui.modal=null;render()}else if(ui.editor){ui.editor=null;render()}return}if(ui.surface==='guest'&&!ui.welcome&&ui.mode==='explore'&&!ui.modal&&['ArrowUp','ArrowDown'].includes(ev.key)&&!document.activeElement?.closest('input,select,textarea,[contenteditable],#quick-tabs')){ev.preventDefault();turnDish(ev.key==='ArrowDown'?1:-1)}});
 window.addEventListener('storage',ev=>{
  if(salesContext)return;
  if(ev.key===tableWishlistKey)void refreshGuestVisit();
@@ -1685,7 +1704,7 @@ function tickMoments(){
 }
 window.addEventListener('pagehide',()=>{clearTimeout(momentClock);momentObserver.disconnect();},{once:true});
 window.addEventListener('pageshow',refreshGuestVisit);
-document.addEventListener('visibilitychange',()=>{analyticsImpressions.stop();if(!document.hidden)void refreshGuestVisit().then(observeAnalyticsImpressions);});
+document.addEventListener('visibilitychange',()=>{root.querySelector('.mizora-welcome')?.classList.toggle('is-suspended',document.hidden);analyticsImpressions.stop();if(!document.hidden)void refreshGuestVisit().then(observeAnalyticsImpressions);});
 root.addEventListener('change',ev=>{if(ev.target.form?.id==='gx-feedback-form')trackGuestActivity();});
 let lastOverviewActivity=-Infinity;
 function trackOverviewScroll(ev){
@@ -1727,7 +1746,7 @@ if(salesContext){
  });
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(queuedRender);unsubscribe();salesContext.release();},{once:true});
 }
-if (ui.surface === 'guest') {
+if (ui.surface === 'guest'&&!ui.welcome) {
   await reconcileTableVisit().catch(()=>{});
   event('views');
 }
