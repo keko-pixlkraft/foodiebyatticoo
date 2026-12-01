@@ -1,7 +1,8 @@
 export type ExploreFrame={image:string;position:string;scale:number};
 export type ExploreVideo={src:string;type:'video/mp4';poster:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
 export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo};
-type PresentationItem={id:string;name?:string;kind?:string;media?:MenuMedia;summary?:string;nutrition?:unknown;translations?:Record<string,{name?:string;summary?:string}>;presentationSource?:unknown;editorialPrevious?:{name?:string;summary?:string;translations?:Record<string,{name?:string;summary?:string}>}};
+type EditorialText={name?:string;summary?:string;translations?:Record<string,{name?:string;summary?:string}>};
+type PresentationItem={id:string;name?:string;kind?:string;media?:MenuMedia;summary?:string;nutrition?:unknown;translations?:Record<string,{name?:string;summary?:string}>;presentationSource?:unknown;editorialPrevious?:EditorialText;editorialPreviousVersions?:EditorialText[]};
 
 /** Update supplied presentation assets without replacing owner-authored menu data. */
 export function refreshMenuPresentation<T extends PresentationItem>(items:T[],baseline:readonly T[],fillDrinkContent:boolean):T[]{
@@ -19,8 +20,8 @@ export function refreshMenuPresentation<T extends PresentationItem>(items:T[],ba
    for(const [lang,text] of Object.entries(source.translations??{}))next.translations[lang]={...text,...item.translations?.[lang],summary:item.translations?.[lang]?.summary||text.summary};
    next.presentationSource=item.presentationSource??source.presentationSource;
   }
-  const previous=source.editorialPrevious;
-  if(previous){
+  for(const previous of [source.editorialPrevious,...(source.editorialPreviousVersions??[])]){
+   if(!previous)continue;
    if(item.name===previous.name)next.name=source.name;
    if(item.summary===previous.summary)next.summary=source.summary;
    next.translations={...next.translations};

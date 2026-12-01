@@ -35,21 +35,21 @@
     },
     {
       "id": "signatures",
-      "name": "Signatures",
-      "de": "Signatures",
+      "name": "Specialties",
+      "de": "Spezialitäten",
       "es": "Especialidades"
     },
     {
       "id": "water",
-      "name": "Water",
-      "de": "Aus dem Meer",
-      "es": "Del mar"
+      "name": "Fish & Seafood",
+      "de": "Fisch & Meeresfrüchte",
+      "es": "Pescados y mariscos"
     },
     {
       "id": "earth",
-      "name": "Earth",
-      "de": "Vom Land",
-      "es": "De la tierra"
+      "name": "Meat & Grill",
+      "de": "Fleisch & Grill",
+      "es": "Carnes y parrilla"
     },
     {
       "id": "vegetables",

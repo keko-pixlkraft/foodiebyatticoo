@@ -1158,7 +1158,7 @@ function guestPreview(profile) {
 }
 
 function ownerMetric(label,value,symbol){return `<div class="owner-metric">${icon(symbol)}<span>${e(label)}</span><b>${value}</b></div>`;}
-function categorySymbol(id){return icon(({all:'grid',raw:'fish',tapas:'spark',salads:'leaf',signatures:'star',water:'drop',earth:'leaf',vegetables:'leaf',desserts:'cake'})[id]||'grid');}
+function categorySymbol(id){return icon(({all:'grid',raw:'fish',tapas:'spark',salads:'leaf',signatures:'star',water:'fish',earth:'dish',vegetables:'leaf',desserts:'cake'})[id]||'grid');}
 function ownerMenu() {
   const filtered=db.dishes.filter(d=>(ui.filter==='all'||d.category===ui.filter)&&(!ui.search||`${d.name} ${d.summary}`.toLowerCase().includes(ui.search.toLowerCase())));
   const published=db.dishes.filter(d=>d.live).length;

@@ -13,9 +13,9 @@
     },
     {
       "id": "wine",
-      "name": "Wine",
-      "de": "Wein",
-      "es": "Vinos"
+      "name": "Wine & Champagne",
+      "de": "Wein & Champagner",
+      "es": "Vinos y champán"
     },
     {
       "id": "spirits",
@@ -1552,7 +1552,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "A long, chilled serve with cucumber ribbons and citrus.",
+      "summary": "Chilled cucumber water.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1570,14 +1570,14 @@
       },
       "translations": {
         "de": {
-          "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus."
+          "summary": "Gekühltes Gurkenwasser."
         },
         "es": {
-          "summary": "Bebida larga y fría con cintas de pepino y cítricos."
+          "summary": "Agua de pepino fría."
         }
       },
       "presentationSource": {
-        "description": "source_name_and_visible_service",
+        "description": "user_confirmed_cucumber_water",
         "nutrition": "illustrative_serving_assumption",
         "restaurantVerified": false
       },
@@ -1611,7 +1611,7 @@
         "descriptionStatus": "missing",
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
-          "Beverage type and alcohol status unknown; generic Drinks category pending confirmation.",
+          "User clarified this is a cucumber-water drink; retained in Drinks. Full recipe and serving details remain unverified.",
           "Straw reaches the original source edge; no missing photograph content has been fabricated."
         ]
       },
@@ -1626,7 +1626,21 @@
             "summary": "Bebida larga y fría con cintas de pepino y cítricos"
           }
         }
-      }
+      },
+      "editorialPreviousVersions": [
+        {
+          "name": "Longevity",
+          "summary": "A long, chilled serve with cucumber ribbons and citrus.",
+          "translations": {
+            "de": {
+              "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus."
+            },
+            "es": {
+              "summary": "Bebida larga y fría con cintas de pepino y cítricos."
+            }
+          }
+        }
+      ]
     },
     {
       "id": "mizora-drink-18",
