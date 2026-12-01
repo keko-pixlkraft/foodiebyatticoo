@@ -412,9 +412,9 @@ function event(key,dishId) {
 function setToast(s){ui.toast=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{ui.toast='';document.querySelector('.floating-toast')?.remove()},2800)}
 const tableWishlistKey=DB_KEY+':table-visits:v1';
 const WISHLIST_VISIT_COPY={
- en:{title:'Our Wishlist',shared:'Shared table selection',items:'Selected items',total:'Estimated total',explore:'Continue exploring',note:'For planning only · No order or payment is placed',newVisit:'New visit',confirm:'Start a new visit and clear this table’s current selection?',local:'Shared between tabs in this browser',empty:'Nothing selected yet',plus:'Add one',minus:'Remove one',remove:'Remove item',error:'Could not save the selection.'},
- de:{title:'Unsere Merkliste',shared:'Gemeinsame Tischauswahl',items:'Ausgewählte Gerichte',total:'Geschätzte Summe',explore:'Weiter entdecken',note:'Nur zur Planung · Es wird nichts bestellt oder bezahlt',newVisit:'Neuer Besuch',confirm:'Einen neuen Besuch starten und die aktuelle Tischauswahl leeren?',local:'In diesem Browser zwischen Tabs geteilt',empty:'Noch keine Gerichte ausgewählt',plus:'Einmal hinzufügen',minus:'Einmal abziehen',remove:'Gericht entfernen',error:'Die Auswahl konnte nicht gespeichert werden.'},
- es:{title:'Nuestros favoritos',shared:'Selección compartida de la mesa',items:'Platos seleccionados',total:'Total estimado',explore:'Seguir explorando',note:'Solo para planificar · No se realiza ningún pedido ni pago',newVisit:'Nueva visita',confirm:'¿Iniciar una nueva visita y borrar la selección actual de esta mesa?',local:'Compartida entre pestañas de este navegador',empty:'Todavía no hay platos seleccionados',plus:'Añadir uno',minus:'Quitar uno',remove:'Eliminar plato',error:'No se pudo guardar la selección.'},
+ en:{title:'Our Wishlist',shared:'Shared table selection',items:'Selected items',total:'Estimated total',explore:'Continue exploring',newVisit:'New visit',confirm:'Start a new visit and clear this table’s current selection?',local:'Shared between tabs in this browser',empty:'Nothing selected yet',plus:'Add one',minus:'Remove one',remove:'Remove item',error:'Could not save the selection.'},
+ de:{title:'Unsere Merkliste',shared:'Gemeinsame Tischauswahl',items:'Ausgewählte Gerichte',total:'Geschätzte Summe',explore:'Weiter entdecken',newVisit:'Neuer Besuch',confirm:'Einen neuen Besuch starten und die aktuelle Tischauswahl leeren?',local:'In diesem Browser zwischen Tabs geteilt',empty:'Noch keine Gerichte ausgewählt',plus:'Einmal hinzufügen',minus:'Einmal abziehen',remove:'Gericht entfernen',error:'Die Auswahl konnte nicht gespeichert werden.'},
+ es:{title:'Nuestros favoritos',shared:'Selección compartida de la mesa',items:'Platos seleccionados',total:'Total estimado',explore:'Seguir explorando',newVisit:'Nueva visita',confirm:'¿Iniciar una nueva visita y borrar la selección actual de esta mesa?',local:'Compartida entre pestañas de este navegador',empty:'Todavía no hay platos seleccionados',plus:'Añadir uno',minus:'Quitar uno',remove:'Eliminar plato',error:'No se pudo guardar la selección.'},
 };
 let currentTableVisit=null;
 let visitTimer=null, expiredWishlistId=null;
@@ -636,7 +636,7 @@ function mizoraHeader() {
     <div class="guest-header-tools"><button class="guest-information-trigger" data-act="guest-information" aria-label="${e(ui.lang==='de'?'Restaurantmenü':ui.lang==='es'?'Menú del restaurante':'Restaurant menu')}" aria-haspopup="dialog" aria-expanded="${ui.modal==='guest-information'}">${icon('menu')}</button><button class="lang-pill language-flag-control" data-act="language" aria-label="${e(tr('language')+' · '+language.name)}" aria-haspopup="dialog" aria-expanded="${ui.modal==='language'}">${languageFlag(ui.lang)}</button></div>
   </header>`;
   const categories=`<nav class="quick-tabs" id="quick-tabs" aria-label="${e(tr('category'))}">${CATS.map(c=>`<button class="quick-tab ${ui.category===c.id?'is-active':''}" data-act="category" data-value="${c.id}" aria-pressed="${ui.category===c.id}">${e(catLabel(c.id))}</button>`).join('')}</nav>`;
-  return `<div class="guest-status"><span>9:41</span><div class="island"></div><span>▥ ◕ ▰</span></div>${explore?categories+header:header+categories}`;
+  return `<div class="guest-status" aria-hidden="true"><div class="island"></div></div>${explore?categories+header:header+categories}`;
 }
 
 function mizoraDock() {
@@ -959,7 +959,7 @@ function mizoraWishlist(){
  </li>`).join('')}</ul>`:`<div class="empty-wishlist gx-wishlist-empty">${icon('heart')}<p>${e(copy.empty)}</p></div>`;
  const expiry=visit&&expiredWishlistId===visit.id?`<p class="gx-wishlist-expired" role="status">${e(wishlistExpiredCopy[ui.lang])}</p>`:'';
  const body=`<div class="gx-scroll gx-wishlist-scroll">${expiry}${offerPriceNotice(items,visit)}${selected}${visit?`<button class="gx-new-visit" data-act="wishlist-reset">${e(copy.newVisit)}</button>`:''}</div>
- <footer class="gx-wishlist-footer"><div class="gx-wishlist-totals" role="status"><span class="wishlist-item-count">${e(copy.items)} <strong>${count}</strong></span>${renderChargeBreakdown(estimate,charges,ui.lang,visit?.currency||restaurantProfile.currency,e)}</div><button class="gx-primary" data-act="close-modal">${e(copy.explore)}</button><p>${e(copy.note)}</p></footer>`;
+ <footer class="gx-wishlist-footer"><div class="gx-wishlist-totals" role="status"><span class="wishlist-item-count">${e(copy.items)} <strong>${count}</strong></span>${renderChargeBreakdown(estimate,charges,ui.lang,visit?.currency||restaurantProfile.currency,e)}</div><button class="gx-primary" data-act="close-modal">${e(copy.explore)}</button></footer>`;
  return guestExperienceSheet(copy.title,db.restaurant+table,body,'wishlist-sheet',copy.shared);
 }
 
@@ -1044,16 +1044,19 @@ function foodieMoments(){
  const campaigns=moments.campaigns.filter(c=>c.scope===scope&&c.visible&&c.status==='published'&&['active','scheduled'].includes(campaignStatus(c,Date.now()))).sort((a,b)=>Number(campaignStatus(b,Date.now())==='active')-Number(campaignStatus(a,Date.now())==='active')||b.priority-a.priority||a.id.localeCompare(b.id));
  const campaign=campaigns.find(c=>c.kind==='happy_hour'&&c.items.some(i=>dish(i.itemId)?.live));
  if(!campaign)return '';
- const active=campaignStatus(campaign,Date.now())==='active',drinks=campaign.items.map(i=>dish(i.itemId)).filter(d=>d&&itemAvailable(d,moments,Date.now()));
+ const drinks=campaign.items.map(i=>dish(i.itemId)).filter(d=>d&&itemAvailable(d,moments,Date.now()));
  const featured=campaigns.find(c=>c.kind==='featured'&&campaignStatus(c,Date.now())==='active');
  const momentPhoto=d=>{
   const url=d.customPhoto||d.media?.overview||(SEED.some(item=>item.id===d.id)?`assets/overview/${d.id}.webp`:'');
   return `<span class="moment-product-frame">${url?`<img src="${e(url)}" alt="" loading="lazy" decoding="async" draggable="false">`:`<span class="photo-unavailable">${e(tr('noPhoto'))}</span>`}</span>`;
  };
  const pickLabel={en:'Chef’s Pick',de:'Chef-Tipp',es:'Del chef'}[ui.lang];
- const viewAll={en:'View all',de:'Alle ansehen',es:'Ver todos'}[ui.lang],preview={en:'Preview',de:'Vorschau',es:'Vista previa'}[ui.lang];
+ const viewAll={en:'View all',de:'Alle ansehen',es:'Ver todos'}[ui.lang];
+ const weekdayNames={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],de:['So','Mo','Di','Mi','Do','Fr','Sa'],es:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb']}[ui.lang];
+ const weekdays=[1,2,3,4,5,6,0].filter(day=>campaign.schedule.weekdays.includes(day));
+ const dayLabel=weekdays.length===7?`${weekdayNames[1]}–${weekdayNames[0]}`:weekdays.map(day=>weekdayNames[day]).join(' · ');
  return `<section class="foodie-moments" aria-label="${e(copy.heading)}"><div class="moments-title"><h2>${e(copy.heading)}</h2>${icon('spark')}${featured?`<button class="moment-chip" data-act="moment-feature" data-id="${e(featured.items[0].itemId)}" data-campaign="${e(featured.id)}" aria-label="${e(copy.pick)}">${e(pickLabel)}</button>`:''}</div>
- <div class="moment-hero" data-id="${e(campaign.id)}" data-moment-impression="${e(campaign.id)}"><button type="button" class="moment-hero-copy" data-act="moment-open" data-id="${e(campaign.id)}" aria-label="${e(viewAll)}"><small>${e(copy.happy)}</small><strong>${e(campaign.title)}</strong><span>${e(campaign.schedule.start+'–'+campaign.schedule.end)}</span><small class="moment-status">${e((scope==='demo'?preview+' · ':'')+(active?copy.active:copy.scheduled))}</small><span class="moment-view-all">${e(viewAll)}</span></button><div class="moment-drinks" data-campaign="${e(campaign.id)}" role="region" aria-label="${e(campaign.title+' · '+viewAll)}" tabindex="0">${drinks.map(d=>{const price=itemPrice(d,moments,Date.now());return `<button class="moment-product" data-act="open" data-id="${e(d.id)}" aria-label="${e(dishText(d,'name'))}">${momentPhoto(d)}<span class="moment-product-name">${e(dishText(d,'name'))}</span><span class="moment-prices money">${price.priceCents<price.baseCents?`<del>${fmt(price.baseCents/100)}</del>`:''}<b>${fmt(price.priceCents/100)}</b></span></button>`;}).join('')}</div></div></section>`;
+ <div class="moment-hero" data-id="${e(campaign.id)}" data-moment-impression="${e(campaign.id)}"><button type="button" class="moment-hero-copy" data-act="moment-open" data-id="${e(campaign.id)}" aria-label="${e(viewAll)}"><small>${e(copy.happy)}</small><strong>${e(campaign.title)}</strong><span>${e(campaign.schedule.start+'–'+campaign.schedule.end)}</span><small class="moment-days">${e(dayLabel)}</small><span class="moment-view-all">${e(viewAll)}</span></button><div class="moment-drinks" data-campaign="${e(campaign.id)}" role="region" aria-label="${e(campaign.title+' · '+viewAll)}" tabindex="0">${drinks.map(d=>{const price=itemPrice(d,moments,Date.now());return `<button class="moment-product" data-act="open" data-id="${e(d.id)}" aria-label="${e(dishText(d,'name'))}">${momentPhoto(d)}<span class="moment-product-name">${e(dishText(d,'name'))}</span><span class="moment-prices money">${price.priceCents<price.baseCents?`<del>${fmt(price.baseCents/100)}</del>`:''}<b>${fmt(price.priceCents/100)}</b></span></button>`;}).join('')}</div></div></section>`;
 }
 function compactPairing(d){
  const pairing=pairingFor(d.id,moments,db.dishes,Date.now());
