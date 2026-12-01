@@ -149,7 +149,7 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
-    <section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${options.source==='example'?'Example activity':'Local activity'}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong>${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    <section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${options.source==='example'?'Example activity':'Local activity'}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>
     ${engineeringPanel(options)}${tablesPanel(options)}

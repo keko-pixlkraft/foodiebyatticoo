@@ -103,7 +103,7 @@ export function initialMoments(restaurantId:string,previewDemo=false):MomentsSta
  // Explicitly illustrative New York schedule; never a confirmed MIZORA timezone or promotion.
  const schedule:Schedule={timeZone:'America/New_York',weekdays:[0,1,2,3,4,5,6],start:'17:00',end:'19:00',startDate:null,endDate:null};
  return {version:1,visibilityRevision:2,restaurantId,timeZone:null,previewDemo,campaigns:restaurantId!=='mizora'?[]:[
-  {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Savor',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700}]},
+  {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Saver',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700}]},
   {id:'mizora-demo-chefs-pick',restaurantId,scope:'demo',kind:'featured',title:"Chef’s Pick",status:'published',visible:true,priority:5,schedule:{...schedule,start:'00:00',end:'23:59'},items:[{itemId:'mizora-03',promotionalCents:null}]},
  ],pairings:restaurantId!=='mizora'?[]:[
   {id:'mizora-demo-pairing-crudo',restaurantId,scope:'demo',sourceId:'mizora-03',targetId:'mizora-drink-26',published:true,verified:false},
@@ -121,6 +121,7 @@ export class LocalMomentsRepository implements MomentsRepository {
   try{const value=JSON.parse(this.storage.getItem(this.key)??'null') as MomentsState|null;
    if(!value||value.version!==1||value.restaurantId!==this.restaurantId)return fallback;
    const state:MomentsState={...fallback,...value,campaigns:Array.isArray(value.campaigns)?value.campaigns.filter(c=>c.restaurantId===this.restaurantId):[],pairings:Array.isArray(value.pairings)?value.pairings.filter(p=>p.restaurantId===this.restaurantId):[],quotes:Array.isArray(value.quotes)?value.quotes:[]};
+   state.campaigns=state.campaigns.map(c=>c.id==='mizora-demo-happy-hour'&&c.scope==='demo'&&c.title==='Sip & Savor'?{...c,title:'Sip & Saver'}:c);
    // Enable the now-approved local demo default once, without hiding configured restaurant offers
    // or overriding a subsequent explicit Owner choice of the restaurant workspace.
    if(this.restaurantId==='mizora'&&value.visibilityRevision!==2){

@@ -47,7 +47,7 @@
       "id": "mizora-drink-01",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Amber Mirage cocktail",
+      "name": "Amber Mirage Cocktail",
       "category": "cocktails",
       "price": 22,
       "pricing": {
@@ -62,7 +62,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Amber cocktail over ice, finished with a citrus twist",
+      "summary": "Amber cocktail over ice, finished with a citrus twist.",
       "components": [],
       "live": true,
       "featured": false,
@@ -80,10 +80,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Bernsteinfarbener Cocktail auf Eis mit Zitruszeste"
+          "summary": "Bernsteinfarbener Cocktail auf Eis mit Zitruszeste."
         },
         "es": {
-          "summary": "Cóctel ámbar con hielo y un toque de cítricos"
+          "summary": "Cóctel ámbar con hielo y un toque de cítricos."
         }
       },
       "presentationSource": {
@@ -123,13 +123,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Amber Mirage cocktail",
+        "summary": "Amber cocktail over ice, finished with a citrus twist",
+        "translations": {
+          "de": {
+            "summary": "Bernsteinfarbener Cocktail auf Eis mit Zitruszeste"
+          },
+          "es": {
+            "summary": "Cóctel ámbar con hielo y un toque de cítricos"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-02",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Bordeaux wine",
+      "name": "Bordeaux Wine",
       "category": "wine",
       "price": 22,
       "pricing": {
@@ -144,7 +156,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Bordeaux red wine, served by the glass",
+      "summary": "Bordeaux red wine, served by the glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -162,10 +174,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Bordeaux-Rotwein, im Glas serviert"
+          "summary": "Bordeaux-Rotwein, im Glas serviert."
         },
         "es": {
-          "summary": "Vino tinto de Burdeos, servido por copa"
+          "summary": "Vino tinto de Burdeos, servido por copa."
         }
       },
       "presentationSource": {
@@ -204,6 +216,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Bordeaux wine",
+        "summary": "Bordeaux red wine, served by the glass",
+        "translations": {
+          "de": {
+            "summary": "Bordeaux-Rotwein, im Glas serviert"
+          },
+          "es": {
+            "summary": "Vino tinto de Burdeos, servido por copa"
+          }
+        }
       }
     },
     {
@@ -275,6 +299,12 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
         ]
+      },
+      "translations": {},
+      "editorialPrevious": {
+        "name": "Casa Dragones Blanco",
+        "summary": "",
+        "translations": {}
       }
     },
     {
@@ -296,7 +326,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Champagne with a fine, lively mousse",
+      "summary": "Champagne with a fine, lively mousse.",
       "components": [],
       "live": true,
       "featured": false,
@@ -314,10 +344,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Champagner mit feiner, lebendiger Perlage"
+          "summary": "Champagner mit feiner, lebendiger Perlage."
         },
         "es": {
-          "summary": "Champán con burbuja fina y viva"
+          "summary": "Champán con burbuja fina y viva."
         }
       },
       "presentationSource": {
@@ -369,13 +399,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Champagne",
+        "summary": "Champagne with a fine, lively mousse",
+        "translations": {
+          "de": {
+            "summary": "Champagner mit feiner, lebendiger Perlage"
+          },
+          "es": {
+            "summary": "Champán con burbuja fina y viva"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-05",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Clase azul Alta bottle service",
+      "name": "Clase Azul Alta Bottle Service",
       "category": "spirits",
       "price": 650,
       "pricing": {
@@ -390,7 +432,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Tequila bottle service, presented with a tasting glass",
+      "summary": "Tequila bottle service, presented with a tasting glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -408,10 +450,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Tequila-Flaschenservice mit Verkostungsglas"
+          "summary": "Tequila-Flaschenservice mit Verkostungsglas."
         },
         "es": {
-          "summary": "Servicio de botella de tequila con copa de degustación"
+          "summary": "Servicio de botella de tequila con copa de degustación."
         }
       },
       "presentationSource": {
@@ -450,13 +492,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Clase azul Alta bottle service",
+        "summary": "Tequila bottle service, presented with a tasting glass",
+        "translations": {
+          "de": {
+            "summary": "Tequila-Flaschenservice mit Verkostungsglas"
+          },
+          "es": {
+            "summary": "Servicio de botella de tequila con copa de degustación"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-06",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "cocacola",
+      "name": "Coca-Cola",
       "category": "soft-drinks",
       "price": 7,
       "pricing": {
@@ -471,7 +525,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Coca-Cola served chilled, with a glass of ice",
+      "summary": "Coca-Cola served chilled, with a glass of ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -489,10 +543,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Coca-Cola, gekühlt mit einem Glas Eis serviert"
+          "summary": "Coca-Cola, gekühlt mit einem Glas Eis serviert."
         },
         "es": {
-          "summary": "Coca-Cola fría con un vaso de hielo"
+          "summary": "Coca-Cola fría con un vaso de hielo."
         }
       },
       "presentationSource": {
@@ -532,13 +586,25 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
         ]
+      },
+      "editorialPrevious": {
+        "name": "cocacola",
+        "summary": "Coca-Cola served chilled, with a glass of ice",
+        "translations": {
+          "de": {
+            "summary": "Coca-Cola, gekühlt mit einem Glas Eis serviert"
+          },
+          "es": {
+            "summary": "Coca-Cola fría con un vaso de hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-07",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "coedo beer",
+      "name": "COEDO Beer",
       "category": "beer",
       "price": 11,
       "pricing": {
@@ -553,7 +619,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Coedo beer with a freshly poured glass",
+      "summary": "COEDO beer with a freshly poured glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -571,10 +637,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Coedo-Bier mit frisch eingeschenktem Glas"
+          "summary": "Coedo-Bier mit frisch eingeschenktem Glas."
         },
         "es": {
-          "summary": "Cerveza Coedo con un vaso recién servido"
+          "summary": "Cerveza Coedo con un vaso recién servido."
         }
       },
       "presentationSource": {
@@ -614,13 +680,25 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
         ]
+      },
+      "editorialPrevious": {
+        "name": "coedo beer",
+        "summary": "Coedo beer with a freshly poured glass",
+        "translations": {
+          "de": {
+            "summary": "Coedo-Bier mit frisch eingeschenktem Glas"
+          },
+          "es": {
+            "summary": "Cerveza Coedo con un vaso recién servido"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-08",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "cranberry juice",
+      "name": "Cranberry Juice",
       "category": "soft-drinks",
       "price": 8,
       "pricing": {
@@ -635,7 +713,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Cranberry juice, served chilled over ice",
+      "summary": "Cranberry juice, served chilled over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -653,10 +731,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Cranberrysaft, gekühlt auf Eis serviert"
+          "summary": "Cranberrysaft, gekühlt auf Eis serviert."
         },
         "es": {
-          "summary": "Zumo de arándano rojo, frío y con hielo"
+          "summary": "Zumo de arándano rojo, frío y con hielo."
         }
       },
       "presentationSource": {
@@ -695,13 +773,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "cranberry juice",
+        "summary": "Cranberry juice, served chilled over ice",
+        "translations": {
+          "de": {
+            "summary": "Cranberrysaft, gekühlt auf Eis serviert"
+          },
+          "es": {
+            "summary": "Zumo de arándano rojo, frío y con hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-09",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Don Julio bottle service",
+      "name": "Don Julio Bottle Service",
       "category": "spirits",
       "price": 325,
       "pricing": {
@@ -716,7 +806,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Don Julio tequila bottle service with a tasting glass",
+      "summary": "Don Julio tequila bottle service with a tasting glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -734,10 +824,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Don-Julio-Tequila als Flaschenservice mit Verkostungsglas"
+          "summary": "Don-Julio-Tequila als Flaschenservice mit Verkostungsglas."
         },
         "es": {
-          "summary": "Servicio de botella de tequila Don Julio con copa"
+          "summary": "Servicio de botella de tequila Don Julio con copa."
         }
       },
       "presentationSource": {
@@ -776,13 +866,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Don Julio bottle service",
+        "summary": "Don Julio tequila bottle service with a tasting glass",
+        "translations": {
+          "de": {
+            "summary": "Don-Julio-Tequila als Flaschenservice mit Verkostungsglas"
+          },
+          "es": {
+            "summary": "Servicio de botella de tequila Don Julio con copa"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-10",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "fever tree soda",
+      "name": "Fever-Tree Soda",
       "category": "soft-drinks",
       "price": 7,
       "pricing": {
@@ -797,7 +899,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Fever-Tree soda water, served over ice",
+      "summary": "Fever-Tree soda water, served over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -815,10 +917,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Fever-Tree-Sodawasser, auf Eis serviert"
+          "summary": "Fever-Tree-Sodawasser, auf Eis serviert."
         },
         "es": {
-          "summary": "Agua con gas Fever-Tree, servida con hielo"
+          "summary": "Agua con gas Fever-Tree, servida con hielo."
         }
       },
       "presentationSource": {
@@ -857,6 +959,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "fever tree soda",
+        "summary": "Fever-Tree soda water, served over ice",
+        "translations": {
+          "de": {
+            "summary": "Fever-Tree-Sodawasser, auf Eis serviert"
+          },
+          "es": {
+            "summary": "Agua con gas Fever-Tree, servida con hielo"
+          }
+        }
       }
     },
     {
@@ -878,7 +992,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Fever-Tree ginger beer, served chilled over ice",
+      "summary": "Fever-Tree ginger beer, served chilled over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -896,10 +1010,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Fever-Tree-Ginger-Beer, gekühlt auf Eis"
+          "summary": "Fever-Tree-Ginger-Beer, gekühlt auf Eis."
         },
         "es": {
-          "summary": "Ginger beer Fever-Tree, frío y con hielo"
+          "summary": "Ginger beer Fever-Tree, frío y con hielo."
         }
       },
       "presentationSource": {
@@ -938,6 +1052,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Fever-Tree Ginger Beer",
+        "summary": "Fever-Tree ginger beer, served chilled over ice",
+        "translations": {
+          "de": {
+            "summary": "Fever-Tree-Ginger-Beer, gekühlt auf Eis"
+          },
+          "es": {
+            "summary": "Ginger beer Fever-Tree, frío y con hielo"
+          }
+        }
       }
     },
     {
@@ -959,7 +1085,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Gin and tonic over ice, with cucumber and citrus",
+      "summary": "Gin and tonic over ice, with cucumber and citrus.",
       "components": [],
       "live": true,
       "featured": false,
@@ -977,10 +1103,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Gin und Tonic auf Eis mit Gurke und Zitrus"
+          "summary": "Gin und Tonic auf Eis mit Gurke und Zitrus."
         },
         "es": {
-          "summary": "Gin-tonic con hielo, pepino y cítricos"
+          "summary": "Gin-tonic con hielo, pepino y cítricos."
         }
       },
       "presentationSource": {
@@ -1021,13 +1147,25 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Straw reaches the original source edge; no missing photograph content has been fabricated."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Gin & Tonic",
+        "summary": "Gin and tonic over ice, with cucumber and citrus",
+        "translations": {
+          "de": {
+            "summary": "Gin und Tonic auf Eis mit Gurke und Zitrus"
+          },
+          "es": {
+            "summary": "Gin-tonic con hielo, pepino y cítricos"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-13",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "ginger ale",
+      "name": "Ginger Ale",
       "category": "soft-drinks",
       "price": 7,
       "pricing": {
@@ -1042,7 +1180,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Ginger ale, served chilled over ice",
+      "summary": "Ginger ale, served chilled over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1060,10 +1198,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Ginger Ale, gekühlt auf Eis serviert"
+          "summary": "Ginger Ale, gekühlt auf Eis serviert."
         },
         "es": {
-          "summary": "Ginger ale, frío y con hielo"
+          "summary": "Ginger ale, frío y con hielo."
         }
       },
       "presentationSource": {
@@ -1102,13 +1240,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "ginger ale",
+        "summary": "Ginger ale, served chilled over ice",
+        "translations": {
+          "de": {
+            "summary": "Ginger Ale, gekühlt auf Eis serviert"
+          },
+          "es": {
+            "summary": "Ginger ale, frío y con hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-14",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "grapefruit juice",
+      "name": "Grapefruit Juice",
       "category": "soft-drinks",
       "price": 9,
       "pricing": {
@@ -1123,7 +1273,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Grapefruit juice, served chilled with a citrus garnish",
+      "summary": "Grapefruit juice, served chilled with a citrus garnish.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1141,10 +1291,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Grapefruitsaft, gekühlt mit Zitrusgarnitur"
+          "summary": "Grapefruitsaft, gekühlt mit Zitrusgarnitur."
         },
         "es": {
-          "summary": "Zumo de pomelo frío con un toque cítrico"
+          "summary": "Zumo de pomelo frío con un toque cítrico."
         }
       },
       "presentationSource": {
@@ -1183,6 +1333,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "grapefruit juice",
+        "summary": "Grapefruit juice, served chilled with a citrus garnish",
+        "translations": {
+          "de": {
+            "summary": "Grapefruitsaft, gekühlt mit Zitrusgarnitur"
+          },
+          "es": {
+            "summary": "Zumo de pomelo frío con un toque cítrico"
+          }
+        }
       }
     },
     {
@@ -1204,7 +1366,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Sparkling grapefruit soda, served over ice",
+      "summary": "Sparkling grapefruit soda, served over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1222,10 +1384,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Prickelnde Grapefruitlimonade auf Eis"
+          "summary": "Prickelnde Grapefruitlimonade auf Eis."
         },
         "es": {
-          "summary": "Refresco de pomelo con burbujas y hielo"
+          "summary": "Refresco de pomelo con burbujas y hielo."
         }
       },
       "presentationSource": {
@@ -1264,13 +1426,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Grapefruit Soda",
+        "summary": "Sparkling grapefruit soda, served over ice",
+        "translations": {
+          "de": {
+            "summary": "Prickelnde Grapefruitlimonade auf Eis"
+          },
+          "es": {
+            "summary": "Refresco de pomelo con burbujas y hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-16",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "green Margarita cocktail",
+      "name": "Green Margarita Cocktail",
       "category": "cocktails",
       "price": 21,
       "pricing": {
@@ -1285,7 +1459,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "A lime-forward Margarita, served over ice",
+      "summary": "A lime-forward Margarita, served over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1303,10 +1477,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Margarita mit frischer Limettennote, auf Eis"
+          "summary": "Margarita mit frischer Limettennote, auf Eis."
         },
         "es": {
-          "summary": "Margarita de notas de lima, servida con hielo"
+          "summary": "Margarita de notas de lima, servida con hielo."
         }
       },
       "presentationSource": {
@@ -1345,6 +1519,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "green Margarita cocktail",
+        "summary": "A lime-forward Margarita, served over ice",
+        "translations": {
+          "de": {
+            "summary": "Margarita mit frischer Limettennote, auf Eis"
+          },
+          "es": {
+            "summary": "Margarita de notas de lima, servida con hielo"
+          }
+        }
       }
     },
     {
@@ -1366,7 +1552,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "A long, chilled serve with cucumber ribbons and citrus",
+      "summary": "A long, chilled serve with cucumber ribbons and citrus.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1384,10 +1570,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus"
+          "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus."
         },
         "es": {
-          "summary": "Bebida larga y fría con cintas de pepino y cítricos"
+          "summary": "Bebida larga y fría con cintas de pepino y cítricos."
         }
       },
       "presentationSource": {
@@ -1428,13 +1614,25 @@
           "Beverage type and alcohol status unknown; generic Drinks category pending confirmation.",
           "Straw reaches the original source edge; no missing photograph content has been fabricated."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Longevity",
+        "summary": "A long, chilled serve with cucumber ribbons and citrus",
+        "translations": {
+          "de": {
+            "summary": "Gekühlter Longdrink mit Gurkenbändern und Zitrus"
+          },
+          "es": {
+            "summary": "Bebida larga y fría con cintas de pepino y cítricos"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-18",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "orange juice",
+      "name": "Orange Juice",
       "category": "soft-drinks",
       "price": 8,
       "pricing": {
@@ -1449,7 +1647,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Orange juice, served chilled with fresh orange",
+      "summary": "Orange juice, served chilled with fresh orange.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1467,10 +1665,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Orangensaft, gekühlt mit frischer Orange"
+          "summary": "Orangensaft, gekühlt mit frischer Orange."
         },
         "es": {
-          "summary": "Zumo de naranja frío con naranja fresca"
+          "summary": "Zumo de naranja frío con naranja fresca."
         }
       },
       "presentationSource": {
@@ -1509,13 +1707,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "orange juice",
+        "summary": "Orange juice, served chilled with fresh orange",
+        "translations": {
+          "de": {
+            "summary": "Orangensaft, gekühlt mit frischer Orange"
+          },
+          "es": {
+            "summary": "Zumo de naranja frío con naranja fresca"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-19",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Paloma cocktail",
+      "name": "Paloma Cocktail",
       "category": "cocktails",
       "price": 20,
       "pricing": {
@@ -1530,7 +1740,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Pink citrus cocktail with a fresh grapefruit garnish",
+      "summary": "Pink citrus cocktail with a fresh grapefruit garnish.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1548,10 +1758,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Rosafarbener Zitruscocktail mit frischer Grapefruit"
+          "summary": "Rosafarbener Zitruscocktail mit frischer Grapefruit."
         },
         "es": {
-          "summary": "Cóctel cítrico rosado con pomelo fresco"
+          "summary": "Cóctel cítrico rosado con pomelo fresco."
         }
       },
       "presentationSource": {
@@ -1591,6 +1801,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Paloma cocktail",
+        "summary": "Pink citrus cocktail with a fresh grapefruit garnish",
+        "translations": {
+          "de": {
+            "summary": "Rosafarbener Zitruscocktail mit frischer Grapefruit"
+          },
+          "es": {
+            "summary": "Cóctel cítrico rosado con pomelo fresco"
+          }
+        }
       }
     },
     {
@@ -1662,13 +1884,19 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
         ]
+      },
+      "translations": {},
+      "editorialPrevious": {
+        "name": "Patrón Reposado",
+        "summary": "",
+        "translations": {}
       }
     },
     {
       "id": "mizora-drink-21",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "pienapple juice",
+      "name": "Pineapple Juice",
       "category": "soft-drinks",
       "price": 9,
       "pricing": {
@@ -1683,7 +1911,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Pineapple juice, served chilled over ice",
+      "summary": "Pineapple juice, served chilled over ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1701,10 +1929,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Ananassaft, gekühlt auf Eis serviert"
+          "summary": "Ananassaft, gekühlt auf Eis serviert."
         },
         "es": {
-          "summary": "Zumo de piña, frío y con hielo"
+          "summary": "Zumo de piña, frío y con hielo."
         }
       },
       "presentationSource": {
@@ -1744,13 +1972,25 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Source spelling preserved; confirm intended product spelling."
         ]
+      },
+      "editorialPrevious": {
+        "name": "pienapple juice",
+        "summary": "Pineapple juice, served chilled over ice",
+        "translations": {
+          "de": {
+            "summary": "Ananassaft, gekühlt auf Eis serviert"
+          },
+          "es": {
+            "summary": "Zumo de piña, frío y con hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-22",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Provence rosé wine",
+      "name": "Provence Rosé Wine",
       "category": "wine",
       "price": 19,
       "pricing": {
@@ -1765,7 +2005,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Provence rosé wine, served chilled by the glass",
+      "summary": "Provence rosé wine, served chilled by the glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1783,10 +2023,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Provence-Rosé, gekühlt im Glas serviert"
+          "summary": "Provence-Rosé, gekühlt im Glas serviert."
         },
         "es": {
-          "summary": "Vino rosado de Provenza, frío y por copa"
+          "summary": "Vino rosado de Provenza, frío y por copa."
         }
       },
       "presentationSource": {
@@ -1825,13 +2065,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Provence rosé wine",
+        "summary": "Provence rosé wine, served chilled by the glass",
+        "translations": {
+          "de": {
+            "summary": "Provence-Rosé, gekühlt im Glas serviert"
+          },
+          "es": {
+            "summary": "Vino rosado de Provenza, frío y por copa"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-23",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Redbull",
+      "name": "Red Bull",
       "category": "soft-drinks",
       "price": 8,
       "pricing": {
@@ -1846,7 +2098,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Red Bull served chilled, with a glass of ice",
+      "summary": "Red Bull served chilled, with a glass of ice.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1864,10 +2116,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Red Bull, gekühlt mit einem Glas Eis serviert"
+          "summary": "Red Bull, gekühlt mit einem Glas Eis serviert."
         },
         "es": {
-          "summary": "Red Bull frío con un vaso de hielo"
+          "summary": "Red Bull frío con un vaso de hielo."
         }
       },
       "presentationSource": {
@@ -1907,13 +2159,25 @@
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review.",
           "Can/bottle and glass pictured together; proposed service unit requires restaurant approval."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Redbull",
+        "summary": "Red Bull served chilled, with a glass of ice",
+        "translations": {
+          "de": {
+            "summary": "Red Bull, gekühlt mit einem Glas Eis serviert"
+          },
+          "es": {
+            "summary": "Red Bull frío con un vaso de hielo"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-24",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "Saint-Émilion red wine",
+      "name": "Saint-Émilion Red Wine",
       "category": "wine",
       "price": 26,
       "pricing": {
@@ -1928,7 +2192,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Saint-Émilion red wine, served by the glass",
+      "summary": "Saint-Émilion red wine, served by the glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -1946,10 +2210,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Saint-Émilion-Rotwein, im Glas serviert"
+          "summary": "Saint-Émilion-Rotwein, im Glas serviert."
         },
         "es": {
-          "summary": "Vino tinto de Saint-Émilion, servido por copa"
+          "summary": "Vino tinto de Saint-Émilion, servido por copa."
         }
       },
       "presentationSource": {
@@ -1988,6 +2252,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Saint-Émilion red wine",
+        "summary": "Saint-Émilion red wine, served by the glass",
+        "translations": {
+          "de": {
+            "summary": "Saint-Émilion-Rotwein, im Glas serviert"
+          },
+          "es": {
+            "summary": "Vino tinto de Saint-Émilion, servido por copa"
+          }
+        }
       }
     },
     {
@@ -2009,7 +2285,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Sapporo beer, served chilled with a poured glass",
+      "summary": "Sapporo beer, served chilled with a poured glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -2027,10 +2303,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Sapporo-Bier, gekühlt mit eingeschenktem Glas"
+          "summary": "Sapporo-Bier, gekühlt mit eingeschenktem Glas."
         },
         "es": {
-          "summary": "Cerveza Sapporo fría con un vaso servido"
+          "summary": "Cerveza Sapporo fría con un vaso servido."
         }
       },
       "presentationSource": {
@@ -2069,13 +2345,25 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "Sapporo Beer",
+        "summary": "Sapporo beer, served chilled with a poured glass",
+        "translations": {
+          "de": {
+            "summary": "Sapporo-Bier, gekühlt mit eingeschenktem Glas"
+          },
+          "es": {
+            "summary": "Cerveza Sapporo fría con un vaso servido"
+          }
+        }
       }
     },
     {
       "id": "mizora-drink-26",
       "restaurantId": "mizora",
       "kind": "drink",
-      "name": "white wine sancerre",
+      "name": "Sancerre White Wine",
       "category": "wine",
       "price": 24,
       "pricing": {
@@ -2090,7 +2378,7 @@
         "status": "proposed_from_photo",
         "volume": null
       },
-      "summary": "Sancerre white wine, served chilled by the glass",
+      "summary": "Sancerre white wine, served chilled by the glass.",
       "components": [],
       "live": true,
       "featured": false,
@@ -2108,10 +2396,10 @@
       },
       "translations": {
         "de": {
-          "summary": "Sancerre-Weißwein, gekühlt im Glas serviert"
+          "summary": "Sancerre-Weißwein, gekühlt im Glas serviert."
         },
         "es": {
-          "summary": "Vino blanco de Sancerre, frío y por copa"
+          "summary": "Vino blanco de Sancerre, frío y por copa."
         }
       },
       "presentationSource": {
@@ -2150,6 +2438,18 @@
         "issues": [
           "Official price, recipe, allergens, dietary declarations and serving volume not supplied. No DE/ES descriptions supplied; localized content needs review."
         ]
+      },
+      "editorialPrevious": {
+        "name": "white wine sancerre",
+        "summary": "Sancerre white wine, served chilled by the glass",
+        "translations": {
+          "de": {
+            "summary": "Sancerre-Weißwein, gekühlt im Glas serviert"
+          },
+          "es": {
+            "summary": "Vino blanco de Sancerre, frío y por copa"
+          }
+        }
       }
     }
   ]

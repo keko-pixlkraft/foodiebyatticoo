@@ -70,7 +70,7 @@
       "name": "Sashimi Sampler",
       "category": "raw",
       "price": 75,
-      "summary": "Hokkaido & Kyushu fish, fresh wasabi",
+      "summary": "Hokkaido & Kyushu fish, fresh wasabi.",
       "components": [
         "Hokkaido & Kyushu fish",
         "fresh wasabi"
@@ -105,11 +105,11 @@
       "translations": {
         "de": {
           "name": "Sashimi-Auswahl",
-          "summary": "Fisch aus Hokkaido & Kyushu, frischer Wasabi"
+          "summary": "Fisch aus Hokkaido & Kyushu, frischer Wasabi."
         },
         "es": {
           "name": "Selección de sashimi",
-          "summary": "Pescado de Hokkaido y Kyushu, wasabi fresco"
+          "summary": "Pescado de Hokkaido y Kyushu, wasabi fresco."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -118,14 +118,28 @@
         "GF"
       ],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Sashimi Sampler",
+        "summary": "Hokkaido & Kyushu fish, fresh wasabi",
+        "translations": {
+          "de": {
+            "name": "Sashimi-Auswahl",
+            "summary": "Fisch aus Hokkaido & Kyushu, frischer Wasabi"
+          },
+          "es": {
+            "name": "Selección de sashimi",
+            "summary": "Pescado de Hokkaido y Kyushu, wasabi fresco"
+          }
+        }
+      }
     },
     {
       "id": "mizora-03",
       "name": "Hamachi Crudo",
       "category": "raw",
       "price": 32,
-      "summary": "Avocado cream, lime pearls, yuzu",
+      "summary": "Avocado cream, lime pearls, yuzu.",
       "components": [
         "Avocado cream",
         "lime pearls",
@@ -161,11 +175,11 @@
       "translations": {
         "de": {
           "name": "Hamachi Crudo",
-          "summary": "Avocadocreme, Limettenperlen, Yuzu"
+          "summary": "Avocadocreme, Limettenperlen, Yuzu."
         },
         "es": {
           "name": "Hamachi crudo",
-          "summary": "Crema de aguacate, perlas de lima, yuzu"
+          "summary": "Crema de aguacate, perlas de lima, yuzu."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -174,14 +188,28 @@
         "GF"
       ],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Hamachi Crudo",
+        "summary": "Avocado cream, lime pearls, yuzu",
+        "translations": {
+          "de": {
+            "name": "Hamachi Crudo",
+            "summary": "Avocadocreme, Limettenperlen, Yuzu"
+          },
+          "es": {
+            "name": "Hamachi crudo",
+            "summary": "Crema de aguacate, perlas de lima, yuzu"
+          }
+        }
+      }
     },
     {
       "id": "mizora-04",
       "name": "Bluefin Toro Tartare",
       "category": "raw",
       "price": 63,
-      "summary": "Caviar, kimchi lime, crispy nori chips",
+      "summary": "Caviar, kimchi lime, crispy nori chips.",
       "components": [
         "Caviar",
         "kimchi lime",
@@ -219,11 +247,11 @@
       "translations": {
         "de": {
           "name": "Toro-Tatar vom Blauflossenthunfisch",
-          "summary": "Kaviar, Kimchi-Limette, knusprige Nori-Chips"
+          "summary": "Kaviar, Kimchi-Limette, knusprige Nori-Chips."
         },
         "es": {
           "name": "Tartar de toro de atún rojo",
-          "summary": "Caviar, kimchi y lima, chips de nori crujientes"
+          "summary": "Caviar, kimchi y lima, chips de nori crujientes."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -232,14 +260,28 @@
         "GF"
       ],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Bluefin Toro Tartare",
+        "summary": "Caviar, kimchi lime, crispy nori chips",
+        "translations": {
+          "de": {
+            "name": "Toro-Tatar vom Blauflossenthunfisch",
+            "summary": "Kaviar, Kimchi-Limette, knusprige Nori-Chips"
+          },
+          "es": {
+            "name": "Tartar de toro de atún rojo",
+            "summary": "Caviar, kimchi y lima, chips de nori crujientes"
+          }
+        }
+      }
     },
     {
       "id": "mizora-06",
       "name": "Nigiri Sampler",
       "category": "raw",
       "price": 52,
-      "summary": "6 pieces, chef's selection of the day",
+      "summary": "6 pieces, chef's selection of the day.",
       "components": [
         "6 pieces",
         "chef's selection of the day"
@@ -274,25 +316,39 @@
       "translations": {
         "de": {
           "name": "Nigiri-Auswahl",
-          "summary": "6 Stück, Tagesauswahl des Küchenchefs"
+          "summary": "6 Stück, Tagesauswahl des Küchenchefs."
         },
         "es": {
           "name": "Selección de nigiri",
-          "summary": "6 piezas, selección del chef del día"
+          "summary": "6 piezas, selección del chef del día."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Nigiri Sampler",
+        "summary": "6 pieces, chef's selection of the day",
+        "translations": {
+          "de": {
+            "name": "Nigiri-Auswahl",
+            "summary": "6 Stück, Tagesauswahl des Küchenchefs"
+          },
+          "es": {
+            "name": "Selección de nigiri",
+            "summary": "6 piezas, selección del chef del día"
+          }
+        }
+      }
     },
     {
       "id": "mizora-02",
       "name": "Wagyu Beef Tartare",
       "category": "tapas",
       "price": 44,
-      "summary": "Pickled mustard seeds, crispy potato wafers",
+      "summary": "Pickled mustard seeds, crispy potato wafers.",
       "components": [
         "Pickled mustard seeds",
         "crispy potato wafers"
@@ -327,11 +383,11 @@
       "translations": {
         "de": {
           "name": "Wagyu-Rindertatar",
-          "summary": "Eingelegte Senfsaat, knusprige Kartoffelchips"
+          "summary": "Eingelegte Senfsaat, knusprige Kartoffelchips."
         },
         "es": {
           "name": "Tartar de ternera Wagyu",
-          "summary": "Semillas de mostaza encurtidas, láminas crujientes de patata"
+          "summary": "Semillas de mostaza encurtidas, láminas crujientes de patata."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -340,14 +396,28 @@
         "GF"
       ],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Wagyu Beef Tartare",
+        "summary": "Pickled mustard seeds, crispy potato wafers",
+        "translations": {
+          "de": {
+            "name": "Wagyu-Rindertatar",
+            "summary": "Eingelegte Senfsaat, knusprige Kartoffelchips"
+          },
+          "es": {
+            "name": "Tartar de ternera Wagyu",
+            "summary": "Semillas de mostaza encurtidas, láminas crujientes de patata"
+          }
+        }
+      }
     },
     {
       "id": "mizora-05",
       "name": "Hamachi Crispy Rice",
       "category": "tapas",
       "price": 31,
-      "summary": "Wasabi, yuzu truffle sauce, serrano chili",
+      "summary": "Wasabi, yuzu truffle sauce, serrano chili.",
       "components": [
         "Wasabi",
         "yuzu truffle sauce",
@@ -383,25 +453,39 @@
       "translations": {
         "de": {
           "name": "Knuspriger Reis mit Hamachi",
-          "summary": "Wasabi, Yuzu-Trüffel-Sauce, Serrano-Chili"
+          "summary": "Wasabi, Yuzu-Trüffel-Sauce, Serrano-Chili."
         },
         "es": {
           "name": "Arroz crujiente con hamachi",
-          "summary": "Wasabi, salsa de yuzu y trufa, chile serrano"
+          "summary": "Wasabi, salsa de yuzu y trufa, chile serrano."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": true,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Hamachi Crispy Rice",
+        "summary": "Wasabi, yuzu truffle sauce, serrano chili",
+        "translations": {
+          "de": {
+            "name": "Knuspriger Reis mit Hamachi",
+            "summary": "Wasabi, Yuzu-Trüffel-Sauce, Serrano-Chili"
+          },
+          "es": {
+            "name": "Arroz crujiente con hamachi",
+            "summary": "Wasabi, salsa de yuzu y trufa, chile serrano"
+          }
+        }
+      }
     },
     {
       "id": "mizora-11",
       "name": "Grilled Octopus Skewer",
       "category": "tapas",
       "price": 45,
-      "summary": "Romesco, shiso chimichurri, fresno chili",
+      "summary": "Romesco, shiso chimichurri, fresno chili.",
       "components": [
         "Romesco",
         "shiso chimichurri",
@@ -437,11 +521,11 @@
       "translations": {
         "de": {
           "name": "Gegrillter Oktopusspieß",
-          "summary": "Romesco, Shiso-Chimichurri, Fresno-Chili"
+          "summary": "Romesco, Shiso-Chimichurri, Fresno-Chili."
         },
         "es": {
           "name": "Brocheta de pulpo a la parrilla",
-          "summary": "Romesco, chimichurri de shiso, chile fresno"
+          "summary": "Romesco, chimichurri de shiso, chile fresno."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -454,6 +538,20 @@
         "x": 0,
         "y": 4,
         "brightness": 1.12
+      },
+      "editorialPrevious": {
+        "name": "Grilled Octopus Skewer",
+        "summary": "Romesco, shiso chimichurri, fresno chili",
+        "translations": {
+          "de": {
+            "name": "Gegrillter Oktopusspieß",
+            "summary": "Romesco, Shiso-Chimichurri, Fresno-Chili"
+          },
+          "es": {
+            "name": "Brocheta de pulpo a la parrilla",
+            "summary": "Romesco, chimichurri de shiso, chile fresno"
+          }
+        }
       }
     },
     {
@@ -461,7 +559,7 @@
       "name": "House Salad",
       "category": "salads",
       "price": 26,
-      "summary": "Watermelon radish, golden beet, avocado, wasabi aioli",
+      "summary": "Watermelon radish, golden beet, avocado, wasabi aioli.",
       "components": [
         "Watermelon radish",
         "golden beet",
@@ -498,11 +596,11 @@
       "translations": {
         "de": {
           "name": "Haussalat",
-          "summary": "Wassermelonenrettich, gelbe Bete, Avocado, Wasabi-Aioli"
+          "summary": "Wassermelonenrettich, gelbe Bete, Avocado, Wasabi-Aioli."
         },
         "es": {
           "name": "Ensalada de la casa",
-          "summary": "Rábano sandía, remolacha dorada, aguacate, alioli de wasabi"
+          "summary": "Rábano sandía, remolacha dorada, aguacate, alioli de wasabi."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -515,6 +613,20 @@
         "x": -15,
         "y": -4,
         "brightness": 1.1
+      },
+      "editorialPrevious": {
+        "name": "House Salad",
+        "summary": "Watermelon radish, golden beet, avocado, wasabi aioli",
+        "translations": {
+          "de": {
+            "name": "Haussalat",
+            "summary": "Wassermelonenrettich, gelbe Bete, Avocado, Wasabi-Aioli"
+          },
+          "es": {
+            "name": "Ensalada de la casa",
+            "summary": "Rábano sandía, remolacha dorada, aguacate, alioli de wasabi"
+          }
+        }
       }
     },
     {
@@ -522,7 +634,7 @@
       "name": "Snow Crab Salad",
       "category": "salads",
       "price": 38,
-      "summary": "Cucumber, avocado, orange, honey ponzu",
+      "summary": "Cucumber, avocado, orange, honey ponzu.",
       "components": [
         "Cucumber",
         "avocado",
@@ -560,25 +672,39 @@
       "translations": {
         "de": {
           "name": "Schneekrabbensalat",
-          "summary": "Gurke, Avocado, Orange, Honig-Ponzu"
+          "summary": "Gurke, Avocado, Orange, Honig-Ponzu."
         },
         "es": {
           "name": "Ensalada de cangrejo de las nieves",
-          "summary": "Pepino, aguacate, naranja, ponzu de miel"
+          "summary": "Pepino, aguacate, naranja, ponzu de miel."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Snow Crab Salad",
+        "summary": "Cucumber, avocado, orange, honey ponzu",
+        "translations": {
+          "de": {
+            "name": "Schneekrabbensalat",
+            "summary": "Gurke, Avocado, Orange, Honig-Ponzu"
+          },
+          "es": {
+            "name": "Ensalada de cangrejo de las nieves",
+            "summary": "Pepino, aguacate, naranja, ponzu de miel"
+          }
+        }
+      }
     },
     {
       "id": "mizora-12",
       "name": "Beetroot Tartare",
       "category": "salads",
       "price": 25,
-      "summary": "Green apple, avocado, sesame ponzu, lotus chips",
+      "summary": "Green apple, avocado, sesame ponzu, lotus chips.",
       "components": [
         "Green apple",
         "avocado",
@@ -618,11 +744,11 @@
       "translations": {
         "de": {
           "name": "Rote-Bete-Tatar",
-          "summary": "Grüner Apfel, Avocado, Sesam-Ponzu, Lotus-Chips"
+          "summary": "Grüner Apfel, Avocado, Sesam-Ponzu, Lotus-Chips."
         },
         "es": {
           "name": "Tartar de remolacha",
-          "summary": "Manzana verde, aguacate, ponzu de sésamo, chips de loto"
+          "summary": "Manzana verde, aguacate, ponzu de sésamo, chips de loto."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -632,14 +758,28 @@
         "V"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Beetroot Tartare",
+        "summary": "Green apple, avocado, sesame ponzu, lotus chips",
+        "translations": {
+          "de": {
+            "name": "Rote-Bete-Tatar",
+            "summary": "Grüner Apfel, Avocado, Sesam-Ponzu, Lotus-Chips"
+          },
+          "es": {
+            "name": "Tartar de remolacha",
+            "summary": "Manzana verde, aguacate, ponzu de sésamo, chips de loto"
+          }
+        }
+      }
     },
     {
       "id": "mizora-07",
       "name": "Truffle Cream Spaghetti",
       "category": "signatures",
       "price": 68,
-      "summary": "Parmesan, chives, shaved black truffle",
+      "summary": "Parmesan, chives, shaved black truffle.",
       "components": [
         "Parmesan",
         "chives",
@@ -675,25 +815,39 @@
       "translations": {
         "de": {
           "name": "Spaghetti mit Trüffelcreme",
-          "summary": "Parmesan, Schnittlauch, gehobelter schwarzer Trüffel"
+          "summary": "Parmesan, Schnittlauch, gehobelter schwarzer Trüffel."
         },
         "es": {
           "name": "Espaguetis con crema de trufa",
-          "summary": "Parmesano, cebollino, trufa negra laminada"
+          "summary": "Parmesano, cebollino, trufa negra laminada."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Truffle Cream Spaghetti",
+        "summary": "Parmesan, chives, shaved black truffle",
+        "translations": {
+          "de": {
+            "name": "Spaghetti mit Trüffelcreme",
+            "summary": "Parmesan, Schnittlauch, gehobelter schwarzer Trüffel"
+          },
+          "es": {
+            "name": "Espaguetis con crema de trufa",
+            "summary": "Parmesano, cebollino, trufa negra laminada"
+          }
+        }
+      }
     },
     {
       "id": "mizora-10",
       "name": "Wagyu Gyoza",
       "category": "signatures",
       "price": 40,
-      "summary": "Pan-seared dumplings, shichimi ponzu",
+      "summary": "Pan-seared dumplings, shichimi ponzu.",
       "components": [
         "Pan-seared dumplings",
         "shichimi ponzu"
@@ -729,25 +883,39 @@
       "translations": {
         "de": {
           "name": "Wagyu-Gyoza",
-          "summary": "Gebratene Teigtaschen, Shichimi-Ponzu"
+          "summary": "Gebratene Teigtaschen, Shichimi-Ponzu."
         },
         "es": {
           "name": "Gyozas de Wagyu",
-          "summary": "Empanadillas doradas, ponzu shichimi"
+          "summary": "Empanadillas doradas, ponzu shichimi."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Wagyu Gyoza",
+        "summary": "Pan-seared dumplings, shichimi ponzu",
+        "translations": {
+          "de": {
+            "name": "Wagyu-Gyoza",
+            "summary": "Gebratene Teigtaschen, Shichimi-Ponzu"
+          },
+          "es": {
+            "name": "Gyozas de Wagyu",
+            "summary": "Empanadillas doradas, ponzu shichimi"
+          }
+        }
+      }
     },
     {
       "id": "mizora-15",
       "name": "Maine Lobster Tempura",
       "category": "signatures",
       "price": 98,
-      "summary": "Smoked jalapeño aioli, butter lettuce wraps",
+      "summary": "Smoked jalapeño aioli, butter lettuce wraps.",
       "components": [
         "Smoked jalapeño aioli",
         "butter lettuce wraps"
@@ -783,25 +951,39 @@
       "translations": {
         "de": {
           "name": "Maine-Hummer in Tempura",
-          "summary": "Geräucherte Jalapeño-Aioli, Buttersalat-Wraps"
+          "summary": "Geräucherte Jalapeño-Aioli, Buttersalat-Wraps."
         },
         "es": {
           "name": "Tempura de bogavante de Maine",
-          "summary": "Alioli de jalapeño ahumado, hojas de lechuga mantecosa"
+          "summary": "Alioli de jalapeño ahumado, hojas de lechuga mantecosa."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "review"
+      "photoMatch": "review",
+      "editorialPrevious": {
+        "name": "Maine Lobster Tempura",
+        "summary": "Smoked jalapeño aioli, butter lettuce wraps",
+        "translations": {
+          "de": {
+            "name": "Maine-Hummer in Tempura",
+            "summary": "Geräucherte Jalapeño-Aioli, Buttersalat-Wraps"
+          },
+          "es": {
+            "name": "Tempura de bogavante de Maine",
+            "summary": "Alioli de jalapeño ahumado, hojas de lechuga mantecosa"
+          }
+        }
+      }
     },
     {
       "id": "mizora-13",
       "name": "Grilled Shrimp",
       "category": "water",
       "price": 44,
-      "summary": "Spicy miso butter, shiso herb salad",
+      "summary": "Spicy miso butter, shiso herb salad.",
       "components": [
         "Spicy miso butter",
         "shiso herb salad"
@@ -838,11 +1020,11 @@
       "translations": {
         "de": {
           "name": "Gegrillte Garnelen",
-          "summary": "Würzige Miso-Butter, Shiso-Kräutersalat"
+          "summary": "Würzige Miso-Butter, Shiso-Kräutersalat."
         },
         "es": {
           "name": "Gambas a la parrilla",
-          "summary": "Mantequilla de miso picante, ensalada de hierbas shiso"
+          "summary": "Mantequilla de miso picante, ensalada de hierbas shiso."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -851,14 +1033,28 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Grilled Shrimp",
+        "summary": "Spicy miso butter, shiso herb salad",
+        "translations": {
+          "de": {
+            "name": "Gegrillte Garnelen",
+            "summary": "Würzige Miso-Butter, Shiso-Kräutersalat"
+          },
+          "es": {
+            "name": "Gambas a la parrilla",
+            "summary": "Mantequilla de miso picante, ensalada de hierbas shiso"
+          }
+        }
+      }
     },
     {
       "id": "mizora-14",
       "name": "Whole Roasted Branzino (2 lb)",
       "category": "water",
       "price": 138,
-      "summary": "Shiso chimichurri, kalamata olives, herb salad",
+      "summary": "Shiso chimichurri, kalamata olives, herb salad.",
       "components": [
         "Shiso chimichurri",
         "kalamata olives",
@@ -894,11 +1090,11 @@
       "translations": {
         "de": {
           "name": "Ganzer Wolfsbarsch aus dem Ofen (2 lb)",
-          "summary": "Shiso-Chimichurri, Kalamata-Oliven, Kräutersalat"
+          "summary": "Shiso-Chimichurri, Kalamata-Oliven, Kräutersalat."
         },
         "es": {
           "name": "Lubina entera al horno (2 lb)",
-          "summary": "Chimichurri de shiso, aceitunas kalamata, ensalada de hierbas"
+          "summary": "Chimichurri de shiso, aceitunas kalamata, ensalada de hierbas."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -907,14 +1103,28 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Whole Roasted Branzino (2 lb)",
+        "summary": "Shiso chimichurri, kalamata olives, herb salad",
+        "translations": {
+          "de": {
+            "name": "Ganzer Wolfsbarsch aus dem Ofen (2 lb)",
+            "summary": "Shiso-Chimichurri, Kalamata-Oliven, Kräutersalat"
+          },
+          "es": {
+            "name": "Lubina entera al horno (2 lb)",
+            "summary": "Chimichurri de shiso, aceitunas kalamata, ensalada de hierbas"
+          }
+        }
+      }
     },
     {
       "id": "mizora-16",
       "name": "Miso Black Cod",
       "category": "water",
       "price": 67,
-      "summary": "Mushroom dashi, bok choy, ginger-sriracha",
+      "summary": "Mushroom dashi, bok choy, ginger-sriracha.",
       "components": [
         "Mushroom dashi",
         "bok choy",
@@ -964,11 +1174,11 @@
       "translations": {
         "de": {
           "name": "Black Cod mit Miso",
-          "summary": "Pilz-Dashi, Pak Choi, Ingwer-Sriracha"
+          "summary": "Pilz-Dashi, Pak Choi, Ingwer-Sriracha."
         },
         "es": {
           "name": "Bacalao negro con miso",
-          "summary": "Dashi de setas, pak choi, jengibre y sriracha"
+          "summary": "Dashi de setas, pak choi, jengibre y sriracha."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -983,14 +1193,28 @@
         "x": -3,
         "y": -4,
         "brightness": 1.16
+      },
+      "editorialPrevious": {
+        "name": "Miso Black Cod",
+        "summary": "Mushroom dashi, bok choy, ginger-sriracha",
+        "translations": {
+          "de": {
+            "name": "Black Cod mit Miso",
+            "summary": "Pilz-Dashi, Pak Choi, Ingwer-Sriracha"
+          },
+          "es": {
+            "name": "Bacalao negro con miso",
+            "summary": "Dashi de setas, pak choi, jengibre y sriracha"
+          }
+        }
       }
     },
     {
       "id": "mizora-17",
-      "name": "8oz Wagyu Skirt Steak",
+      "name": "8 oz Wagyu Skirt Steak",
       "category": "earth",
       "price": 94,
-      "summary": "Mushroom dashi, bok choy, ginger dressing",
+      "summary": "Mushroom dashi, bok choy, ginger dressing.",
       "components": [
         "Mushroom dashi",
         "bok choy",
@@ -1039,11 +1263,11 @@
       "translations": {
         "de": {
           "name": "Wagyu-Skirt-Steak (8 oz)",
-          "summary": "Pilz-Dashi, Pak Choi, Ingwer-Dressing"
+          "summary": "Pilz-Dashi, Pak Choi, Ingwer-Dressing."
         },
         "es": {
           "name": "Entraña de Wagyu (8 oz)",
-          "summary": "Dashi de setas, pak choi, aderezo de jengibre"
+          "summary": "Dashi de setas, pak choi, aderezo de jengibre."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1052,14 +1276,28 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "8oz Wagyu Skirt Steak",
+        "summary": "Mushroom dashi, bok choy, ginger dressing",
+        "translations": {
+          "de": {
+            "name": "Wagyu-Skirt-Steak (8 oz)",
+            "summary": "Pilz-Dashi, Pak Choi, Ingwer-Dressing"
+          },
+          "es": {
+            "name": "Entraña de Wagyu (8 oz)",
+            "summary": "Dashi de setas, pak choi, aderezo de jengibre"
+          }
+        }
+      }
     },
     {
       "id": "mizora-18",
       "name": "Spicy Chipotle Lamb Chops",
       "category": "earth",
       "price": 49,
-      "summary": "Shiso yogurt, basil, crispy furikake",
+      "summary": "Shiso yogurt, basil, crispy furikake.",
       "components": [
         "Shiso yogurt",
         "basil",
@@ -1096,11 +1334,11 @@
       "translations": {
         "de": {
           "name": "Pikante Chipotle-Lammkoteletts",
-          "summary": "Shiso-Joghurt, Basilikum, knuspriges Furikake"
+          "summary": "Shiso-Joghurt, Basilikum, knuspriges Furikake."
         },
         "es": {
           "name": "Chuletas de cordero al chipotle picante",
-          "summary": "Yogur de shiso, albahaca, furikake crujiente"
+          "summary": "Yogur de shiso, albahaca, furikake crujiente."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1113,14 +1351,28 @@
         "x": -16,
         "y": 0,
         "brightness": 1.16
+      },
+      "editorialPrevious": {
+        "name": "Spicy Chipotle Lamb Chops",
+        "summary": "Shiso yogurt, basil, crispy furikake",
+        "translations": {
+          "de": {
+            "name": "Pikante Chipotle-Lammkoteletts",
+            "summary": "Shiso-Joghurt, Basilikum, knuspriges Furikake"
+          },
+          "es": {
+            "name": "Chuletas de cordero al chipotle picante",
+            "summary": "Yogur de shiso, albahaca, furikake crujiente"
+          }
+        }
       }
     },
     {
       "id": "mizora-23",
-      "name": "14oz Prime Ribeye",
+      "name": "14 oz Prime Ribeye",
       "category": "earth",
       "price": 132,
-      "summary": "Yuzu kosho, rosemary marinade",
+      "summary": "Yuzu kosho, rosemary marinade.",
       "components": [
         "Yuzu kosho",
         "rosemary marinade"
@@ -1153,11 +1405,11 @@
       "translations": {
         "de": {
           "name": "Prime-Ribeye (14 oz)",
-          "summary": "Yuzu Kosho, Rosmarinmarinade"
+          "summary": "Yuzu Kosho, Rosmarinmarinade."
         },
         "es": {
           "name": "Ribeye Prime (14 oz)",
-          "summary": "Yuzu kosho, marinada de romero"
+          "summary": "Yuzu kosho, marinada de romero."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1166,14 +1418,28 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "14oz Prime Ribeye",
+        "summary": "Yuzu kosho, rosemary marinade",
+        "translations": {
+          "de": {
+            "name": "Prime-Ribeye (14 oz)",
+            "summary": "Yuzu Kosho, Rosmarinmarinade"
+          },
+          "es": {
+            "name": "Ribeye Prime (14 oz)",
+            "summary": "Yuzu kosho, marinada de romero"
+          }
+        }
+      }
     },
     {
       "id": "mizora-19",
       "name": "Crispy Brussels Sprouts",
       "category": "vegetables",
       "price": 21,
-      "summary": "Honey-soy balsamic glaze",
+      "summary": "Honey-soy balsamic glaze.",
       "components": [
         "Honey-soy balsamic glaze"
       ],
@@ -1207,11 +1473,11 @@
       "translations": {
         "de": {
           "name": "Knuspriger Rosenkohl",
-          "summary": "Honig-Soja-Balsamico-Glasur"
+          "summary": "Honig-Soja-Balsamico-Glasur."
         },
         "es": {
           "name": "Coles de Bruselas crujientes",
-          "summary": "Glaseado de miel, soja y balsámico"
+          "summary": "Glaseado de miel, soja y balsámico."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1220,14 +1486,28 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Crispy Brussels Sprouts",
+        "summary": "Honey-soy balsamic glaze",
+        "translations": {
+          "de": {
+            "name": "Knuspriger Rosenkohl",
+            "summary": "Honig-Soja-Balsamico-Glasur"
+          },
+          "es": {
+            "name": "Coles de Bruselas crujientes",
+            "summary": "Glaseado de miel, soja y balsámico"
+          }
+        }
+      }
     },
     {
       "id": "mizora-24",
       "name": "Grilled Sweet Corn",
       "category": "vegetables",
       "price": 21,
-      "summary": "House spice, spicy feta sauce",
+      "summary": "House spice, spicy feta sauce.",
       "components": [
         "House spice",
         "spicy feta sauce"
@@ -1261,25 +1541,39 @@
       "translations": {
         "de": {
           "name": "Gegrillter Zuckermais",
-          "summary": "Hausgewürz, würzige Feta-Sauce"
+          "summary": "Hausgewürz, würzige Feta-Sauce."
         },
         "es": {
           "name": "Maíz dulce a la parrilla",
-          "summary": "Especias de la casa, salsa de feta picante"
+          "summary": "Especias de la casa, salsa de feta picante."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Grilled Sweet Corn",
+        "summary": "House spice, spicy feta sauce",
+        "translations": {
+          "de": {
+            "name": "Gegrillter Zuckermais",
+            "summary": "Hausgewürz, würzige Feta-Sauce"
+          },
+          "es": {
+            "name": "Maíz dulce a la parrilla",
+            "summary": "Especias de la casa, salsa de feta picante"
+          }
+        }
+      }
     },
     {
       "id": "mizora-20",
       "name": "Yuzu Cheesecake",
       "category": "desserts",
       "price": 19,
-      "summary": "Black sesame crumble, citrus gel",
+      "summary": "Black sesame crumble, citrus gel.",
       "components": [
         "Black sesame crumble",
         "citrus gel"
@@ -1329,25 +1623,39 @@
       "translations": {
         "de": {
           "name": "Yuzu-Cheesecake",
-          "summary": "Schwarzer Sesam-Crumble, Zitrusgel"
+          "summary": "Schwarzer Sesam-Crumble, Zitrusgel."
         },
         "es": {
           "name": "Tarta de queso con yuzu",
-          "summary": "Crumble de sésamo negro, gel de cítricos"
+          "summary": "Crumble de sésamo negro, gel de cítricos."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Yuzu Cheesecake",
+        "summary": "Black sesame crumble, citrus gel",
+        "translations": {
+          "de": {
+            "name": "Yuzu-Cheesecake",
+            "summary": "Schwarzer Sesam-Crumble, Zitrusgel"
+          },
+          "es": {
+            "name": "Tarta de queso con yuzu",
+            "summary": "Crumble de sésamo negro, gel de cítricos"
+          }
+        }
+      }
     },
     {
       "id": "mizora-21",
       "name": "Matcha Chocolate Fondant",
       "category": "desserts",
       "price": 21,
-      "summary": "Warm center, vanilla bean ice cream",
+      "summary": "Warm center, vanilla bean ice cream.",
       "components": [
         "Warm center",
         "vanilla bean ice cream"
@@ -1383,25 +1691,39 @@
       "translations": {
         "de": {
           "name": "Matcha-Schokoladenfondant",
-          "summary": "Warmer Kern, Vanilleeis"
+          "summary": "Warmer Kern, Vanilleeis."
         },
         "es": {
           "name": "Fondant de chocolate y matcha",
-          "summary": "Centro caliente, helado de vainilla"
+          "summary": "Centro caliente, helado de vainilla."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
       "menuSource": "Demo Menu – Base for Hugo.docx",
       "menuTags": [],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Matcha Chocolate Fondant",
+        "summary": "Warm center, vanilla bean ice cream",
+        "translations": {
+          "de": {
+            "name": "Matcha-Schokoladenfondant",
+            "summary": "Warmer Kern, Vanilleeis"
+          },
+          "es": {
+            "name": "Fondant de chocolate y matcha",
+            "summary": "Centro caliente, helado de vainilla"
+          }
+        }
+      }
     },
     {
       "id": "mizora-22",
       "name": "Mochi Selection",
       "category": "desserts",
       "price": 17,
-      "summary": "Three seasonal flavors",
+      "summary": "Three seasonal flavors.",
       "components": [
         "Three seasonal flavors"
       ],
@@ -1433,11 +1755,11 @@
       "translations": {
         "de": {
           "name": "Mochi-Auswahl",
-          "summary": "Drei saisonale Sorten"
+          "summary": "Drei saisonale Sorten."
         },
         "es": {
           "name": "Selección de mochi",
-          "summary": "Tres sabores de temporada"
+          "summary": "Tres sabores de temporada."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1446,7 +1768,21 @@
         "GF"
       ],
       "raw": false,
-      "photoMatch": "probable"
+      "photoMatch": "probable",
+      "editorialPrevious": {
+        "name": "Mochi Selection",
+        "summary": "Three seasonal flavors",
+        "translations": {
+          "de": {
+            "name": "Mochi-Auswahl",
+            "summary": "Drei saisonale Sorten"
+          },
+          "es": {
+            "name": "Selección de mochi",
+            "summary": "Tres sabores de temporada"
+          }
+        }
+      }
     }
   ],
   "menuRevision": 2,

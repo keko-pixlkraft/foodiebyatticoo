@@ -55,10 +55,52 @@ export function legacyTableItems(cart: Record<string,number> | undefined, saved:
 }
 
 export function selectionTotal(items: Record<string,number>, prices: ReadonlyMap<string,number>, currency: string) {
+  return selectionTotalMinor(items,prices,currency) / currencyScale(currency);
+}
+function currencyScale(currency:string):number {
   const digits = new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits ?? 2;
-  const scale = 10 ** digits;
+  return 10 ** digits;
+}
+export function selectionTotalMinor(items:Record<string,number>,prices:ReadonlyMap<string,number>,currency:string):number {
+  const scale=currencyScale(currency);
   const minor = Object.entries(items).reduce((total,[id,quantity])=>total+Math.round((prices.get(id)??0)*scale)*quantity,0);
-  return minor / scale;
+  if(!Number.isSafeInteger(minor)||minor<0)throw new RangeError('Invalid selection amount');
+  return minor;
+}
+
+export type ChargeSettings={version:1;salesTax:{enabled:boolean;ratePpm:number;inclusive:boolean};serviceCharge:{kind:'mandatory_service_charge';enabled:boolean;ratePpm:number;label:string;basis:'pre_tax';taxTreatment:'taxable'|'exempt'|null;approved:boolean}};
+export function defaultChargeSettings():ChargeSettings{return {version:1,salesTax:{enabled:false,ratePpm:0,inclusive:false},serviceCharge:{kind:'mandatory_service_charge',enabled:false,ratePpm:200000,label:'Automatic gratuity',basis:'pre_tax',taxTreatment:null,approved:false}};}
+export function percentagePartsPerMillion(value:string):number {
+ if(!/^\d{1,3}(?:\.\d{1,4})?$/.test(value.trim()))throw new RangeError('Use a percentage from 0 to 100 with up to four decimals.');
+ const [whole,fraction='']=value.trim().split('.');const rate=Number(whole)*10000+Number(fraction.padEnd(4,'0'));
+ if(rate>1000000)throw new RangeError('Percentage cannot exceed 100.');return rate;
+}
+export function validateChargeSettings(value:ChargeSettings):ChargeSettings {
+ if(value?.version!==1||typeof value.salesTax?.enabled!=='boolean'||typeof value.salesTax.inclusive!=='boolean'||typeof value.serviceCharge?.enabled!=='boolean')throw new RangeError('Invalid charge settings.');
+ for(const rate of [value.salesTax.ratePpm,value.serviceCharge.ratePpm])if(!Number.isSafeInteger(rate)||rate<0||rate>1000000)throw new RangeError('Use percentages from 0 to 100 with up to four decimals.');
+ const service=value.serviceCharge;
+ if(service.kind!=='mandatory_service_charge'||service.basis!=='pre_tax'||typeof service.label!=='string'||!service.label.trim()||service.label.trim().length>48||typeof service.approved!=='boolean'||![null,'taxable','exempt'].includes(service.taxTreatment))throw new RangeError('Check the mandatory charge label and calculation policy.');
+ if(service.enabled&&(!service.approved||service.taxTreatment===null))throw new RangeError('Confirm the restaurant policy and choose how the mandatory charge is taxed.');
+ return {...value,salesTax:{...value.salesTax},serviceCharge:{...service,label:service.label.trim()}};
+}
+export function normalizeChargeSettings(value:unknown):ChargeSettings {
+ try{return validateChargeSettings(value as ChargeSettings);}catch{return defaultChargeSettings();}
+}
+// Nonnegative integer ratio, rounded half up. BigInt avoids binary/overflow rounding errors.
+function roundedMinor(amount:number,numerator:number,denominator:number):number {
+ const divisor=BigInt(denominator);const result=Number((BigInt(amount)*BigInt(numerator)+divisor/2n)/divisor);
+ if(!Number.isSafeInteger(result))throw new RangeError('Estimate exceeds the supported amount.');return result;
+}
+export function selectionEstimate(items:Record<string,number>,prices:ReadonlyMap<string,number>,currency:string,input:ChargeSettings){
+ const settings=validateChargeSettings(input),subtotalMinor=selectionTotalMinor(items,prices,currency),tax=settings.salesTax,service=settings.serviceCharge;
+ const includedTaxMinor=tax.enabled&&tax.inclusive?roundedMinor(subtotalMinor,tax.ratePpm,1000000+tax.ratePpm):0;
+ const foodNetMinor=subtotalMinor-includedTaxMinor;
+ const foodAddedTaxMinor=tax.enabled&&!tax.inclusive?roundedMinor(foodNetMinor,tax.ratePpm,1000000):0;
+ const serviceChargeMinor=service.enabled?roundedMinor(foodNetMinor,service.ratePpm,1000000):0;
+ const serviceTaxMinor=tax.enabled&&service.enabled&&service.taxTreatment==='taxable'?roundedMinor(serviceChargeMinor,tax.ratePpm,1000000):0;
+ const addedTaxMinor=foodAddedTaxMinor+serviceTaxMinor,taxMinor=includedTaxMinor+addedTaxMinor,totalMinor=subtotalMinor+serviceChargeMinor+addedTaxMinor;
+ if(!Number.isSafeInteger(totalMinor))throw new RangeError('Estimate exceeds the supported amount.');
+ return {subtotalMinor,foodNetMinor,includedTaxMinor,foodAddedTaxMinor,serviceChargeMinor,serviceTaxMinor,addedTaxMinor,taxMinor,totalMinor,scale:currencyScale(currency)};
 }
 export function guestLink(origin: string, restaurant: string, options: {table?: number; dish?: string; lang?: string} = {}): string {
   const url = new URL('/guest', origin);

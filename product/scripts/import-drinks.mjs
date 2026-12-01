@@ -1,6 +1,7 @@
 import {readFile,readdir,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {drinkPresentation} from '../src/drink-presentation.ts';
+import {editorialItem} from './prepare-ax03-copy.mjs';
 const incoming=new URL('../../reference/mizora-drinks-25/incoming/',import.meta.url);
 // Individually inspected subject bounds, including rims, garnish and bases. Originals are immutable.
 const inventory=[
@@ -56,7 +57,7 @@ for(const [index,[sourceFile,category,priceCents,format,crop,exploreObjectPositi
  });
 }
 if(new Set(dishes.map(d=>d.importSource.sha256)).size!==dishes.length)throw Error('Duplicate source images');
-await writeFile(new URL('../public/mizora-drinks.json',import.meta.url),JSON.stringify({restaurantId:'mizora',importVersion:1,declaredAssetCount:25,actualAssetCount:dishes.length,currency:'USD',categories,dishes},null,2)+'\n');
+await writeFile(new URL('../public/mizora-drinks.json',import.meta.url),JSON.stringify({restaurantId:'mizora',importVersion:1,declaredAssetCount:25,actualAssetCount:dishes.length,currency:'USD',categories,dishes:dishes.map(editorialItem)},null,2)+'\n');
 await mkdir(new URL('../../docs/',import.meta.url),{recursive:true});
 await writeFile(new URL('../../docs/FM01_DRINK_INVENTORY.md',import.meta.url),`# MIZORA drink inventory\n\n${dishes.length} actual PNG sources were found, against the brief's stated 25. All were individually inspected; no duplicate names/IDs or image hashes. Source filename stems are preserved, including spelling/case, pending restaurant confirmation. All prices below are proposed_demo USD, never restaurant_verified. Glass/can formats are photographic proposals, not verified serving declarations. No restaurant-verified recipe, allergen or dietary claims have been added. FM-02 adds descriptive EN/DE/ES copy and illustrative per-serving nutrition assumptions; prices and food declarations remain unverified.\n\n| ID | Exact source/name | Category | Proposed USD | Format/status |\n|---|---|---|---|---|\n${dishes.map(d=>`| ${d.id} | ${d.importSource.filename} → ${d.name} | ${d.category} | ${d.pricing.priceCents===null?d.proposedFormats.map(p=>'$'+p.priceCents/100+' / '+p.format).join('; '):'$'+d.price} | ${d.serving.format||'Unresolved — draft'} |`).join('\n')}\n\n## Outstanding source questions\n\n${dishes.map(d=>`- **${d.name}**: ${d.importSource.issues.join(' ')}`).join('\n')}\n\n## Composition\n\nEach source has an individually selected normalized subject crop preserving rim, garnish and stem/base or bottle shape. Explore now uses the full original scene as a centered, sharp cover image; Overview retains the approved 4:3 contained-thumbnail composition. Separate Explore/Overview object positions are recorded in mizora-drinks.json. Originals remain in reference/.\n`);
 console.log(`Inventoried ${dishes.length} drinks; ${dishes.filter(d=>d.live).length} usable demo entries, ${dishes.filter(d=>!d.live).length} serving-review drafts.`);
