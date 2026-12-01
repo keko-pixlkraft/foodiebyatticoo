@@ -66,7 +66,7 @@ if(process.env.FOODIE_ICON_BEFORE){
  }
  closeDialog();tap('language');tap('set-language','en');tap('filters');
  tap('toggle-allergen','Milk');tap('apply-filters');tap('mode','overview');
- check(!$('.dish-card:not(.is-muted)'),'unverified restaurant data cannot pass allergen exclusion');
+ check($('.menu-photo-card [data-id="mizora-03"]')&&!$('.menu-photo-card [data-id="mizora-20"]'),'listed Milk is excluded while unconfirmed non-Milk entries remain visible');
  tap('filters');tap('clear-filters');tap('toggle-diet','vegan');tap('apply-filters');check(!$('.dish-card:not(.is-muted)'),'unverified dietary claims do not pass preference filter');
  tap('clear-filters');tap('filters');tap('set-price','20');tap('apply-filters');
  check($$('.dish-card:not(.is-muted)').length===2,'USD 20 max uses actual dish prices');

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import * as rules from '../src/prototype.ts';
 
 test('maximum dish price is inclusive and rejects unknown or invalid prices', () => {
@@ -23,16 +24,46 @@ test('budget labels follow restaurant currency and guest language', () => {
   assert.equal(rules.formatGuestPriceLimit(null,'USD','es','Cualquiera'),'Cualquiera');
 });
 
-test('restrictive filters need explicit verified declarations and combine all conditions', () => {
+test('listed allergen exclusions combine with verified dietary preferences, budget, spice and calories', () => {
   assert.equal(typeof rules.matchesDeclaredGuestFilters,'function');
   const filters={preferences:['lactoseFree'],exclude:['Milk'],spice:1,calorie:500,price:20};
   const dish={price:20,allergens:['Soy'],allergensVerified:true,dietaryVerified:true,dietary:{lactoseFree:true,spice:1},nutrition:{kcal:499,source:'sample'}};
   const known=['Soy','Milk'];
   assert.equal(rules.matchesDeclaredGuestFilters(dish,filters,known),true);
-  for(const changed of [{allergensVerified:false},{allergensComplete:false},{allergens:undefined},{allergens:['Unknown']},{allergens:['Milk']},{dietaryVerified:false},{price:20.01},{nutrition:{kcal:500,source:'sample'}},{dietary:{lactoseFree:true}},{dietary:{lactoseFree:true,spice:2}}]){
+  for(const changed of [{allergens:undefined},{allergens:['Unknown']},{allergens:['Milk']},{dietaryVerified:false},{price:20.01},{nutrition:{kcal:500,source:'sample'}},{dietary:{lactoseFree:true}},{dietary:{lactoseFree:true,spice:2}}]){
     assert.equal(rules.matchesDeclaredGuestFilters({...dish,...changed},filters,known),false,JSON.stringify(changed));
   }
   assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergens:[]},filters,known),true,'verified explicit empty declaration');
+  assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergensVerified:false},filters,known),true,'unconfirmed listed allergens can be filtered');
+  assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergensComplete:false},filters,known),true,'incomplete lists remain estimates rather than confirmed declarations');
   assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergens:['Milk']},{...filters,exclude:[]},known),true,'lactose-free does not remove milk allergens');
   assert.equal(rules.matchesDeclaredGuestFilters({}, {preferences:[],exclude:[],spice:null,calorie:null,price:null},known),true,'unrestricted menu remains visible');
+});
+
+test('allergen exclusion uses stored lists without changing verification status', () => {
+  const known=['Fish','Milk','Soy'],filters={preferences:[],exclude:['Fish'],spice:null,calorie:null,price:null};
+  const dish={allergens:['Milk'],allergensVerified:false,allergensComplete:false};
+  assert.equal(rules.matchesDeclaredGuestFilters(dish,filters,known),true);
+  assert.equal(rules.hasVerifiedAllergenDeclaration(dish,known),false);
+  assert.equal(dish.allergensVerified,false);
+  assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergens:['Fish']},filters,known),false);
+  assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergens:[]},filters,known),true,'an explicit empty list has no listed Fish');
+  for(const allergens of [undefined,null,'Fish',['Unknown']])assert.equal(rules.matchesDeclaredGuestFilters({...dish,allergens},filters,known),false,'missing or invalid data are not an empty list');
+  assert.equal(rules.matchesDeclaredGuestFilters(dish,{...filters,exclude:['Fish','Milk']},known),false,'all selected exclusions apply');
+  assert.equal(rules.matchesDeclaredGuestFilters(dish,{...filters,exclude:['Unknown']},known),false);
+});
+
+test('MIZORA Fish exclusion yields 40 actual menu records; combined exclusions retain only matching records', () => {
+  const read=name=>JSON.parse(readFileSync(new URL('../public/'+name,import.meta.url)));
+  const menu=[...read('mizora.json').dishes,...read('mizora-drinks.json').dishes].filter(d=>d.live);
+  const known=['Gluten','Crustaceans','Eggs','Fish','Peanuts','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'];
+  const filters={preferences:[],exclude:['Fish'],spice:null,calorie:null,price:null};
+  const matches=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,filters,known));
+  assert.equal(menu.length,48);assert.equal(matches.length,40);
+  assert.ok(matches.some(d=>d.id==='mizora-20'),'Yuzu Cheesecake has no listed Fish');
+  assert.ok(!matches.some(d=>['mizora-03','mizora-18'].includes(d.id)),'Fish-listed crudo and lamb are excluded');
+  assert.ok(menu.every(d=>d.allergensVerified===false),'sample declarations remain unverified');
+  const combined=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,{...filters,exclude:['Fish','Milk'],price:20,calorie:300},known));
+  assert.ok(combined.length>0);
+  assert.ok(combined.every(d=>!d.allergens.includes('Fish')&&!d.allergens.includes('Milk')&&d.price<=20&&d.nutrition.kcal<300));
 });

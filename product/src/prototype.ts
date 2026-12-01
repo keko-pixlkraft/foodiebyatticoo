@@ -217,7 +217,8 @@ export function hasVerifiedAllergenDeclaration(dish: DeclaredFilterDish, knownAl
 export function matchesDeclaredGuestFilters(dish: DeclaredFilterDish, filters: DeclaredGuestFilters, knownAllergens: readonly string[]): boolean {
   if (filters.preferences.length && (dish.dietaryVerified !== true || filters.preferences.some(key => dish.dietary?.[key] !== true))) return false;
   if (filters.exclude.length) {
-    if (!hasVerifiedAllergenDeclaration(dish, knownAllergens) || filters.exclude.some(key => !knownAllergens.includes(key) || dish.allergens!.includes(key))) return false;
+    // Exclusion uses the supplied list, including estimates; verification remains a separate status.
+    if (!Array.isArray(dish.allergens) || dish.allergens.some(key => !knownAllergens.includes(key)) || filters.exclude.some(key => !knownAllergens.includes(key) || dish.allergens!.includes(key))) return false;
   }
   if (filters.spice !== null) {
     const spice = dish.dietary?.spice;
