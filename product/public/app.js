@@ -685,14 +685,12 @@ function dishCard(d){const qty=currentCart()[d.id]||0;return `<article class="di
 
 
 function mizoraCard(d) {
-  const matches=(ui.category==='all'||d.category===ui.category)&&(!ui.momentFilter||moments.campaigns.find(c=>c.id===ui.momentFilter)?.items.some(i=>i.itemId===d.id))&&canShow(d);
-  const disabled=matches?'':'disabled';
   const kcal=d.nutrition?.kcal;
-  return `<article class="dish-card menu-photo-card ${matches?'':'is-muted'}" ${matches?'':'aria-describedby="muted-dish-note"'}>
-    <button class="dish-card-main" data-act="open" data-id="${e(d.id)}" ${matches?`data-impression-dish="${e(d.id)}"`:''} ${disabled} aria-label="${e(tr('explore')+' '+dishText(d,'name'))}">
+  return `<article class="dish-card menu-photo-card">
+    <button class="dish-card-main" data-act="open" data-id="${e(d.id)}" data-impression-dish="${e(d.id)}" aria-label="${e(tr('explore')+' '+dishText(d,'name'))}">
       <span class="menu-card-photo">${dishPhoto(d,'overview',{lazy:true})}${featuredBadge(d)}<em>${fmt(guestPrice(d))}</em></span>
       <span class="dish-card-copy"><strong>${e(dishText(d,'name'))}${d.raw?'<sup class="raw-mark">*</sup>':''}</strong>${Number.isFinite(kcal)?`<small>≈ ${e(kcal)} kcal</small>`:''}</span>
-    </button>${matches?wishlistButton(d,'card-quick-add'):`<button class="card-quick-add" disabled aria-label="${e(tr('saveDish')+' · '+dishText(d,'name'))}">${icon('heart')}</button>`}
+    </button>${wishlistButton(d,'card-quick-add')}
   </article>`;
 }
 
@@ -701,16 +699,15 @@ function mizoraOverview() {
   const live=allLive();
   const hasVideo=d=>!!d.media?.exploreVideo?.src&&!d.customPhoto;
   const ordered=ui.category==='all'&&!ui.momentFilter?[...live.filter(hasVideo),...live.filter(d=>!hasVideo(d))]:live;
-  const dishes=[...ordered.filter(d=>matchingIds.has(d.id)),...ordered.filter(d=>!matchingIds.has(d.id))];
+  const dishes=ordered.filter(d=>matchingIds.has(d.id));
   const matches=matchingIds.size;
   const labels={
-    en:{count:'matching dishes',muted:'Black-and-white dishes do not match the selected filters. Clear filters to select them.'},
-    de:{count:'passende Gerichte',muted:'Schwarzweiß dargestellte Gerichte entsprechen nicht den Filtern. Zum Auswählen die Filter zurücksetzen.'},
-    es:{count:'platos coincidentes',muted:'Los platos en blanco y negro no coinciden con los filtros. Borra los filtros para seleccionarlos.'},
+    en:{count:'matching dishes'},
+    de:{count:'passende Gerichte'},
+    es:{count:'platos coincidentes'},
   }[ui.lang];
   return `<div class="overview-scroll venue-menu compact-menu" id="overview-scroll">
-    ${foodieMoments()}<div class="compact-menu-status" role="status">${activeFilterCount()?`<span>${matches} / ${dishes.length} ${e(labels.count)}</span><button data-act="clear-filters">${e(tr('clear'))}</button>`:`<span>${dishes.length} ${e(tr('selections'))}</span>`}</div>
-    <p class="visually-hidden" id="muted-dish-note">${e(labels.muted)}</p>
+    ${foodieMoments()}<div class="compact-menu-status" role="status">${activeFilterCount()?`<span>${matches} / ${live.length} ${e(labels.count)}</span><button data-act="clear-filters">${e(tr('clear'))}</button>`:`<span>${dishes.length} ${e(tr('selections'))}</span>`}</div>
     ${!matches&&activeFilterCount()?`<p class="no-match-note">${e(tr('noMatches'))}</p>`:''}
     ${renderChargeDisclosure(normalizeChargeSettings(db.charges),ui.lang,e)}<div class="menu-photo-grid">${dishes.map(mizoraCard).join('')}</div>
     <p class="overview-disclaimer">${e(tr('demoMenu'))}</p></div>`;

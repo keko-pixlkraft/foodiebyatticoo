@@ -59,7 +59,7 @@ if(process.env.FOODIE_WELCOME_POLISH){
  assert.equal(await run(()=>document.querySelectorAll('video').length),0,'Overview keeps still thumbnails');
  await capture('videos-first-390');
  await run(()=>document.querySelector('[data-act="category"][data-value="desserts"]').click());
- assert.equal(await run(()=>{const cards=[...document.querySelectorAll('.menu-photo-card')],firstMuted=cards.findIndex(card=>card.classList.contains('is-muted'));return firstMuted>0&&cards.slice(firstMuted).every(card=>card.classList.contains('is-muted'));}),true,'category matches retain priority');
+ assert.deepEqual(await run(()=>[...document.querySelectorAll('.menu-photo-card [data-act="open"]')].map(node=>node.dataset.id)),['mizora-20','mizora-21','mizora-22'],'category displays only its matching products');
  await run(()=>document.querySelector('[data-act="category"][data-value="all"]').click());
  assert.deepEqual(await run(firstIds),firstVideos,'All restores video-first order');
  await run(()=>document.querySelector('.menu-photo-card [data-act="open"]').click());

@@ -59,16 +59,16 @@ await run(()=>{
  tap('category','desserts');
  check(order().slice(0,3).join(',')==='mizora-20,mizora-21,mizora-22','desserts must appear first');
  check($('#overview-scroll').scrollTop===0,'category resets Overview scroll');
- check($$('.is-muted').length===21,'nonmatches remain visible and muted');
- check(order().slice(3).join(',')===originalOrder.filter(id=>!['mizora-20','mizora-21','mizora-22'].includes(id)).join(','),'nonmatches preserve relative order');
+ check($$('.is-muted').length===0,'nonmatching products are absent');
+ check(order().length===3,'only the selected category is rendered');
  $('#overview-scroll').scrollTop=180;const top=$('#overview-scroll').scrollTop;
  tap('wishlist-toggle',undefined,'mizora-20');check($('#overview-scroll').scrollTop===top,'cart addition preserves scroll');
  tap('language');tap('set-language','de');check($('#overview-scroll').scrollTop===top,'language change preserves scroll');
  tap('category','all');check(order().join(',')===originalOrder.join(','),'All restores original menu order');
  $('#overview-scroll').scrollTop=450;tap('filters');tap('toggle-diet','vegan');tap('toggle-diet','glutenFree');tap('set-calorie','500');tap('toggle-allergen','Milk');tap('apply-filters');
- check(order().join(',')===originalOrder.join(',')&&$$('.menu-photo-card:not(.is-muted)').length===0,'unverified combined results remain muted in stable order');
+ check(order().length===0&&$$('.is-muted').length===0,'unverified combined results are excluded');
  check($('#overview-scroll').scrollTop===0,'applying filters resets scroll');
- tap('category','desserts');check($('.no-match-note')&&$$('.is-muted').length===24,'empty intersection is explicit');
+ tap('category','desserts');check($('.no-match-note')&&order().length===0,'empty intersection is explicit');
  $('#overview-scroll').scrollTop=300;tap('clear-filters');check(order().join(',')===originalOrder.join(',')&&$('#overview-scroll').scrollTop===0,'reset restores menu and scroll');
 });
 if(process.env.FOODIE_SCREENSHOTS){await run(()=>tap('category','desserts'));await screenshot('overview-desserts-first');await run(()=>tap('clear-filters'));}
@@ -123,7 +123,7 @@ await run(async()=>{
  }
 });
 assert.deepEqual(errors,[],'browser exceptions');assert.deepEqual(network,[],'failed requests');
-console.log('Overview/languages passed: stable matches-first categories and combined filters; reset vs retained scroll; empty state; DE/ES names in Overview/Explore/cart; previous-release storage upgrade preserves custom names, price and cart; Owner official names; 320/390/430/1280/1440px; no console errors or broken images.');
+console.log('Overview/languages passed: matching-only categories and combined filters; reset vs retained scroll; empty state; DE/ES names in Overview/Explore/cart; previous-release storage upgrade preserves custom names, price and cart; Owner official names; 320/390/430/1280/1440px; no console errors or broken images.');
  } finally {
   if(ws?.readyState===WebSocket.OPEN){ws.send(JSON.stringify({id:999999,method:'Browser.close'}));await Promise.race([once(chrome,'exit'),new Promise(resolve=>setTimeout(resolve,1500))]);}
   ws?.close();if(chrome.exitCode===null)chrome.kill();server.close();
