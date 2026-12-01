@@ -10,7 +10,7 @@ export type Schedule={timeZone:string|null;weekdays:number[];start:string;end:st
 export type Campaign={id:string;restaurantId:string;scope:Scope;kind:MomentKind;title:string;status:'draft'|'published'|'paused';visible:boolean;priority:number;schedule:Schedule;items:{itemId:string;promotionalCents:number|null}[]};
 export type Pairing={id:string;restaurantId:string;scope:Scope;sourceId:string;targetId:string;published:boolean;verified:boolean};
 export type Quote={visitId:string;itemId:string;campaignId:string;priceCents:number;scope:Scope};
-export type MomentsState={version:1;visibilityRevision?:2;restaurantId:string;timeZone:string|null;previewDemo:boolean;campaigns:Campaign[];pairings:Pairing[];quotes:Quote[]};
+export type MomentsState={version:1;visibilityRevision?:2;demoSeedRevision?:4;restaurantId:string;timeZone:string|null;previewDemo:boolean;campaigns:Campaign[];pairings:Pairing[];quotes:Quote[]};
 export type MomentEventType='moment_impression'|'moment_opened'|'featured_dish_opened'|'pairing_opened'|'pairing_item_added'|'promotion_item_wishlisted';
 export type MomentEvent={event_id:string;schema_version:1;event_type:MomentEventType;restaurant_id:string;guest_session_id:string;table_visit_id:string|null;table_id:string|null;dish_id:string|null;campaign_id:string|null;pairing_id:string|null;scope:Scope;occurred_at:string};
 type Port=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
@@ -102,8 +102,8 @@ export function validatePairing(p:Pairing,menu:readonly MenuItem[],restaurantId:
 export function initialMoments(restaurantId:string,previewDemo=false):MomentsState{
  // Explicitly illustrative New York schedule; never a confirmed MIZORA timezone or promotion.
  const schedule:Schedule={timeZone:'America/New_York',weekdays:[0,1,2,3,4,5,6],start:'17:00',end:'19:00',startDate:null,endDate:null};
- return {version:1,visibilityRevision:2,restaurantId,timeZone:null,previewDemo,campaigns:restaurantId!=='mizora'?[]:[
-  {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Saver',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700}]},
+ return {version:1,visibilityRevision:2,demoSeedRevision:4,restaurantId,timeZone:null,previewDemo,campaigns:restaurantId!=='mizora'?[]:[
+  {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Saver',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700},{itemId:'mizora-drink-16',promotionalCents:1800},{itemId:'mizora-drink-22',promotionalCents:1600},{itemId:'mizora-drink-04',promotionalCents:2400}]},
   {id:'mizora-demo-chefs-pick',restaurantId,scope:'demo',kind:'featured',title:"Chef’s Pick",status:'published',visible:true,priority:5,schedule:{...schedule,start:'00:00',end:'23:59'},items:[{itemId:'mizora-03',promotionalCents:null}]},
  ],pairings:restaurantId!=='mizora'?[]:[
   {id:'mizora-demo-pairing-crudo',restaurantId,scope:'demo',sourceId:'mizora-03',targetId:'mizora-drink-26',published:true,verified:false},
@@ -121,6 +121,12 @@ export class LocalMomentsRepository implements MomentsRepository {
   try{const value=JSON.parse(this.storage.getItem(this.key)??'null') as MomentsState|null;
    if(!value||value.version!==1||value.restaurantId!==this.restaurantId)return fallback;
    const state:MomentsState={...fallback,...value,campaigns:Array.isArray(value.campaigns)?value.campaigns.filter(c=>c.restaurantId===this.restaurantId):[],pairings:Array.isArray(value.pairings)?value.pairings.filter(p=>p.restaurantId===this.restaurantId):[],quotes:Array.isArray(value.quotes)?value.quotes:[]};
+   const migrateDemoSeed=this.restaurantId==='mizora'&&value.demoSeedRevision===undefined;
+   if(migrateDemoSeed){
+    const seed=fallback.campaigns.find(c=>c.id==='mizora-demo-happy-hour')!,originals=seed.items.slice(0,3);
+    state.campaigns=state.campaigns.map(c=>c.id===seed.id&&c.scope==='demo'&&c.items.length===3&&originals.every(item=>c.items.some(old=>old.itemId===item.itemId&&old.promotionalCents===item.promotionalCents))?{...c,items:[...c.items,...seed.items.slice(3)]}:c);
+    state.demoSeedRevision=4;
+   }
    state.campaigns=state.campaigns.map(c=>c.id==='mizora-demo-happy-hour'&&c.scope==='demo'&&c.title==='Sip & Savor'?{...c,title:'Sip & Saver'}:c);
    // Enable the now-approved local demo default once, without hiding configured restaurant offers
    // or overriding a subsequent explicit Owner choice of the restaurant workspace.
@@ -129,6 +135,7 @@ export class LocalMomentsRepository implements MomentsRepository {
     if(!value.previewDemo&&!configured)state.previewDemo=previewDemo;
     state.visibilityRevision=2;
    }
+   if(migrateDemoSeed){try{this.storage.setItem(this.key,JSON.stringify(state));}catch{/* Keep the non-destructive migration usable for this visit. */}}
    return state;
   }catch{return fallback;}
  }

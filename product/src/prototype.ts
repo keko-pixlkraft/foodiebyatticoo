@@ -70,6 +70,21 @@ export function selectionTotalMinor(items:Record<string,number>,prices:ReadonlyM
 
 export type ChargeSettings={version:1;salesTax:{enabled:boolean;ratePpm:number;inclusive:boolean};serviceCharge:{kind:'mandatory_service_charge';enabled:boolean;ratePpm:number;label:string;basis:'pre_tax';taxTreatment:'taxable'|'exempt'|null;approved:boolean}};
 export function defaultChargeSettings():ChargeSettings{return {version:1,salesTax:{enabled:false,ratePpm:0,inclusive:false},serviceCharge:{kind:'mandatory_service_charge',enabled:false,ratePpm:200000,label:'Automatic gratuity',basis:'pre_tax',taxTreatment:null,approved:false}};}
+export function restaurantChargeDefaults(restaurantId:string):ChargeSettings {
+ const defaults=defaultChargeSettings();
+ return restaurantId==='mizora'?{...defaults,salesTax:{enabled:true,ratePpm:80000,inclusive:false},serviceCharge:{...defaults.serviceCharge,enabled:true,ratePpm:100000,taxTreatment:'taxable',approved:true}}:defaults;
+}
+function exactDefault(actual:unknown,expected:unknown):boolean {
+ if(actual===expected)return true;
+ if(!actual||!expected||typeof actual!=='object'||typeof expected!=='object')return false;
+ const a=actual as Record<string,unknown>,b=expected as Record<string,unknown>;
+ return Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(key=>Object.hasOwn(a,key)&&exactDefault(a[key],b[key]));
+}
+/** Recognize only the previous factory shape; explicit Owner edits always take precedence. */
+export function resolveRestaurantCharges(restaurantId:string,input:unknown,seedRevision=0,ownerEdited=false){
+ const useNewDefaults=restaurantId==='mizora'&&seedRevision<4&&!ownerEdited&&(input===undefined||exactDefault(input,defaultChargeSettings()));
+ return {charges:useNewDefaults?restaurantChargeDefaults(restaurantId):normalizeChargeSettings(input),chargeSeedRevision:Math.max(seedRevision,4),chargeOwnerEdited:ownerEdited||(seedRevision<4&&!useNewDefaults&&input!==undefined)};
+}
 export function percentagePartsPerMillion(value:string):number {
  if(!/^\d{1,3}(?:\.\d{1,4})?$/.test(value.trim()))throw new RangeError('Use a percentage from 0 to 100 with up to four decimals.');
  const [whole,fraction='']=value.trim().split('.');const rate=Number(whole)*10000+Number(fraction.padEnd(4,'0'));

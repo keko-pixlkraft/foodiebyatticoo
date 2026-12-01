@@ -9,7 +9,7 @@ import {renderAnalyticsView} from './analytics-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation} from './explore-media.js';
 import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
-import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,selectionEstimate,validateChargeSettings} from './prototype.js';
+import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,selectionEstimate,validateChargeSettings,restaurantChargeDefaults,resolveRestaurantCharges} from './prototype.js';
 import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from './charges-view.js';
 import {LocalMomentsRepository,initialMoments,activeCampaigns,campaignStatus,campaignConflicts,validateCampaign,validatePairing,pairingFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
 
@@ -273,7 +273,7 @@ const DEFAULT_DB = {
   menuRevision: restaurantProfile?.menuRevision || 0,
   drinkImportVersion:drinkCatalog?.importVersion||0,
   drinkPresentationRevision:1,
-  charges:defaultChargeSettings(),
+  charges:restaurantChargeDefaults(restaurantId),chargeSeedRevision:4,chargeOwnerEdited:false,
   tables: Array.from({ length: 12 }, (_, i) => ({ number: i + 1, active: true })),
   carts: {}, mediaRequests: {}, mediaRequestLog: [], guestLang: 'en', reviewUrl: '', reviewEnabled: true, instagramUrl:'', websiteUrl:'', tiktokUrl:'', facebookUrl:'', restaurantEvents:[],
   events: { byLanguage:{}, byDay:{}, views: 0, opens: 0, adds: 0, cartViews: 0, qrPreviews: 0, byDish: {}, byTable: {}, measuredViews: 0, viewsWithAdd: 0, dishViews: {} },
@@ -295,6 +295,10 @@ function loadDB() {
       stored.menuRevision=restaurantProfile.menuRevision;
     }
     const { studioLooks, ...content } = stored;
+    const chargeDefaults=resolveRestaurantCharges(restaurantId,stored.charges,stored.chargeSeedRevision,stored.chargeOwnerEdited===true);
+    if(restaurantProfile&&stored.chargeSeedRevision!==chargeDefaults.chargeSeedRevision){
+      try{localStorage.setItem(DB_KEY,JSON.stringify({...stored,...chargeDefaults}));}catch{/* Preserve the migrated settings without resetting other local records. */}
+    }
     if(drinkCatalog&&stored.drinkImportVersion!==drinkCatalog.importVersion){
       const existing=Array.isArray(stored.dishes)?stored.dishes:baseline.dishes;
       content.dishes=[...existing,...drinkCatalog.dishes.filter(d=>!existing.some(item=>item.id===d.id))];
@@ -307,7 +311,7 @@ function loadDB() {
       mediaRequestLog:Array.isArray(stored.mediaRequestLog)?stored.mediaRequestLog:[],
       events: { ...baseline.events, ...stored.events },
       dishes: Array.isArray(content.dishes) ? (restaurantProfile ? refreshDefaultDishNames(refreshMenuPresentation(content.dishes,baseline.dishes,stored.drinkPresentationRevision!==1),baseline.dishes) : content.dishes) : baseline.dishes,
-      charges:normalizeChargeSettings(stored.charges),
+      ...chargeDefaults,
       drinkPresentationRevision:1,
       tables: Array.isArray(stored.tables) ? stored.tables : baseline.tables,
     };
@@ -1636,7 +1640,7 @@ root.addEventListener('submit',ev=>{
  ev.preventDefault();const form=ev.target,fd=new FormData(form),error=form.querySelector('#charge-settings-error'),status=form.querySelector('#charge-settings-status');
  try{
   const defaults=defaultChargeSettings(),settings=validateChargeSettings({...defaults,salesTax:{enabled:fd.has('taxEnabled'),ratePpm:percentagePartsPerMillion(String(fd.get('taxRate'))),inclusive:fd.get('taxMode')==='inclusive'},serviceCharge:{...defaults.serviceCharge,enabled:fd.has('serviceEnabled'),ratePpm:percentagePartsPerMillion(String(fd.get('serviceRate'))),label:String(fd.get('serviceLabel')||'').trim(),taxTreatment:['taxable','exempt'].includes(fd.get('serviceTax'))?fd.get('serviceTax'):null,approved:fd.has('serviceApproved')}});
-  db.charges=settings;save();error.hidden=true;status.textContent=storageEnabled?'Tax and charge settings saved.':'Settings could not be saved in this browser.';
+  db.charges=settings;db.chargeSeedRevision=4;db.chargeOwnerEdited=true;save();error.hidden=true;status.textContent=storageEnabled?'Tax and charge settings saved.':'Settings could not be saved in this browser.';
  }catch(problem){error.textContent=problem.message;error.hidden=false;status.textContent='';}
 });
 root.addEventListener('submit',ev=>{
