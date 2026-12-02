@@ -10,8 +10,8 @@
 .phone-screen .moment-drinks { inset:6px 0 6px 41%; display:flex; align-items:stretch; gap:7px; padding:0 12px 0 0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-snap-type:x proximity; scroll-padding-inline:1px 12px; overscroll-behavior-x:contain; touch-action:pan-x pan-y pinch-zoom; }
 .phone-screen .moment-drinks::-webkit-scrollbar { display:none; }
 .phone-screen .moment-product { flex:0 0 58px; min-width:0; display:grid; grid-template-rows:64px 20px 28px; justify-items:center; align-content:center; gap:3px; padding:0; border:0; background:transparent; color:inherit; text-align:center; scroll-snap-align:start; }
-.phone-screen .moment-product .moment-product-frame { display:block; width:48px; height:64px; overflow:hidden; border-radius:6px; background:#39291f; }
-.phone-screen .moment-product-frame>img { display:block; width:100%; height:100%; padding:0; margin:0; object-fit:contain; object-position:center; filter:none; }
+.phone-screen .moment-product .moment-product-frame { display:block; position:relative; isolation:isolate; width:48px; height:64px; aspect-ratio:3/4; overflow:hidden; border-radius:6px; background:#39291f; }
+.phone-screen .moment-product-frame>.moment-product-photo { display:block; position:absolute; inset:0; width:100%; max-width:none; height:100%; padding:0; margin:0; object-fit:cover; object-position:var(--moment-x,50%) var(--moment-y,50%); filter:none; transform:scale(var(--moment-scale,1)); transform-origin:var(--moment-x,50%) var(--moment-origin-y,50%); }
 .phone-screen .moment-product .moment-product-name { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; width:100%; height:20px; overflow:hidden; font:400 9px/10px 'Instrument Sans',Arial,sans-serif; }
 .phone-screen .moment-prices { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:1px; width:100%; min-height:28px; }
 .phone-screen .moment-prices b { font-size:14px; line-height:16px; }

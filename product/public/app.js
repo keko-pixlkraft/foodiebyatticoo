@@ -7,7 +7,7 @@ import {AnalyticsRecorder, LocalAnalyticsRepository, aggregateAnalytics, analyti
 import {QualifiedImpressions} from './analytics-browser.js';
 import {renderAnalyticsView} from './analytics-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
-import {ExploreMediaController,refreshMenuPresentation} from './explore-media.js';
+import {ExploreMediaController,refreshMenuPresentation,momentImagePresentation} from './explore-media.js';
 import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
 import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,selectionEstimate,validateChargeSettings,restaurantChargeDefaults,resolveRestaurantCharges} from './prototype.js';
 import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from './charges-view.js';
@@ -1044,8 +1044,9 @@ function foodieMoments(){
  const drinks=campaign.items.map(i=>dish(i.itemId)).filter(d=>d&&itemAvailable(d,moments,Date.now()));
  const featured=campaigns.find(c=>c.kind==='featured'&&campaignStatus(c,Date.now())==='active');
  const momentPhoto=d=>{
-  const url=d.customPhoto||d.media?.overview||(SEED.some(item=>item.id===d.id)?`assets/overview/${d.id}.webp`:'');
-  return `<span class="moment-product-frame">${url?`<img src="${e(url)}" alt="" loading="lazy" decoding="async" draggable="false">`:`<span class="photo-unavailable">${e(tr('noPhoto'))}</span>`}</span>`;
+  const url=d.customPhoto||d.media?.backdrop||d.media?.exploreFrame?.image||d.media?.overview||(SEED.some(item=>item.id===d.id)?`assets/overview/${d.id}.webp`:'');
+  const frame=momentImagePresentation(d.customPhoto?undefined:d.media?.momentFrame);
+  return `<span class="moment-product-frame" style="--moment-x:${frame.x}%;--moment-y:${frame.y}%;--moment-scale:${frame.scale};--moment-origin-y:${frame.originY}%">${url?`<img class="moment-product-photo" src="${e(url)}" alt="" loading="lazy" decoding="async" draggable="false">`:`<span class="photo-unavailable">${e(tr('noPhoto'))}</span>`}</span>`;
  };
  const pickLabel={en:'Chef’s Pick',de:'Chef-Tipp',es:'Del chef'}[ui.lang];
  const viewAll={en:'View all',de:'Alle ansehen',es:'Ver todos'}[ui.lang];
@@ -1053,7 +1054,7 @@ function foodieMoments(){
  const weekdays=[1,2,3,4,5,6,0].filter(day=>campaign.schedule.weekdays.includes(day));
  const dayLabel=weekdays.length===7?`${weekdayNames[1]}–${weekdayNames[0]}`:weekdays.map(day=>weekdayNames[day]).join(' · ');
  return `<section class="foodie-moments" aria-label="${e(copy.heading)}"><div class="moments-title"><h2>${e(copy.heading)}</h2>${icon('spark')}${featured?`<button class="moment-chip" data-act="moment-feature" data-id="${e(featured.items[0].itemId)}" data-campaign="${e(featured.id)}" aria-label="${e(copy.pick)}">${e(pickLabel)}</button>`:''}</div>
- <div class="moment-hero" data-id="${e(campaign.id)}" data-moment-impression="${e(campaign.id)}"><button type="button" class="moment-hero-copy" data-act="moment-open" data-id="${e(campaign.id)}" aria-label="${e(viewAll)}"><small>${e(copy.happy)}</small><strong>${e(campaign.title)}</strong><span>${e(campaign.schedule.start+'–'+campaign.schedule.end)}</span><small class="moment-days">${e(dayLabel)}</small><span class="moment-view-all">${e(viewAll)}</span></button><div class="moment-drinks" data-campaign="${e(campaign.id)}" role="region" aria-label="${e(campaign.title+' · '+viewAll)}" tabindex="0">${drinks.map(d=>{const price=itemPrice(d,moments,Date.now());return `<button class="moment-product" data-act="open" data-id="${e(d.id)}" aria-label="${e(dishText(d,'name'))}">${momentPhoto(d)}<span class="moment-product-name">${e(dishText(d,'name'))}</span><span class="moment-prices money">${price.priceCents<price.baseCents?`<del>${fmt(price.baseCents/100)}</del>`:''}<b>${fmt(price.priceCents/100)}</b></span></button>`;}).join('')}</div></div></section>`;
+ <div class="moment-hero" data-id="${e(campaign.id)}" data-moment-impression="${e(campaign.id)}"><button type="button" class="moment-hero-copy" data-act="moment-open" data-id="${e(campaign.id)}" aria-label="${e(viewAll)}"><small>${e(copy.happy)}</small><strong>${e(campaign.title)}</strong><span>${e(campaign.schedule.start+'–'+campaign.schedule.end)}</span><small class="moment-days">${e(dayLabel)}</small><span class="moment-view-all">${e(viewAll)}</span></button><div class="moment-drinks" data-campaign="${e(campaign.id)}" role="region" aria-label="${e(campaign.title+' · '+viewAll)}" tabindex="0">${drinks.map(d=>{const price=itemPrice(d,moments,Date.now()),fullName=dishText(d,'name'),sourceName=drinkCatalog?.dishes.find(item=>item.id===d.id)?.name,displayName=fullName===sourceName?d.media?.momentFrame?.label||fullName:fullName;return `<button class="moment-product" data-act="open" data-id="${e(d.id)}" aria-label="${e(fullName)}">${momentPhoto(d)}<span class="moment-product-name">${e(displayName)}</span><span class="moment-prices money">${price.priceCents<price.baseCents?`<del>${fmt(price.baseCents/100)}</del>`:''}<b>${fmt(price.priceCents/100)}</b></span></button>`;}).join('')}</div></div></section>`;
 }
 function compactPairing(d){
  const pairing=pairingFor(d.id,moments,db.dishes,Date.now());

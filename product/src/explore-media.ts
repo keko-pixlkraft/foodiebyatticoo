@@ -1,6 +1,12 @@
 export type ExploreFrame={image:string;position:string;scale:number};
 export type ExploreVideo={src:string;type:'video/mp4';poster:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
-export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo};
+/** Full-photo focal coordinates and zoom, independent of Explore/Overview crops. */
+export type MomentFrame={x?:number;y?:number;scale?:number;originY?:number;label?:string};
+export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo;momentFrame?:MomentFrame};
+export function momentImagePresentation(frame?:MomentFrame){
+ const bounded=(value:number|undefined,fallback:number,min:number,max:number)=>Number.isFinite(value)?Math.min(max,Math.max(min,value!)):fallback;
+ return {x:bounded(frame?.x,50,0,100),y:bounded(frame?.y,50,0,100),scale:bounded(frame?.scale,1,1,2),originY:bounded(frame?.originY,50,0,100)};
+}
 type EditorialText={name?:string;summary?:string;translations?:Record<string,{name?:string;summary?:string}>};
 type PresentationItem={id:string;name?:string;kind?:string;media?:MenuMedia;summary?:string;nutrition?:unknown;translations?:Record<string,{name?:string;summary?:string}>;presentationSource?:unknown;editorialPrevious?:EditorialText;editorialPreviousVersions?:EditorialText[]};
 
@@ -12,6 +18,7 @@ export function refreshMenuPresentation<T extends PresentationItem>(items:T[],ba
   const next={...item,media:{...source.media,...item.media,
    ...(source.media?.exploreFrame?{exploreFrame:source.media.exploreFrame}:{}),
    ...(source.media?.exploreVideo?{exploreVideo:source.media.exploreVideo}:{}),
+   ...(source.media?.momentFrame?{momentFrame:source.media.momentFrame}:{}),
   }};
   if(fillDrinkContent&&item.kind==='drink'){
    if(!item.summary)next.summary=source.summary;
