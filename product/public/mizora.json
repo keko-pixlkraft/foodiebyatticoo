@@ -16,16 +16,28 @@
       "es": "Todos"
     },
     {
-      "id": "raw",
-      "name": "Sushi & Raw Bar",
-      "de": "Sushi & Raw Bar",
-      "es": "Sushi y crudos"
+      "id": "starters",
+      "name": "Starters",
+      "de": "Vorspeisen",
+      "es": "Entrantes"
     },
     {
       "id": "tapas",
-      "name": "Tapas",
-      "de": "Tapas",
-      "es": "Tapas"
+      "name": "Tapas & Small Plates",
+      "de": "Tapas & kleine Gerichte",
+      "es": "Tapas y platos para compartir"
+    },
+    {
+      "id": "sushi",
+      "name": "Sushi",
+      "de": "Sushi",
+      "es": "Sushi"
+    },
+    {
+      "id": "raw",
+      "name": "Raw Bar",
+      "de": "Raw Bar",
+      "es": "Crudos"
     },
     {
       "id": "salads",
@@ -35,9 +47,9 @@
     },
     {
       "id": "signatures",
-      "name": "Specialties",
-      "de": "Spezialitäten",
-      "es": "Especialidades"
+      "name": "Pasta & Specialties",
+      "de": "Pasta & Spezialitäten",
+      "es": "Pasta y especialidades"
     },
     {
       "id": "water",
@@ -132,7 +144,13 @@
             "summary": "Pescado de Hokkaido y Kyushu, wasabi fresco"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-03",
@@ -202,7 +220,13 @@
             "summary": "Crema de aguacate, perlas de lima, yuzu"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-04",
@@ -241,8 +265,14 @@
       "menuMatched": true,
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
-        "explore": "assets/mizora/dish-04-explore.jpg",
-        "overview": "assets/mizora/dish-04-overview.jpg"
+        "explore": "assets/mizora/dish-04-fm03-explore.jpg",
+        "overview": "assets/mizora/dish-04-fm03-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora/dish-04-fm03-explore.jpg",
+          "position": "55% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 3
       },
       "translations": {
         "de": {
@@ -274,12 +304,18 @@
             "summary": "Caviar, kimchi y lima, chips de nori crujientes"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-06",
       "name": "Nigiri Sampler",
-      "category": "raw",
+      "category": "sushi",
       "price": 52,
       "summary": "6 pieces, chef's selection of the day.",
       "components": [
@@ -341,12 +377,20 @@
             "summary": "6 piezas, selección del chef del día"
           }
         }
-      }
+      },
+      "editorialCategoryPrevious": "raw",
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner",
+        "sushi"
+      ]
     },
     {
       "id": "mizora-02",
       "name": "Wagyu Beef Tartare",
-      "category": "tapas",
+      "category": "starters",
       "price": 44,
       "summary": "Pickled mustard seeds, crispy potato wafers.",
       "components": [
@@ -410,7 +454,14 @@
             "summary": "Semillas de mostaza encurtidas, láminas crujientes de patata"
           }
         }
-      }
+      },
+      "editorialCategoryPrevious": "tapas",
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-05",
@@ -478,7 +529,13 @@
             "summary": "Wasabi, salsa de yuzu y trufa, chile serrano"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-11",
@@ -552,7 +609,13 @@
             "summary": "Romesco, chimichurri de shiso, chile fresno"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-08",
@@ -627,7 +690,13 @@
             "summary": "Rábano sandía, remolacha dorada, aguacate, alioli de wasabi"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-09",
@@ -697,7 +766,13 @@
             "summary": "Pepino, aguacate, naranja, ponzu de miel"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-12",
@@ -772,7 +847,13 @@
             "summary": "Manzana verde, aguacate, ponzu de sésamo, chips de loto"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-07",
@@ -840,12 +921,18 @@
             "summary": "Parmesano, cebollino, trufa negra laminada"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-10",
       "name": "Wagyu Gyoza",
-      "category": "signatures",
+      "category": "tapas",
       "price": 40,
       "summary": "Pan-seared dumplings, shichimi ponzu.",
       "components": [
@@ -908,12 +995,19 @@
             "summary": "Empanadillas doradas, ponzu shichimi"
           }
         }
-      }
+      },
+      "editorialCategoryPrevious": "signatures",
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-15",
       "name": "Maine Lobster Tempura",
-      "category": "signatures",
+      "category": "tapas",
       "price": 98,
       "summary": "Smoked jalapeño aioli, butter lettuce wraps.",
       "components": [
@@ -976,7 +1070,13 @@
             "summary": "Alioli de jalapeño ahumado, hojas de lechuga mantecosa"
           }
         }
-      }
+      },
+      "editorialCategoryPrevious": "signatures",
+      "editorialOrder": 40,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "dinner"
+      ]
     },
     {
       "id": "mizora-13",
@@ -1047,7 +1147,13 @@
             "summary": "Mantequilla de miso picante, ensalada de hierbas shiso"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-14",
@@ -1117,7 +1223,12 @@
             "summary": "Chimichurri de shiso, aceitunas kalamata, ensalada de hierbas"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "dinner"
+      ]
     },
     {
       "id": "mizora-16",
@@ -1207,7 +1318,13 @@
             "summary": "Dashi de setas, pak choi, jengibre y sriracha"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-17",
@@ -1290,7 +1407,13 @@
             "summary": "Dashi de setas, pak choi, aderezo de jengibre"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-18",
@@ -1365,7 +1488,12 @@
             "summary": "Yogur de shiso, albahaca, furikake crujiente"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "dinner"
+      ]
     },
     {
       "id": "mizora-23",
@@ -1432,7 +1560,12 @@
             "summary": "Yuzu kosho, marinada de romero"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "dinner"
+      ]
     },
     {
       "id": "mizora-19",
@@ -1500,7 +1633,13 @@
             "summary": "Glaseado de miel, soja y balsámico"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-24",
@@ -1566,7 +1705,13 @@
             "summary": "Especias de la casa, salsa de feta picante"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ]
     },
     {
       "id": "mizora-20",
@@ -1648,7 +1793,12 @@
             "summary": "Crumble de sésamo negro, gel de cítricos"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "desserts"
+      ]
     },
     {
       "id": "mizora-21",
@@ -1716,7 +1866,12 @@
             "summary": "Centro caliente, helado de vainilla"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "desserts"
+      ]
     },
     {
       "id": "mizora-22",
@@ -1782,10 +1937,82 @@
             "summary": "Tres sabores de temporada"
           }
         }
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "desserts"
+      ]
     }
   ],
   "menuRevision": 2,
   "currency": "USD",
-  "menuSource": "Demo Menu – Base for Hugo.docx"
+  "menuSource": "Demo Menu – Base for Hugo.docx",
+  "mainMenu": {
+    "collections": [
+      {
+        "id": "lunch",
+        "name": "Lunch",
+        "de": "Mittagessen",
+        "es": "Almuerzo",
+        "video": "assets/mizora-main-menu/lunch.mp4",
+        "poster": "assets/mizora-main-menu/lunch.jpg",
+        "position": "50% 50%"
+      },
+      {
+        "id": "dinner",
+        "name": "Dinner",
+        "de": "Abendessen",
+        "es": "Cena",
+        "video": "assets/mizora-main-menu/dinner.mp4",
+        "poster": "assets/mizora-main-menu/dinner.jpg",
+        "position": "52% 50%"
+      },
+      {
+        "id": "sushi",
+        "name": "Sushi",
+        "de": "Sushi",
+        "es": "Sushi",
+        "video": "assets/mizora-main-menu/sushi.mp4",
+        "poster": "assets/mizora-main-menu/sushi.jpg",
+        "position": "50% 52%"
+      },
+      {
+        "id": "desserts",
+        "name": "Desserts",
+        "de": "Desserts",
+        "es": "Postres",
+        "video": "assets/mizora-main-menu/desserts.mp4",
+        "poster": "assets/mizora-main-menu/desserts.jpg",
+        "position": "50% 50%"
+      },
+      {
+        "id": "drinks",
+        "name": "Drinks",
+        "de": "Getränke",
+        "es": "Bebidas",
+        "video": "assets/mizora-main-menu/drinks.mp4",
+        "poster": "assets/mizora-main-menu/drinks.jpg",
+        "position": "52% 48%"
+      }
+    ],
+    "sectionOrder": [
+      "starters",
+      "tapas",
+      "sushi",
+      "raw",
+      "salads",
+      "signatures",
+      "water",
+      "earth",
+      "vegetables",
+      "desserts",
+      "cocktails",
+      "wine",
+      "spirits",
+      "beer",
+      "soft-drinks",
+      "house-drinks"
+    ]
+  }
 }

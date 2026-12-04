@@ -2,7 +2,7 @@ export type ExploreFrame={image:string;position:string;scale:number};
 export type ExploreVideo={src:string;type:'video/mp4';poster:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
 /** Full-photo focal coordinates and zoom, independent of Explore/Overview crops. */
 export type MomentFrame={x?:number;y?:number;scale?:number;originY?:number;label?:string};
-export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo;momentFrame?:MomentFrame};
+export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo;momentFrame?:MomentFrame;presentationRevision?:number};
 export function momentImagePresentation(frame?:MomentFrame){
  const bounded=(value:number|undefined,fallback:number,min:number,max:number)=>Number.isFinite(value)?Math.min(max,Math.max(min,value!)):fallback;
  return {x:bounded(frame?.x,50,0,100),y:bounded(frame?.y,50,0,100),scale:bounded(frame?.scale,1,1,2),originY:bounded(frame?.originY,50,0,100)};
@@ -16,6 +16,7 @@ export function refreshMenuPresentation<T extends PresentationItem>(items:T[],ba
   const source=baseline.find(seed=>seed.id===item.id);
   if(!source)return item;
   const next={...item,media:{...source.media,...item.media,
+   ...((source.media?.presentationRevision??0)>(item.media?.presentationRevision??0)?{explore:source.media?.explore,overview:source.media?.overview,presentationRevision:source.media?.presentationRevision}:{}),
    ...(source.media?.exploreFrame?{exploreFrame:source.media.exploreFrame}:{}),
    ...(source.media?.exploreVideo?{exploreVideo:source.media.exploreVideo}:{}),
    ...(source.media?.momentFrame?{momentFrame:source.media.momentFrame}:{}),

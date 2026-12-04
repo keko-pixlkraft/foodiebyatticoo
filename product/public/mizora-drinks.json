@@ -141,7 +141,12 @@
             "summary": "Cóctel ámbar con hielo y un toque de cítricos"
           }
         }
-      }
+      },
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-02",
@@ -234,7 +239,12 @@
             "summary": "Vino tinto de Burdeos, servido por copa"
           }
         }
-      }
+      },
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-03",
@@ -311,7 +321,12 @@
         "name": "Casa Dragones Blanco",
         "summary": "",
         "translations": {}
-      }
+      },
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-04",
@@ -421,7 +436,12 @@
             "summary": "Champán con burbuja fina y viva"
           }
         }
-      }
+      },
+      "editorialOrder": 40,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-05",
@@ -514,7 +534,12 @@
             "summary": "Servicio de botella de tequila con copa de degustación"
           }
         }
-      }
+      },
+      "editorialOrder": 50,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-06",
@@ -608,7 +633,12 @@
             "summary": "Coca-Cola fría con un vaso de hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 60,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-07",
@@ -702,7 +732,12 @@
             "summary": "Cerveza Coedo con un vaso recién servido"
           }
         }
-      }
+      },
+      "editorialOrder": 70,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-08",
@@ -795,7 +830,12 @@
             "summary": "Zumo de arándano rojo, frío y con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 80,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-09",
@@ -888,7 +928,12 @@
             "summary": "Servicio de botella de tequila Don Julio con copa"
           }
         }
-      }
+      },
+      "editorialOrder": 90,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-10",
@@ -981,7 +1026,12 @@
             "summary": "Agua con gas Fever-Tree, servida con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 100,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-11",
@@ -1074,7 +1124,12 @@
             "summary": "Ginger beer Fever-Tree, frío y con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 110,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-12",
@@ -1174,7 +1229,12 @@
             "summary": "Gin-tonic con hielo, pepino y cítricos"
           }
         }
-      }
+      },
+      "editorialOrder": 120,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-13",
@@ -1267,7 +1327,12 @@
             "summary": "Ginger ale, frío y con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 130,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-14",
@@ -1360,7 +1425,12 @@
             "summary": "Zumo de pomelo frío con un toque cítrico"
           }
         }
-      }
+      },
+      "editorialOrder": 140,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-15",
@@ -1453,7 +1523,12 @@
             "summary": "Refresco de pomelo con burbujas y hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 150,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-16",
@@ -1550,7 +1625,12 @@
             "summary": "Margarita de notas de lima, servida con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 160,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-17",
@@ -1659,6 +1739,11 @@
             }
           }
         }
+      ],
+      "editorialOrder": 170,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
       ]
     },
     {
@@ -1752,7 +1837,12 @@
             "summary": "Zumo de naranja frío con naranja fresca"
           }
         }
-      }
+      },
+      "editorialOrder": 180,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-19",
@@ -1849,7 +1939,12 @@
             "summary": "Cóctel cítrico rosado con pomelo fresco"
           }
         }
-      }
+      },
+      "editorialOrder": 190,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-20",
@@ -1926,7 +2021,12 @@
         "name": "Patrón Reposado",
         "summary": "",
         "translations": {}
-      }
+      },
+      "editorialOrder": 200,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-21",
@@ -2020,7 +2120,12 @@
             "summary": "Zumo de piña, frío y con hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 210,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-22",
@@ -2117,7 +2222,12 @@
             "summary": "Vino rosado de Provenza, frío y por copa"
           }
         }
-      }
+      },
+      "editorialOrder": 220,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-23",
@@ -2211,7 +2321,12 @@
             "summary": "Red Bull frío con un vaso de hielo"
           }
         }
-      }
+      },
+      "editorialOrder": 230,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-24",
@@ -2304,7 +2419,12 @@
             "summary": "Vino tinto de Saint-Émilion, servido por copa"
           }
         }
-      }
+      },
+      "editorialOrder": 240,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-25",
@@ -2397,7 +2517,12 @@
             "summary": "Cerveza Sapporo fría con un vaso servido"
           }
         }
-      }
+      },
+      "editorialOrder": 250,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     },
     {
       "id": "mizora-drink-26",
@@ -2490,7 +2615,12 @@
             "summary": "Vino blanco de Sancerre, frío y por copa"
           }
         }
-      }
+      },
+      "editorialOrder": 260,
+      "organizationRevision": 1,
+      "mainMenuCollections": [
+        "drinks"
+      ]
     }
   ]
 }

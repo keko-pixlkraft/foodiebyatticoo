@@ -9,6 +9,9 @@ import {renderAnalyticsView} from './analytics-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation,momentImagePresentation} from './explore-media.js';
 import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
+import {belongsToCollection,refreshMenuOrganization,sortMenuItems,menuSections,parseMenuOrganization} from './menu-organization.js';
+import {MainMenuVideoController,renderMainMenu,mainMenuCopy} from './main-menu.js';
+import {GuestNavigationController} from './guest-navigation.js';
 import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,selectionEstimate,validateChargeSettings,restaurantChargeDefaults,resolveRestaurantCharges} from './prototype.js';
 import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from './charges-view.js';
 import {LocalMomentsRepository,initialMoments,activeCampaigns,campaignStatus,campaignConflicts,validateCampaign,validatePairing,pairingFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
@@ -236,7 +239,7 @@ function catLabel(id){const category=CATS.find(c=>c.id===id);return restaurantPr
 function seedDietary(d){return {vegetarian:false,vegan:false,glutenFree:false,lactoseFree:false,halal:false,spice:0,...(DEMO_DIETARY[d.id]||{}),...(d.dietary||{})};}
 const CALORIE_LIMITS = [300, 500, 700];
 const emptyFilters = () => ({vegetarian:false,vegan:false,glutenFree:false,lactoseFree:false,halal:false,spice:null,exclude:[],calorie:null,price:null});
-function activeFilterCount(){return DIET_KEYS.filter(k=>ui.guestFilters[k]).length+ui.guestFilters.exclude.length+(ui.guestFilters.spice!==null?1:0)+(ui.guestFilters.calorie!==null?1:0)+(restaurantProfile&&ui.category!=='all'?1:0)+(ui.guestFilters.price!==null?1:0);}
+function activeFilterCount(){return DIET_KEYS.filter(k=>ui.guestFilters[k]).length+ui.guestFilters.exclude.length+(ui.guestFilters.spice!==null?1:0)+(ui.guestFilters.calorie!==null?1:0)+(restaurantProfile&&ui.category!=='all'?1:0)+(restaurantProfile&&ui.mainMenuCollection?1:0)+(ui.guestFilters.price!==null?1:0);}
 function canShow(d){const f=ui.guestFilters;if(restaurantProfile)return matchesDeclaredGuestFilters({...d,price:f.price===null?d.price:guestPrice(d)},{preferences:DIET_KEYS.filter(k=>f[k]),exclude:f.exclude,spice:f.spice,calorie:f.calorie,price:f.price},MIZORA_ALLERGENS);const profile=seedDietary(d);if(DIET_KEYS.some(k=>f[k]&&!profile[k]))return false;if(restaurantProfile&&f.spice!==null&&typeof d.dietary?.spice!=='number')return false;if(f.exclude.some(a=>(d.allergens||[]).includes(a)))return false;if(f.spice!==null&&Number(profile.spice)>f.spice)return false;return matchesCalorieLimit(d.nutrition,f.calorie);}
 function ensureGuestSelected(){const l=listed();if(!l.some(x=>x.id===ui.selected))ui.selected=l[0]?.id||null;}
 function reviewLink(){return typeof db.reviewUrl==='string'&&db.reviewEnabled!==false?db.reviewUrl:'';}
@@ -246,7 +249,7 @@ const pad=n=>String(n).padStart(2,'0');
 function dishPhoto(d, ratio, { className = '', alt = '', position = '', lazy = false } = {}) {
   const url = d.customPhoto || d.media?.[ratio] || (SEED.some(item => item.id === d.id) ? `assets/${ratio}/${d.id}.webp` : '');
   if (!url) return `<span class="photo-unavailable">${e(ui.surface === 'guest' ? tr('noPhoto') : 'No photo yet')}</span>`;
-  if(d.kind==='drink'&&ratio==='explore'&&d.media?.backdrop&&!d.customPhoto){
+  if(ratio==='explore'&&(d.media?.exploreFrame||d.kind==='drink'&&d.media?.backdrop)&&!d.customPhoto){
     const frame=d.media.exploreFrame;
     return `<img class="${e(className)} explore-full-image" src="${e(frame?.image||d.media.backdrop)}" alt="${e(alt)}" style="--explore-position:${e(frame?.position||d.media.exploreObjectPosition||'50% 50%')};--explore-scale:${Number(frame?.scale)||1}" draggable="false">`;
   }
@@ -310,7 +313,7 @@ function loadDB() {
       restaurantEvents:Array.isArray(stored.restaurantEvents)?stored.restaurantEvents:[],
       mediaRequestLog:Array.isArray(stored.mediaRequestLog)?stored.mediaRequestLog:[],
       events: { ...baseline.events, ...stored.events },
-      dishes: Array.isArray(content.dishes) ? (restaurantProfile ? refreshDefaultDishNames(refreshMenuPresentation(content.dishes,baseline.dishes,stored.drinkPresentationRevision!==1),baseline.dishes) : content.dishes) : baseline.dishes,
+      dishes: Array.isArray(content.dishes) ? (restaurantProfile ? refreshMenuOrganization(refreshDefaultDishNames(refreshMenuPresentation(content.dishes,baseline.dishes,stored.drinkPresentationRevision!==1),baseline.dishes),baseline.dishes) : content.dishes) : baseline.dishes,
       ...chargeDefaults,
       drinkPresentationRevision:1,
       tables: Array.isArray(stored.tables) ? stored.tables : baseline.tables,
@@ -332,16 +335,27 @@ if(typePreview!=='current')document.body.dataset.typePreview=typePreview==='geor
 document.title='Foodie by Atticoo · '+(restaurantProfile?.name || 'Aurel House');
 let ui = {
   lang: entryLanguage || (['en','de','es'].includes(db.guestLang) ? db.guestLang : 'en'), guestFilters: emptyFilters(),
-  surface: 'guest', mode: restaurantProfile&&!entryDish?'overview':'explore', category: 'all', selected: entryDish?.id || (restaurantProfile ? 'mizora-03' : 'roasted-salmon'), table: Number(queryTable) || 7,
+  surface: 'guest', mode: restaurantProfile&&!entryDish?(entryParams.get('view')==='overview'?'overview':'main-menu'):'explore', category: 'all', selected: entryDish?.id || (restaurantProfile ? 'mizora-03' : 'roasted-salmon'), table: Number(queryTable) || 7,
   ownerTab: 'menu', filter: 'all', search: '', editor: null, modal: null,
   overviewScroll: 0, categoryScroll: 0, toast: '', filterScroll: 0, filterResetOverview: false,
   appearanceDraft: null, appearanceStatus: '', mediaDish: null, detailTab: 'allergens', viewAdded: false,
+  mainMenuCollection:null,mainMenuScroll:0,detailReturn:null,
 };
 if (!db.tables.some(t => t.active && t.number === ui.table)) ui.table = db.tables.find(t => t.active)?.number ?? null;
 if(embedMode)ui.surface=embedMode;
 ui.welcome=!!restaurantProfile&&!salesContext&&ui.surface==='guest';
 const root=document.getElementById('app');
 const exploreMedia=new ExploreMediaController(root);
+const mainMenuMedia=new MainMenuVideoController(root);
+const guestNavigation=restaurantProfile?new GuestNavigationController(restaurantId,snapshot=>{if(ui.surface!=='guest')return;Object.assign(ui,snapshot);ui.welcome=false;ui.modal=null;ui.filterResetOverview=false;render({historyRestore:true});}):null;
+if(restaurantProfile){
+ const restored=guestNavigation.initial();
+ if(restored&&ui.surface==='guest'){Object.assign(ui,restored);ui.welcome=false;}
+ else {
+  if(restaurantProfile.mainMenu.collections.some(c=>c.id===entryParams.get('collection')))ui.mainMenuCollection=entryParams.get('collection');
+  if(CATS.some(c=>c.id===entryParams.get('category')))ui.category=entryParams.get('category');
+ }
+}
 let storageEnabled=true,toastTimer=null;
 const analyticsStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key),key:index=>localStorage.key(index),get length(){return localStorage.length;}};
 const analyticsSessionStorage={getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value)};
@@ -368,14 +382,14 @@ function recordGuestAnalytics(type,id,metadata){
   }
 }
 function observeAnalyticsImpressions(){
-  if(ui.surface!=='guest'||ui.welcome||ui.modal||document.hidden){analyticsImpressions.stop();momentObserver.disconnect();return;}
+  if(ui.surface!=='guest'||ui.mode==='main-menu'||ui.welcome||ui.modal||document.hidden){analyticsImpressions.stop();momentObserver.disconnect();return;}
   if(!syncAnalyticsContext()){analyticsImpressions.stop();momentObserver.disconnect();return;}
   analyticsImpressions.observe(root,ui.mode,analyticsRecorder.session.id,()=>ui.surface==='guest'&&!ui.modal);observeMoments();
 }
 function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex)}}
 function dish(id){return db.dishes.find(d=>d.id===id)}
 function allLive(){return db.dishes.filter(d=>restaurantProfile?itemAvailable(d,moments,Date.now()):d.live)}
-function listed(){return allLive().filter(d=>(ui.category==='all'||d.category===ui.category)&&(!ui.momentFilter||moments.campaigns.find(c=>c.id===ui.momentFilter)?.items.some(item=>item.itemId===d.id))&&canShow(d))}
+function listed(){const items=allLive().filter(d=>(ui.category==='all'||d.category===ui.category)&&(!restaurantProfile||belongsToCollection(d,ui.mainMenuCollection))&&(!ui.momentFilter||moments.campaigns.find(c=>c.id===ui.momentFilter)?.items.some(item=>item.itemId===d.id))&&canShow(d));return restaurantProfile?sortMenuItems(items,restaurantProfile.mainMenu.sectionOrder):items;}
 function guestPrice(d){if(!restaurantProfile)return d.price;const active=currentMomentOffers(),key=d.id+':'+d.price+':'+d.pricing?.priceCents;if(!momentPrices.has(key))momentPrices.set(key,itemPrice(d,moments,Date.now(),active).priceCents/100);return momentPrices.get(key);}
 function setBasePrice(d,price){d.price=price;if(d.kind==='drink')d.pricing={currency:restaurantProfile.currency,priceCents:Math.round(price*100),source:'proposed_demo',verified:false};}
 function drinkReady(d){return !!d&&(d.kind!=='drink'||(d.serving?.format&&Number.isSafeInteger(d.pricing?.priceCents)&&d.pricing.priceCents>=0));}
@@ -564,6 +578,7 @@ function icon(name){const paths={
  globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/>',
  pause:'<circle cx="12" cy="12" r="9"/><path d="M9 8v8M15 8v8"/>',percent:'<path d="m5 19 14-14"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>',
 
+ book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 15h-2v4M15 21h3M21 21h-1"/>',
  chart:'<path d="M4 20V11M10 20V7M16 20V13M22 20V3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l-2 2a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.6 2H11a2 2 0 0 0-1.6-2 2 2 0 0 0-2.2.4l-2-2A2 2 0 0 0 5.6 15 2 2 0 0 0 3.6 13v-2a2 2 0 0 0 2-1.6 2 2 0 0 0-.4-2.2l2-2A2 2 0 0 0 9.4 5 2 2 0 0 0 11 3h3a2 2 0 0 0 1.6 2 2 2 0 0 0 2.2.4l2 2a2 2 0 0 0-.4 2.2A2 2 0 0 0 21.4 11v2A2 2 0 0 0 19.4 15Z"/>',
@@ -635,17 +650,17 @@ function mizoraHeader() {
     ${!explore?'<div class="mizora-logo"><img src="assets/mizora/logo-transparent.png" alt="MIZORA"></div>':`<button class="guest-menu-return" data-act="${ui.pairingOrigin?'pairing-return':'menu-return'}">${icon('back')}${e(ui.pairingOrigin?momentCopy().back:tr('menuReturn'))}</button>`}
     <div class="guest-header-tools"><button class="guest-information-trigger" data-act="guest-information" aria-label="${e(ui.lang==='de'?'Restaurantmenü':ui.lang==='es'?'Menú del restaurante':'Restaurant menu')}" aria-haspopup="dialog" aria-expanded="${ui.modal==='guest-information'}">${icon('menu')}</button><button class="lang-pill language-flag-control" data-act="language" aria-label="${e(tr('language')+' · '+language.name)}" aria-haspopup="dialog" aria-expanded="${ui.modal==='language'}">${languageFlag(ui.lang)}</button></div>
   </header>`;
-  const categories=`<nav class="quick-tabs" id="quick-tabs" aria-label="${e(tr('category'))}">${CATS.map(c=>`<button class="quick-tab ${ui.category===c.id?'is-active':''}" data-act="category" data-value="${c.id}" aria-pressed="${ui.category===c.id}">${e(catLabel(c.id))}</button>`).join('')}</nav>`;
-  return `<div class="guest-status" aria-hidden="true"><div class="island"></div></div>${explore?categories+header:header+categories}`;
+  const categories=`<nav class="quick-tabs" id="quick-tabs" aria-label="${e(tr('category'))}">${CATS.filter(c=>c.id==='all'||!ui.mainMenuCollection||allLive().some(d=>d.category===c.id&&belongsToCollection(d,ui.mainMenuCollection))).map(c=>`<button class="quick-tab ${ui.category===c.id?'is-active':''}" data-act="category" data-value="${c.id}" aria-pressed="${ui.category===c.id}">${e(catLabel(c.id))}</button>`).join('')}</nav>`;
+  return `<div class="guest-status" aria-hidden="true"><div class="island"></div></div>${ui.mode==='main-menu'?header:explore?categories+header:header+categories}`;
 }
 
 function mizoraDock() {
   const cartLabel=WISHLIST_VISIT_COPY[ui.lang].title;
   return `<nav class="guest-cartbar mizora-dock" aria-label="${e(tr('selection'))}">
-    ${[['explore',tr('explore'),'mode'],['overview',tr('overview'),'mode'],['filters',tr('filters'),'filters'],['wishlist',cartLabel,'wishlist']].map(([id,label,action])=>{
-      const selected=ui.modal ? ui.modal===id : ui.mode===id;
+    ${[['main-menu',mainMenuCopy[ui.lang].title,'mode'],['overview',tr('overview'),'mode'],['filters',tr('filters'),'filters'],['wishlist',cartLabel,'wishlist']].map(([id,label,action])=>{
+      const selected=ui.modal ? ui.modal===id : ui.mode===id||(ui.mode==='explore'&&id==='overview');
       const badge=id==='wishlist'?Object.values(currentTableVisit?.items||{}).reduce((sum,count)=>sum+count,0):id==='filters'?activeFilterCount():0;
-      return `<button data-act="${action}" ${action==='mode'?`data-value="${id}"`:''} class="${selected?'is-active':''}" aria-label="${e(label)}${badge?' ('+badge+')':''}" aria-pressed="${selected}"><span class="dock-icon">${id==='filters'?icon('filter'):id==='wishlist'?icon('heart'):foodIcon(id)}${badge?`<b class="dock-badge">${badge}</b>`:''}</span><span>${e(label)}</span></button>`;
+      return `<button data-act="${action}" ${action==='mode'?`data-value="${id}"`:''} class="${selected?'is-active':''}" aria-label="${e(label)}${badge?' ('+badge+')':''}" aria-pressed="${selected}"><span class="dock-icon">${id==='main-menu'?icon('book'):id==='filters'?icon('filter'):id==='wishlist'?icon('heart'):foodIcon(id)}${badge?`<b class="dock-badge">${badge}</b>`:''}</span><span>${e(label)}</span></button>`;
     }).join('')}</nav>`;
 }
 
@@ -669,7 +684,7 @@ function heroExplore(){
  const d=chosen();
  if(!d) return `<div class="guest-hero-empty"><h2>${e(tr('noMatches'))}</h2><button class="outline-pill" data-act="clear-filters">${e(tr('resetFilters'))}</button></div>`;
  const qty=Number(currentCart()[d.id]||0);
- return `<div class="explore-hero ${!d.customPhoto&&(d.kind==='drink'||d.media?.exploreVideo)?'has-full-media':''} ${restaurantProfile&&pairingFor(d.id,moments,db.dishes,Date.now())?'has-pairing':''}" data-impression-dish="${e(d.id)}">
+ return `<div class="explore-hero ${!d.customPhoto&&(d.kind==='drink'||d.media?.exploreVideo||d.media?.exploreFrame)?'has-full-media':''} ${restaurantProfile&&pairingFor(d.id,moments,db.dishes,Date.now())?'has-pairing':''}" data-impression-dish="${e(d.id)}">
    ${exploreVisual(d)}
    <div class="hero-shade"></div>
    ${restaurantProfile?'':`<div class="hero-fab-stack"><button class="fab-cart-add" ${ui.table === null ? 'disabled' : ''} data-act="add" data-id="${e(d.id)}" aria-label="${e(tr('add'))} ${e(dishText(d,'name'))}">${icon('cart')}<span class="fab-plus">+</span>${qty?`<b>${qty}</b>`:''}</button></div>`}
@@ -695,21 +710,21 @@ function mizoraCard(d) {
 }
 
 function mizoraOverview() {
-  const matchingIds=new Set(listed().map(d=>d.id));
+  const dishes=listed();
   const live=allLive();
-  const hasVideo=d=>!!d.media?.exploreVideo?.src&&!d.customPhoto;
-  const ordered=ui.category==='all'&&!ui.momentFilter?[...live.filter(hasVideo),...live.filter(d=>!hasVideo(d))]:live;
-  const dishes=ordered.filter(d=>matchingIds.has(d.id));
-  const matches=matchingIds.size;
+  const matches=dishes.length;
+  const sections=ui.category==='all'&&!ui.momentFilter?menuSections(dishes,restaurantProfile.mainMenu.sectionOrder):null;
+  const collection=restaurantProfile.mainMenu.collections.find(c=>c.id===ui.mainMenuCollection);
   const labels={
     en:{count:'matching dishes'},
     de:{count:'passende Gerichte'},
     es:{count:'platos coincidentes'},
   }[ui.lang];
   return `<div class="overview-scroll venue-menu compact-menu" id="overview-scroll">
+    ${collection?`<div class="main-collection-context"><h1>${e(ui.lang==='en'?collection.name:collection[ui.lang])}</h1><button data-act="full-menu">${e(mainMenuCopy[ui.lang].full)}</button></div>`:''}
     ${foodieMoments()}<div class="compact-menu-status" role="status">${activeFilterCount()?`<span>${matches} / ${live.length} ${e(labels.count)}</span><button data-act="clear-filters">${e(tr('clear'))}</button>`:`<span>${dishes.length} ${e(tr('selections'))}</span>`}</div>
     ${!matches&&activeFilterCount()?`<p class="no-match-note">${e(tr('noMatches'))}</p>`:''}
-    ${renderChargeDisclosure(normalizeChargeSettings(db.charges),ui.lang,e)}<div class="menu-photo-grid">${dishes.map(mizoraCard).join('')}</div>
+    ${renderChargeDisclosure(normalizeChargeSettings(db.charges),ui.lang,e)}${sections?sections.map(section=>`<section class="overview-menu-section" aria-labelledby="section-${e(section.id)}"><h2 id="section-${e(section.id)}">${e(catLabel(section.id))}</h2><div class="menu-photo-grid">${section.items.map(mizoraCard).join('')}</div></section>`).join(''):`<div class="menu-photo-grid">${dishes.map(mizoraCard).join('')}</div>`}
     <p class="overview-disclaimer">${e(tr('demoMenu'))}</p></div>`;
 }
 function guestOverview(){if(restaurantProfile)return mizoraOverview();const l=listed();return `<div class="overview-scroll" id="overview-scroll"><div class="overview-title"><div><div class="micro-overline">${e(db.restaurant)} / MENU</div><h1>${e(tr('onMenu'))}<span>.</span></h1></div><span class="overview-count">${l.length} ${e(tr('selections'))}</span></div>${activeFilterCount()?`<div class="results-warning">${icon('filter')} ${e(tr('demoWarning'))}</div>`:''}${l.length?l.map(d=>dishCard(d)).join(''):`<div class="no-results"><p>${e(tr('noMatches'))}</p><button class="outline-btn" data-act="clear-filters">${e(tr('resetFilters'))}</button></div>`}<p class="overview-disclaimer">${e(tr('demoMenu'))}</p></div>`}
@@ -1000,7 +1015,7 @@ function guestThemeAttributes(theme) {
   if (accent === defaultTheme.accent && surface === defaultTheme.surface && button === defaultTheme.button) return '';
   return `data-guest-theme="${button}" style="--guest-accent:${accent};--guest-surface:${surface};--guest-accent-ink:${readableInk(accent)};--guest-surface-ink:${readableInk(surface)}"`;
 }
-function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='overview'?guestOverview():''}${guestCartBar()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
+function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='main-menu'?renderMainMenu(restaurantProfile.mainMenu,ui.lang,e):ui.mode==='overview'?guestOverview():''}${guestCartBar()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
 
 const MOMENT_COPY={
  en:{heading:'Foodie Moments',happy:'Happy Hour',pick:"Chef’s Pick",active:'Active',scheduled:'Scheduled',demo:'Demo preview',demoPrice:'Proposed demo price',pair:'Pairs beautifully with',suggestion:'Curated suggestion · unverified',back:'Back to dish',view:'View selection',regular:'Current menu prices apply. Offers are not locked.',expired:'An offer has ended or changed. Your estimated total uses current prices.',clear:'Full menu',glass:'Glass',bottle:'Bottle',can:'Can',pour:'Pour'},
@@ -1016,14 +1031,14 @@ function handleMomentAction(act,node){
  if(act==='moment-edit'){ui.momentEditor=id;render();return;}
  trackGuestActivity();
  if(act==='moment-clear'){ui.momentFilter=null;ui.category='all';render({resetOverview:true});return;}
- if(act==='moment-open'){const campaign=moments.campaigns.find(c=>c.id===id);if(!campaign)return;ui.momentFilter=id;ui.category='all';ui.mode='overview';recordMoment('moment_opened',{campaignId:id,scope:campaign.scope});render({resetOverview:true});return;}
- if(act==='moment-feature'){const d=dish(id);if(!d?.live||!canShow(d))return;ui.momentFilter=null;ui.category='all';ui.selected=id;ui.mode='explore';recordMoment('featured_dish_opened',{itemId:id,campaignId:node.dataset.campaign});event('opens',id);render();return;}
+ if(act==='moment-open'){ui.mainMenuCollection=null;const campaign=moments.campaigns.find(c=>c.id===id);if(!campaign)return;ui.momentFilter=id;ui.category='all';ui.mode='overview';recordMoment('moment_opened',{campaignId:id,scope:campaign.scope});render({resetOverview:true});return;}
+ if(act==='moment-feature'){ui.detailReturn=overviewContext();ui.mainMenuCollection=null;const d=dish(id);if(!d?.live||!canShow(d))return;ui.momentFilter=null;ui.category='all';ui.selected=id;ui.mode='explore';recordMoment('featured_dish_opened',{itemId:id,campaignId:node.dataset.campaign});event('opens',id);render();return;}
  if(act==='pairing-open'){
   const pairing=moments.pairings.find(p=>p.id===id);if(!pairing||pairingFor(ui.selected,moments,db.dishes,Date.now())?.id!==id||!canShow(dish(pairing.targetId)))return;
-  ui.pairingOrigin={id:ui.selected,category:ui.category,momentFilter:ui.momentFilter};ui.pairingVisited=pairing;
-  ui.momentFilter=null;ui.category='all';ui.selected=pairing.targetId;ui.mode='explore';recordMoment('pairing_opened',{pairingId:id,itemId:pairing.targetId,scope:pairing.scope});event('opens',pairing.targetId);render();return;
+  ui.pairingOrigin={id:ui.selected,category:ui.category,mainMenuCollection:ui.mainMenuCollection,momentFilter:ui.momentFilter};ui.pairingVisited=pairing;
+  ui.momentFilter=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=pairing.targetId;ui.mode='explore';recordMoment('pairing_opened',{pairingId:id,itemId:pairing.targetId,scope:pairing.scope});event('opens',pairing.targetId);render();return;
  }
- if(act==='pairing-return'){const origin=ui.pairingOrigin;ui.pairingOrigin=null;ui.pairingVisited=null;if(origin&&dish(origin.id)?.live){ui.category=origin.category;ui.momentFilter=origin.momentFilter;ui.selected=origin.id;ui.mode='explore';}else ui.mode='overview';render();}
+ if(act==='pairing-return'){const origin=ui.pairingOrigin;ui.pairingOrigin=null;ui.pairingVisited=null;if(origin&&dish(origin.id)?.live){ui.category=origin.category;ui.mainMenuCollection=origin.mainMenuCollection;ui.momentFilter=origin.momentFilter;ui.selected=origin.id;ui.mode='explore';}else ui.mode='overview';render();}
 }
 function recordMoment(type,{campaignId=null,pairingId=null,itemId=null,scope=moments.previewDemo?'demo':'restaurant'}={},stable=false){
  if(ui.surface!=='guest'||!syncAnalyticsContext())return;
@@ -1324,7 +1339,11 @@ function updateAppearancePreview(input) {
   document.getElementById('appearance-preview').innerHTML = guestPreview(draft);
 }
 
-function editor(){if(!ui.editor)return '';const d=ui.editor==='new'?{id:'',name:'',category:restaurantProfile?'salads':'starters',price:0,summary:'',components:[],live:false,featured:false,allergens:[],allergensVerified:false}:dish(ui.editor);if(!d)return '';const common=MIZORA_ALLERGENS;return `<div class="editor-backdrop" data-act="close-editor"><aside class="editor-drawer" role="dialog" aria-modal="true" aria-label="Edit dish"><div class="editor-head"><div><span class="micro-overline">Foodie by Atticoo / EDITOR</span><h2>${ui.editor==='new'?'New dish':'Edit dish'}</h2></div><button class="icon-close" data-act="close-editor" aria-label="Close editor">${icon('close')}</button></div><form id="dish-form"><div class="editor-photo">${dishPhoto(d,'overview',{alt:'Current dish photo'})}</div><div class="editor-two"><label class="form-field">Dish name<input name="name" required maxlength="90" value="${e(d.name)}"></label><label class="form-field">Price (${restaurantProfile?.currency === 'USD' ? '$' : '€'})<input name="price" type="number" min="0" max="999" step="0.01" required value="${e(d.price)}"></label></div><label class="form-field">Menu category<select name="category">${CATS.slice(1).map(c=>`<option value="${c.id}" ${c.id===d.category?'selected':''}>${e(c.name)}</option>`).join('')}</select></label><label class="form-field">Short menu description<textarea name="summary" maxlength="210" ${d.kind==='drink'?'':'required'} rows="2">${e(d.summary)}</textarea></label><label class="form-field">What's on the plate <small>Separate key components with commas</small><textarea name="components" maxlength="250" rows="2">${e((d.components||[]).join(', '))}</textarea></label><div class="editor-switches"><label><input name="live" type="checkbox" ${d.live?'checked':''}> Published in guest menu</label><label><input name="featured" type="checkbox" ${d.featured?'checked':''}> Featured dish</label></div><div class="allergen-editor dietary-editor"><div class="panel-top"><div><h3>Dietary & spice labels</h3><p>Illustrative until independently verified by the restaurant. Check production ingredients and cross-contact.</p></div></div><div class="allergen-grid owner-allergen-options">${DIET_KEYS.map(k=>`<label data-value="${k}"><input name="diet_${k}" type="checkbox" ${seedDietary(d)[k]?'checked':''}>${foodIcon(k)}<span>${e(UI_I18N.en[k])}</span></label>`).join('')}</div><label class="form-field spice-editor">Spice level<select name="spice">${d.kind==='drink'?`<option value="" ${d.dietary?.spice===undefined?'selected':''}>Not supplied</option>`:''}<option value="0" ${(restaurantProfile ? d.dietary?.spice : seedDietary(d).spice)===0?'selected':''}>Mild / no heat</option><option value="1" ${seedDietary(d).spice===1?'selected':''}>Medium</option><option value="2" ${seedDietary(d).spice===2?'selected':''}>Hot</option></select></label><label class="allergen-verified"><input name="dietaryVerified" type="checkbox" ${d.dietaryVerified?'checked':''}> I confirm these dietary / halal / spice labels have been checked for this dish</label></div><div class="allergen-editor"><div class="panel-top"><div><h3>Allergen information</h3><p>Select only information the restaurant has verified.</p></div></div><div class="allergen-grid owner-allergen-options">${common.map(a=>`<label data-value="${e(a)}"><input name="allergen" type="checkbox" value="${e(a)}" ${(d.allergens||[]).includes(a)?'checked':''}>${foodIcon(a)}<span>${e(a)}</span></label>`).join('')}</div><label class="allergen-verified"><input name="verified" type="checkbox" ${d.allergensVerified?'checked':''}> I confirm these allergen details have been checked by the restaurant</label></div>${drinkEditor(d)}${pairingEditor(d)}${nutritionEditor(d)}<div class="editor-language-group"><h3>Guest translations</h3><p>Editable language variants. If left blank, demo default translations or English will be used.</p>${[['de','Deutsch'],['es','Español']].map(([lang,label])=>`<div class="editor-language-panel"><strong>${label}</strong><label class="form-field">Name<input name="${lang}_name" maxlength="90" value="${e(d.translations?.[lang]?.name||DISH_I18N[d.id]?.[lang]?.name||'')}"></label><label class="form-field">Short description<textarea name="${lang}_summary" maxlength="210" rows="2">${e(d.translations?.[lang]?.summary||DISH_I18N[d.id]?.[lang]?.summary||'')}</textarea></label></div>`).join('')}</div><div class="editor-actions"><button type="button" class="secondary-btn" data-act="close-editor">Cancel</button>${ui.editor!=='new'?`<button type="button" class="text-danger" data-act="delete-dish" data-id="${e(d.id)}">Delete</button>`:''}<button type="submit" class="primary-btn">${icon('check')} Save dish</button></div></form></aside></div>`}
+function menuOrganizationEditor(d){
+ if(!restaurantProfile)return '';
+ return '<fieldset class="menu-organization-editor"><legend>Main Menu collections</legend><p>Curated selections can overlap. Membership does not set service hours.</p><div class="menu-collection-options">'+restaurantProfile.mainMenu.collections.map(c=>'<label><input type="checkbox" name="main_collection" value="'+e(c.id)+'" '+(d.mainMenuCollections?.includes(c.id)?'checked':'')+'>'+e(c.name)+'</label>').join('')+'</div><label class="form-field">Editorial position<input name="editorial_order" type="number" min="0" max="9999" step="1" required value="'+(d.editorialOrder??0)+'"></label></fieldset>';
+}
+function editor(){if(!ui.editor)return '';const d=ui.editor==='new'?{id:'',name:'',category:restaurantProfile?'salads':'starters',price:0,summary:'',components:[],live:false,featured:false,allergens:[],allergensVerified:false}:dish(ui.editor);if(!d)return '';const common=MIZORA_ALLERGENS;return `<div class="editor-backdrop" data-act="close-editor"><aside class="editor-drawer" role="dialog" aria-modal="true" aria-label="Edit dish"><div class="editor-head"><div><span class="micro-overline">Foodie by Atticoo / EDITOR</span><h2>${ui.editor==='new'?'New dish':'Edit dish'}</h2></div><button class="icon-close" data-act="close-editor" aria-label="Close editor">${icon('close')}</button></div><form id="dish-form"><div class="editor-photo">${dishPhoto(d,'overview',{alt:'Current dish photo'})}</div><div class="editor-two"><label class="form-field">Dish name<input name="name" required maxlength="90" value="${e(d.name)}"></label><label class="form-field">Price (${restaurantProfile?.currency === 'USD' ? '$' : '€'})<input name="price" type="number" min="0" max="999" step="0.01" required value="${e(d.price)}"></label></div><label class="form-field">Menu category<select name="category">${CATS.slice(1).map(c=>`<option value="${c.id}" ${c.id===d.category?'selected':''}>${e(c.name)}</option>`).join('')}</select></label><label class="form-field">Short menu description<textarea name="summary" maxlength="210" ${d.kind==='drink'?'':'required'} rows="2">${e(d.summary)}</textarea></label><label class="form-field">What's on the plate <small>Separate key components with commas</small><textarea name="components" maxlength="250" rows="2">${e((d.components||[]).join(', '))}</textarea></label><div class="editor-switches"><label><input name="live" type="checkbox" ${d.live?'checked':''}> Published in guest menu</label><label><input name="featured" type="checkbox" ${d.featured?'checked':''}> Featured dish</label></div><div class="allergen-editor dietary-editor"><div class="panel-top"><div><h3>Dietary & spice labels</h3><p>Illustrative until independently verified by the restaurant. Check production ingredients and cross-contact.</p></div></div><div class="allergen-grid owner-allergen-options">${DIET_KEYS.map(k=>`<label data-value="${k}"><input name="diet_${k}" type="checkbox" ${seedDietary(d)[k]?'checked':''}>${foodIcon(k)}<span>${e(UI_I18N.en[k])}</span></label>`).join('')}</div><label class="form-field spice-editor">Spice level<select name="spice">${d.kind==='drink'?`<option value="" ${d.dietary?.spice===undefined?'selected':''}>Not supplied</option>`:''}<option value="0" ${(restaurantProfile ? d.dietary?.spice : seedDietary(d).spice)===0?'selected':''}>Mild / no heat</option><option value="1" ${seedDietary(d).spice===1?'selected':''}>Medium</option><option value="2" ${seedDietary(d).spice===2?'selected':''}>Hot</option></select></label><label class="allergen-verified"><input name="dietaryVerified" type="checkbox" ${d.dietaryVerified?'checked':''}> I confirm these dietary / halal / spice labels have been checked for this dish</label></div><div class="allergen-editor"><div class="panel-top"><div><h3>Allergen information</h3><p>Select only information the restaurant has verified.</p></div></div><div class="allergen-grid owner-allergen-options">${common.map(a=>`<label data-value="${e(a)}"><input name="allergen" type="checkbox" value="${e(a)}" ${(d.allergens||[]).includes(a)?'checked':''}>${foodIcon(a)}<span>${e(a)}</span></label>`).join('')}</div><label class="allergen-verified"><input name="verified" type="checkbox" ${d.allergensVerified?'checked':''}> I confirm these allergen details have been checked by the restaurant</label></div>${menuOrganizationEditor(d)}${drinkEditor(d)}${pairingEditor(d)}${nutritionEditor(d)}<div class="editor-language-group"><h3>Guest translations</h3><p>Editable language variants. If left blank, demo default translations or English will be used.</p>${[['de','Deutsch'],['es','Español']].map(([lang,label])=>`<div class="editor-language-panel"><strong>${label}</strong><label class="form-field">Name<input name="${lang}_name" maxlength="90" value="${e(d.translations?.[lang]?.name||DISH_I18N[d.id]?.[lang]?.name||'')}"></label><label class="form-field">Short description<textarea name="${lang}_summary" maxlength="210" rows="2">${e(d.translations?.[lang]?.summary||DISH_I18N[d.id]?.[lang]?.summary||'')}</textarea></label></div>`).join('')}</div><div class="editor-actions"><button type="button" class="secondary-btn" data-act="close-editor">Cancel</button>${ui.editor!=='new'?`<button type="button" class="text-danger" data-act="delete-dish" data-id="${e(d.id)}">Delete</button>`:''}<button type="submit" class="primary-btn">${icon('check')} Save dish</button></div></form></aside></div>`}
 function owner() {
   const sections = {menu:ownerMenu, offers:ownerOffers, media:mediaRequests, events:ownerEvents, qr:qrPage, analytics, settings};
   if(!sections[ui.ownerTab])ui.ownerTab='menu';
@@ -1348,13 +1367,16 @@ function findAction(description, scope = root) {
     !!node.closest('.owner-mobile-bar') === description.inMobileNav);
 }
 
-function render({resetOverview=false}={}) {
+function render({resetOverview=false,historyRestore=false}={}) {
   if (ui.surface === 'guest') ensureGuestSelected();
+  const previousMain=root.querySelector('#main-menu-scroll');
+  if(previousMain&&!historyRestore)ui.mainMenuScroll=previousMain.scrollTop;
   const previousDialog = root.querySelector('[role="dialog"]');
   const active = describeAction(document.activeElement);
   const overview = root.querySelector('#overview-scroll');
   const categories = root.querySelector('#quick-tabs');
   const filters = root.querySelector('.filter-scroll');
+  const previousScroll={...(overview?{overviewScroll:overview.scrollTop}:{}),...(previousMain?{mainMenuScroll:previousMain.scrollTop}:{}),...(categories?{categoryScroll:categories.scrollLeft}:{})};
   const momentRail=root.querySelector('.moment-drinks'),momentRailPosition=momentRail?.scrollLeft,momentRailCampaign=momentRail?.dataset.campaign;
   const mediaScroll = root.querySelector('.media-list')?.scrollTop;
   const sheetScroll = previousDialog?.querySelector('.gx-scroll')?.scrollTop;
@@ -1362,14 +1384,16 @@ function render({resetOverview=false}={}) {
     ui.overviewScroll=0;
     ui.filterResetOverview=false;
   }
-  else if (overview) ui.overviewScroll = overview.scrollTop;
-  if (categories) ui.categoryScroll = categories.scrollLeft;
+  else if (overview&&!historyRestore) ui.overviewScroll = overview.scrollTop;
+  if (categories&&!historyRestore) ui.categoryScroll = categories.scrollLeft;
   if (filters) ui.filterScroll = filters.scrollTop;
   document.body.dataset.surface = ui.surface;
   document.documentElement.lang = ui.surface === 'guest' && embedMode === 'guest' ? ui.lang : 'en';
-  exploreMedia.prepareRender();
+  exploreMedia.prepareRender();mainMenuMedia.prepareRender();
   root.innerHTML = `<div class="app-wrap">${topbar()}${ui.surface === 'guest' ? guest() : owner()}</div>`;
-  exploreMedia.update(ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal);
+  exploreMedia.update(ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&!ui.welcome);
+  const nextMain=root.querySelector('#main-menu-scroll');if(nextMain)nextMain.scrollTop=ui.mainMenuScroll;
+  mainMenuMedia.update(ui.surface==='guest'&&ui.mode==='main-menu'&&!ui.modal&&!ui.welcome);
   const newOverview = root.querySelector('#overview-scroll');
   const newCategories = root.querySelector('#quick-tabs');
   const newFilters = root.querySelector('.filter-scroll');
@@ -1394,6 +1418,7 @@ function render({resetOverview=false}={}) {
     following?.focus({preventScroll:true});
   }
   observeAnalyticsImpressions();
+  if(guestNavigation&&ui.surface==='guest'&&!ui.welcome)guestNavigation.sync({mode:ui.mode,category:ui.category,mainMenuCollection:ui.mainMenuCollection,selected:ui.selected,guestFilters:clone(ui.guestFilters),momentFilter:ui.momentFilter||null,overviewScroll:ui.overviewScroll,mainMenuScroll:ui.mainMenuScroll,categoryScroll:ui.categoryScroll,detailReturn:ui.detailReturn,overviewReturn:ui.overviewReturn||null,pairingOrigin:ui.pairingOrigin||null},historyRestore?{}:previousScroll);
 }
 
 function renderToastOnly(message) {
@@ -1409,6 +1434,8 @@ async function flipSurface(name){
  else clearTimeout(visitTimer);
  render();
 }
+function overviewContext(){return {category:ui.category,mainMenuCollection:ui.mainMenuCollection,momentFilter:ui.momentFilter||null,guestFilters:clone(ui.guestFilters),overviewScroll:root.querySelector('#overview-scroll')?.scrollTop??ui.overviewScroll,categoryScroll:root.querySelector('#quick-tabs')?.scrollLeft??ui.categoryScroll};}
+function returnToOverview(){const selected=ui.selected;restoreOverviewFilters();if(ui.detailReturn){Object.assign(ui,ui.detailReturn);ui.detailReturn=null;}ui.mode='overview';ui.modal=null;ui.pairingOrigin=null;render();root.querySelector('[data-act="open"][data-id="'+CSS.escape(selected)+'"]')?.focus({preventScroll:true});}
 function restoreOverviewFilters(){if(ui.overviewReturn){Object.assign(ui,ui.overviewReturn);ui.overviewReturn=null;}}
 function turnDish(dir){const l=listed();if(l.length<2)return;trackGuestActivity();let i=l.findIndex(x=>x.id===ui.selected);ui.selected=l[((i===-1?0:i)+dir+l.length)%l.length].id;event('opens',ui.selected);render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.querySelector('.explore-hero')?.animate([{transform:`translate3d(0,${dir*14}px,0)`,opacity:.94},{transform:'translate3d(0,0,0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.7,.3,1)'})}
 function showCategory(id){ui.momentFilter=null;ui.pairingOrigin=null;ui.overviewReturn=null;ui.category=id;const first=listed()[0];if(first)ui.selected=first.id;render({resetOverview:true});const t=document.querySelector(`.quick-tab[data-value="${id}"]`);t?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
@@ -1416,7 +1443,7 @@ function downloadJSON(){downloadPayload(db,'Foodie_Atticoo_'+restaurantId+'_Loca
 function downloadPayload(payload,filename){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function copyText(s){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s);const input=document.createElement('textarea');input.value=s;input.style.position='fixed';input.style.opacity=0;document.body.appendChild(input);input.select();const ok=document.execCommand('copy');input.remove();return Promise.resolve(ok)}
 
-const guestActivityActions=new Set(['guest-information','guest-back','menu-return','open','mode','category','language','set-language','filters','toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price','nutrition','details','share-dish','feedback-category']);
+const guestActivityActions=new Set(['main-collection','full-menu','guest-information','guest-back','menu-return','open','mode','category','language','set-language','filters','toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price','nutrition','details','share-dish','feedback-category']);
 const handleActions=async(act,node)=>{
 const val=node.dataset.value, id=node.dataset.id;
 if(act.startsWith('moment-')||act==='pairing-open'||act==='pairing-return'){handleMomentAction(act,node);return;}
@@ -1434,7 +1461,7 @@ switch(act){
   await reconcileTableVisit().catch(()=>{});
   event('views');observeAnalyticsImpressions();
   await transition;
-  const target=root.querySelector('#overview-scroll,.hero-title-row h1');
+  const target=root.querySelector('#main-menu-scroll,#overview-scroll,.hero-title-row h1');
   if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
   break;
  }
@@ -1462,12 +1489,14 @@ switch(act){
  case 'toggle-diet':if(DIET_KEYS.includes(val))ui.guestFilters[val]=!ui.guestFilters[val];refreshFilterControls();break;
  case 'set-spice':ui.guestFilters.spice=val==='any'?null:Math.max(0,Math.min(2,Number(val)));refreshFilterControls();break;
  case 'toggle-allergen':if((restaurantProfile?MIZORA_ALLERGENS:FILTER_ALLERGENS).includes(val)){const a=ui.guestFilters.exclude;ui.guestFilters.exclude=a.includes(val)?a.filter(x=>x!==val):[...a,val]}refreshFilterControls();break;
- case 'clear-filters':ui.guestFilters=emptyFilters();if(restaurantProfile)ui.category='all';refreshFilterControls({resetOverview:true});break;
- case 'apply-filters':ui.modal=null;ensureGuestSelected();render({resetOverview:true});break;
+ case 'clear-filters':ui.guestFilters=emptyFilters();if(restaurantProfile){ui.category='all';ui.mainMenuCollection=null;}refreshFilterControls({resetOverview:true});break;
+ case 'apply-filters':ui.modal=null;if(ui.mode==='main-menu')ui.mode='overview';ensureGuestSelected();render({resetOverview:true});break;
  case 'review':ui.modal='review';render();break;
  case 'open-review':if(validReviewUrl(reviewLink()))window.open(reviewLink(),'_blank','noopener,noreferrer');break;
  case 'category':showCategory(val);break;
- case 'menu-return':restoreOverviewFilters();ui.mode='overview';ui.modal=null;render();break;
+ case 'menu-return':returnToOverview();break;
+ case 'main-collection':if(restaurantProfile.mainMenu.collections.some(c=>c.id===val)){ui.mainMenuCollection=val;ui.category='all';ui.momentFilter=null;ui.detailReturn=null;ui.mode='overview';render({resetOverview:true});}break;
+ case 'full-menu':ui.mainMenuCollection=null;showCategory('all');break;
  case 'wishlist-toggle':
  case 'wishlist-increase':await updateTableWishlist('increase',id);break;
  case 'wishlist-decrease':await updateTableWishlist('decrease',id);break;
@@ -1475,11 +1504,12 @@ switch(act){
  case 'wishlist-reset':await updateTableWishlist('reset');break;
  case 'wishlist':await openWishlist();break;
  case 'share-dish':await shareDish();break;
- case 'mode':if(val==='overview')restoreOverviewFilters();ui.mode=val;ui.modal=null;render();break;
+ case 'mode':if(!['main-menu','overview','explore'].includes(val))break;if(val==='overview'&&ui.mode==='explore'){returnToOverview();break;}if(val==='overview')restoreOverviewFilters();ui.mode=val;ui.modal=null;render();break;
  case 'open':
+  if(ui.mode!=='explore')ui.detailReturn=overviewContext();
   if(ui.modal==='wishlist'&&!listed().some(d=>d.id===id)){
-    ui.overviewReturn={category:ui.category,guestFilters:clone(ui.guestFilters)};
-    ui.category='all';ui.guestFilters=emptyFilters();
+    ui.overviewReturn={category:ui.category,mainMenuCollection:ui.mainMenuCollection,momentFilter:ui.momentFilter,guestFilters:clone(ui.guestFilters)};
+    ui.category='all';ui.mainMenuCollection=null;ui.momentFilter=null;ui.guestFilters=emptyFilters();
   }
   ui.selected=id;ui.modal=null;ui.mode='explore';event('opens',id);render();break;
  case 'add':addToCart(id,1);break;
@@ -1558,7 +1588,7 @@ switch(act){
  case 'analytics-export':{const snapshot=analyticsSnapshot();downloadPayload({schema_version:1,restaurant_id:restaurantId,exported_at:new Date().toISOString(),...snapshot},'Foodie_Atticoo_'+restaurantId+'_'+snapshot.source+'_Analytics.json');break;}
  case 'owner-translations':ui.editor=db.dishes[0]?.id||'new';render();root.querySelector('.editor-language-group')?.scrollIntoView({block:'start'});break;
  case 'export':downloadJSON();break;
- case 'reset':if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
+ case 'reset':if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
  default:break;
 }}
 root.addEventListener('change',ev=>{
@@ -1580,7 +1610,7 @@ root.addEventListener('change',ev=>{
     return;
   }
   if(input.id==='media-dish-select'){ui.mediaDish=input.value;ui.mediaDraft=null;ui.mediaError='';render();return;}
-  if(input.dataset.dishCategory){const item=dish(input.dataset.dishCategory);if(item&&CATS.slice(1).some(c=>c.id===input.value)){item.category=input.value;save();render();}return;}
+  if(input.dataset.dishCategory){const item=dish(input.dataset.dishCategory);if(item&&CATS.slice(1).some(c=>c.id===input.value)){item.category=input.value;item.organizationRevision=1;save();render();}return;}
   if(input.dataset.dishPrice){const item=dish(input.dataset.dishPrice),price=Number(input.value);if(item&&input.value!==''&&input.checkValidity()&&Number.isFinite(price)&&price>=0&&price<=999){setBasePrice(item,price);if(restaurantProfile)item.menuMatched=false;save();render();}else input.reportValidity();}
 });
 root.addEventListener('submit',ev=>{
@@ -1638,7 +1668,7 @@ root.addEventListener('input',ev=>{if(['event-form','profile-form'].includes(ev.
 root.addEventListener('click',async ev=>{const node=ev.target.closest('[data-act]');if(!node)return;const act=node.dataset.act;if(['close-modal','close-editor'].includes(act)&&ev.target!==node && (node.classList.contains('guest-modal-backdrop')||node.classList.contains('editor-backdrop')))return;ev.preventDefault();if(!root.querySelector('[role="dialog"]'))dialogTrigger=describeAction(node);await handleActions(act,node)});
 root.addEventListener('input',ev=>{if(ev.target.form?.id==='appearance-form'){updateAppearancePreview(ev.target);return}if(ev.target.getAttribute('aria-invalid')){ev.target.removeAttribute('aria-invalid');ev.target.removeAttribute('aria-describedby');document.getElementById('nutrition-error').hidden=true}if(ev.target.id==='table-search'){const input=ev.target,a=input.selectionStart,b=input.selectionEnd;ui.qrSearch=input.value;render();const next=document.getElementById('table-search');next?.focus();try{next?.setSelectionRange(a,b)}catch{}}if(ev.target.id==='owner-search'){const input=ev.target;const a=input.selectionStart,b=input.selectionEnd;ui.search=input.value;render();const next=document.getElementById('owner-search');next?.focus();try{next?.setSelectionRange(a,b)}catch{}}});
 
-root.addEventListener('submit',ev=>{if(ev.target.id==='appearance-form'){ev.preventDefault();saveAppearance(ev.target);return}if(ev.target.id==='dish-form'){ev.preventDefault();const fd=new FormData(ev.target),name=String(fd.get('name')||'').trim(),summary=String(fd.get('summary')||'').trim(),price=Number(fd.get('price')),components=String(fd.get('components')||'').split(',').map(s=>s.trim()).filter(Boolean);if(!name||(!summary&&dish(ui.editor)?.kind!=='drink')||!Number.isFinite(price)||price<0)return;const existing=ui.editor==='new'?null:dish(ui.editor),id=existing?.id||uid();const nutrition=readNutritionForm(ev.target,fd);if(nutrition===undefined)return;const record={...(existing||{}),nutrition,...(restaurantProfile ? {menuMatched:!!existing?.menuMatched && existing.name===name && existing.summary===summary && existing.price===price} : {}),id,name,summary,price,components,category:fd.get('category'),live:fd.has('live'),featured:fd.has('featured'),allergens:fd.getAll('allergen'),allergensVerified:fd.has('verified'),dietaryVerified:fd.has('dietaryVerified'),dietary:{...Object.fromEntries(DIET_KEYS.map(k=>[k,fd.has('diet_'+k)])),...(fd.get('spice')!=='' ? {spice:Number(fd.get('spice')||0)} : {})},translations:Object.fromEntries(['de','es'].map(lang=>[lang,{name:String(fd.get(lang+'_name')||'').trim(),summary:String(fd.get(lang+'_summary')||'').trim()}])),customPhoto:existing?.customPhoto||null,source:existing?.source||'Local menu entry'};if(!saveDishMoments(record,fd))return;if(existing)Object.assign(existing,record);else db.dishes.push(record);ui.selected=id;ui.editor=null;save();render();return}});
+root.addEventListener('submit',ev=>{if(ev.target.id==='appearance-form'){ev.preventDefault();saveAppearance(ev.target);return}if(ev.target.id==='dish-form'){ev.preventDefault();const fd=new FormData(ev.target),name=String(fd.get('name')||'').trim(),summary=String(fd.get('summary')||'').trim(),price=Number(fd.get('price')),components=String(fd.get('components')||'').split(',').map(s=>s.trim()).filter(Boolean);if(!name||(!summary&&dish(ui.editor)?.kind!=='drink')||!Number.isFinite(price)||price<0)return;const existing=ui.editor==='new'?null:dish(ui.editor),id=existing?.id||uid();const nutrition=readNutritionForm(ev.target,fd);if(nutrition===undefined)return;const record={...(existing||{}),nutrition,...(restaurantProfile ? {menuMatched:!!existing?.menuMatched && existing.name===name && existing.summary===summary && existing.price===price} : {}),id,name,summary,price,components,category:fd.get('category'),live:fd.has('live'),featured:fd.has('featured'),allergens:fd.getAll('allergen'),allergensVerified:fd.has('verified'),dietaryVerified:fd.has('dietaryVerified'),dietary:{...Object.fromEntries(DIET_KEYS.map(k=>[k,fd.has('diet_'+k)])),...(fd.get('spice')!=='' ? {spice:Number(fd.get('spice')||0)} : {})},translations:Object.fromEntries(['de','es'].map(lang=>[lang,{name:String(fd.get(lang+'_name')||'').trim(),summary:String(fd.get(lang+'_summary')||'').trim()}])),customPhoto:existing?.customPhoto||null,source:existing?.source||'Local menu entry'};if(restaurantProfile){try{Object.assign(record,parseMenuOrganization(fd.getAll('main_collection'),fd.get('editorial_order'),restaurantProfile.mainMenu.collections.map(c=>c.id)));}catch(error){const field=ev.target.elements.editorial_order;field.setCustomValidity(error.message);field.reportValidity();return;}}if(!saveDishMoments(record,fd))return;if(existing)Object.assign(existing,record);else db.dishes.push(record);ui.selected=id;ui.editor=null;save();render();return}});
 root.addEventListener('submit',ev=>{
  if(ev.target.id!=='charge-settings-form')return;
  ev.preventDefault();const form=ev.target,fd=new FormData(form),error=form.querySelector('#charge-settings-error'),status=form.querySelector('#charge-settings-status');
@@ -1665,7 +1695,7 @@ root.addEventListener('submit',ev=>{
  Object.assign(db,values,{reviewEnabled:form.elements.reviewEnabled.checked});
  save();render();renderToastOnly('Feedback settings saved locally');
 });
-root.addEventListener('scroll',ev=>{if(ev.target.id==='overview-scroll')ui.overviewScroll=ev.target.scrollTop;if(ev.target.id==='quick-tabs')ui.categoryScroll=ev.target.scrollLeft},true);
+root.addEventListener('scroll',ev=>{if(ev.target.id==='main-menu-scroll')ui.mainMenuScroll=ev.target.scrollTop;if(ev.target.id==='overview-scroll')ui.overviewScroll=ev.target.scrollTop;if(ev.target.id==='quick-tabs')ui.categoryScroll=ev.target.scrollLeft},true);
 let exploreTouch=null,lastWheel=0;
 const isExploreGestureTarget=target=>ui.surface==='guest'&&ui.mode==='explore'&&!ui.modal&&target.closest('.explore-hero')&&!target.closest('button,a,input,select,textarea,[contenteditable]');
 root.addEventListener('touchstart',ev=>{
@@ -1732,7 +1762,7 @@ document.addEventListener('visibilitychange',()=>{root.querySelector('.mizora-we
 root.addEventListener('change',ev=>{if(ev.target.form?.id==='gx-feedback-form')trackGuestActivity();});
 let lastOverviewActivity=-Infinity;
 function trackOverviewScroll(ev){
- if(!ev.isTrusted||!ev.target.closest?.('#overview-scroll')||ev.ctrlKey||ev.touches?.length>1)return;
+ if(!ev.isTrusted||!ev.target.closest?.('#overview-scroll,#main-menu-scroll')||ev.ctrlKey||ev.touches?.length>1)return;
  const now=performance.now();
  if(now-lastOverviewActivity<1000)return;
  lastOverviewActivity=now;

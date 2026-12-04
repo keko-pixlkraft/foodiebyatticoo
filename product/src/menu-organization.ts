@@ -1,0 +1,42 @@
+export type MenuLanguage='en'|'de'|'es';
+export type MainMenuCollection={id:string;name:string;de:string;es:string;video:string;poster:string;position:string};
+export type MenuStructure={collections:MainMenuCollection[];sectionOrder:string[]};
+type OrganizedItem={id:string;category:string;mainMenuCollections?:string[];editorialOrder?:number;organizationRevision?:number;editorialCategoryPrevious?:string};
+
+/** One-time editorial defaults; retain owner edits, identities and all food/offer data. */
+export function refreshMenuOrganization<T extends OrganizedItem>(items:T[],baseline:readonly T[]):T[]{
+ return items.map(item=>{
+  const source=baseline.find(seed=>seed.id===item.id);
+  if(!source||item.organizationRevision===1)return item;
+  return {...item,
+   category:item.category===source.editorialCategoryPrevious?source.category:item.category,
+   mainMenuCollections:item.mainMenuCollections??[...(source.mainMenuCollections??[])],
+   editorialOrder:item.editorialOrder??source.editorialOrder??0,
+   organizationRevision:1,
+  };
+ });
+}
+export function belongsToCollection(item:OrganizedItem,collection:string|null):boolean{
+ return !collection||item.mainMenuCollections?.includes(collection)===true;
+}
+export function sortMenuItems<T extends OrganizedItem>(items:readonly T[],categories:readonly string[]=[]):T[]{
+ const section=(id:string)=>categories.includes(id)?categories.indexOf(id):categories.length;
+ return [...items].sort((a,b)=>section(a.category)-section(b.category)||(a.editorialOrder??9999)-(b.editorialOrder??9999)||a.id.localeCompare(b.id,'en'));
+}
+/** Existing filtering is applied before grouping. Every ID appears exactly once. */
+export function menuSections<T extends OrganizedItem>(items:readonly T[],order:readonly string[]):{id:string;items:T[]}[]{
+ const groups=new Map<string,T[]>(),seen=new Set<string>();
+ for(const item of sortMenuItems(items)){
+  if(seen.has(item.id))continue;
+  seen.add(item.id);
+  const group=groups.get(item.category)??[];group.push(item);groups.set(item.category,group);
+ }
+ const ids=[...order,...[...groups.keys()].filter(id=>!order.includes(id)).sort()];
+ return ids.filter(id=>groups.has(id)).map(id=>({id,items:groups.get(id)!}));
+}
+export function parseMenuOrganization(collections:unknown[],order:unknown,allowed:readonly string[]){
+ const value=Number(order);
+ if(!Number.isInteger(value)||value<0||value>9999)throw Error('Use a whole editorial position from 0 to 9999.');
+ if(collections.some(id=>typeof id!=='string'||!allowed.includes(id)))throw Error('Choose a valid Main Menu collection.');
+ return {mainMenuCollections:[...new Set(collections as string[])],editorialOrder:value,organizationRevision:1};
+}
