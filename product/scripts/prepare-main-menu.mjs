@@ -8,23 +8,24 @@ const run=(exe,args)=>execFileSync(exe,args,{encoding:'utf8',windowsHide:true});
 const probe=file=>JSON.parse(run('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,pix_fmt','-of','json',file]));
 const definitions=[
  ['lunch','lunch.mp4','Lunch','Mittagessen','Almuerzo','50% 50%',.6],
- ['dinner','dinner.mp4','Dinner','Abendessen','Cena','52% 50%',.8],
+ ['dinner','dinner 2.mp4','Dinner','Abendessen','Cena','52% 50%',.8,{asset:'dinner-v2',trimStart:8/30}],
  ['sushi','sushi.mp4','Sushi','Sushi','Sushi','50% 52%',.5],
  ['desserts','desert .mp4','Desserts','Desserts','Postres','50% 50%',.6],
  ['drinks','drinks.mp4','Drinks','Getränke','Bebidas','52% 48%',.7],
 ];
 const inventory=[],collections=[];
-for(const [id,file,name,de,es,position,posterTime] of definitions){
+for(const [id,file,name,de,es,position,posterTime,options={}] of definitions){
  const input=fileURLToPath(new URL('reference/mizora-main-menu-videos/incoming/'+encodeURIComponent(file),root));
- const video=fileURLToPath(new URL(id+'.mp4',out)),poster=fileURLToPath(new URL(id+'.jpg',out));
+ const assetName=options.asset??id;
+ const video=fileURLToPath(new URL(assetName+'.mp4',out)),poster=fileURLToPath(new URL(assetName+'.jpg',out));
  // Preserve almost-4:3 originals: only 8–10 source pixels are trimmed horizontally.
- run('ffmpeg',['-hide_banner','-loglevel','error','-i',input,'-map','0:v:0','-an','-vf','crop=iw:ih:0:0,scale=960:720:force_original_aspect_ratio=increase,crop=960:720','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p','-profile:v','high','-level','3.1','-movflags','+faststart','-y',video]);
+ run('ffmpeg',['-hide_banner','-loglevel','error',...(options.trimStart?['-ss',String(options.trimStart)]:[]),'-i',input,'-map','0:v:0','-an','-vf','crop=iw:ih:0:0,scale=960:720:force_original_aspect_ratio=increase,crop=960:720','-c:v','libx264','-preset','medium','-crf','21','-pix_fmt','yuv420p','-profile:v','high','-level','3.1','-movflags','+faststart','-y',video]);
  run('ffmpeg',['-hide_banner','-loglevel','error','-ss',String(posterTime),'-i',video,'-frames:v','1','-q:v','2','-y',poster]);
- const asset={id,name,de,es,video:'assets/mizora-main-menu/'+id+'.mp4',poster:'assets/mizora-main-menu/'+id+'.jpg',position};collections.push(asset);
- inventory.push({source:file,...asset,original:probe(input),optimized:probe(video),bytes:(await stat(video)).size});
+ const asset={id,name,de,es,video:'assets/mizora-main-menu/'+assetName+'.mp4',poster:'assets/mizora-main-menu/'+assetName+'.jpg',position};collections.push(asset);
+ inventory.push({source:file,...asset,...(options.trimStart?{trimStartSeconds:options.trimStart}:{}),original:probe(input),optimized:probe(video),bytes:(await stat(video)).size});
 }
-const unused=fileURLToPath(new URL('reference/mizora-main-menu-videos/incoming/dinner%202.mp4',root));
-inventory.push({source:'dinner 2.mp4',selected:false,reason:'Alternate begins with a black frame; clean original dinner.mp4 selected.',original:probe(unused)});
+const unused=fileURLToPath(new URL('reference/mizora-main-menu-videos/incoming/dinner.mp4',root));
+inventory.push({source:'dinner.mp4',selected:false,reason:'Previous Dinner clip retained; explicitly replaced by dinner 2.mp4.',original:probe(unused)});
 const foodFile=new URL('../public/mizora.json',import.meta.url),drinkFile=new URL('../public/mizora-drinks.json',import.meta.url);
 const food=JSON.parse(await readFile(foodFile)),drinks=JSON.parse(await readFile(drinkFile));
 const starter={id:'starters',name:'Starters',de:'Vorspeisen',es:'Entrantes'},sushi={id:'sushi',name:'Sushi',de:'Sushi',es:'Sushi'};
