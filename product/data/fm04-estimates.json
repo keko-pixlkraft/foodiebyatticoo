@@ -1,0 +1,307 @@
+{
+  "mizora-25": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 360,
+      "protein": 17,
+      "carbs": 24,
+      "fat": 22,
+      "serving": "Approx. 180 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Soy",
+      "Sesame"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.mskcc.org/nutrition-cancer/recipes/edamame-hummus"
+      ],
+      "basis": "Edamame/tahini/oil hummus model; larger restaurant portion, roughly 2.4 reference servings. Tahini is assumed, not confirmed.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.mskcc.org/nutrition-cancer/recipes/edamame-hummus"
+      ],
+      "basis": "Edamame/tahini/oil hummus model; larger restaurant portion, roughly 2.4 reference servings. Tahini is assumed, not confirmed.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-26": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 430,
+      "protein": 18,
+      "carbs": 14,
+      "fat": 34,
+      "serving": "Approx. 250 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Sesame"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/lighter-blt"
+      ],
+      "basis": "Ham/avocado component model, omitting the reference bread and using cucumber bases; assumed 60 g ham, 100 g avocado, vegetables/oil. Sesame garnish is hypothetical.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/lighter-blt"
+      ],
+      "basis": "Ham/avocado component model, omitting the reference bread and using cucumber bases; assumed 60 g ham, 100 g avocado, vegetables/oil. Sesame garnish is hypothetical.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-27": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 590,
+      "protein": 22,
+      "carbs": 44,
+      "fat": 36,
+      "serving": "Approx. 220 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Molluscs",
+      "Gluten",
+      "Eggs",
+      "Mustard"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/crispy-squid-capers"
+      ],
+      "basis": "Larger fried-squid plate with flour coating and assumed mayonnaise/aioli. Egg/mustard are potential sauce ingredients, not confirmed.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/crispy-squid-capers"
+      ],
+      "basis": "Larger fried-squid plate with flour coating and assumed mayonnaise/aioli. Egg/mustard are potential sauce ingredients, not confirmed.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-28": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 300,
+      "protein": 31,
+      "carbs": 4,
+      "fat": 18,
+      "serving": "Approx. 200 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Crustaceans",
+      "Sulphites"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/garlicky-prawns-sherry"
+      ],
+      "basis": "Scaled oil-based garlic-prawn recipe; larger peeled-edible portion and sauce allowance. Sherry/sulphites are an assumption.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/garlicky-prawns-sherry"
+      ],
+      "basis": "Scaled oil-based garlic-prawn recipe; larger peeled-edible portion and sauce allowance. Sherry/sulphites are an assumption.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-29": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 570,
+      "protein": 24,
+      "carbs": 62,
+      "fat": 25,
+      "serving": "Approx. 8 pieces / 300 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Fish",
+      "Soy",
+      "Gluten",
+      "Sesame"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+      ],
+      "basis": "Eight-piece fish/avocado rice-roll model plus fish topping and sesame/soy condiment allowance. Filling and condiments are assumed.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+      ],
+      "basis": "Eight-piece fish/avocado rice-roll model plus fish topping and sesame/soy condiment allowance. Filling and condiments are assumed.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-30": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 290,
+      "protein": 20,
+      "carbs": 48,
+      "fat": 2,
+      "serving": "Approx. 4 pieces / 180 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Fish",
+      "Soy",
+      "Gluten"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/simple-sushi",
+        "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+      ],
+      "basis": "Illustrative four-piece tuna nigiri model: roughly 60 g tuna and 120 g seasoned cooked rice. Soy/wheat reflect assumed dipping sauce.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/simple-sushi",
+        "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+      ],
+      "basis": "Illustrative four-piece tuna nigiri model: roughly 60 g tuna and 120 g seasoned cooked rice. Soy/wheat reflect assumed dipping sauce.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-31": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 750,
+      "protein": 30,
+      "carbs": 82,
+      "fat": 34,
+      "serving": "Approx. 330 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Gluten",
+      "Eggs",
+      "Milk"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.marksandspencer.com/food/spaghetti-carbonara/p/fdp20119167"
+      ],
+      "basis": "Richer egg/cheese/pork carbonara-style model for demonstration only. Comparable packaged recipe is not the MIZORA recipe; added yolk/cheese/oil allowance. Name stays Spaghetti.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.marksandspencer.com/food/spaghetti-carbonara/p/fdp20119167"
+      ],
+      "basis": "Richer egg/cheese/pork carbonara-style model for demonstration only. Comparable packaged recipe is not the MIZORA recipe; added yolk/cheese/oil allowance. Name stays Spaghetti.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  },
+  "mizora-32": {
+    "fm04EstimateRevision": 1,
+    "nutrition": {
+      "kcal": 670,
+      "protein": 23,
+      "carbs": 93,
+      "fat": 23,
+      "serving": "Approx. 320 g",
+      "source": "sample"
+    },
+    "allergens": [
+      "Gluten",
+      "Milk"
+    ],
+    "allergensVerified": false,
+    "allergensComplete": false,
+    "dietaryVerified": false,
+    "nutritionEstimate": {
+      "status": "illustrative_estimate",
+      "accessDate": "2026-12-07",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/fresh-tomato-pasta",
+        "https://www.bbcgoodfood.com/recipes/penne-allarrabbiata"
+      ],
+      "basis": "Tomato penne comparison adjusted for portion, assumed cheese and additional oil. No confirmed sauce or recipe claim.",
+      "restaurantVerified": false
+    },
+    "allergenEstimate": {
+      "status": "possible_unconfirmed",
+      "referenceUrls": [
+        "https://www.bbcgoodfood.com/recipes/fresh-tomato-pasta",
+        "https://www.bbcgoodfood.com/recipes/penne-allarrabbiata"
+      ],
+      "basis": "Tomato penne comparison adjusted for portion, assumed cheese and additional oil. No confirmed sauce or recipe claim.",
+      "crossContactAssessed": false,
+      "restaurantVerified": false
+    },
+    "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff."
+  }
+}

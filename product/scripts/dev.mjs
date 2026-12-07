@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const publicDirectory = new URL('../public/', import.meta.url);
 const entryFiles = new Set(['index.html', 'demo.html', 'demo.css', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'analytics.js', 'analytics-browser.js', 'analytics-view.js', 'analytics.css', 'mizora.json', 'mizora-drinks.json', 'moments.css', 'moments.js', 'explore-media.js', 'guest-welcome.js','main-menu.js','menu-organization.js','guest-navigation.js', 'guest-welcome.css', 'charges-view.js', 'main-menu.css', 'ax03.css', 'mizora.css', 'sales-demo.html', 'sales-demo.css', 'sales-demo.js', 'sales-session.js']);
-const mediaPath = /^assets\/(?:mizora-main-menu\/(?:lunch|dinner(?:-v2)?|sushi|desserts|drinks)\.(?:mp4|jpg)|mizora-videos\/mizora-(?:drink-04|16|17|20)\.mp4|mizora-drinks\/mizora-drink-[0-9]{2}-(?:(?:subject|backdrop)\.jpg|moment\.png)|brand\/(?:foodie-logo-final(?:-transparent)?\.png|foodie-dot\.svg|foodie-dot-32\.png|foodie-touch-180\.png)|background-refresh\/(?:mobile|desktop)\.webp|icons-v2\/(?:ICON_MANIFEST\.json|licenses\/MenuDesign_README_UNMODIFIED\.txt|(?:allergens|preferences|utility)\/[a-z0-9-]+\.svg)|(?:explore|overview)\/[a-z0-9-]+\.webp|mizora\/(?:dish-[0-9]{2}-(?:fm03-)?(?:explore|overview)\.jpg|logo(?:-transparent)?\.png|(?:establishment|slate-background)\.png)|qr-mizora\/table-[0-9]{2}\.svg|brands\/(?:google-g\.png|facebook-logo-primary\.png|instagram-glyph-white\.svg|(?:instagram|tiktok)-round\.webp)|flags\/(?:us|gb|de|es)\.svg|fonts\/(?:(?:geist|instrument-sans)\.woff2|libre-caslon-text\.ttf)|qr\/table-[0-9]{2}\.(?:png|svg))$/;
+const mediaPath = /^assets\/(?:mizora-fm04\/dish-(?:02|2[5-9]|3[0-2])-(?:explore|overview)\.jpg|mizora-main-menu\/(?:lunch|dinner(?:-v2)?|sushi|desserts|drinks)\.(?:mp4|jpg)|mizora-videos\/mizora-(?:drink-04|16|17|20)\.mp4|mizora-drinks\/mizora-drink-[0-9]{2}-(?:(?:subject|backdrop)\.jpg|moment\.png)|brand\/(?:foodie-logo-final(?:-transparent)?\.png|foodie-dot\.svg|foodie-dot-32\.png|foodie-touch-180\.png)|background-refresh\/(?:mobile|desktop)\.webp|icons-v2\/(?:ICON_MANIFEST\.json|licenses\/MenuDesign_README_UNMODIFIED\.txt|(?:allergens|preferences|utility)\/[a-z0-9-]+\.svg)|(?:explore|overview)\/[a-z0-9-]+\.webp|mizora\/(?:dish-[0-9]{2}-(?:fm03-)?(?:explore|overview)\.jpg|logo(?:-transparent)?\.png|(?:establishment|slate-background)\.png)|qr-mizora\/table-[0-9]{2}\.svg|brands\/(?:google-g\.png|facebook-logo-primary\.png|instagram-glyph-white\.svg|(?:instagram|tiktok)-round\.webp)|flags\/(?:us|gb|de|es)\.svg|fonts\/(?:(?:geist|instrument-sans)\.woff2|libre-caslon-text\.ttf)|qr\/table-[0-9]{2}\.(?:png|svg))$/;
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -81,7 +81,7 @@ export function createPreviewServer({ built = false } = {}) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const host = '127.0.0.1';
-  const port = 3000;
+  const port = Number(process.env.PORT) || 3000;
   const server = createPreviewServer();
   server.on('error', (error) => {
     console.error(`Unable to start Foodie by Atticoo on port ${port}. ${error.message}`);

@@ -7,9 +7,9 @@ const food=JSON.parse(readFileSync(new URL('../public/mizora.json',import.meta.u
 const drinks=JSON.parse(readFileSync(new URL('../public/mizora-drinks.json',import.meta.url)));
 const inventory=[...food.dishes,...drinks.dishes],live=inventory.filter(d=>d.live);
 test('curated collections overlap without duplicate records or unrelated Sushi',()=>{
- assert.equal(inventory.length,50);assert.equal(new Set(inventory.map(d=>d.id)).size,50);assert.equal(live.length,48);
- assert.deepEqual(Object.fromEntries(food.mainMenu.collections.map(c=>[c.id,live.filter(d=>belongsToCollection(d,c.id)).length])),{lunch:17,dinner:21,sushi:1,desserts:3,drinks:24});
- assert.deepEqual(live.filter(d=>belongsToCollection(d,'sushi')).map(d=>d.id),['mizora-06']);
+ assert.equal(inventory.length,58);assert.equal(new Set(inventory.map(d=>d.id)).size,58);assert.equal(live.length,56);
+ assert.deepEqual(Object.fromEntries(food.mainMenu.collections.map(c=>[c.id,live.filter(d=>belongsToCollection(d,c.id)).length])),{lunch:22,dinner:29,sushi:3,desserts:3,drinks:24});
+ assert.deepEqual(live.filter(d=>belongsToCollection(d,'sushi')).map(d=>d.id),['mizora-06','mizora-29','mizora-30']);
  assert.ok(live.some(d=>belongsToCollection(d,'lunch')&&belongsToCollection(d,'dinner')));
  for(const d of live.filter(d=>belongsToCollection(d,'desserts')))assert.equal(d.category,'desserts');
  for(const d of live.filter(d=>belongsToCollection(d,'drinks')))assert.equal(d.kind,'drink');
@@ -20,8 +20,8 @@ test('All sections are explicit, nonempty, stable and unique; input order cannot
  const sections=menuSections(live,food.mainMenu.sectionOrder),reversed=menuSections([...live].reverse(),food.mainMenu.sectionOrder);
  assert.deepEqual(sections,reversed);assert.ok(sections.every(s=>s.items.length));
  assert.deepEqual(sections.map(s=>s.id),food.mainMenu.sectionOrder);
- assert.equal(new Set(sections.flatMap(s=>s.items.map(d=>d.id))).size,48);
- assert.equal(sections.reduce((sum,s)=>sum+s.items.length,0),48);
+ assert.equal(new Set(sections.flatMap(s=>s.items.map(d=>d.id))).size,56);
+ assert.equal(sections.reduce((sum,s)=>sum+s.items.length,0),56);
  assert.deepEqual(menuSections([...live,live[0]],food.mainMenu.sectionOrder),sections);
  assert.deepEqual(sortMenuItems(live,food.mainMenu.sectionOrder),sections.flatMap(s=>s.items));
 });

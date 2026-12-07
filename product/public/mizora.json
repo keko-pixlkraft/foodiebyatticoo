@@ -47,9 +47,9 @@
     },
     {
       "id": "signatures",
-      "name": "Pasta & Specialties",
-      "de": "Pasta & Spezialitäten",
-      "es": "Pasta y especialidades"
+      "name": "Pasta",
+      "de": "Pasta",
+      "es": "Pasta"
     },
     {
       "id": "water",
@@ -421,8 +421,14 @@
       "menuMatched": true,
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
-        "explore": "assets/mizora/dish-02-explore.jpg",
-        "overview": "assets/mizora/dish-02-overview.jpg"
+        "explore": "assets/mizora-fm04/dish-02-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-02-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-02-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
       },
       "translations": {
         "de": {
@@ -1943,6 +1949,710 @@
       "mainMenuCollections": [
         "desserts"
       ]
+    },
+    {
+      "id": "mizora-25",
+      "name": "Edamame Hummus",
+      "category": "starters",
+      "price": 22,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2200,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Edamame hummus, served as a starter.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-25-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-25-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-25-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Soy",
+        "Sesame"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 360,
+        "protein": 17,
+        "carbs": 24,
+        "fat": 22,
+        "serving": "Approx. 180 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ],
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Edamame-Hummus",
+          "summary": "Edamame-Hummus als Vorspeise."
+        },
+        "es": {
+          "name": "Hummus de edamame",
+          "summary": "Hummus de edamame como entrante."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.mskcc.org/nutrition-cancer/recipes/edamame-hummus"
+        ],
+        "basis": "Edamame/tahini/oil hummus model; larger restaurant portion, roughly 2.4 reference servings. Tahini is assumed, not confirmed.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.mskcc.org/nutrition-cancer/recipes/edamame-hummus"
+        ],
+        "basis": "Edamame/tahini/oil hummus model; larger restaurant portion, roughly 2.4 reference servings. Tahini is assumed, not confirmed.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-26",
+      "name": "Parma Ham & Avocado",
+      "category": "starters",
+      "price": 28,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 2800,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Parma ham with avocado.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-26-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-26-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-26-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Sesame"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 430,
+        "protein": 18,
+        "carbs": 14,
+        "fat": 34,
+        "serving": "Approx. 250 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Parmaschinken & Avocado",
+          "summary": "Parmaschinken mit Avocado."
+        },
+        "es": {
+          "name": "Jamón de Parma y aguacate",
+          "summary": "Jamón de Parma con aguacate."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/lighter-blt"
+        ],
+        "basis": "Ham/avocado component model, omitting the reference bread and using cucumber bases; assumed 60 g ham, 100 g avocado, vegetables/oil. Sesame garnish is hypothetical.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/lighter-blt"
+        ],
+        "basis": "Ham/avocado component model, omitting the reference bread and using cucumber bases; assumed 60 g ham, 100 g avocado, vegetables/oil. Sesame garnish is hypothetical.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-27",
+      "name": "Calamares",
+      "category": "tapas",
+      "price": 32,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 3200,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Calamari, served as a small plate.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-27-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-27-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-27-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Molluscs",
+        "Gluten",
+        "Eggs",
+        "Mustard"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 590,
+        "protein": 22,
+        "carbs": 44,
+        "fat": 36,
+        "serving": "Approx. 220 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ],
+      "editorialOrder": 50,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Calamares",
+          "summary": "Calamares als kleines Gericht."
+        },
+        "es": {
+          "name": "Calamares",
+          "summary": "Calamares para compartir."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/crispy-squid-capers"
+        ],
+        "basis": "Larger fried-squid plate with flour coating and assumed mayonnaise/aioli. Egg/mustard are potential sauce ingredients, not confirmed.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/crispy-squid-capers"
+        ],
+        "basis": "Larger fried-squid plate with flour coating and assumed mayonnaise/aioli. Egg/mustard are potential sauce ingredients, not confirmed.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-28",
+      "name": "Shrimp Small Plate",
+      "category": "tapas",
+      "price": 36,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 3600,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Shrimp, prepared for sharing.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-28-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-28-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-28-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Crustaceans",
+        "Sulphites"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 300,
+        "protein": 31,
+        "carbs": 4,
+        "fat": 18,
+        "serving": "Approx. 200 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 60,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Garnelen zum Teilen",
+          "summary": "Garnelen zum Teilen."
+        },
+        "es": {
+          "name": "Gambas para compartir",
+          "summary": "Gambas para compartir."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/garlicky-prawns-sherry"
+        ],
+        "basis": "Scaled oil-based garlic-prawn recipe; larger peeled-edible portion and sauce allowance. Sherry/sulphites are an assumption.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/garlicky-prawns-sherry"
+        ],
+        "basis": "Scaled oil-based garlic-prawn recipe; larger peeled-edible portion and sauce allowance. Sherry/sulphites are an assumption.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-29",
+      "name": "House Sushi Roll",
+      "category": "sushi",
+      "price": 30,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 3000,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Rolled sushi in the house presentation.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-29-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-29-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-29-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Fish",
+        "Soy",
+        "Gluten",
+        "Sesame"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 570,
+        "protein": 24,
+        "carbs": 62,
+        "fat": 25,
+        "serving": "Approx. 8 pieces / 300 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "lunch",
+        "dinner",
+        "sushi"
+      ],
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Sushi-Rolle des Hauses",
+          "summary": "Sushi in der Präsentation des Hauses."
+        },
+        "es": {
+          "name": "Rollo de sushi de la casa",
+          "summary": "Sushi en la presentación de la casa."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+        ],
+        "basis": "Eight-piece fish/avocado rice-roll model plus fish topping and sesame/soy condiment allowance. Filling and condiments are assumed.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+        ],
+        "basis": "Eight-piece fish/avocado rice-roll model plus fish topping and sesame/soy condiment allowance. Filling and condiments are assumed.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-30",
+      "name": "Tuna Sushi",
+      "category": "sushi",
+      "price": 38,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 3800,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Tuna sushi, presented on rice.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-30-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-30-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-30-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Fish",
+        "Soy",
+        "Gluten"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 290,
+        "protein": 20,
+        "carbs": 48,
+        "fat": 2,
+        "serving": "Approx. 4 pieces / 180 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "lunch",
+        "dinner",
+        "sushi"
+      ],
+      "editorialOrder": 30,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Thunfisch-Sushi",
+          "summary": "Sushi in der Präsentation des Hauses."
+        },
+        "es": {
+          "name": "Sushi de atún",
+          "summary": "Sushi en la presentación de la casa."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/simple-sushi",
+          "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+        ],
+        "basis": "Illustrative four-piece tuna nigiri model: roughly 60 g tuna and 120 g seasoned cooked rice. Soy/wheat reflect assumed dipping sauce.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/simple-sushi",
+          "https://www.bbcgoodfood.com/recipes/smoked-salmon-avocado-sushi"
+        ],
+        "basis": "Illustrative four-piece tuna nigiri model: roughly 60 g tuna and 120 g seasoned cooked rice. Soy/wheat reflect assumed dipping sauce.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-31",
+      "name": "Spaghetti",
+      "category": "signatures",
+      "price": 44,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 4400,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Spaghetti in the house presentation.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-31-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-31-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-31-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 750,
+        "protein": 30,
+        "carbs": 82,
+        "fat": 34,
+        "serving": "Approx. 330 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "lunch",
+        "dinner"
+      ],
+      "editorialOrder": 10,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Spaghetti",
+          "summary": "Pasta in der Präsentation des Hauses."
+        },
+        "es": {
+          "name": "Espaguetis",
+          "summary": "Pasta en la presentación de la casa."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.marksandspencer.com/food/spaghetti-carbonara/p/fdp20119167"
+        ],
+        "basis": "Richer egg/cheese/pork carbonara-style model for demonstration only. Comparable packaged recipe is not the MIZORA recipe; added yolk/cheese/oil allowance. Name stays Spaghetti.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.marksandspencer.com/food/spaghetti-carbonara/p/fdp20119167"
+        ],
+        "basis": "Richer egg/cheese/pork carbonara-style model for demonstration only. Comparable packaged recipe is not the MIZORA recipe; added yolk/cheese/oil allowance. Name stays Spaghetti.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
+    },
+    {
+      "id": "mizora-32",
+      "name": "Penne",
+      "category": "signatures",
+      "price": 42,
+      "pricing": {
+        "currency": "USD",
+        "priceCents": 4200,
+        "source": "proposed_demo",
+        "verified": false,
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.noburestaurants.com/miami/menus",
+          "https://www.zumarestaurant.com/en/miami/menu"
+        ],
+        "rationale": "Editorial USD proposal within existing MIZORA pricing; comparable menu context only, not a quoted MIZORA price."
+      },
+      "summary": "Penne in the house presentation.",
+      "components": [],
+      "live": true,
+      "featured": false,
+      "source": "MIZORA FM-04 supplied photo",
+      "menuMatched": false,
+      "media": {
+        "explore": "assets/mizora-fm04/dish-32-explore.jpg",
+        "overview": "assets/mizora-fm04/dish-32-overview.jpg",
+        "exploreFrame": {
+          "image": "assets/mizora-fm04/dish-32-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1
+        },
+        "presentationRevision": 4
+      },
+      "allergens": [
+        "Gluten",
+        "Milk"
+      ],
+      "allergensComplete": false,
+      "allergensVerified": false,
+      "allergenSource": "Illustrative possible allergens based on assumed comparison recipes; not restaurant-verified. Confirm ingredients and cross-contact with staff.",
+      "dietary": {},
+      "dietaryVerified": false,
+      "nutrition": {
+        "kcal": 670,
+        "protein": 23,
+        "carbs": 93,
+        "fat": 23,
+        "serving": "Approx. 320 g",
+        "source": "sample"
+      },
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "translations": {
+        "de": {
+          "name": "Penne",
+          "summary": "Pasta in der Präsentation des Hauses."
+        },
+        "es": {
+          "name": "Penne",
+          "summary": "Pasta en la presentación de la casa."
+        }
+      },
+      "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
+      "fm04EstimateRevision": 1,
+      "nutritionEstimate": {
+        "status": "illustrative_estimate",
+        "accessDate": "2026-12-07",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/fresh-tomato-pasta",
+          "https://www.bbcgoodfood.com/recipes/penne-allarrabbiata"
+        ],
+        "basis": "Tomato penne comparison adjusted for portion, assumed cheese and additional oil. No confirmed sauce or recipe claim.",
+        "restaurantVerified": false
+      },
+      "allergenEstimate": {
+        "status": "possible_unconfirmed",
+        "referenceUrls": [
+          "https://www.bbcgoodfood.com/recipes/fresh-tomato-pasta",
+          "https://www.bbcgoodfood.com/recipes/penne-allarrabbiata"
+        ],
+        "basis": "Tomato penne comparison adjusted for portion, assumed cheese and additional oil. No confirmed sauce or recipe claim.",
+        "crossContactAssessed": false,
+        "restaurantVerified": false
+      }
     }
   ],
   "menuRevision": 2,
@@ -2014,5 +2724,15 @@
       "soft-drinks",
       "house-drinks"
     ]
-  }
+  },
+  "expansionFm04Ids": [
+    "mizora-25",
+    "mizora-26",
+    "mizora-27",
+    "mizora-28",
+    "mizora-29",
+    "mizora-30",
+    "mizora-31",
+    "mizora-32"
+  ]
 }

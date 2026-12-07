@@ -1,6 +1,25 @@
 export type MenuLanguage='en'|'de'|'es';
 export type MainMenuCollection={id:string;name:string;de:string;es:string;video:string;poster:string;position:string};
 export type MenuStructure={collections:MainMenuCollection[];sectionOrder:string[]};
+type EstimatedItem={id:string;nutrition?:unknown;allergens?:string[]|null;allergensVerified?:boolean;nutritionOwnerEdited?:boolean;allergenOwnerEdited?:boolean;fm04EstimateRevision?:number;allergenEstimate?:unknown;nutritionEstimate?:unknown};
+/** Fill previously blank FM-04 fields once, leaving owner-entered values authoritative. */
+export function applyMenuEstimates<T extends EstimatedItem>(items:T[],baseline:readonly T[]):T[]{
+ return items.map(item=>{
+  const seed=baseline.find(d=>d.id===item.id);
+  if(!seed?.fm04EstimateRevision||item.fm04EstimateRevision===seed.fm04EstimateRevision)return item;
+  return {...item,
+   ...(item.nutrition==null&&!item.nutritionOwnerEdited?{nutrition:structuredClone(seed.nutrition),nutritionEstimate:seed.nutritionEstimate}:{}),
+   ...(item.allergens==null&&!item.allergenOwnerEdited&&!item.allergensVerified?{allergens:structuredClone(seed.allergens),allergenEstimate:seed.allergenEstimate,allergensVerified:false,allergensComplete:false}:{}),
+   fm04EstimateRevision:seed.fm04EstimateRevision,
+  };
+ });
+}
+/** Import this expansion once; an owner's later deletion must not be silently undone. */
+export function mergeMenuExpansion<T extends {id:string}>(items:T[],baseline:readonly T[],ids:readonly string[],revision:unknown):T[]{
+ if(revision===1)return items;
+ const existing=new Set(items.map(item=>item.id));
+ return [...items,...baseline.filter(item=>ids.includes(item.id)&&!existing.has(item.id)).map(item=>structuredClone(item))];
+}
 type OrganizedItem={id:string;category:string;mainMenuCollections?:string[];editorialOrder?:number;organizationRevision?:number;editorialCategoryPrevious?:string};
 
 /** One-time editorial defaults; retain owner edits, identities and all food/offer data. */
