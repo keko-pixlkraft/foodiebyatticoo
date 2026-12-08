@@ -1,0 +1,311 @@
+Sulfur|Сульфиты|Sulfites|Sulfitos
+All|Все|Tout|Todos
+Raw & Sushi|Сырая рыба и суши|Crus et sushi|Crus e sushi
+Starters|Закуски|Entrées|Entradas
+Pasta & Pizza|Паста и пицца|Pâtes et pizza|Massas e pizza
+House Classics|Классика ресторана|Classiques de la maison|Clássicos da casa
+Bowls|Боулы|Bowls|Bowls
+Desserts|Десерты|Desserts|Sobremesas
+Drinks|Напитки|Boissons|Bebidas
+Explore|Обзор блюд|Découvrir|Explorar
+Overview|Меню|La carte|Cardápio
+Filters|Фильтры|Filtres|Filtros
+Clear all|Сбросить всё|Tout effacer|Limpar tudo
+Show dishes|Показать блюда|Voir les plats|Ver pratos
+Any|Любой|Tous|Qualquer
+Dietary preferences|Пищевые предпочтения|Préférences alimentaires|Preferências alimentares
+Exclude listed allergens|Исключить указанные аллергены|Exclure les allergènes indiqués|Excluir alérgenos indicados
+Maximum spice level|Максимальная острота|Niveau de piquant maximal|Nível máximo de picância
+Any heat|Любая острота|Sans limite de piquant|Qualquer picância
+Mild|Неострое|Doux|Suave
+Medium|Средняя|Moyen|Médio
+Hot|Острое|Fort|Picante
+Vegetarian|Вегетарианское|Végétarien|Vegetariano
+Vegan|Веганское|Végétalien|Vegano
+Gluten-free|Без глютена|Sans gluten|Sem glúten
+Lactose-free|Без лактозы|Sans lactose|Sem lactose
+Halal|Халяль|Halal|Halal
+matching dishes|подходящих блюд|plats correspondants|pratos encontrados
+No dishes match these filters.|Нет блюд с такими параметрами.|Aucun plat ne correspond à ces filtres.|Nenhum prato corresponde aos filtros.
+Reset filters|Сбросить фильтры|Réinitialiser les filtres|Redefinir filtros
+Your selection|Ваш выбор|Votre sélection|Sua seleção
+Table|Стол|Table|Mesa
+items|позиций|articles|itens
+View Cart|Посмотреть выбор|Voir la sélection|Ver seleção
+each|за порцию|l’unité|cada
+Estimated subtotal|Примерная промежуточная сумма|Sous-total estimé|Subtotal estimado
+Continue browsing|Продолжить просмотр|Continuer la découverte|Continuar explorando
+Nothing selected yet. Explore the menu and add dishes you like.|Пока ничего не выбрано. Посмотрите меню и добавьте понравившиеся блюда.|Votre sélection est vide. Parcourez la carte et ajoutez vos plats préférés.|Nada selecionado ainda. Explore o cardápio e adicione os pratos que gostar.
+This selection is saved only in this browser. No order is placed or shared with the restaurant.|Выбор сохраняется только в этом браузере. Заказ не передаётся ресторану.|Cette sélection reste dans ce navigateur. Aucune commande n’est transmise au restaurant.|A seleção fica apenas neste navegador. Nenhum pedido é enviado ao restaurante.
+Details|Подробнее|Détails|Detalhes
+Allergens|Аллергены|Allergènes|Alérgenos
+Dietary details|Пищевая информация|Informations alimentaires|Informações alimentares
+Language|Язык|Langue|Idioma
+Choose language|Выбрать язык|Choisir la langue|Escolher idioma
+Review|Отзыв|Avis|Avaliação
+Review on Google|Оставить отзыв в Google|Donner un avis sur Google|Avaliar no Google
+Share your experience|Поделитесь впечатлениями|Partagez votre expérience|Compartilhe sua experiência
+Enjoyed your visit? An optional Google review helps the restaurant.|Понравился визит? По желанию оставьте отзыв в Google.|Vous avez apprécié votre visite ? Un avis Google, facultatif, aide le restaurant.|Gostou da visita? Uma avaliação opcional no Google ajuda o restaurante.
+Not now|Не сейчас|Pas maintenant|Agora não
+Open Google review link|Открыть отзывы Google|Ouvrir les avis Google|Abrir avaliações no Google
+Optional · no incentives · based on your own experience|По желанию · без вознаграждения · о вашем опыте|Facultatif · sans récompense · selon votre expérience|Opcional · sem incentivos · com base na sua experiência
+Category|Категория|Catégorie|Categoria
+Swipe for next dish|Смахните к следующему блюду|Balayez pour le plat suivant|Deslize para o próximo prato
+On the menu|В меню|À la carte|No cardápio
+selections|позиций|sélections|opções
+Choose a table|Выберите стол|Choisir une table|Escolher mesa
+Unverified demo match|Неподтверждённый пример|Exemple non vérifié|Exemplo não verificado
+Add to cart|Добавить в выбор|Ajouter à la sélection|Adicionar à seleção
+English|English|English|English
+Reviews|Отзывы|Avis|Avaliações
+Close|Закрыть|Fermer|Fechar
+Nutrition|Пищевая ценность|Valeurs nutritionnelles|Informação nutricional
+No photo yet|Фото пока нет|Photo indisponible|Foto indisponível
+No active table|Нет активного стола|Aucune table active|Nenhuma mesa ativa
+Energy|Энергия|Énergie|Energia
+Protein|Белки|Protéines|Proteínas
+Carbohydrates|Углеводы|Glucides|Carboidratos
+Fat|Жиры|Lipides|Gorduras
+Serving|Порция|Portion|Porção
+Not available|Нет данных|Non disponible|Não disponível
+Fictional sample estimates|Условные примерные значения|Estimations fictives d’exemple|Estimativas fictícias de exemplo
+Restaurant-entered estimates|Оценки, введённые рестораном|Estimations saisies par le restaurant|Estimativas inseridas pelo restaurante
+Estimated calories|Примерная калорийность|Calories estimées|Calorias estimadas
+Any amount|Без ограничений|Sans limite|Sem limite
+Under {limit} kcal|До {limit} ккал|Moins de {limit} kcal|Menos de {limit} kcal
+1 plate|1 тарелка|1 assiette|1 prato
+Estimated from menu ingredients|Оценка по ингредиентам меню|Estimation selon les ingrédients|Estimativa pelos ingredientes
+Approximate kcal per menu portion.|Примерные ккал на порцию.|Kcal approximatives par portion.|Kcal aproximadas por porção.
+Possible allergens to avoid|Исключить возможные аллергены|Allergènes possibles à éviter|Possíveis alérgenos a evitar
+Your preferences|Ваши предпочтения|Vos préférences|Suas preferências
+Max price per dish|Максимальная цена блюда|Prix maximal par plat|Preço máximo por prato
+Wishlist|Избранное|Envies|Favoritos
+Add to wishlist|Добавить в избранное|Ajouter aux envies|Adicionar aos favoritos
+Remove from wishlist|Убрать из избранного|Retirer des envies|Remover dos favoritos
+Saved to wishlist|Добавлено в избранное|Ajouté aux envies|Adicionado aos favoritos
+Removed from wishlist|Удалено из избранного|Retiré des envies|Removido dos favoritos
+Your next favourites|Ваши будущие любимые блюда|Vos prochains coups de cœur|Seus próximos favoritos
+Save the dishes you would love to try.|Сохраните блюда, которые хотите попробовать.|Gardez les plats que vous aimeriez goûter.|Salve os pratos que gostaria de provar.
+Menu|Меню|Carte|Cardápio
+Share dish|Поделиться блюдом|Partager ce plat|Compartilhar prato
+Link copied|Ссылка скопирована|Lien copié|Link copiado
+Unable to share or copy this link|Не удалось отправить или скопировать ссылку|Impossible de partager ou copier ce lien|Não foi possível compartilhar ou copiar o link
+Currently unavailable|Сейчас недоступно|Actuellement indisponible|Indisponível no momento
+Swipe up / down|Листайте вверх / вниз|Balayez vers le haut / le bas|Deslize para cima / baixo
+Previous dish|Предыдущее блюдо|Plat précédent|Prato anterior
+Next dish|Следующее блюдо|Plat suivant|Próximo prato
+Back to|Назад:|Retour :|Voltar para
+Our Wishlist|Наше избранное|Nos envies|Nossos favoritos
+Shared table selection|Общий выбор стола|Sélection partagée de la table|Seleção compartilhada da mesa
+Selected items|Выбранные позиции|Articles sélectionnés|Itens selecionados
+Estimated total|Примерная сумма|Total estimé|Total estimado
+Continue exploring|Продолжить просмотр|Continuer la découverte|Continuar explorando
+New visit|Новый визит|Nouvelle visite|Nova visita
+Start a new visit and clear this table’s current selection?|Начать новый визит и очистить текущий выбор стола?|Commencer une nouvelle visite et vider la sélection de cette table ?|Iniciar nova visita e limpar a seleção atual da mesa?
+Shared between tabs in this browser|Общее для вкладок этого браузера|Partagé entre les onglets de ce navigateur|Compartilhado entre abas deste navegador
+Nothing selected yet|Пока ничего не выбрано|Aucun article sélectionné|Nada selecionado ainda
+Add one|Добавить одну порцию|Ajouter une unité|Adicionar uma unidade
+Remove one|Убрать одну порцию|Retirer une unité|Remover uma unidade
+Remove item|Удалить позицию|Retirer l’article|Remover item
+Could not save the selection.|Не удалось сохранить выбор.|Impossible d’enregistrer la sélection.|Não foi possível salvar a seleção.
+Restaurant menu|Меню ресторана|Carte du restaurant|Cardápio do restaurante
+Ask staff|Спросите персонал|Demandez à l’équipe|Consulte a equipe
+Bars compare grams, not daily targets.|Шкалы сравнивают граммы, а не суточную норму.|Les barres comparent les grammes, pas les apports journaliers.|As barras comparam gramas, não metas diárias.
+Whole fish · for sharing|Целая рыба · на компанию|Poisson entier · à partager|Peixe inteiro · para compartilhar
+1 assumed menu portion|1 условная порция|1 portion supposée|1 porção suposta
+Estimate|Оценка|Estimation|Estimativa
+Unverified estimate · assumed serving: |Непроверенная оценка · условная порция: |Estimation non vérifiée · portion supposée : |Estimativa não verificada · porção suposta:\u0020
+. Recipe and portion may vary.|. Рецептура и порция могут отличаться.|. La recette et la portion peuvent varier.|. A receita e a porção podem variar.
+Approximate values · assumed serving |Примерные значения · условная порция |Valeurs approximatives · portion supposée |Valores aproximados · porção suposta\u0020
+. Recipe and pour size may vary.|. Рецептура и объём могут отличаться.|. La recette et la quantité servie peuvent varier.|. A receita e a quantidade servida podem variar.
+Approximate values · whole fish, for sharing|Примерные значения · целая рыба на компанию|Valeurs approximatives · poisson entier à partager|Valores aproximados · peixe inteiro para compartilhar
+Approximate values per portion|Примерные значения на порцию|Valeurs approximatives par portion|Valores aproximados por porção
+Subtotal|Промежуточная сумма|Sous-total|Subtotal
+item|позиция|article|item
+Your selection starts here|Начните свой выбор|Votre sélection commence ici|Sua seleção começa aqui
+Your experience|Ваши впечатления|Votre expérience|Sua experiência
+How was your visit?|Как прошёл ваш визит?|Comment s’est passée votre visite ?|Como foi sua visita?
+Share your experience at MIZORA.|Поделитесь впечатлениями о MIZORA.|Partagez votre expérience chez MIZORA.|Compartilhe sua experiência no MIZORA.
+Reviews are currently unavailable.|Отзывы сейчас недоступны.|Les avis sont actuellement indisponibles.|Avaliações indisponíveis no momento.
+Continue to Google|Перейти в Google|Continuer vers Google|Continuar para o Google
+Back to selection|Вернуться к выбору|Retour à la sélection|Voltar à seleção
+Restaurant information|О ресторане|Informations du restaurant|Informações do restaurante
+Local preview · switch between tables|Локальный просмотр · выбор стола|Aperçu local · changer de table|Prévia local · trocar de mesa
+Back to languages|К выбору языка|Retour aux langues|Voltar aos idiomas
+Website|Сайт|Site web|Site
+Google Reviews|Отзывы Google|Avis Google|Avaliações Google
+Events|События|Événements|Eventos
+No upcoming events announced|Предстоящие события пока не объявлены|Aucun événement annoncé|Nenhum evento anunciado
+Back to your experience|К вашим впечатлениям|Retour à votre expérience|Voltar à sua experiência
+What would you like to tell us?|О чём вы хотите рассказать?|Que souhaitez-vous nous dire ?|O que gostaria de nos contar?
+Service|Обслуживание|Service|Atendimento
+Food|Еда|Cuisine|Comida
+Waiting time|Время ожидания|Temps d’attente|Tempo de espera
+Bill|Счёт|Addition|Conta
+Other|Другое|Autre|Outro
+Anything else? (optional)|Что-нибудь ещё? (необязательно)|Autre chose ? (facultatif)|Algo mais? (opcional)
+Share your experience in a few words…|Расскажите о впечатлениях в нескольких словах…|Décrivez votre expérience en quelques mots…|Conte sua experiência em poucas palavras…
+Private to the restaurant|Только для ресторана|Réservé au restaurant|Privado para o restaurante
+Preview feedback stays on this device.|Отзыв в режиме просмотра остаётся на этом устройстве.|Le retour de cet aperçu reste sur cet appareil.|O comentário da prévia fica neste dispositivo.
+Send private feedback|Отправить личный отзыв|Envoyer un retour privé|Enviar comentário privado
+Saved for this preview. It has not been sent.|Сохранено для просмотра. Не отправлено.|Enregistré pour cet aperçu. Non envoyé.|Salvo nesta prévia. Não foi enviado.
+Could not save feedback. Please try again.|Не удалось сохранить отзыв. Повторите попытку.|Impossible d’enregistrer le retour. Réessayez.|Não foi possível salvar o comentário. Tente novamente.
+stars|звёзд|étoiles|estrelas
+Unavailable|Недоступно|Indisponible|Indisponível
+Foodie Moments|Моменты Foodie|Moments Foodie|Momentos Foodie
+Happy Hour|Счастливые часы|Happy Hour|Happy Hour
+Chef’s Pick|Выбор шефа|Choix du chef|Escolha do chef
+Active|Действует|Actif|Ativo
+Scheduled|Запланировано|Prévu|Agendado
+Demo preview|Демонстрационный просмотр|Aperçu de démonstration|Prévia de demonstração
+Proposed demo price|Предлагаемая цена примера|Prix proposé pour la démonstration|Preço proposto para demonstração
+Pairs beautifully with|Рекомендуем к блюду|À accompagner de|Combina com
+Curated suggestion · unverified|Рекомендация · не подтверждена|Suggestion · non vérifiée|Sugestão · não verificada
+Back to dish|Вернуться к блюду|Retour au plat|Voltar ao prato
+View selection|Посмотреть выбор|Voir la sélection|Ver seleção
+Current menu prices apply. Offers are not locked.|Действуют текущие цены. Акции не фиксируются.|Les prix actuels s’appliquent. Les offres ne sont pas garanties.|Valem os preços atuais. Ofertas não são garantidas.
+An offer has ended or changed. Your estimated total uses current prices.|Акция закончилась или изменилась. Сумма рассчитана по текущим ценам.|Une offre a pris fin ou changé. Le total utilise les prix actuels.|Uma oferta terminou ou mudou. O total usa os preços atuais.
+Full menu|Всё меню|Toute la carte|Cardápio completo
+Glass|Бокал|Verre|Taça
+Bottle|Бутылка|Bouteille|Garrafa
+Can|Банка|Canette|Lata
+Pour|Порция|Dose|Dose
+View all|Посмотреть всё|Tout voir|Ver todos
+Sun|Вс|Dim|Dom
+Mon|Пн|Lun|Seg
+Tue|Вт|Mar|Ter
+Wed|Ср|Mer|Qua
+Thu|Чт|Jeu|Qui
+Fri|Пт|Ven|Sex
+Sat|Сб|Sam|Sáb
+Main Menu|Главное меню|Menu principal|Menu principal
+Mediterranean soul. Japanese craft.|Средиземноморская душа. Японское мастерство.|Une âme méditerranéenne. Un savoir-faire japonais.|Alma mediterrânea. Arte japonesa.
+Discover|Открыть|Découvrir|Descobrir
+Tap to enter menu|Коснитесь, чтобы открыть меню|Touchez pour ouvrir la carte|Toque para abrir o cardápio
+Open the MIZORA menu|Открыть меню MIZORA|Ouvrir la carte MIZORA|Abrir o cardápio MIZORA
+Food & drinks|Блюда и напитки|Plats et boissons|Comidas e bebidas
+Sales tax included|Налог включён|Taxe incluse|Imposto incluído
+Estimated sales tax|Примерный налог|Taxe estimée|Imposto estimado
+Tax on service charge|Налог на сервисный сбор|Taxe sur les frais de service|Imposto sobre a taxa de serviço
+Automatic gratuity|Автоматический сервисный сбор|Frais de service automatiques|Taxa de serviço automática
+Applies to pre-tax food & drinks.|Применяется к блюдам и напиткам до налога.|S’applique aux plats et boissons hors taxe.|Aplica-se a comidas e bebidas antes dos impostos.
+Added|Дополнительно|En supplément|Adicionado
+Menu prices include|Цены включают|Les prix comprennent|Os preços incluem
+sales tax|налог с продаж|taxe|imposto
+Sales tax also applies to the mandatory charge.|Обязательный сбор также облагается налогом.|La taxe s’applique aussi aux frais obligatoires.|O imposto também incide sobre a taxa obrigatória.
+Adds|Дополнительно|Ajoute|Adiciona
+ and | и | et | e\u0020
+Tapas & Small Plates|Тапас и небольшие блюда|Tapas et petits plats|Tapas e pequenas porções
+Sushi|Суши|Sushi|Sushi
+Raw Bar|Сырые морепродукты|Bar à cru|Crus
+Salads|Салаты|Salades|Saladas
+Pasta|Паста|Pâtes|Massas
+Fish & Seafood|Рыба и морепродукты|Poissons et fruits de mer|Peixes e frutos do mar
+Meat & Grill|Мясо и гриль|Viandes et grillades|Carnes e grelhados
+Vegetables|Овощи|Légumes|Vegetais
+Lunch|Обед|Déjeuner|Almoço
+Dinner|Ужин|Dîner|Jantar
+Cocktails|Коктейли|Cocktails|Coquetéis
+Wine & Champagne|Вино и шампанское|Vins et champagne|Vinhos e champanhe
+Spirits|Крепкие напитки|Spiritueux|Destilados
+Beer|Пиво|Bière|Cerveja
+Soft Drinks & Juices|Прохладительные напитки и соки|Boissons sans alcool et jus|Refrigerantes e sucos
+Cereals containing gluten|Злаки с глютеном|Céréales contenant du gluten|Cereais com glúten
+Gluten|Глютен|Gluten|Glúten
+Crustaceans|Ракообразные|Crustacés|Crustáceos
+Crust.|Ракообраз.|Crust.|Crust.
+Eggs|Яйца|Œufs|Ovos
+Fish|Рыба|Poisson|Peixe
+Peanuts|Арахис|Arachides|Amendoim
+Soybeans|Соя|Soja|Soja
+Soy|Соя|Soja|Soja
+Milk|Молоко|Lait|Leite
+Tree nuts|Орехи|Fruits à coque|Castanhas
+T. nuts|Орехи|Noix|Castanhas
+Celery|Сельдерей|Céleri|Aipo
+Mustard|Горчица|Moutarde|Mostarda
+Sesame seeds|Семена кунжута|Graines de sésame|Sementes de gergelim
+Sesame|Кунжут|Sésame|Gergelim
+Sulphur dioxide and sulphites|Диоксид серы и сульфиты|Dioxyde de soufre et sulfites|Dióxido de enxofre e sulfitos
+Sulph.|Сульфиты|Sulfites|Sulfitos
+Lupin|Люпин|Lupin|Tremoço
+Molluscs|Моллюски|Mollusques|Moluscos
+Veg|Вег.|Végé|Veg
+Kosher — restaurant confirmed|Кошерное — подтверждено рестораном|Casher — confirmé par le restaurant|Kosher — confirmado pelo restaurante
+Kosher|Кошерное|Casher|Kosher
+Spice level|Острота|Niveau de piquant|Nível de picância
+Maximum dish price|Максимальная цена блюда|Prix maximal par plat|Preço máximo por prato
+Demo filtering only. Dietary, allergen and halal claims have not been verified. Always confirm ingredients and cross-contact with staff.|Фильтры для примера. Диетические сведения, аллергены и халяль не проверены. Уточняйте ингредиенты и перекрёстный контакт у персонала.|Filtres de démonstration. Les données alimentaires, allergènes et halal ne sont pas vérifiées. Confirmez ingrédients et contacts croisés avec l’équipe.|Filtros de demonstração. Informações alimentares, alérgenos e halal não foram verificados. Confirme ingredientes e contato cruzado com a equipe.
+Illustrative allergen labels — not restaurant-verified. Please check with staff.|Примерные аллергены не подтверждены рестораном. Уточните у персонала.|Allergènes indicatifs non vérifiés par le restaurant. Consultez l’équipe.|Alérgenos ilustrativos não confirmados pelo restaurante. Consulte a equipe.
+Allergen details marked verified by restaurant owner. Ask staff about cross-contact.|Сведения подтверждены владельцем. Уточните перекрёстный контакт у персонала.|Données marquées comme vérifiées par le restaurant. Consultez l’équipe pour les contacts croisés.|Dados marcados como verificados pelo restaurante. Consulte a equipe sobre contato cruzado.
+No allergen information has been supplied.|Информация об аллергенах не предоставлена.|Aucune information sur les allergènes n’a été fournie.|Informações de alérgenos não fornecidas.
+Demo only. A Google review link has not been configured by the restaurant.|Демонстрация: ресторан не настроил ссылку на отзывы Google.|Démonstration : aucun lien d’avis Google n’a été configuré.|Demonstração: o restaurante não configurou o link de avaliações Google.
+Presentation menu. Proposed entries and prices require restaurant confirmation. Ask staff about allergens.|Презентационное меню. Блюда и цены требуют подтверждения ресторана. Уточняйте аллергены у персонала.|Carte de présentation. Les plats et prix proposés doivent être confirmés. Consultez l’équipe pour les allergènes.|Cardápio de apresentação. Pratos e preços propostos precisam de confirmação. Consulte a equipe sobre alérgenos.
+Each table has a separate cart in this browser. QR links are placeholders.|У каждого стола отдельный выбор в этом браузере. QR-ссылки служат примером.|Chaque table a sa sélection dans ce navigateur. Les liens QR sont des exemples.|Cada mesa tem sua seleção neste navegador. Os links QR são exemplos.
+Approximate values per listed serving or menu portion. Values are unverified.|Примерные непроверенные значения на указанную порцию.|Valeurs approximatives non vérifiées par portion indiquée.|Valores aproximados não verificados por porção indicada.
+Only items with a calorie estimate are included when a limit is selected. Use this as a guide.|При ограничении показаны только блюда с оценкой калорий. Это ориентир.|Avec une limite, seuls les plats avec une estimation calorique sont affichés. À titre indicatif.|Com um limite, aparecem apenas pratos com estimativa calórica. Use como orientação.
+Estimate per menu portion. Portions and recipes are assumed; values may vary substantially.|Оценка на условную порцию и рецептуру; значения могут сильно отличаться.|Estimation par portion supposée. Recettes et portions peuvent varier considérablement.|Estimativa por porção suposta. Receitas e porções podem variar bastante.
+Possible allergens estimated from the menu. Other allergens and cross-contact may be present. Please confirm with your server.|Возможные аллергены оценены по меню. Возможны другие аллергены и перекрёстный контакт. Уточните у официанта.|Allergènes possibles estimés selon la carte. D’autres allergènes et contacts croisés sont possibles. Confirmez avec votre serveur.|Possíveis alérgenos estimados pelo cardápio. Pode haver outros alérgenos e contato cruzado. Confirme com o atendente.
+Guidance based on menu ingredients and estimated portions. Confirm dietary needs and allergies with your server.|Ориентир по ингредиентам и условным порциям. Обсудите питание и аллергии с официантом.|Indications selon les ingrédients et portions estimées. Confirmez vos besoins et allergies avec votre serveur.|Orientação por ingredientes e porções estimadas. Confirme necessidades e alergias com o atendente.
+Prices in USD. * Consuming raw or undercooked fish, shellfish or meat may increase your risk of foodborne illness. Please inform your server of any allergies.|Цены в USD. * Сырая или недостаточно приготовленная рыба, морепродукты и мясо могут вызвать пищевые заболевания. Сообщите официанту об аллергиях.|Prix en USD. * Le poisson, les fruits de mer ou la viande crus ou peu cuits peuvent augmenter le risque d’intoxication alimentaire. Signalez vos allergies au serveur.|Preços em USD. * Peixes, frutos do mar ou carnes crus ou malpassados podem aumentar o risco de doenças alimentares. Informe suas alergias ao atendente.
+Allergen filters use listed information, including unconfirmed estimates. Results do not confirm a dish is allergen-free. Dietary preferences require restaurant-confirmed information.|Фильтры используют указанные сведения, включая неподтверждённые оценки. Они не гарантируют отсутствие аллергенов. Пищевые предпочтения требуют подтверждения ресторана.|Les filtres utilisent les données indiquées, y compris les estimations non confirmées. Ils ne garantissent pas l’absence d’allergènes. Les préférences nécessitent une confirmation du restaurant.|Filtros usam dados indicados, inclusive estimativas não confirmadas. Não garantem ausência de alérgenos. Preferências exigem confirmação do restaurante.
+Lactose-free does not mean milk-allergen-free. Halal is a restaurant declaration, not certification.|Без лактозы не значит без аллергенов молока. Халяль — заявление ресторана, а не сертификация.|Sans lactose ne signifie pas sans allergènes du lait. Halal est une déclaration du restaurant, pas une certification.|Sem lactose não significa sem alérgenos do leite. Halal é uma declaração do restaurante, não uma certificação.
+This wishlist expired after 30 minutes of inactivity. You can start a fresh selection.|Избранное истекло после 30 минут бездействия. Можно начать новый выбор.|Cette sélection a expiré après 30 minutes d’inactivité. Vous pouvez en commencer une nouvelle.|Os favoritos expiraram após 30 minutos de inatividade. Você pode iniciar nova seleção.
+Share your experience privately with the MIZORA management team.|Поделитесь впечатлениями лично с руководством MIZORA.|Partagez votre expérience en privé avec la direction de MIZORA.|Compartilhe sua experiência em particular com a gestão do MIZORA.
+Allergen information is not available. Please ask restaurant staff about ingredients and cross-contact.|Информация об аллергенах недоступна. Уточните ингредиенты и перекрёстный контакт у персонала.|Informations sur les allergènes indisponibles. Consultez l’équipe pour les ingrédients et contacts croisés.|Informações de alérgenos indisponíveis. Consulte ingredientes e contato cruzado com a equipe.
+Hokkaido & Kyushu fish, fresh wasabi.|Рыба с Хоккайдо и Кюсю, свежий васаби.|Poisson de Hokkaido et Kyushu, wasabi frais.|Peixes de Hokkaido e Kyushu, wasabi fresco.
+Avocado cream, lime pearls, yuzu.|Крем из авокадо, жемчужины лайма, юдзу.|Crème d’avocat, perles de citron vert, yuzu.|Creme de abacate, pérolas de limão, yuzu.
+Caviar, kimchi lime, crispy nori chips.|Икра, кимчи с лаймом, хрустящие чипсы нори.|Caviar, kimchi au citron vert, chips de nori croustillantes.|Caviar, kimchi com limão, chips crocantes de nori.
+6 pieces, chef's selection of the day.|6 штук, выбор шефа на сегодня.|6 pièces, sélection du chef du jour.|6 unidades, seleção do chef do dia.
+Pickled mustard seeds, crispy potato wafers.|Маринованные семена горчицы, хрустящие картофельные чипсы.|Graines de moutarde marinées, fines chips de pomme de terre.|Sementes de mostarda em conserva, lâminas crocantes de batata.
+Wasabi, yuzu truffle sauce, serrano chili.|Васаби, соус с юдзу и трюфелем, перец серрано.|Wasabi, sauce yuzu et truffe, piment serrano.|Wasabi, molho de yuzu e trufa, pimenta serrano.
+Romesco, shiso chimichurri, fresno chili.|Ромеско, чимичурри с сисо, перец фресно.|Romesco, chimichurri au shiso, piment fresno.|Romesco, chimichurri de shiso, pimenta fresno.
+Watermelon radish, golden beet, avocado, wasabi aioli.|Арбузный редис, жёлтая свёкла, авокадо, айоли с васаби.|Radis pastèque, betterave dorée, avocat, aïoli au wasabi.|Rabanete melancia, beterraba dourada, abacate, aioli de wasabi.
+Cucumber, avocado, orange, honey ponzu.|Огурец, авокадо, апельсин, понзу с мёдом.|Concombre, avocat, orange, ponzu au miel.|Pepino, abacate, laranja, ponzu com mel.
+Green apple, avocado, sesame ponzu, lotus chips.|Зелёное яблоко, авокадо, кунжутный понзу, чипсы лотоса.|Pomme verte, avocat, ponzu au sésame, chips de lotus.|Maçã verde, abacate, ponzu de gergelim, chips de lótus.
+Parmesan, chives, shaved black truffle.|Пармезан, шнитт-лук, стружка чёрного трюфеля.|Parmesan, ciboulette, lamelles de truffe noire.|Parmesão, cebolinha, lâminas de trufa negra.
+Pan-seared dumplings, shichimi ponzu.|Обжаренные пельмени, понзу с сичими.|Raviolis poêlés, ponzu au shichimi.|Guiozas dourados na frigideira, ponzu com shichimi.
+Smoked jalapeño aioli, butter lettuce wraps.|Айоли с копчёным халапеньо, листья салата баттерхед.|Aïoli au jalapeño fumé, feuilles de laitue beurre.|Aioli de jalapeño defumado, folhas de alface manteiga.
+Spicy miso butter, shiso herb salad.|Острое масло с мисо, салат с травами и сисо.|Beurre miso épicé, salade d’herbes au shiso.|Manteiga de missô picante, salada de ervas com shiso.
+Shiso chimichurri, kalamata olives, herb salad.|Чимичурри с сисо, оливки каламата, салат с травами.|Chimichurri au shiso, olives kalamata, salade d’herbes.|Chimichurri de shiso, azeitonas kalamata, salada de ervas.
+Mushroom dashi, bok choy, ginger-sriracha.|Грибной даси, пак-чой, имбирь со шрирачей.|Dashi de champignons, pak-choï, gingembre-sriracha.|Dashi de cogumelos, bok choy, gengibre com sriracha.
+Mushroom dashi, bok choy, ginger dressing.|Грибной даси, пак-чой, имбирная заправка.|Dashi de champignons, pak-choï, vinaigrette au gingembre.|Dashi de cogumelos, bok choy, molho de gengibre.
+Shiso yogurt, basil, crispy furikake.|Йогурт с сисо, базилик, хрустящее фурикакэ.|Yaourt au shiso, basilic, furikake croustillant.|Iogurte de shiso, manjericão, furikake crocante.
+Yuzu kosho, rosemary marinade.|Юдзу косё, маринад с розмарином.|Yuzu kosho, marinade au romarin.|Yuzu kosho, marinada de alecrim.
+Honey-soy balsamic glaze.|Медово-соевая бальзамическая глазурь.|Glaçage balsamique au miel et soja.|Glacê balsâmico de mel e soja.
+House spice, spicy feta sauce.|Фирменные специи, острый соус с фетой.|Épices maison, sauce feta épicée.|Tempero da casa, molho picante de feta.
+Black sesame crumble, citrus gel.|Крамбл с чёрным кунжутом, цитрусовый гель.|Crumble au sésame noir, gel d’agrumes.|Crumble de gergelim preto, gel cítrico.
+Warm center, vanilla bean ice cream.|Тёплая начинка, ванильное мороженое.|Cœur chaud, glace à la vanille.|Centro quente, sorvete de baunilha.
+Three seasonal flavors.|Три сезонных вкуса.|Trois saveurs de saison.|Três sabores da estação.
+Edamame hummus, served as a starter.|Хумус из эдамаме в качестве закуски.|Houmous d’edamame servi en entrée.|Hummus de edamame servido como entrada.
+Parma ham with avocado.|Пармская ветчина с авокадо.|Jambon de Parme et avocat.|Presunto de Parma com abacate.
+Calamari, served as a small plate.|Кальмары в формате небольшой закуски.|Calamars en petite portion.|Lula servida em pequena porção.
+Shrimp, prepared for sharing.|Креветки на компанию.|Crevettes à partager.|Camarões para compartilhar.
+Rolled sushi in the house presentation.|Суши-ролл в фирменной подаче.|Rouleau de sushi, présentation maison.|Sushi enrolado na apresentação da casa.
+Tuna sushi, presented on rice.|Суши с тунцом на рисе.|Sushi au thon sur riz.|Sushi de atum sobre arroz.
+Spaghetti in the house presentation.|Спагетти в фирменной подаче.|Spaghetti, présentation maison.|Espaguete na apresentação da casa.
+Penne in the house presentation.|Пенне в фирменной подаче.|Penne, présentation maison.|Penne na apresentação da casa.
+Amber cocktail over ice, finished with a citrus twist.|Янтарный коктейль со льдом и цитрусовой цедрой.|Cocktail ambré sur glace, zeste d’agrume.|Coquetel âmbar com gelo e toque de cítricos.
+Bordeaux red wine, served by the glass.|Красное бордоское вино по бокалам.|Vin rouge de Bordeaux au verre.|Vinho tinto de Bordeaux servido em taça.
+Champagne with a fine, lively mousse.|Шампанское с тонкой игрой пузырьков.|Champagne à la mousse fine et vive.|Champanhe com borbulhas finas e vivas.
+Tequila bottle service, presented with a tasting glass.|Бутылка текилы с дегустационной рюмкой.|Service de tequila en bouteille avec verre de dégustation.|Serviço de tequila em garrafa com copo de degustação.
+Coca-Cola served chilled, with a glass of ice.|Охлаждённая Coca-Cola со стаканом льда.|Coca-Cola frais avec un verre de glaçons.|Coca-Cola gelada com copo de gelo.
+COEDO beer with a freshly poured glass.|Пиво COEDO со свеженалитым бокалом.|Bière COEDO avec un verre fraîchement servi.|Cerveja COEDO com copo recém-servido.
+Cranberry juice, served chilled over ice.|Охлаждённый клюквенный сок со льдом.|Jus de cranberry frais sur glace.|Suco de cranberry gelado com gelo.
+Don Julio tequila bottle service with a tasting glass.|Бутылка текилы Don Julio с дегустационной рюмкой.|Tequila Don Julio en bouteille avec verre de dégustation.|Tequila Don Julio em garrafa com copo de degustação.
+Fever-Tree soda water, served over ice.|Газированная вода Fever-Tree со льдом.|Eau gazeuse Fever-Tree sur glace.|Água com gás Fever-Tree com gelo.
+Fever-Tree ginger beer, served chilled over ice.|Охлаждённое имбирное пиво Fever-Tree со льдом.|Ginger beer Fever-Tree frais sur glace.|Ginger beer Fever-Tree gelado com gelo.
+Gin and tonic over ice, with cucumber and citrus.|Джин-тоник со льдом, огурцом и цитрусами.|Gin-tonic sur glace, concombre et agrumes.|Gin-tônica com gelo, pepino e cítricos.
+Ginger ale, served chilled over ice.|Охлаждённый имбирный эль со льдом.|Ginger ale frais sur glace.|Ginger ale gelado com gelo.
+Grapefruit juice, served chilled with a citrus garnish.|Охлаждённый грейпфрутовый сок с цитрусовым украшением.|Jus de pamplemousse frais, garniture d’agrume.|Suco de toranja gelado com guarnição cítrica.
+Sparkling grapefruit soda, served over ice.|Газированный грейпфрутовый напиток со льдом.|Soda pétillant au pamplemousse sur glace.|Refrigerante de toranja com gelo.
+A lime-forward Margarita, served over ice.|Маргарита с выраженным вкусом лайма, со льдом.|Margarita aux notes de citron vert, sur glace.|Margarita com destaque para o limão, com gelo.
+Chilled cucumber water.|Охлаждённая огуречная вода.|Eau de concombre fraîche.|Água de pepino gelada.
+Orange juice, served chilled with fresh orange.|Охлаждённый апельсиновый сок со свежим апельсином.|Jus d’orange frais avec orange fraîche.|Suco de laranja gelado com laranja fresca.
+Pink citrus cocktail with a fresh grapefruit garnish.|Розовый цитрусовый коктейль со свежим грейпфрутом.|Cocktail rose aux agrumes, pamplemousse frais.|Coquetel cítrico rosado com toranja fresca.
+Pineapple juice, served chilled over ice.|Охлаждённый ананасовый сок со льдом.|Jus d’ananas frais sur glace.|Suco de abacaxi gelado com gelo.
+Provence rosé wine, served chilled by the glass.|Охлаждённое розовое вино Прованса по бокалам.|Vin rosé de Provence frais au verre.|Vinho rosé da Provence gelado em taça.
+Red Bull served chilled, with a glass of ice.|Охлаждённый Red Bull со стаканом льда.|Red Bull frais avec un verre de glaçons.|Red Bull gelado com copo de gelo.
+Saint-Émilion red wine, served by the glass.|Красное вино Saint-Émilion по бокалам.|Vin rouge de Saint-Émilion au verre.|Vinho tinto Saint-Émilion em taça.
+Sapporo beer, served chilled with a poured glass.|Охлаждённое пиво Sapporo с налитым бокалом.|Bière Sapporo fraîche avec un verre servi.|Cerveja Sapporo gelada com copo servido.
+Sancerre white wine, served chilled by the glass.|Охлаждённое белое вино Sancerre по бокалам.|Vin blanc de Sancerre frais au verre.|Vinho branco Sancerre gelado em taça.

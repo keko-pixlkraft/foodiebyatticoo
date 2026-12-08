@@ -133,6 +133,7 @@ export function guestLink(origin: string, restaurant: string, options: {table?: 
 type TranslatableDish = {
   id: string;
   name: string;
+  summary?: string;
   translations?: Record<string, { name?: string; summary?: string }>;
 };
 
@@ -146,7 +147,7 @@ export function refreshDefaultDishNames<T extends TranslatableDish>(dishes: T[],
     for (const [language, translation] of Object.entries(seed.translations ?? {})) {
       const saved = translations[language];
       if (translation.name && (!saved?.name?.trim() || saved.name === seed.name)) {
-        translations[language] = { ...translation, ...saved, name: translation.name };
+        translations[language] = { ...(dish.summary === seed.summary ? translation : {name:translation.name}), ...saved, name: translation.name };
       }
     }
     return { ...dish, translations };
@@ -200,6 +201,7 @@ type DeclaredFilterDish = {
   allergensVerified?: boolean;
   allergensComplete?: boolean;
   dietaryVerified?: boolean;
+  kosherVerified?: boolean;
   dietary?: Record<string, boolean | number | undefined>;
   nutrition?: Nutrition | null;
 };
@@ -215,7 +217,9 @@ export function hasVerifiedAllergenDeclaration(dish: DeclaredFilterDish, knownAl
     dish.allergens.every(key => knownAllergens.includes(key));
 }
 export function matchesDeclaredGuestFilters(dish: DeclaredFilterDish, filters: DeclaredGuestFilters, knownAllergens: readonly string[]): boolean {
-  if (filters.preferences.length && (dish.dietaryVerified !== true || filters.preferences.some(key => dish.dietary?.[key] !== true))) return false;
+  const declared=filters.preferences.filter(key=>key!=='kosher');
+  if(declared.length&&(dish.dietaryVerified!==true||declared.some(key=>dish.dietary?.[key]!==true)))return false;
+  if(filters.preferences.includes('kosher')&&(dish.kosherVerified!==true||dish.dietary?.kosher!==true))return false;
   if (filters.exclude.length) {
     // Exclusion uses the supplied list, including estimates; verification remains a separate status.
     if (!Array.isArray(dish.allergens) || dish.allergens.some(key => !knownAllergens.includes(key)) || filters.exclude.some(key => !knownAllergens.includes(key) || dish.allergens!.includes(key))) return false;

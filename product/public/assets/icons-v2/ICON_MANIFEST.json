@@ -31,12 +31,18 @@
       "full": {
         "en": "Cereals containing gluten",
         "de": "Glutenhaltiges Getreide",
-        "es": "Cereales con gluten"
+        "es": "Cereales con gluten",
+        "ru": "Злаки с глютеном",
+        "fr": "Céréales contenant du gluten",
+        "pt-BR": "Cereais com glúten"
       },
       "short": {
         "en": "Gluten",
         "de": "Gluten",
-        "es": "Gluten"
+        "es": "Gluten",
+        "ru": "Глютен",
+        "fr": "Gluten",
+        "pt-BR": "Glúten"
       }
     },
     {
@@ -46,12 +52,18 @@
       "full": {
         "en": "Crustaceans",
         "de": "Krebstiere",
-        "es": "Crustáceos"
+        "es": "Crustáceos",
+        "ru": "Ракообразные",
+        "fr": "Crustacés",
+        "pt-BR": "Crustáceos"
       },
       "short": {
         "en": "Crust.",
         "de": "Krebst.",
-        "es": "Crust."
+        "es": "Crust.",
+        "ru": "Ракообраз.",
+        "fr": "Crust.",
+        "pt-BR": "Crust."
       }
     },
     {
@@ -61,12 +73,18 @@
       "full": {
         "en": "Eggs",
         "de": "Eier",
-        "es": "Huevos"
+        "es": "Huevos",
+        "ru": "Яйца",
+        "fr": "Œufs",
+        "pt-BR": "Ovos"
       },
       "short": {
         "en": "Eggs",
         "de": "Eier",
-        "es": "Huevos"
+        "es": "Huevos",
+        "ru": "Яйца",
+        "fr": "Œufs",
+        "pt-BR": "Ovos"
       }
     },
     {
@@ -76,12 +94,18 @@
       "full": {
         "en": "Fish",
         "de": "Fisch",
-        "es": "Pescado"
+        "es": "Pescado",
+        "ru": "Рыба",
+        "fr": "Poisson",
+        "pt-BR": "Peixe"
       },
       "short": {
         "en": "Fish",
         "de": "Fisch",
-        "es": "Pescado"
+        "es": "Pescado",
+        "ru": "Рыба",
+        "fr": "Poisson",
+        "pt-BR": "Peixe"
       }
     },
     {
@@ -91,12 +115,18 @@
       "full": {
         "en": "Peanuts",
         "de": "Erdnüsse",
-        "es": "Cacahuetes"
+        "es": "Cacahuetes",
+        "ru": "Арахис",
+        "fr": "Arachides",
+        "pt-BR": "Amendoim"
       },
       "short": {
         "en": "Peanuts",
         "de": "Erdnüsse",
-        "es": "Cacahuetes"
+        "es": "Cacahuetes",
+        "ru": "Арахис",
+        "fr": "Arachides",
+        "pt-BR": "Amendoim"
       }
     },
     {
@@ -106,12 +136,18 @@
       "full": {
         "en": "Soybeans",
         "de": "Soja",
-        "es": "Soja"
+        "es": "Soja",
+        "ru": "Соя",
+        "fr": "Soja",
+        "pt-BR": "Soja"
       },
       "short": {
         "en": "Soy",
         "de": "Soja",
-        "es": "Soja"
+        "es": "Soja",
+        "ru": "Соя",
+        "fr": "Soja",
+        "pt-BR": "Soja"
       }
     },
     {
@@ -121,12 +157,18 @@
       "full": {
         "en": "Milk",
         "de": "Milch",
-        "es": "Leche"
+        "es": "Leche",
+        "ru": "Молоко",
+        "fr": "Lait",
+        "pt-BR": "Leite"
       },
       "short": {
         "en": "Milk",
         "de": "Milch",
-        "es": "Leche"
+        "es": "Leche",
+        "ru": "Молоко",
+        "fr": "Lait",
+        "pt-BR": "Leite"
       }
     },
     {
@@ -136,12 +178,18 @@
       "full": {
         "en": "Tree nuts",
         "de": "Schalenfrüchte",
-        "es": "Frutos de cáscara"
+        "es": "Frutos de cáscara",
+        "ru": "Орехи",
+        "fr": "Fruits à coque",
+        "pt-BR": "Castanhas"
       },
       "short": {
         "en": "T. nuts",
         "de": "Schalenfr.",
-        "es": "Fr. cásc."
+        "es": "Fr. cásc.",
+        "ru": "Орехи",
+        "fr": "Noix",
+        "pt-BR": "Castanhas"
       }
     },
     {
@@ -151,12 +199,18 @@
       "full": {
         "en": "Celery",
         "de": "Sellerie",
-        "es": "Apio"
+        "es": "Apio",
+        "ru": "Сельдерей",
+        "fr": "Céleri",
+        "pt-BR": "Aipo"
       },
       "short": {
         "en": "Celery",
         "de": "Sellerie",
-        "es": "Apio"
+        "es": "Apio",
+        "ru": "Сельдерей",
+        "fr": "Céleri",
+        "pt-BR": "Aipo"
       }
     },
     {
@@ -166,12 +220,18 @@
       "full": {
         "en": "Mustard",
         "de": "Senf",
-        "es": "Mostaza"
+        "es": "Mostaza",
+        "ru": "Горчица",
+        "fr": "Moutarde",
+        "pt-BR": "Mostarda"
       },
       "short": {
         "en": "Mustard",
         "de": "Senf",
-        "es": "Mostaza"
+        "es": "Mostaza",
+        "ru": "Горчица",
+        "fr": "Moutarde",
+        "pt-BR": "Mostarda"
       }
     },
     {
@@ -181,12 +241,18 @@
       "full": {
         "en": "Sesame seeds",
         "de": "Sesam",
-        "es": "Sésamo"
+        "es": "Sésamo",
+        "ru": "Семена кунжута",
+        "fr": "Graines de sésame",
+        "pt-BR": "Sementes de gergelim"
       },
       "short": {
         "en": "Sesame",
         "de": "Sesam",
-        "es": "Sésamo"
+        "es": "Sésamo",
+        "ru": "Кунжут",
+        "fr": "Sésame",
+        "pt-BR": "Gergelim"
       }
     },
     {
@@ -196,12 +262,18 @@
       "full": {
         "en": "Sulphur dioxide and sulphites",
         "de": "Schwefeldioxid und Sulfite",
-        "es": "Dióxido de azufre y sulfitos"
+        "es": "Dióxido de azufre y sulfitos",
+        "ru": "Диоксид серы и сульфиты",
+        "fr": "Dioxyde de soufre et sulfites",
+        "pt-BR": "Dióxido de enxofre e sulfitos"
       },
       "short": {
         "en": "Sulph.",
         "de": "Sulfite",
-        "es": "Sulfitos"
+        "es": "Sulfitos",
+        "ru": "Сульфиты",
+        "fr": "Sulfites",
+        "pt-BR": "Sulfitos"
       }
     },
     {
@@ -211,12 +283,18 @@
       "full": {
         "en": "Lupin",
         "de": "Lupinen",
-        "es": "Altramuces"
+        "es": "Altramuces",
+        "ru": "Люпин",
+        "fr": "Lupin",
+        "pt-BR": "Tremoço"
       },
       "short": {
         "en": "Lupin",
         "de": "Lupinen",
-        "es": "Altramuces"
+        "es": "Altramuces",
+        "ru": "Люпин",
+        "fr": "Lupin",
+        "pt-BR": "Tremoço"
       }
     },
     {
@@ -226,12 +304,18 @@
       "full": {
         "en": "Molluscs",
         "de": "Weichtiere",
-        "es": "Moluscos"
+        "es": "Moluscos",
+        "ru": "Моллюски",
+        "fr": "Mollusques",
+        "pt-BR": "Moluscos"
       },
       "short": {
         "en": "Molluscs",
         "de": "Weicht.",
-        "es": "Moluscos"
+        "es": "Moluscos",
+        "ru": "Моллюски",
+        "fr": "Mollusques",
+        "pt-BR": "Moluscos"
       }
     }
   ],
@@ -242,12 +326,18 @@
       "full": {
         "en": "Vegetarian",
         "de": "Vegetarisch",
-        "es": "Vegetariano"
+        "es": "Vegetariano",
+        "ru": "Вегетарианское",
+        "fr": "Végétarien",
+        "pt-BR": "Vegetariano"
       },
       "short": {
         "en": "Veg",
         "de": "Veg",
-        "es": "Veg"
+        "es": "Veg",
+        "ru": "Вег.",
+        "fr": "Végé",
+        "pt-BR": "Veg"
       },
       "source": "Foodie custom circular design; gluten-free/lactose-free contain licensed MenuDesign pictograms with slash",
       "verification": "Use only if confirmed by restaurant; do not infer from dish photo"
@@ -258,12 +348,18 @@
       "full": {
         "en": "Vegan",
         "de": "Vegan",
-        "es": "Vegano"
+        "es": "Vegano",
+        "ru": "Веганское",
+        "fr": "Végétalien",
+        "pt-BR": "Vegano"
       },
       "short": {
         "en": "Vegan",
         "de": "Vegan",
-        "es": "Vegano"
+        "es": "Vegano",
+        "ru": "Веганское",
+        "fr": "Végétalien",
+        "pt-BR": "Vegano"
       },
       "source": "Foodie custom circular design; gluten-free/lactose-free contain licensed MenuDesign pictograms with slash",
       "verification": "Use only if confirmed by restaurant; do not infer from dish photo"
@@ -274,12 +370,18 @@
       "full": {
         "en": "Gluten-free",
         "de": "Glutenfrei",
-        "es": "Sin gluten"
+        "es": "Sin gluten",
+        "ru": "Без глютена",
+        "fr": "Sans gluten",
+        "pt-BR": "Sem glúten"
       },
       "short": {
         "en": "Gluten-free",
         "de": "Glutenfrei",
-        "es": "Sin gluten"
+        "es": "Sin gluten",
+        "ru": "Без глютена",
+        "fr": "Sans gluten",
+        "pt-BR": "Sem glúten"
       },
       "source": "Foodie custom circular design; gluten-free/lactose-free contain licensed MenuDesign pictograms with slash",
       "verification": "Use only if confirmed by restaurant; do not infer from dish photo"
@@ -290,12 +392,18 @@
       "full": {
         "en": "Lactose-free",
         "de": "Laktosefrei",
-        "es": "Sin lactosa"
+        "es": "Sin lactosa",
+        "ru": "Без лактозы",
+        "fr": "Sans lactose",
+        "pt-BR": "Sem lactose"
       },
       "short": {
         "en": "Lactose-free",
         "de": "Laktosefrei",
-        "es": "Sin lactosa"
+        "es": "Sin lactosa",
+        "ru": "Без лактозы",
+        "fr": "Sans lactose",
+        "pt-BR": "Sem lactose"
       },
       "source": "Foodie custom circular design; gluten-free/lactose-free contain licensed MenuDesign pictograms with slash",
       "verification": "Use only if confirmed by restaurant; do not infer from dish photo"
@@ -306,15 +414,41 @@
       "full": {
         "en": "Halal",
         "de": "Halal",
-        "es": "Halal"
+        "es": "Halal",
+        "ru": "Халяль",
+        "fr": "Halal",
+        "pt-BR": "Halal"
       },
       "short": {
         "en": "Halal",
         "de": "Halal",
-        "es": "Halal"
+        "es": "Halal",
+        "ru": "Халяль",
+        "fr": "Halal",
+        "pt-BR": "Halal"
       },
       "source": "Foodie custom circular design; gluten-free/lactose-free contain licensed MenuDesign pictograms with slash",
       "verification": "Use only if confirmed by restaurant; do not infer from dish photo"
+    },
+    {
+      "key": "kosher",
+      "file": "assets/preferences/kosher.svg",
+      "full": {
+        "en": "Kosher — restaurant confirmed",
+        "de": "Koscher — vom Restaurant bestätigt",
+        "es": "Kosher — confirmado por el restaurante",
+        "ru": "Кошерное — подтверждено рестораном",
+        "fr": "Casher — confirmé par le restaurant",
+        "pt-BR": "Kosher — confirmado pelo restaurante"
+      },
+      "short": {
+        "en": "Kosher",
+        "de": "Koscher",
+        "es": "Kosher",
+        "ru": "Кошерное",
+        "fr": "Casher",
+        "pt-BR": "Kosher"
+      }
     }
   ],
   "utility": [
@@ -324,7 +458,10 @@
       "full": {
         "en": "Spice level",
         "de": "Schärfegrad",
-        "es": "Nivel de picante"
+        "es": "Nivel de picante",
+        "ru": "Острота",
+        "fr": "Niveau de piquant",
+        "pt-BR": "Nível de picância"
       }
     },
     {
@@ -333,7 +470,10 @@
       "full": {
         "en": "Maximum dish price",
         "de": "Maximaler Gerichtspreis",
-        "es": "Precio máximo por plato"
+        "es": "Precio máximo por plato",
+        "ru": "Максимальная цена блюда",
+        "fr": "Prix maximal par plat",
+        "pt-BR": "Preço máximo por prato"
       }
     }
   ],

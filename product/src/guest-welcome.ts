@@ -1,9 +1,9 @@
-type WelcomeLanguage='en'|'de'|'es';
+type WelcomeLanguage='en'|'de'|'es'|'ru'|'fr'|'pt-BR';
 const copy:Record<WelcomeLanguage,{hint:string;enter:string}>={
  en:{hint:'Tap to enter menu',enter:'Open the MIZORA menu'},
  de:{hint:'Tippen, um die Karte zu öffnen',enter:'MIZORA-Speisekarte öffnen'},
  es:{hint:'Toca para ver la carta',enter:'Abrir la carta de MIZORA'},
-};
+"ru":{ hint: "\u041A\u043E\u0441\u043D\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E\u0431\u044B \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u043C\u0435\u043D\u044E", enter: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043C\u0435\u043D\u044E MIZORA" },"fr":{ hint: "Touchez pour ouvrir la carte", enter: "Ouvrir la carte MIZORA" },"pt-BR":{ hint: "Toque para abrir o card\u00E1pio", enter: "Abrir o card\u00E1pio MIZORA" }};
 
 /** A visual entry layer only: no additional persistence or navigation state. */
 export function mizoraWelcome(language:WelcomeLanguage):string{

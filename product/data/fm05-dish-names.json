@@ -1,0 +1,292 @@
+{
+  "mizora-01": {
+    "ru": "Ассорти сашими",
+    "fr": "Assortiment de sashimis",
+    "pt-BR": "Seleção de sashimi"
+  },
+  "mizora-03": {
+    "ru": "Крудо из хамачи",
+    "fr": "Crudo de hamachi",
+    "pt-BR": "Crudo de hamachi"
+  },
+  "mizora-04": {
+    "ru": "Тартар из торо голубого тунца",
+    "fr": "Tartare de toro de thon rouge",
+    "pt-BR": "Tartar de toro de atum-azul"
+  },
+  "mizora-06": {
+    "ru": "Ассорти нигири",
+    "fr": "Assortiment de nigiris",
+    "pt-BR": "Seleção de nigiri"
+  },
+  "mizora-02": {
+    "ru": "Тартар из говядины вагю",
+    "fr": "Tartare de bœuf Wagyu",
+    "pt-BR": "Tartar de carne Wagyu"
+  },
+  "mizora-05": {
+    "ru": "Хрустящий рис с хамачи",
+    "fr": "Riz croustillant au hamachi",
+    "pt-BR": "Arroz crocante com hamachi"
+  },
+  "mizora-11": {
+    "ru": "Шашлычок из осьминога на гриле",
+    "fr": "Brochette de poulpe grillé",
+    "pt-BR": "Espetinho de polvo grelhado"
+  },
+  "mizora-08": {
+    "ru": "Фирменный салат",
+    "fr": "Salade maison",
+    "pt-BR": "Salada da casa"
+  },
+  "mizora-09": {
+    "ru": "Салат со снежным крабом",
+    "fr": "Salade de crabe des neiges",
+    "pt-BR": "Salada de caranguejo-das-neves"
+  },
+  "mizora-12": {
+    "ru": "Тартар из свёклы",
+    "fr": "Tartare de betterave",
+    "pt-BR": "Tartar de beterraba"
+  },
+  "mizora-07": {
+    "ru": "Спагетти с трюфельным кремом",
+    "fr": "Spaghettis à la crème de truffe",
+    "pt-BR": "Espaguete com creme de trufas"
+  },
+  "mizora-10": {
+    "ru": "Гёдза с вагю",
+    "fr": "Gyozas au Wagyu",
+    "pt-BR": "Guiozas de Wagyu"
+  },
+  "mizora-15": {
+    "ru": "Темпура из омара из Мэна",
+    "fr": "Tempura de homard du Maine",
+    "pt-BR": "Tempurá de lagosta do Maine"
+  },
+  "mizora-13": {
+    "ru": "Креветки на гриле",
+    "fr": "Crevettes grillées",
+    "pt-BR": "Camarões grelhados"
+  },
+  "mizora-14": {
+    "ru": "Целый запечённый сибас (2 lb)",
+    "fr": "Bar entier rôti (2 lb)",
+    "pt-BR": "Robalo inteiro assado (2 lb)"
+  },
+  "mizora-16": {
+    "ru": "Чёрная треска с мисо",
+    "fr": "Black cod au miso",
+    "pt-BR": "Bacalhau-negro com miso"
+  },
+  "mizora-17": {
+    "ru": "Скёрт-стейк из вагю (8 oz)",
+    "fr": "Steak de hampe de Wagyu (8 oz)",
+    "pt-BR": "Skirt steak de Wagyu (8 oz)"
+  },
+  "mizora-18": {
+    "ru": "Бараньи отбивные с острым чипотле",
+    "fr": "Côtelettes d’agneau au chipotle épicé",
+    "pt-BR": "Costeletas de cordeiro com chipotle picante"
+  },
+  "mizora-23": {
+    "ru": "Рибай Prime (14 oz)",
+    "fr": "Entrecôte Prime (14 oz)",
+    "pt-BR": "Ribeye Prime (14 oz)"
+  },
+  "mizora-19": {
+    "ru": "Хрустящая брюссельская капуста",
+    "fr": "Choux de Bruxelles croustillants",
+    "pt-BR": "Couves-de-bruxelas crocantes"
+  },
+  "mizora-24": {
+    "ru": "Сладкая кукуруза на гриле",
+    "fr": "Maïs doux grillé",
+    "pt-BR": "Milho-verde grelhado"
+  },
+  "mizora-20": {
+    "ru": "Чизкейк с юдзу",
+    "fr": "Cheesecake au yuzu",
+    "pt-BR": "Cheesecake de yuzu"
+  },
+  "mizora-21": {
+    "ru": "Шоколадный фондан с матча",
+    "fr": "Fondant au chocolat et au matcha",
+    "pt-BR": "Fondant de chocolate com matcha"
+  },
+  "mizora-22": {
+    "ru": "Ассорти моти",
+    "fr": "Assortiment de mochis",
+    "pt-BR": "Seleção de mochi"
+  },
+  "mizora-25": {
+    "ru": "Хумус из эдамаме",
+    "fr": "Houmous d’edamame",
+    "pt-BR": "Homus de edamame"
+  },
+  "mizora-26": {
+    "ru": "Пармская ветчина с авокадо",
+    "fr": "Jambon de Parme et avocat",
+    "pt-BR": "Presunto de Parma com abacate"
+  },
+  "mizora-27": {
+    "ru": "Кальмары",
+    "fr": "Calamars",
+    "pt-BR": "Lulas"
+  },
+  "mizora-28": {
+    "ru": "Креветки для компании",
+    "fr": "Crevettes à partager",
+    "pt-BR": "Camarões para compartilhar"
+  },
+  "mizora-29": {
+    "ru": "Фирменный суши-ролл",
+    "fr": "Rouleau de sushi maison",
+    "pt-BR": "Sushi roll da casa"
+  },
+  "mizora-30": {
+    "ru": "Суши с тунцом",
+    "fr": "Sushi au thon",
+    "pt-BR": "Sushi de atum"
+  },
+  "mizora-31": {
+    "ru": "Спагетти",
+    "fr": "Spaghettis",
+    "pt-BR": "Espaguete"
+  },
+  "mizora-32": {
+    "ru": "Пенне",
+    "fr": "Penne",
+    "pt-BR": "Penne"
+  },
+  "mizora-drink-01": {
+    "ru": "Коктейль Amber Mirage",
+    "fr": "Cocktail Amber Mirage",
+    "pt-BR": "Coquetel Amber Mirage"
+  },
+  "mizora-drink-02": {
+    "ru": "Вино Бордо",
+    "fr": "Vin de Bordeaux",
+    "pt-BR": "Vinho de Bordeaux"
+  },
+  "mizora-drink-03": {
+    "ru": "Casa Dragones Blanco",
+    "fr": "Casa Dragones Blanco",
+    "pt-BR": "Casa Dragones Blanco"
+  },
+  "mizora-drink-04": {
+    "ru": "Шампанское",
+    "fr": "Champagne",
+    "pt-BR": "Champagne"
+  },
+  "mizora-drink-05": {
+    "ru": "Clase Azul Alta — подача бутылки",
+    "fr": "Clase Azul Alta — service à la bouteille",
+    "pt-BR": "Clase Azul Alta — serviço de garrafa"
+  },
+  "mizora-drink-06": {
+    "ru": "Coca-Cola",
+    "fr": "Coca-Cola",
+    "pt-BR": "Coca-Cola"
+  },
+  "mizora-drink-07": {
+    "ru": "Пиво COEDO",
+    "fr": "Bière COEDO",
+    "pt-BR": "Cerveja COEDO"
+  },
+  "mizora-drink-08": {
+    "ru": "Клюквенный сок",
+    "fr": "Jus de canneberge",
+    "pt-BR": "Suco de cranberry"
+  },
+  "mizora-drink-09": {
+    "ru": "Don Julio — подача бутылки",
+    "fr": "Don Julio — service à la bouteille",
+    "pt-BR": "Don Julio — serviço de garrafa"
+  },
+  "mizora-drink-10": {
+    "ru": "Газированная вода Fever-Tree",
+    "fr": "Eau gazeuse Fever-Tree",
+    "pt-BR": "Água com gás Fever-Tree"
+  },
+  "mizora-drink-11": {
+    "ru": "Fever-Tree Ginger Beer",
+    "fr": "Fever-Tree Ginger Beer",
+    "pt-BR": "Fever-Tree Ginger Beer"
+  },
+  "mizora-drink-12": {
+    "ru": "Джин-тоник",
+    "fr": "Gin tonic",
+    "pt-BR": "Gin tônica"
+  },
+  "mizora-drink-13": {
+    "ru": "Имбирный эль",
+    "fr": "Ginger ale",
+    "pt-BR": "Ginger ale"
+  },
+  "mizora-drink-14": {
+    "ru": "Грейпфрутовый сок",
+    "fr": "Jus de pamplemousse",
+    "pt-BR": "Suco de toranja"
+  },
+  "mizora-drink-15": {
+    "ru": "Грейпфрутовая газировка",
+    "fr": "Soda au pamplemousse",
+    "pt-BR": "Refrigerante de toranja"
+  },
+  "mizora-drink-16": {
+    "ru": "Зелёная «Маргарита»",
+    "fr": "Margarita verte",
+    "pt-BR": "Margarita verde"
+  },
+  "mizora-drink-17": {
+    "ru": "Longevity",
+    "fr": "Longevity",
+    "pt-BR": "Longevity"
+  },
+  "mizora-drink-18": {
+    "ru": "Апельсиновый сок",
+    "fr": "Jus d’orange",
+    "pt-BR": "Suco de laranja"
+  },
+  "mizora-drink-19": {
+    "ru": "Коктейль Paloma",
+    "fr": "Cocktail Paloma",
+    "pt-BR": "Coquetel Paloma"
+  },
+  "mizora-drink-20": {
+    "ru": "Patrón Reposado",
+    "fr": "Patrón Reposado",
+    "pt-BR": "Patrón Reposado"
+  },
+  "mizora-drink-21": {
+    "ru": "Ананасовый сок",
+    "fr": "Jus d’ananas",
+    "pt-BR": "Suco de abacaxi"
+  },
+  "mizora-drink-22": {
+    "ru": "Розовое вино из Прованса",
+    "fr": "Vin rosé de Provence",
+    "pt-BR": "Vinho rosé da Provence"
+  },
+  "mizora-drink-23": {
+    "ru": "Red Bull",
+    "fr": "Red Bull",
+    "pt-BR": "Red Bull"
+  },
+  "mizora-drink-24": {
+    "ru": "Красное вино Saint-Émilion",
+    "fr": "Vin rouge de Saint-Émilion",
+    "pt-BR": "Vinho tinto de Saint-Émilion"
+  },
+  "mizora-drink-25": {
+    "ru": "Пиво Sapporo",
+    "fr": "Bière Sapporo",
+    "pt-BR": "Cerveja Sapporo"
+  },
+  "mizora-drink-26": {
+    "ru": "Белое вино Sancerre",
+    "fr": "Vin blanc de Sancerre",
+    "pt-BR": "Vinho branco de Sancerre"
+  }
+}

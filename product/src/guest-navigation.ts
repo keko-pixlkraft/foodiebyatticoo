@@ -4,6 +4,7 @@ export type GuestNavigationSnapshot={
  guestFilters:Record<string,unknown>;momentFilter:string|null;
  detailReturn:Record<string,unknown>|null;overviewReturn:Record<string,unknown>|null;
  pairingOrigin:Record<string,unknown>|null;
+ collectionFromMain?:boolean;drinksReturn?:Record<string,unknown>|null;
 };
 type ScrollPositions={overviewScroll?:number;mainMenuScroll?:number;categoryScroll?:number};
 

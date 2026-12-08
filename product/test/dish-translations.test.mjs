@@ -18,3 +18,12 @@ test('refresh default translations without overwriting restaurant edits or mutat
   const custom=[{id:'custom',name:'Chef’s special'}];
   assert.deepEqual(rules.refreshDefaultDishNames(custom,defaults),custom);
 });
+
+import fs from 'node:fs';
+test('new locale names migrate English placeholders and retain owner translations and records',()=>{
+ const menu=JSON.parse(fs.readFileSync(new URL('../public/mizora.json',import.meta.url)));const salad=menu.dishes.find(d=>d.id==='mizora-08');
+ const stored={...structuredClone(salad),price:47,translations:{ru:{name:'House Salad'},fr:{name:'House Salad',summary:'Description du propriétaire'},'pt-BR':{name:'Salada especial do chef'}}};
+ const before=structuredClone(stored),[updated]=rules.refreshDefaultDishNames([stored],[salad]);
+ assert.equal(updated.translations.fr.name,'Salade maison');assert.equal(updated.translations.ru.name,'Фирменный салат');assert.equal(updated.translations['pt-BR'].name,'Salada especial do chef');assert.equal(updated.translations.fr.summary,'Description du propriétaire');assert.equal(updated.price,47);assert.equal(updated.id,stored.id);assert.deepEqual(stored,before);
+ for(const field of ['allergens','nutrition','media','mainMenuCollections'])assert.deepEqual(updated[field],stored[field]);
+});

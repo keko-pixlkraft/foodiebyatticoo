@@ -62,7 +62,8 @@ function trafficPanel(options: AnalyticsViewOptions) {
 
 function languagesPanel(options: AnalyticsViewOptions) {
   const {summary:s} = options;
-  return `<section class="panel ai-languages"><div class="panel-top"><div><h2>Languages</h2><p>Language at each menu open</p></div></div>${s.languages.map(({language,count},index)=>`<div class="ai-language"><div><img src="assets/flags/${['gb','de','es'][index]}.svg" alt="" width="24" height="18"><span>${['English','Deutsch','Español'][index]}</span><b>${s.menuViews?rate(count/s.menuViews):'—'}</b></div><div class="ai-track"><i style="width:${s.menuViews?count/s.menuViews*100:0}%"></i></div><small>${count} menu opens</small></div>`).join('')}<p class="ai-footnote">${sourceLabel(options)} · ${s.menuViews} opens</p></section>`;
+  const localeInfo = {en:['us','English'],de:['de','Deutsch'],es:['es','Español'],ru:['ru','Русский'],fr:['fr','Français'],'pt-BR':['br','Português (Brasil)']};
+  return `<section class="panel ai-languages"><div class="panel-top"><div><h2>Languages</h2><p>Language at each menu open</p></div></div>${s.languages.map(({language,count})=>`<div class="ai-language"><div><img src="assets/flags/${localeInfo[language][0]}.svg" alt="" width="24" height="18"><span>${localeInfo[language][1]}</span><b>${s.menuViews?rate(count/s.menuViews):'—'}</b></div><div class="ai-track"><i style="width:${s.menuViews?count/s.menuViews*100:0}%"></i></div><small>${count} menu opens</small></div>`).join('')}<p class="ai-footnote">${sourceLabel(options)} · ${s.menuViews} opens</p></section>`;
 }
 
 function popularPanel(options: AnalyticsViewOptions) {

@@ -1,5 +1,5 @@
-export type MenuLanguage='en'|'de'|'es';
-export type MainMenuCollection={id:string;name:string;de:string;es:string;video:string;poster:string;position:string};
+export type MenuLanguage='en'|'de'|'es'|'ru'|'fr'|'pt-BR';
+export type MainMenuCollection={id:string;name:string;de:string;es:string;ru?:string;fr?:string;'pt-BR'?:string;video:string;poster:string;position:string};
 export type MenuStructure={collections:MainMenuCollection[];sectionOrder:string[]};
 type EstimatedItem={id:string;nutrition?:unknown;allergens?:string[]|null;allergensVerified?:boolean;nutritionOwnerEdited?:boolean;allergenOwnerEdited?:boolean;fm04EstimateRevision?:number;allergenEstimate?:unknown;nutritionEstimate?:unknown};
 /** Fill previously blank FM-04 fields once, leaving owner-entered values authoritative. */

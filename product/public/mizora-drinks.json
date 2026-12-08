@@ -9,37 +9,55 @@
       "id": "cocktails",
       "name": "Cocktails",
       "de": "Cocktails",
-      "es": "Cócteles"
+      "es": "Cócteles",
+      "ru": "Коктейли",
+      "fr": "Cocktails",
+      "pt-BR": "Coquetéis"
     },
     {
       "id": "wine",
       "name": "Wine & Champagne",
       "de": "Wein & Champagner",
-      "es": "Vinos y champán"
+      "es": "Vinos y champán",
+      "ru": "Вино и шампанское",
+      "fr": "Vins et champagne",
+      "pt-BR": "Vinhos e champanhe"
     },
     {
       "id": "spirits",
       "name": "Spirits",
       "de": "Spirituosen",
-      "es": "Destilados"
+      "es": "Destilados",
+      "ru": "Крепкие напитки",
+      "fr": "Spiritueux",
+      "pt-BR": "Destilados"
     },
     {
       "id": "beer",
       "name": "Beer",
       "de": "Bier",
-      "es": "Cervezas"
+      "es": "Cervezas",
+      "ru": "Пиво",
+      "fr": "Bière",
+      "pt-BR": "Cerveja"
     },
     {
       "id": "soft-drinks",
       "name": "Soft Drinks & Juices",
       "de": "Softdrinks & Säfte",
-      "es": "Refrescos y zumos"
+      "es": "Refrescos y zumos",
+      "ru": "Прохладительные напитки и соки",
+      "fr": "Boissons sans alcool et jus",
+      "pt-BR": "Refrigerantes e sucos"
     },
     {
       "id": "house-drinks",
       "name": "Drinks",
       "de": "Getränke",
-      "es": "Bebidas"
+      "es": "Bebidas",
+      "ru": "Напитки",
+      "fr": "Boissons",
+      "pt-BR": "Bebidas"
     }
   ],
   "dishes": [
@@ -84,6 +102,18 @@
         },
         "es": {
           "summary": "Cóctel ámbar con hielo y un toque de cítricos."
+        },
+        "ru": {
+          "name": "Коктейль Amber Mirage",
+          "summary": "Янтарный коктейль со льдом и цитрусовой цедрой."
+        },
+        "fr": {
+          "name": "Cocktail Amber Mirage",
+          "summary": "Cocktail ambré sur glace, zeste d’agrume."
+        },
+        "pt-BR": {
+          "name": "Coquetel Amber Mirage",
+          "summary": "Coquetel âmbar com gelo e toque de cítricos."
         }
       },
       "presentationSource": {
@@ -189,6 +219,18 @@
         },
         "es": {
           "summary": "Vino tinto de Burdeos, servido por copa."
+        },
+        "ru": {
+          "name": "Вино Бордо",
+          "summary": "Красное бордоское вино по бокалам."
+        },
+        "fr": {
+          "name": "Vin de Bordeaux",
+          "summary": "Vin rouge de Bordeaux au verre."
+        },
+        "pt-BR": {
+          "name": "Vinho de Bordeaux",
+          "summary": "Vinho tinto de Bordeaux servido em taça."
         }
       },
       "presentationSource": {
@@ -316,7 +358,20 @@
           "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
         ]
       },
-      "translations": {},
+      "translations": {
+        "ru": {
+          "name": "Casa Dragones Blanco",
+          "summary": ""
+        },
+        "fr": {
+          "name": "Casa Dragones Blanco",
+          "summary": ""
+        },
+        "pt-BR": {
+          "name": "Casa Dragones Blanco",
+          "summary": ""
+        }
+      },
       "editorialPrevious": {
         "name": "Casa Dragones Blanco",
         "summary": "",
@@ -369,6 +424,18 @@
         },
         "es": {
           "summary": "Champán con burbuja fina y viva."
+        },
+        "ru": {
+          "name": "Шампанское",
+          "summary": "Шампанское с тонкой игрой пузырьков."
+        },
+        "fr": {
+          "name": "Champagne",
+          "summary": "Champagne à la mousse fine et vive."
+        },
+        "pt-BR": {
+          "name": "Champagne",
+          "summary": "Champanhe com borbulhas finas e vivas."
         }
       },
       "presentationSource": {
@@ -484,6 +551,18 @@
         },
         "es": {
           "summary": "Servicio de botella de tequila con copa de degustación."
+        },
+        "ru": {
+          "name": "Clase Azul Alta — подача бутылки",
+          "summary": "Бутылка текилы с дегустационной рюмкой."
+        },
+        "fr": {
+          "name": "Clase Azul Alta — service à la bouteille",
+          "summary": "Service de tequila en bouteille avec verre de dégustation."
+        },
+        "pt-BR": {
+          "name": "Clase Azul Alta — serviço de garrafa",
+          "summary": "Serviço de tequila em garrafa com copo de degustação."
         }
       },
       "presentationSource": {
@@ -582,6 +661,18 @@
         },
         "es": {
           "summary": "Coca-Cola fría con un vaso de hielo."
+        },
+        "ru": {
+          "name": "Coca-Cola",
+          "summary": "Охлаждённая Coca-Cola со стаканом льда."
+        },
+        "fr": {
+          "name": "Coca-Cola",
+          "summary": "Coca-Cola frais avec un verre de glaçons."
+        },
+        "pt-BR": {
+          "name": "Coca-Cola",
+          "summary": "Coca-Cola gelada com copo de gelo."
         }
       },
       "presentationSource": {
@@ -681,6 +772,18 @@
         },
         "es": {
           "summary": "Cerveza Coedo con un vaso recién servido."
+        },
+        "ru": {
+          "name": "Пиво COEDO",
+          "summary": "Пиво COEDO со свеженалитым бокалом."
+        },
+        "fr": {
+          "name": "Bière COEDO",
+          "summary": "Bière COEDO avec un verre fraîchement servi."
+        },
+        "pt-BR": {
+          "name": "Cerveja COEDO",
+          "summary": "Cerveja COEDO com copo recém-servido."
         }
       },
       "presentationSource": {
@@ -780,6 +883,18 @@
         },
         "es": {
           "summary": "Zumo de arándano rojo, frío y con hielo."
+        },
+        "ru": {
+          "name": "Клюквенный сок",
+          "summary": "Охлаждённый клюквенный сок со льдом."
+        },
+        "fr": {
+          "name": "Jus de canneberge",
+          "summary": "Jus de cranberry frais sur glace."
+        },
+        "pt-BR": {
+          "name": "Suco de cranberry",
+          "summary": "Suco de cranberry gelado com gelo."
         }
       },
       "presentationSource": {
@@ -878,6 +993,18 @@
         },
         "es": {
           "summary": "Servicio de botella de tequila Don Julio con copa."
+        },
+        "ru": {
+          "name": "Don Julio — подача бутылки",
+          "summary": "Бутылка текилы Don Julio с дегустационной рюмкой."
+        },
+        "fr": {
+          "name": "Don Julio — service à la bouteille",
+          "summary": "Tequila Don Julio en bouteille avec verre de dégustation."
+        },
+        "pt-BR": {
+          "name": "Don Julio — serviço de garrafa",
+          "summary": "Tequila Don Julio em garrafa com copo de degustação."
         }
       },
       "presentationSource": {
@@ -976,6 +1103,18 @@
         },
         "es": {
           "summary": "Agua con gas Fever-Tree, servida con hielo."
+        },
+        "ru": {
+          "name": "Газированная вода Fever-Tree",
+          "summary": "Газированная вода Fever-Tree со льдом."
+        },
+        "fr": {
+          "name": "Eau gazeuse Fever-Tree",
+          "summary": "Eau gazeuse Fever-Tree sur glace."
+        },
+        "pt-BR": {
+          "name": "Água com gás Fever-Tree",
+          "summary": "Água com gás Fever-Tree com gelo."
         }
       },
       "presentationSource": {
@@ -1074,6 +1213,18 @@
         },
         "es": {
           "summary": "Ginger beer Fever-Tree, frío y con hielo."
+        },
+        "ru": {
+          "name": "Fever-Tree Ginger Beer",
+          "summary": "Охлаждённое имбирное пиво Fever-Tree со льдом."
+        },
+        "fr": {
+          "name": "Fever-Tree Ginger Beer",
+          "summary": "Ginger beer Fever-Tree frais sur glace."
+        },
+        "pt-BR": {
+          "name": "Fever-Tree Ginger Beer",
+          "summary": "Ginger beer Fever-Tree gelado com gelo."
         }
       },
       "presentationSource": {
@@ -1172,6 +1323,18 @@
         },
         "es": {
           "summary": "Gin-tonic con hielo, pepino y cítricos."
+        },
+        "ru": {
+          "name": "Джин-тоник",
+          "summary": "Джин-тоник со льдом, огурцом и цитрусами."
+        },
+        "fr": {
+          "name": "Gin tonic",
+          "summary": "Gin-tonic sur glace, concombre et agrumes."
+        },
+        "pt-BR": {
+          "name": "Gin tônica",
+          "summary": "Gin-tônica com gelo, pepino e cítricos."
         }
       },
       "presentationSource": {
@@ -1277,6 +1440,18 @@
         },
         "es": {
           "summary": "Ginger ale, frío y con hielo."
+        },
+        "ru": {
+          "name": "Имбирный эль",
+          "summary": "Охлаждённый имбирный эль со льдом."
+        },
+        "fr": {
+          "name": "Ginger ale",
+          "summary": "Ginger ale frais sur glace."
+        },
+        "pt-BR": {
+          "name": "Ginger ale",
+          "summary": "Ginger ale gelado com gelo."
         }
       },
       "presentationSource": {
@@ -1375,6 +1550,18 @@
         },
         "es": {
           "summary": "Zumo de pomelo frío con un toque cítrico."
+        },
+        "ru": {
+          "name": "Грейпфрутовый сок",
+          "summary": "Охлаждённый грейпфрутовый сок с цитрусовым украшением."
+        },
+        "fr": {
+          "name": "Jus de pamplemousse",
+          "summary": "Jus de pamplemousse frais, garniture d’agrume."
+        },
+        "pt-BR": {
+          "name": "Suco de toranja",
+          "summary": "Suco de toranja gelado com guarnição cítrica."
         }
       },
       "presentationSource": {
@@ -1473,6 +1660,18 @@
         },
         "es": {
           "summary": "Refresco de pomelo con burbujas y hielo."
+        },
+        "ru": {
+          "name": "Грейпфрутовая газировка",
+          "summary": "Газированный грейпфрутовый напиток со льдом."
+        },
+        "fr": {
+          "name": "Soda au pamplemousse",
+          "summary": "Soda pétillant au pamplemousse sur glace."
+        },
+        "pt-BR": {
+          "name": "Refrigerante de toranja",
+          "summary": "Refrigerante de toranja com gelo."
         }
       },
       "presentationSource": {
@@ -1571,6 +1770,18 @@
         },
         "es": {
           "summary": "Margarita de notas de lima, servida con hielo."
+        },
+        "ru": {
+          "name": "Зелёная «Маргарита»",
+          "summary": "Маргарита с выраженным вкусом лайма, со льдом."
+        },
+        "fr": {
+          "name": "Margarita verte",
+          "summary": "Margarita aux notes de citron vert, sur glace."
+        },
+        "pt-BR": {
+          "name": "Margarita verde",
+          "summary": "Margarita com destaque para o limão, com gelo."
         }
       },
       "presentationSource": {
@@ -1673,6 +1884,18 @@
         },
         "es": {
           "summary": "Agua de pepino fría."
+        },
+        "ru": {
+          "name": "Longevity",
+          "summary": "Охлаждённая огуречная вода."
+        },
+        "fr": {
+          "name": "Longevity",
+          "summary": "Eau de concombre fraîche."
+        },
+        "pt-BR": {
+          "name": "Longevity",
+          "summary": "Água de pepino gelada."
         }
       },
       "presentationSource": {
@@ -1787,6 +2010,18 @@
         },
         "es": {
           "summary": "Zumo de naranja frío con naranja fresca."
+        },
+        "ru": {
+          "name": "Апельсиновый сок",
+          "summary": "Охлаждённый апельсиновый сок со свежим апельсином."
+        },
+        "fr": {
+          "name": "Jus d’orange",
+          "summary": "Jus d’orange frais avec orange fraîche."
+        },
+        "pt-BR": {
+          "name": "Suco de laranja",
+          "summary": "Suco de laranja gelado com laranja fresca."
         }
       },
       "presentationSource": {
@@ -1885,6 +2120,18 @@
         },
         "es": {
           "summary": "Cóctel cítrico rosado con pomelo fresco."
+        },
+        "ru": {
+          "name": "Коктейль Paloma",
+          "summary": "Розовый цитрусовый коктейль со свежим грейпфрутом."
+        },
+        "fr": {
+          "name": "Cocktail Paloma",
+          "summary": "Cocktail rose aux agrumes, pamplemousse frais."
+        },
+        "pt-BR": {
+          "name": "Coquetel Paloma",
+          "summary": "Coquetel cítrico rosado com toranja fresca."
         }
       },
       "presentationSource": {
@@ -2016,7 +2263,20 @@
           "Bottle pictured; glass/pour versus bottle-service format requires confirmation. Kept unpublished."
         ]
       },
-      "translations": {},
+      "translations": {
+        "ru": {
+          "name": "Patrón Reposado",
+          "summary": ""
+        },
+        "fr": {
+          "name": "Patrón Reposado",
+          "summary": ""
+        },
+        "pt-BR": {
+          "name": "Patrón Reposado",
+          "summary": ""
+        }
+      },
       "editorialPrevious": {
         "name": "Patrón Reposado",
         "summary": "",
@@ -2069,6 +2329,18 @@
         },
         "es": {
           "summary": "Zumo de piña, frío y con hielo."
+        },
+        "ru": {
+          "name": "Ананасовый сок",
+          "summary": "Охлаждённый ананасовый сок со льдом."
+        },
+        "fr": {
+          "name": "Jus d’ananas",
+          "summary": "Jus d’ananas frais sur glace."
+        },
+        "pt-BR": {
+          "name": "Suco de abacaxi",
+          "summary": "Suco de abacaxi gelado com gelo."
         }
       },
       "presentationSource": {
@@ -2168,6 +2440,18 @@
         },
         "es": {
           "summary": "Vino rosado de Provenza, frío y por copa."
+        },
+        "ru": {
+          "name": "Розовое вино из Прованса",
+          "summary": "Охлаждённое розовое вино Прованса по бокалам."
+        },
+        "fr": {
+          "name": "Vin rosé de Provence",
+          "summary": "Vin rosé de Provence frais au verre."
+        },
+        "pt-BR": {
+          "name": "Vinho rosé da Provence",
+          "summary": "Vinho rosé da Provence gelado em taça."
         }
       },
       "presentationSource": {
@@ -2270,6 +2554,18 @@
         },
         "es": {
           "summary": "Red Bull frío con un vaso de hielo."
+        },
+        "ru": {
+          "name": "Red Bull",
+          "summary": "Охлаждённый Red Bull со стаканом льда."
+        },
+        "fr": {
+          "name": "Red Bull",
+          "summary": "Red Bull frais avec un verre de glaçons."
+        },
+        "pt-BR": {
+          "name": "Red Bull",
+          "summary": "Red Bull gelado com copo de gelo."
         }
       },
       "presentationSource": {
@@ -2369,6 +2665,18 @@
         },
         "es": {
           "summary": "Vino tinto de Saint-Émilion, servido por copa."
+        },
+        "ru": {
+          "name": "Красное вино Saint-Émilion",
+          "summary": "Красное вино Saint-Émilion по бокалам."
+        },
+        "fr": {
+          "name": "Vin rouge de Saint-Émilion",
+          "summary": "Vin rouge de Saint-Émilion au verre."
+        },
+        "pt-BR": {
+          "name": "Vinho tinto de Saint-Émilion",
+          "summary": "Vinho tinto Saint-Émilion em taça."
         }
       },
       "presentationSource": {
@@ -2467,6 +2775,18 @@
         },
         "es": {
           "summary": "Cerveza Sapporo fría con un vaso servido."
+        },
+        "ru": {
+          "name": "Пиво Sapporo",
+          "summary": "Охлаждённое пиво Sapporo с налитым бокалом."
+        },
+        "fr": {
+          "name": "Bière Sapporo",
+          "summary": "Bière Sapporo fraîche avec un verre servi."
+        },
+        "pt-BR": {
+          "name": "Cerveja Sapporo",
+          "summary": "Cerveja Sapporo gelada com copo servido."
         }
       },
       "presentationSource": {
@@ -2565,6 +2885,18 @@
         },
         "es": {
           "summary": "Vino blanco de Sancerre, frío y por copa."
+        },
+        "ru": {
+          "name": "Белое вино Sancerre",
+          "summary": "Охлаждённое белое вино Sancerre по бокалам."
+        },
+        "fr": {
+          "name": "Vin blanc de Sancerre",
+          "summary": "Vin blanc de Sancerre frais au verre."
+        },
+        "pt-BR": {
+          "name": "Vinho branco de Sancerre",
+          "summary": "Vinho branco Sancerre gelado em taça."
         }
       },
       "presentationSource": {

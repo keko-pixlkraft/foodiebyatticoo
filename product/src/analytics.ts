@@ -1,6 +1,6 @@
 export const analyticsVersion = 1;
 export const minimumQualifiedViews = 30;
-export type Language = 'en' | 'de' | 'es';
+export type Language = 'en' | 'de' | 'es' | 'ru' | 'fr' | 'pt-BR';
 export type Presentation = 'overview' | 'explore';
 type Identity = {
   event_id: string; schema_version: 1; restaurant_id: string; table_id: string | null;
@@ -29,7 +29,7 @@ export type MenuRecord = {id: string; name: string; category: string; price: num
 export type VisitSelection = {id: string; restaurantId: string; table: number; currency: string; updatedAt: number; lastActivityAt?: number; items: Record<string, number>};
 export type Period = {start: string; end: string; days: number; timeZone: string};
 const token = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9:_-]{1,180}$/.test(value);
-const languages = ['en', 'de', 'es'];
+const languages = ['en', 'de', 'es', 'ru', 'fr', 'pt-BR'];
 const eventNames: EventType[] = ['menu_open','language_selected','dish_impression','dish_interaction','wishlist_add','wishlist_increase','wishlist_decrease','wishlist_remove','visit_started'];
 const exactKeys = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 
@@ -179,7 +179,7 @@ export function aggregateAnalytics(events: readonly AnalyticsEvent[], menu: read
   const opened = new Set(window.filter(event => event.event_type === 'menu_open').map(event => event.guest_session_id));
   const added = new Set<string>();
   const daily = Array.from({length:period.days},(_,index) => ({date:new Date(Date.parse(period.start+'T12:00:00Z')+index*86400_000).toISOString().slice(0,10),value:0}));
-  const languages = new Map<Language,number>([['en',0],['de',0],['es',0]]);
+  const languages = new Map<Language,number>([['en',0],['de',0],['es',0],['ru',0],['fr',0],['pt-BR',0]]);
   const tables = new Map<string,{opens:number; interactions:number; visits:Set<string>; sessions:Set<string>}>();
   const dishes = menu.filter(d => category === 'all' || d.category === category).map(d => ({
     ...d,views:0,interactions:0,uniqueAdds:0,addSessions:0,addRate:null as number | null,quadrant:'Insufficient data' as Quadrant,

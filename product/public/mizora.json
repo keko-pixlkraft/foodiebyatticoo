@@ -13,67 +13,100 @@
       "id": "all",
       "name": "All",
       "de": "Alle",
-      "es": "Todos"
+      "es": "Todos",
+      "ru": "Все",
+      "fr": "Tout",
+      "pt-BR": "Todos"
     },
     {
       "id": "starters",
       "name": "Starters",
       "de": "Vorspeisen",
-      "es": "Entrantes"
+      "es": "Entrantes",
+      "ru": "Закуски",
+      "fr": "Entrées",
+      "pt-BR": "Entradas"
     },
     {
       "id": "tapas",
       "name": "Tapas & Small Plates",
       "de": "Tapas & kleine Gerichte",
-      "es": "Tapas y platos para compartir"
+      "es": "Tapas y platos para compartir",
+      "ru": "Тапас и небольшие блюда",
+      "fr": "Tapas et petits plats",
+      "pt-BR": "Tapas e pequenas porções"
     },
     {
       "id": "sushi",
       "name": "Sushi",
       "de": "Sushi",
-      "es": "Sushi"
+      "es": "Sushi",
+      "ru": "Суши",
+      "fr": "Sushi",
+      "pt-BR": "Sushi"
     },
     {
       "id": "raw",
       "name": "Raw Bar",
       "de": "Raw Bar",
-      "es": "Crudos"
+      "es": "Crudos",
+      "ru": "Сырые морепродукты",
+      "fr": "Bar à cru",
+      "pt-BR": "Crus"
     },
     {
       "id": "salads",
       "name": "Salads",
       "de": "Salate",
-      "es": "Ensaladas"
+      "es": "Ensaladas",
+      "ru": "Салаты",
+      "fr": "Salades",
+      "pt-BR": "Saladas"
     },
     {
       "id": "signatures",
       "name": "Pasta",
       "de": "Pasta",
-      "es": "Pasta"
+      "es": "Pasta",
+      "ru": "Паста",
+      "fr": "Pâtes",
+      "pt-BR": "Massas"
     },
     {
       "id": "water",
       "name": "Fish & Seafood",
       "de": "Fisch & Meeresfrüchte",
-      "es": "Pescados y mariscos"
+      "es": "Pescados y mariscos",
+      "ru": "Рыба и морепродукты",
+      "fr": "Poissons et fruits de mer",
+      "pt-BR": "Peixes e frutos do mar"
     },
     {
       "id": "earth",
       "name": "Meat & Grill",
       "de": "Fleisch & Grill",
-      "es": "Carnes y parrilla"
+      "es": "Carnes y parrilla",
+      "ru": "Мясо и гриль",
+      "fr": "Viandes et grillades",
+      "pt-BR": "Carnes e grelhados"
     },
     {
       "id": "vegetables",
       "name": "Vegetables",
       "de": "Gemüse",
-      "es": "Verduras"
+      "es": "Verduras",
+      "ru": "Овощи",
+      "fr": "Légumes",
+      "pt-BR": "Vegetais"
     },
     {
       "id": "desserts",
       "name": "Desserts",
       "de": "Desserts",
-      "es": "Postres"
+      "es": "Postres",
+      "ru": "Десерты",
+      "fr": "Desserts",
+      "pt-BR": "Sobremesas"
     }
   ],
   "dishes": [
@@ -122,6 +155,18 @@
         "es": {
           "name": "Selección de sashimi",
           "summary": "Pescado de Hokkaido y Kyushu, wasabi fresco."
+        },
+        "ru": {
+          "name": "Ассорти сашими",
+          "summary": "Рыба с Хоккайдо и Кюсю, свежий васаби."
+        },
+        "fr": {
+          "name": "Assortiment de sashimis",
+          "summary": "Poisson de Hokkaido et Kyushu, wasabi frais."
+        },
+        "pt-BR": {
+          "name": "Seleção de sashimi",
+          "summary": "Peixes de Hokkaido e Kyushu, wasabi fresco."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -198,6 +243,18 @@
         "es": {
           "name": "Hamachi crudo",
           "summary": "Crema de aguacate, perlas de lima, yuzu."
+        },
+        "ru": {
+          "name": "Крудо из хамачи",
+          "summary": "Крем из авокадо, жемчужины лайма, юдзу."
+        },
+        "fr": {
+          "name": "Crudo de hamachi",
+          "summary": "Crème d’avocat, perles de citron vert, yuzu."
+        },
+        "pt-BR": {
+          "name": "Crudo de hamachi",
+          "summary": "Creme de abacate, pérolas de limão, yuzu."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -282,6 +339,18 @@
         "es": {
           "name": "Tartar de toro de atún rojo",
           "summary": "Caviar, kimchi y lima, chips de nori crujientes."
+        },
+        "ru": {
+          "name": "Тартар из торо голубого тунца",
+          "summary": "Икра, кимчи с лаймом, хрустящие чипсы нори."
+        },
+        "fr": {
+          "name": "Tartare de toro de thon rouge",
+          "summary": "Caviar, kimchi au citron vert, chips de nori croustillantes."
+        },
+        "pt-BR": {
+          "name": "Tartar de toro de atum-azul",
+          "summary": "Caviar, kimchi com limão, chips crocantes de nori."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -357,6 +426,18 @@
         "es": {
           "name": "Selección de nigiri",
           "summary": "6 piezas, selección del chef del día."
+        },
+        "ru": {
+          "name": "Ассорти нигири",
+          "summary": "6 штук, выбор шефа на сегодня."
+        },
+        "fr": {
+          "name": "Assortiment de nigiris",
+          "summary": "6 pièces, sélection du chef du jour."
+        },
+        "pt-BR": {
+          "name": "Seleção de nigiri",
+          "summary": "6 unidades, seleção do chef do dia."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -438,6 +519,18 @@
         "es": {
           "name": "Tartar de ternera Wagyu",
           "summary": "Semillas de mostaza encurtidas, láminas crujientes de patata."
+        },
+        "ru": {
+          "name": "Тартар из говядины вагю",
+          "summary": "Маринованные семена горчицы, хрустящие картофельные чипсы."
+        },
+        "fr": {
+          "name": "Tartare de bœuf Wagyu",
+          "summary": "Graines de moutarde marinées, fines chips de pomme de terre."
+        },
+        "pt-BR": {
+          "name": "Tartar de carne Wagyu",
+          "summary": "Sementes de mostarda em conserva, lâminas crocantes de batata."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -515,6 +608,18 @@
         "es": {
           "name": "Arroz crujiente con hamachi",
           "summary": "Wasabi, salsa de yuzu y trufa, chile serrano."
+        },
+        "ru": {
+          "name": "Хрустящий рис с хамачи",
+          "summary": "Васаби, соус с юдзу и трюфелем, перец серрано."
+        },
+        "fr": {
+          "name": "Riz croustillant au hamachi",
+          "summary": "Wasabi, sauce yuzu et truffe, piment serrano."
+        },
+        "pt-BR": {
+          "name": "Arroz crocante com hamachi",
+          "summary": "Wasabi, molho de yuzu e trufa, pimenta serrano."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -589,6 +694,18 @@
         "es": {
           "name": "Brocheta de pulpo a la parrilla",
           "summary": "Romesco, chimichurri de shiso, chile fresno."
+        },
+        "ru": {
+          "name": "Шашлычок из осьминога на гриле",
+          "summary": "Ромеско, чимичурри с сисо, перец фресно."
+        },
+        "fr": {
+          "name": "Brochette de poulpe grillé",
+          "summary": "Romesco, chimichurri au shiso, piment fresno."
+        },
+        "pt-BR": {
+          "name": "Espetinho de polvo grelhado",
+          "summary": "Romesco, chimichurri de shiso, pimenta fresno."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -670,6 +787,18 @@
         "es": {
           "name": "Ensalada de la casa",
           "summary": "Rábano sandía, remolacha dorada, aguacate, alioli de wasabi."
+        },
+        "ru": {
+          "name": "Фирменный салат",
+          "summary": "Арбузный редис, жёлтая свёкла, авокадо, айоли с васаби."
+        },
+        "fr": {
+          "name": "Salade maison",
+          "summary": "Radis pastèque, betterave dorée, avocat, aïoli au wasabi."
+        },
+        "pt-BR": {
+          "name": "Salada da casa",
+          "summary": "Rabanete melancia, beterraba dourada, abacate, aioli de wasabi."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -752,6 +881,18 @@
         "es": {
           "name": "Ensalada de cangrejo de las nieves",
           "summary": "Pepino, aguacate, naranja, ponzu de miel."
+        },
+        "ru": {
+          "name": "Салат со снежным крабом",
+          "summary": "Огурец, авокадо, апельсин, понзу с мёдом."
+        },
+        "fr": {
+          "name": "Salade de crabe des neiges",
+          "summary": "Concombre, avocat, orange, ponzu au miel."
+        },
+        "pt-BR": {
+          "name": "Salada de caranguejo-das-neves",
+          "summary": "Pepino, abacate, laranja, ponzu com mel."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -830,6 +971,18 @@
         "es": {
           "name": "Tartar de remolacha",
           "summary": "Manzana verde, aguacate, ponzu de sésamo, chips de loto."
+        },
+        "ru": {
+          "name": "Тартар из свёклы",
+          "summary": "Зелёное яблоко, авокадо, кунжутный понзу, чипсы лотоса."
+        },
+        "fr": {
+          "name": "Tartare de betterave",
+          "summary": "Pomme verte, avocat, ponzu au sésame, chips de lotus."
+        },
+        "pt-BR": {
+          "name": "Tartar de beterraba",
+          "summary": "Maçã verde, abacate, ponzu de gergelim, chips de lótus."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -907,6 +1060,18 @@
         "es": {
           "name": "Espaguetis con crema de trufa",
           "summary": "Parmesano, cebollino, trufa negra laminada."
+        },
+        "ru": {
+          "name": "Спагетти с трюфельным кремом",
+          "summary": "Пармезан, шнитт-лук, стружка чёрного трюфеля."
+        },
+        "fr": {
+          "name": "Spaghettis à la crème de truffe",
+          "summary": "Parmesan, ciboulette, lamelles de truffe noire."
+        },
+        "pt-BR": {
+          "name": "Espaguete com creme de trufas",
+          "summary": "Parmesão, cebolinha, lâminas de trufa negra."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -981,6 +1146,18 @@
         "es": {
           "name": "Gyozas de Wagyu",
           "summary": "Empanadillas doradas, ponzu shichimi."
+        },
+        "ru": {
+          "name": "Гёдза с вагю",
+          "summary": "Обжаренные пельмени, понзу с сичими."
+        },
+        "fr": {
+          "name": "Gyozas au Wagyu",
+          "summary": "Raviolis poêlés, ponzu au shichimi."
+        },
+        "pt-BR": {
+          "name": "Guiozas de Wagyu",
+          "summary": "Guiozas dourados na frigideira, ponzu com shichimi."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1056,6 +1233,18 @@
         "es": {
           "name": "Tempura de bogavante de Maine",
           "summary": "Alioli de jalapeño ahumado, hojas de lechuga mantecosa."
+        },
+        "ru": {
+          "name": "Темпура из омара из Мэна",
+          "summary": "Айоли с копчёным халапеньо, листья салата баттерхед."
+        },
+        "fr": {
+          "name": "Tempura de homard du Maine",
+          "summary": "Aïoli au jalapeño fumé, feuilles de laitue beurre."
+        },
+        "pt-BR": {
+          "name": "Tempurá de lagosta do Maine",
+          "summary": "Aioli de jalapeño defumado, folhas de alface manteiga."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1131,6 +1320,18 @@
         "es": {
           "name": "Gambas a la parrilla",
           "summary": "Mantequilla de miso picante, ensalada de hierbas shiso."
+        },
+        "ru": {
+          "name": "Креветки на гриле",
+          "summary": "Острое масло с мисо, салат с травами и сисо."
+        },
+        "fr": {
+          "name": "Crevettes grillées",
+          "summary": "Beurre miso épicé, salade d’herbes au shiso."
+        },
+        "pt-BR": {
+          "name": "Camarões grelhados",
+          "summary": "Manteiga de missô picante, salada de ervas com shiso."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1207,6 +1408,18 @@
         "es": {
           "name": "Lubina entera al horno (2 lb)",
           "summary": "Chimichurri de shiso, aceitunas kalamata, ensalada de hierbas."
+        },
+        "ru": {
+          "name": "Целый запечённый сибас (2 lb)",
+          "summary": "Чимичурри с сисо, оливки каламата, салат с травами."
+        },
+        "fr": {
+          "name": "Bar entier rôti (2 lb)",
+          "summary": "Chimichurri au shiso, olives kalamata, salade d’herbes."
+        },
+        "pt-BR": {
+          "name": "Robalo inteiro assado (2 lb)",
+          "summary": "Chimichurri de shiso, azeitonas kalamata, salada de ervas."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1296,6 +1509,18 @@
         "es": {
           "name": "Bacalao negro con miso",
           "summary": "Dashi de setas, pak choi, jengibre y sriracha."
+        },
+        "ru": {
+          "name": "Чёрная треска с мисо",
+          "summary": "Грибной даси, пак-чой, имбирь со шрирачей."
+        },
+        "fr": {
+          "name": "Black cod au miso",
+          "summary": "Dashi de champignons, pak-choï, gingembre-sriracha."
+        },
+        "pt-BR": {
+          "name": "Bacalhau-negro com miso",
+          "summary": "Dashi de cogumelos, bok choy, gengibre com sriracha."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1391,6 +1616,18 @@
         "es": {
           "name": "Entraña de Wagyu (8 oz)",
           "summary": "Dashi de setas, pak choi, aderezo de jengibre."
+        },
+        "ru": {
+          "name": "Скёрт-стейк из вагю (8 oz)",
+          "summary": "Грибной даси, пак-чой, имбирная заправка."
+        },
+        "fr": {
+          "name": "Steak de hampe de Wagyu (8 oz)",
+          "summary": "Dashi de champignons, pak-choï, vinaigrette au gingembre."
+        },
+        "pt-BR": {
+          "name": "Skirt steak de Wagyu (8 oz)",
+          "summary": "Dashi de cogumelos, bok choy, molho de gengibre."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1468,6 +1705,18 @@
         "es": {
           "name": "Chuletas de cordero al chipotle picante",
           "summary": "Yogur de shiso, albahaca, furikake crujiente."
+        },
+        "ru": {
+          "name": "Бараньи отбивные с острым чипотле",
+          "summary": "Йогурт с сисо, базилик, хрустящее фурикакэ."
+        },
+        "fr": {
+          "name": "Côtelettes d’agneau au chipotle épicé",
+          "summary": "Yaourt au shiso, basilic, furikake croustillant."
+        },
+        "pt-BR": {
+          "name": "Costeletas de cordeiro com chipotle picante",
+          "summary": "Iogurte de shiso, manjericão, furikake crocante."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1544,6 +1793,18 @@
         "es": {
           "name": "Ribeye Prime (14 oz)",
           "summary": "Yuzu kosho, marinada de romero."
+        },
+        "ru": {
+          "name": "Рибай Prime (14 oz)",
+          "summary": "Юдзу косё, маринад с розмарином."
+        },
+        "fr": {
+          "name": "Entrecôte Prime (14 oz)",
+          "summary": "Yuzu kosho, marinade au romarin."
+        },
+        "pt-BR": {
+          "name": "Ribeye Prime (14 oz)",
+          "summary": "Yuzu kosho, marinada de alecrim."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1617,6 +1878,18 @@
         "es": {
           "name": "Coles de Bruselas crujientes",
           "summary": "Glaseado de miel, soja y balsámico."
+        },
+        "ru": {
+          "name": "Хрустящая брюссельская капуста",
+          "summary": "Медово-соевая бальзамическая глазурь."
+        },
+        "fr": {
+          "name": "Choux de Bruxelles croustillants",
+          "summary": "Glaçage balsamique au miel et soja."
+        },
+        "pt-BR": {
+          "name": "Couves-de-bruxelas crocantes",
+          "summary": "Glacê balsâmico de mel e soja."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1691,6 +1964,18 @@
         "es": {
           "name": "Maíz dulce a la parrilla",
           "summary": "Especias de la casa, salsa de feta picante."
+        },
+        "ru": {
+          "name": "Сладкая кукуруза на гриле",
+          "summary": "Фирменные специи, острый соус с фетой."
+        },
+        "fr": {
+          "name": "Maïs doux grillé",
+          "summary": "Épices maison, sauce feta épicée."
+        },
+        "pt-BR": {
+          "name": "Milho-verde grelhado",
+          "summary": "Tempero da casa, molho picante de feta."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1779,6 +2064,18 @@
         "es": {
           "name": "Tarta de queso con yuzu",
           "summary": "Crumble de sésamo negro, gel de cítricos."
+        },
+        "ru": {
+          "name": "Чизкейк с юдзу",
+          "summary": "Крамбл с чёрным кунжутом, цитрусовый гель."
+        },
+        "fr": {
+          "name": "Cheesecake au yuzu",
+          "summary": "Crumble au sésame noir, gel d’agrumes."
+        },
+        "pt-BR": {
+          "name": "Cheesecake de yuzu",
+          "summary": "Crumble de gergelim preto, gel cítrico."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1852,6 +2149,18 @@
         "es": {
           "name": "Fondant de chocolate y matcha",
           "summary": "Centro caliente, helado de vainilla."
+        },
+        "ru": {
+          "name": "Шоколадный фондан с матча",
+          "summary": "Тёплая начинка, ванильное мороженое."
+        },
+        "fr": {
+          "name": "Fondant au chocolat et au matcha",
+          "summary": "Cœur chaud, glace à la vanille."
+        },
+        "pt-BR": {
+          "name": "Fondant de chocolate com matcha",
+          "summary": "Centro quente, sorvete de baunilha."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -1921,6 +2230,18 @@
         "es": {
           "name": "Selección de mochi",
           "summary": "Tres sabores de temporada."
+        },
+        "ru": {
+          "name": "Ассорти моти",
+          "summary": "Три сезонных вкуса."
+        },
+        "fr": {
+          "name": "Assortiment de mochis",
+          "summary": "Trois saveurs de saison."
+        },
+        "pt-BR": {
+          "name": "Seleção de mochi",
+          "summary": "Três sabores da estação."
         }
       },
       "allergenSource": "Possible allergens estimated from menu ingredients; restaurant confirmation required",
@@ -2014,6 +2335,18 @@
         "es": {
           "name": "Hummus de edamame",
           "summary": "Hummus de edamame como entrante."
+        },
+        "ru": {
+          "name": "Хумус из эдамаме",
+          "summary": "Хумус из эдамаме в качестве закуски."
+        },
+        "fr": {
+          "name": "Houmous d’edamame",
+          "summary": "Houmous d’edamame servi en entrée."
+        },
+        "pt-BR": {
+          "name": "Homus de edamame",
+          "summary": "Hummus de edamame servido como entrada."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2099,6 +2432,18 @@
         "es": {
           "name": "Jamón de Parma y aguacate",
           "summary": "Jamón de Parma con aguacate."
+        },
+        "ru": {
+          "name": "Пармская ветчина с авокадо",
+          "summary": "Пармская ветчина с авокадо."
+        },
+        "fr": {
+          "name": "Jambon de Parme et avocat",
+          "summary": "Jambon de Parme et avocat."
+        },
+        "pt-BR": {
+          "name": "Presunto de Parma com abacate",
+          "summary": "Presunto de Parma com abacate."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2188,6 +2533,18 @@
         "es": {
           "name": "Calamares",
           "summary": "Calamares para compartir."
+        },
+        "ru": {
+          "name": "Кальмары",
+          "summary": "Кальмары в формате небольшой закуски."
+        },
+        "fr": {
+          "name": "Calamars",
+          "summary": "Calamars en petite portion."
+        },
+        "pt-BR": {
+          "name": "Lulas",
+          "summary": "Lula servida em pequena porção."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2274,6 +2631,18 @@
         "es": {
           "name": "Gambas para compartir",
           "summary": "Gambas para compartir."
+        },
+        "ru": {
+          "name": "Креветки для компании",
+          "summary": "Креветки на компанию."
+        },
+        "fr": {
+          "name": "Crevettes à partager",
+          "summary": "Crevettes à partager."
+        },
+        "pt-BR": {
+          "name": "Camarões para compartilhar",
+          "summary": "Camarões para compartilhar."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2364,6 +2733,18 @@
         "es": {
           "name": "Rollo de sushi de la casa",
           "summary": "Sushi en la presentación de la casa."
+        },
+        "ru": {
+          "name": "Фирменный суши-ролл",
+          "summary": "Суши-ролл в фирменной подаче."
+        },
+        "fr": {
+          "name": "Rouleau de sushi maison",
+          "summary": "Rouleau de sushi, présentation maison."
+        },
+        "pt-BR": {
+          "name": "Sushi roll da casa",
+          "summary": "Sushi enrolado na apresentação da casa."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2453,6 +2834,18 @@
         "es": {
           "name": "Sushi de atún",
           "summary": "Sushi en la presentación de la casa."
+        },
+        "ru": {
+          "name": "Суши с тунцом",
+          "summary": "Суши с тунцом на рисе."
+        },
+        "fr": {
+          "name": "Sushi au thon",
+          "summary": "Sushi au thon sur riz."
+        },
+        "pt-BR": {
+          "name": "Sushi de atum",
+          "summary": "Sushi de atum sobre arroz."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2543,6 +2936,18 @@
         "es": {
           "name": "Espaguetis",
           "summary": "Pasta en la presentación de la casa."
+        },
+        "ru": {
+          "name": "Спагетти",
+          "summary": "Спагетти в фирменной подаче."
+        },
+        "fr": {
+          "name": "Spaghettis",
+          "summary": "Spaghetti, présentation maison."
+        },
+        "pt-BR": {
+          "name": "Espaguete",
+          "summary": "Espaguete na apresentação da casa."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2629,6 +3034,18 @@
         "es": {
           "name": "Penne",
           "summary": "Pasta en la presentación de la casa."
+        },
+        "ru": {
+          "name": "Пенне",
+          "summary": "Пенне в фирменной подаче."
+        },
+        "fr": {
+          "name": "Penne",
+          "summary": "Penne, présentation maison."
+        },
+        "pt-BR": {
+          "name": "Penne",
+          "summary": "Penne na apresentação da casa."
         }
       },
       "editorialReview": "Recipe, preparation, portion, allergens and service membership need restaurant confirmation. Generic pasta/roll names do not assert unverified fillings or sauces.",
@@ -2667,7 +3084,10 @@
         "es": "Almuerzo",
         "video": "assets/mizora-main-menu/lunch.mp4",
         "poster": "assets/mizora-main-menu/lunch.jpg",
-        "position": "50% 50%"
+        "position": "50% 50%",
+        "ru": "Обед",
+        "fr": "Déjeuner",
+        "pt-BR": "Almoço"
       },
       {
         "id": "dinner",
@@ -2676,7 +3096,10 @@
         "es": "Cena",
         "video": "assets/mizora-main-menu/dinner-v2.mp4",
         "poster": "assets/mizora-main-menu/dinner-v2.jpg",
-        "position": "52% 50%"
+        "position": "52% 50%",
+        "ru": "Ужин",
+        "fr": "Dîner",
+        "pt-BR": "Jantar"
       },
       {
         "id": "sushi",
@@ -2685,7 +3108,10 @@
         "es": "Sushi",
         "video": "assets/mizora-main-menu/sushi.mp4",
         "poster": "assets/mizora-main-menu/sushi.jpg",
-        "position": "50% 52%"
+        "position": "50% 52%",
+        "ru": "Суши",
+        "fr": "Sushi",
+        "pt-BR": "Sushi"
       },
       {
         "id": "desserts",
@@ -2694,7 +3120,10 @@
         "es": "Postres",
         "video": "assets/mizora-main-menu/desserts.mp4",
         "poster": "assets/mizora-main-menu/desserts.jpg",
-        "position": "50% 50%"
+        "position": "50% 50%",
+        "ru": "Десерты",
+        "fr": "Desserts",
+        "pt-BR": "Sobremesas"
       },
       {
         "id": "drinks",
@@ -2703,7 +3132,10 @@
         "es": "Bebidas",
         "video": "assets/mizora-main-menu/drinks.mp4",
         "poster": "assets/mizora-main-menu/drinks.jpg",
-        "position": "52% 48%"
+        "position": "52% 48%",
+        "ru": "Напитки",
+        "fr": "Boissons",
+        "pt-BR": "Bebidas"
       }
     ],
     "sectionOrder": [
