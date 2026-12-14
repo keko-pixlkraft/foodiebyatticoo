@@ -141,10 +141,10 @@ body .owner-main .ai-dashboard .ai-engineering {padding:22px;border:1px solid #d
 /* Requested follow-up: compact surfaces, clear nutrition affordance, full-width photo chart. */
 [data-restaurant="mizora"] .phone-screen .full-menu-cta::before {content:"";position:absolute;inset:-4px;border-radius:inherit;}
 [data-restaurant="mizora"] .phone-screen .full-menu-cta .ic {width:15px;height:15px;}
-[data-restaurant="mizora"] .phone-screen .nutrition-trigger {width:126px;max-width:126px;min-height:46px;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #fff1dd99;border-radius:10px;background:var(--warm-action,#faead8);color:#4d3323;text-align:left;white-space:normal;cursor:pointer;}
+[data-restaurant="mizora"] .phone-screen .nutrition-trigger {position:relative;width:max-content;max-width:124px;min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #fff1dd99;border-radius:10px;background:var(--warm-action,#faead8);color:#4d3323;text-align:left;white-space:normal;cursor:pointer;}
 .nutrition-trigger .nutrition-trigger-copy {display:grid;gap:2px;min-width:0;}
 .nutrition-trigger-copy b {font:500 12.5px/1.2 'Instrument Sans',Arial,sans-serif;white-space:nowrap;}
-.nutrition-trigger-copy small {font:400 9.5px/1.2 'Instrument Sans',Arial,sans-serif;color:#765c48;white-space:normal;}
+.nutrition-trigger-copy small {font:400 9.5px/1.2 'Instrument Sans',Arial,sans-serif;color:#765c48;white-space:nowrap;}
 [data-restaurant="mizora"] .phone-screen .nutrition-trigger>.food-icon {width:15px;height:15px;flex:none;}
 .nutrition-trigger:focus-visible {outline:2px solid #89572e;outline-offset:3px;}
 .ai-engineering .ai-scatter {height:410px;}
@@ -154,9 +154,11 @@ body .owner-main .ai-dashboard .ai-engineering {padding:22px;border:1px solid #d
 .ai-engineering .ai-guide-item>div {flex-wrap:wrap;}
 @media(max-width:1100px){.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:minmax(0,1fr);}.ai-marker-photo{width:24px;height:24px;}.ai-engineering .ai-scatter{height:400px;}}
-@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:106px;max-width:106px;padding:5px 6px;gap:4px;}[data-restaurant="mizora"] .phone-screen .nutrition-trigger>.food-icon{width:12px;height:12px;}.nutrition-trigger-copy small{font-size:9px;}[data-restaurant="mizora"] .featured-heading h1{font-size:19px;}}
+@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:max-content;max-width:120px;padding:5px 6px;gap:4px;}[data-restaurant="mizora"] .phone-screen .nutrition-trigger>.food-icon{width:12px;height:12px;}.nutrition-trigger-copy small{font-size:9px;}[data-restaurant="mizora"] .featured-heading h1{font-size:19px;}}
 
 .ai-engineering-layout{row-gap:16px;}
 .ai-engineering-guide{margin-top:0;}
 .ai-engineering-guide .ai-guide-heading{margin:0;padding:0 0 12px;}
-@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:96px;max-width:96px;}.guest-stage .dish-information .badge-strip{gap:3px;}.guest-stage .dish-information .foodie-micro-badge{flex:0 0 auto;width:auto;min-width:22px;max-width:none;}.guest-stage .dish-information .foodie-micro-badge>span{font-size:9px;white-space:nowrap;overflow-wrap:normal;}}
+@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:max-content;max-width:120px;}.guest-stage .dish-information .badge-strip{gap:3px;}.guest-stage .dish-information .foodie-micro-badge{flex:0 0 auto;width:auto;min-width:22px;max-width:none;}.guest-stage .dish-information .foodie-micro-badge>span{font-size:9px;white-space:nowrap;overflow-wrap:normal;}}
+
+.nutrition-trigger::before{content:"";position:absolute;inset:-2px;border-radius:inherit;}

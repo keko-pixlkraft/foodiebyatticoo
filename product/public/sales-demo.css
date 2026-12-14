@@ -16,7 +16,7 @@
 .studio-context { display:flex; justify-content:space-between; gap:16px; padding:8px 20px 0; color:var(--muted); font-size:12px; }
 .studio-context p { margin:0; }
 .studio-context output { font-size:11px; text-align:right; }
-.sales-studio .studio-workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(380px,28%,480px); flex:1; min-height:0; width:100%; margin:0; padding:10px 20px 14px; gap:14px; }
+.sales-studio .studio-workspace { display:grid; grid-template-columns:minmax(0,1fr) var(--studio-preview-width,clamp(380px,28%,480px)); flex:1; min-height:0; width:100%; margin:0; padding:10px 20px 14px; gap:14px; }
 .studio-panel { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
 .studio-panel[hidden] { display:none; }
 .studio-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); }

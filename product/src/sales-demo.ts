@@ -5,12 +5,25 @@ const guest=document.querySelector<HTMLIFrameElement>('#studio-guest')!;
 const status=document.querySelector<HTMLOutputElement>('#studio-status')!;
 const previewStage=document.querySelector<HTMLElement>('.studio-preview-stage')!;
 const device=document.querySelector<HTMLElement>('.sales-device')!;
+const workspace=document.querySelector<HTMLElement>('.studio-workspace')!;
+const previewPanel=document.querySelector<HTMLElement>('.studio-guest-panel')!;
 const fullBleed=matchMedia('(max-width:700px)');
 // Keep native mobile typography on small previews; enlarge the entire mobile viewport on larger screens.
 const previewSizing=new ResizeObserver(entries=>{
   const {width,height}=entries[0].contentRect;
   if(width<=0||height<=0)return;
   const bezel=fullBleed.matches?0:8;
+  if(innerWidth>=1280){
+    // Return height-limited whitespace to the Owner without reducing the phone.
+    const stageStyle=getComputedStyle(previewStage),panelStyle=getComputedStyle(previewPanel),gridStyle=getComputedStyle(workspace);
+    const horizontalPadding=parseFloat(stageStyle.paddingLeft)+parseFloat(stageStyle.paddingRight);
+    const panelBorders=parseFloat(panelStyle.borderLeftWidth)+parseFloat(panelStyle.borderRightWidth);
+    const available=workspace.clientWidth-parseFloat(gridStyle.paddingLeft)-parseFloat(gridStyle.paddingRight);
+    const defaultWidth=Math.min(480,Math.max(380,available*.28));
+    const fittedWidth=Math.ceil(Math.max(1,height-2*bezel)*390/844+2*bezel+horizontalPadding+panelBorders);
+    const desired=Math.min(defaultWidth,fittedWidth);
+    if(Math.abs(parseFloat(workspace.style.getPropertyValue('--studio-preview-width'))-desired)>.5||!workspace.style.getPropertyValue('--studio-preview-width'))workspace.style.setProperty('--studio-preview-width',desired+'px');
+  }else workspace.style.removeProperty('--studio-preview-width');
   const screenHeight=fullBleed.matches?height:Math.max(1,Math.min(height-2*bezel,(width-2*bezel)*844/390));
   const screenWidth=fullBleed.matches?width:screenHeight*390/844;
   const viewportWidth=fullBleed.matches?screenWidth:Math.min(390,screenWidth);

@@ -43,5 +43,5 @@ test('nutrition hint is a visible six-language action for the correct dish',()=>
   const html=renderNutritionTrigger('mizora-03','≈ 350 kcal',language,icon('energy'),e);
   assert.match(html,/data-act="nutrition" data-id="mizora-03"/);assert.match(html,/<small>[^<]+<\/small>/);assert.ok(html.includes('≈ 350 kcal'));assert.ok(!html.includes('undefined'));
  }
- assert.match(renderNutritionTrigger('mizora-03','≈ 350 kcal','en',icon('energy'),e),/Tap to view nutrition/);
+ assert.match(renderNutritionTrigger('mizora-03','≈ 350 kcal','en',icon('energy'),e),/Tap for Nutrition/);
 });

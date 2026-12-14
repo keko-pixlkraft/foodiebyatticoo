@@ -31,7 +31,7 @@ export function renderFeaturedView(options:FeaturedOptions):string{
  </div>`;
 }
 
-const nutritionHints:Record<FeaturedLanguage,string>={en:'Tap to view nutrition',de:'Nährwerte ansehen',es:'Ver información nutricional',ru:'Посмотреть пищевую ценность',fr:'Voir les valeurs nutritives','pt-BR':'Toque para ver os nutrientes'};
+const nutritionHints:Record<FeaturedLanguage,string>={en:'Tap for Nutrition',de:'Nährwerte öffnen',es:'Ver nutrientes',ru:'Нутриенты',fr:'Voir la nutrition','pt-BR':'Ver nutrientes'};
 export function renderNutritionTrigger(id:string,label:string,language:FeaturedLanguage,energyIcon:string,escape:(value:string)=>string,featured=false):string{
  const hint=nutritionHints[language]||nutritionHints.en;
  return '<button type="button" class="'+(featured?'featured-energy':'nutrition-peek')+' nutrition-trigger" data-act="nutrition" data-id="'+escape(id)+'" aria-label="'+escape(label+' · '+hint)+'">'+energyIcon+'<span class="nutrition-trigger-copy"><b>'+escape(label)+'</b><small>'+escape(hint)+'</small></span></button>';
