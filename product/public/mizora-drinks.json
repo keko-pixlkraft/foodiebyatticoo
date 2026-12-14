@@ -146,6 +146,19 @@
           "scale": 1.7,
           "originY": 60,
           "label": "Amber Mirage"
+        },
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-drink-01.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-drinks/mizora-drink-01-backdrop.jpg",
+          "position": "58% 45%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
         }
       },
       "source": "Restaurant-supplied drink image",
@@ -2161,6 +2174,19 @@
         ],
         "momentFrame": {
           "scale": 1.16
+        },
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-drink-19.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-drinks/mizora-drink-19-backdrop.jpg",
+          "position": "51% 43%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
         }
       },
       "source": "Restaurant-supplied drink image",
@@ -2812,7 +2838,20 @@
           0.18,
           0.53,
           0.77
-        ]
+        ],
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-drink-25.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-drinks/mizora-drink-25-backdrop.jpg",
+          "position": "52% 44%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "source": "Restaurant-supplied drink image",
       "importSource": {

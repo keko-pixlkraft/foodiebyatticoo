@@ -509,7 +509,20 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-02.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-02-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "translations": {
         "de": {
@@ -1954,7 +1967,20 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-24-explore.jpg",
-        "overview": "assets/mizora/dish-24-overview.jpg"
+        "overview": "assets/mizora/dish-24-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-24.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-24-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "translations": {
         "de": {
@@ -2498,7 +2524,20 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-27.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-27-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "allergens": [
         "Molluscs",
@@ -2697,7 +2736,20 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-29.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-29-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          }
+        }
       },
       "allergens": [
         "Fish",

@@ -13,7 +13,7 @@ test('FM02 maps the four original clips to existing stable menu IDs',()=>{
   assert.equal(found[0].media.exploreVideo?.src,`assets/mizora-videos/${id}.mp4`);
   assert.ok(found[0].media.exploreVideo.poster);
  }
- assert.equal(records.filter(d=>d.media.exploreVideo).length,4);
+ assert.equal(records.filter(d=>d.media.exploreVideo).length,11); // Four original clips plus the seven AX-07 additions.
 });
 test('drink presentation supplies approximate serving estimates without verified food claims',()=>{
  for(const d of drinks.dishes.filter(d=>d.live)){

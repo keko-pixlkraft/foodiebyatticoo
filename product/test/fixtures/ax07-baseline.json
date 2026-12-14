@@ -1,0 +1,561 @@
+{
+  "menus": {
+    "mizora.json": {
+      "count": 32,
+      "protectedHash": "d792935f20dc071b4d740a4dd16a3bea6b36c97a8ce6392e818ff52703fc379e"
+    },
+    "mizora-drinks.json": {
+      "count": 26,
+      "protectedHash": "2295a4d184b2a1fba5007222d0739e33da9127c1ae77c19f3607b4699d79dcaf"
+    }
+  },
+  "overview": [
+    {
+      "id": "mizora-02",
+      "path": "assets/mizora-fm04/dish-02-overview.jpg",
+      "sha256": "f5af6b7ff4cc48ac560a8c3d8881f57ddb434004e67b1ea1ab57ff27abd2a159"
+    },
+    {
+      "id": "mizora-24",
+      "path": "assets/mizora/dish-24-overview.jpg",
+      "sha256": "f816de703a6055d2693d33f293b8149a7cf700b5d2f3b77417c3071f1abd30c9"
+    },
+    {
+      "id": "mizora-27",
+      "path": "assets/mizora-fm04/dish-27-overview.jpg",
+      "sha256": "044138fb82be7f3ed8a70d41255c813e6894194ae4de8db28b950520a1cbcf95"
+    },
+    {
+      "id": "mizora-29",
+      "path": "assets/mizora-fm04/dish-29-overview.jpg",
+      "sha256": "2a100c3847a729cd42bd2e057c9c2e5da6b1f0288c411ca0316b0ef595256aa9"
+    },
+    {
+      "id": "mizora-drink-01",
+      "path": "assets/mizora-drinks/mizora-drink-01-subject.jpg",
+      "sha256": "26b2d089009304f1da00e6b9270984499d0065af79fd658e0252cf941e9af1a6"
+    },
+    {
+      "id": "mizora-drink-19",
+      "path": "assets/mizora-drinks/mizora-drink-19-subject.jpg",
+      "sha256": "fdb3c59f77534bcb636236aa947530b806132a46564917cc570f3b1e978772e1"
+    },
+    {
+      "id": "mizora-drink-25",
+      "path": "assets/mizora-drinks/mizora-drink-25-subject.jpg",
+      "sha256": "cd910ff8c7472ab8de4744bc556fba1cfed06fc4dc2f2f386a7cf562e0bddece"
+    }
+  ],
+  "oldVideos": [
+    {
+      "id": "mizora-16",
+      "path": "assets/mizora-videos/mizora-16.mp4",
+      "media": {
+        "src": "assets/mizora-videos/mizora-16.mp4",
+        "type": "video/mp4",
+        "poster": "assets/mizora/dish-16-explore.jpg",
+        "position": "50% 50%",
+        "scale": 1,
+        "playback": {
+          "muted": true,
+          "loop": true,
+          "inline": true,
+          "preload": "none"
+        }
+      },
+      "sha256": "752f5ced24a8b0677fc3b04f2368e6666272d389b058f91633bef022a29591ff"
+    },
+    {
+      "id": "mizora-17",
+      "path": "assets/mizora-videos/mizora-17.mp4",
+      "media": {
+        "src": "assets/mizora-videos/mizora-17.mp4",
+        "type": "video/mp4",
+        "poster": "assets/mizora/dish-17-explore.jpg",
+        "position": "50% 50%",
+        "scale": 1,
+        "playback": {
+          "muted": true,
+          "loop": true,
+          "inline": true,
+          "preload": "none"
+        }
+      },
+      "sha256": "063216c0d5f218a494b78fc899cd5659fb6478e98b7df5fff4b7b089c8b75ecf"
+    },
+    {
+      "id": "mizora-20",
+      "path": "assets/mizora-videos/mizora-20.mp4",
+      "media": {
+        "src": "assets/mizora-videos/mizora-20.mp4",
+        "type": "video/mp4",
+        "poster": "assets/mizora/dish-20-explore.jpg",
+        "position": "50% 50%",
+        "scale": 1,
+        "playback": {
+          "muted": true,
+          "loop": true,
+          "inline": true,
+          "preload": "none"
+        }
+      },
+      "sha256": "d54490c97e48e0715e46ccf8aae723a77846c048dfc3fd3c953eb2aa662667c5"
+    },
+    {
+      "id": "mizora-drink-04",
+      "path": "assets/mizora-videos/mizora-drink-04.mp4",
+      "media": {
+        "src": "assets/mizora-videos/mizora-drink-04.mp4",
+        "type": "video/mp4",
+        "poster": "assets/mizora-drinks/mizora-drink-04-backdrop.jpg",
+        "position": "50% 50%",
+        "scale": 1,
+        "playback": {
+          "muted": true,
+          "loop": true,
+          "inline": true,
+          "preload": "none"
+        }
+      },
+      "sha256": "a3404338a97e111562f7bec0cc3d60f7e6957cbf2e3614e4c982bae8d37fc081"
+    }
+  ],
+  "newVideos": [
+    {
+      "id": "mizora-02",
+      "name": "Wagyu Beef Tartare",
+      "source": "Wagyu Beef Tartare_.mp4",
+      "path": "assets/mizora-videos/mizora-02.mp4",
+      "sourceBytes": 4478309,
+      "playbackBytes": 4381172,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "4478309"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "4381172"
+        }
+      },
+      "sourceSha256": "562c15abfbca4387b66b471a41a19ca8ab81c6cf291e40564c755ffc7e95372e",
+      "playbackSha256": "379de0c18acf261680fb5f2e3dc4ea024e702e49ee8905bb2e171f53658fa922",
+      "videoBitstreamHash": "SHA256=90223a475df79e9c665b45b5c9ffd59f03e4cfe2279c8d0d803178641d61ae9e",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-fm04/dish-02-overview.jpg",
+      "overviewSha256": "f5af6b7ff4cc48ac560a8c3d8881f57ddb434004e67b1ea1ab57ff27abd2a159",
+      "poster": "assets/mizora-fm04/dish-02-explore.jpg",
+      "position": "50% 50%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-drink-19",
+      "name": "Paloma Cocktail",
+      "source": "Paloma Cocktail.mp4",
+      "path": "assets/mizora-videos/mizora-drink-19.mp4",
+      "sourceBytes": 1192932,
+      "playbackBytes": 1156259,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "1192932"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "1156259"
+        }
+      },
+      "sourceSha256": "7b0836129b264c69ebafc7b120e3ffe4954df69425933dc22ef3defd57721515",
+      "playbackSha256": "f9c574e34a94e2f721e72d03fc8c71900fa31f39b9ce0f935932cbffedd82783",
+      "videoBitstreamHash": "SHA256=451a357c9d074fe4bf40f475cd123bb415690e4ff4cce7fd1b42d3cc5ee961e1",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-drinks/mizora-drink-19-subject.jpg",
+      "overviewSha256": "fdb3c59f77534bcb636236aa947530b806132a46564917cc570f3b1e978772e1",
+      "poster": "assets/mizora-drinks/mizora-drink-19-backdrop.jpg",
+      "position": "51% 43%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-drink-01",
+      "name": "Amber Mirage Cocktail",
+      "source": "Amber Mirage Cocktail.mp4",
+      "path": "assets/mizora-videos/mizora-drink-01.mp4",
+      "sourceBytes": 8766674,
+      "playbackBytes": 8668704,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "8766674"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "8668704"
+        }
+      },
+      "sourceSha256": "796c57006a8e1a20ffac7b294bf9813432afb0cc95b97b8f916ec94f3c5542d8",
+      "playbackSha256": "535a13bded502e939d0fa31ef6816474083f627af38cbe7642801ae5180b04d9",
+      "videoBitstreamHash": "SHA256=f456fc68c565a188140576efe8394e9b422c3d6822d71db9ac9f6d797b9e3607",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-drinks/mizora-drink-01-subject.jpg",
+      "overviewSha256": "26b2d089009304f1da00e6b9270984499d0065af79fd658e0252cf941e9af1a6",
+      "poster": "assets/mizora-drinks/mizora-drink-01-backdrop.jpg",
+      "position": "58% 45%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-29",
+      "name": "House Sushi Roll",
+      "source": "sushi houseroll.mp4",
+      "path": "assets/mizora-videos/mizora-29.mp4",
+      "sourceBytes": 4822923,
+      "playbackBytes": 4720021,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "4822923"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "4720021"
+        }
+      },
+      "sourceSha256": "de04c81961b78c19e728f0d76c9c901f4ad56685d5eca5ff2e6da7dbde6c8fd5",
+      "playbackSha256": "3de162a9859186629596edb906f2db079b2888eb4ceb84720e2f166921a6c499",
+      "videoBitstreamHash": "SHA256=5ebd3015211143297e6dd143ed90e4da6b5987ed0686846c5b5dc07df709ebd3",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-fm04/dish-29-overview.jpg",
+      "overviewSha256": "2a100c3847a729cd42bd2e057c9c2e5da6b1f0288c411ca0316b0ef595256aa9",
+      "poster": "assets/mizora-fm04/dish-29-explore.jpg",
+      "position": "50% 50%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-27",
+      "name": "Calamares",
+      "source": "calamares.mp4",
+      "path": "assets/mizora-videos/mizora-27.mp4",
+      "sourceBytes": 1904449,
+      "playbackBytes": 1867776,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "1904449"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "1867776"
+        }
+      },
+      "sourceSha256": "20fc0604bc66ee12ddb3c66a4740bfb7fe25397cdff65fa9c5be9459ec91b28a",
+      "playbackSha256": "6972df136cfd426216926ac710acba4122f4593b81cfd7eaf2de1f7114e2a3e1",
+      "videoBitstreamHash": "SHA256=f0c159fcc874a7c666b4f20d9df33710c7760d5ca846e035e70700e1fad65c80",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-fm04/dish-27-overview.jpg",
+      "overviewSha256": "044138fb82be7f3ed8a70d41255c813e6894194ae4de8db28b950520a1cbcf95",
+      "poster": "assets/mizora-fm04/dish-27-explore.jpg",
+      "position": "50% 50%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-24",
+      "name": "Grilled Sweet Corn",
+      "source": "sweet corn.mp4",
+      "path": "assets/mizora-videos/mizora-24.mp4",
+      "sourceBytes": 5085170,
+      "playbackBytes": 4980588,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "5085170"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "4980588"
+        }
+      },
+      "sourceSha256": "e6275e0e34619bc228e795d6a2393d6d54a40d2f8e469f70657fd826ed5a1290",
+      "playbackSha256": "5b8352ea085fbde504e476008a13c4ebf1d6ed143fd0a1c8df3a467ed62fd07e",
+      "videoBitstreamHash": "SHA256=c67b27821743585b2f9c39e9d113e61b6a531e3b1f4ac0da2ea7abacfbcf62ae",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora/dish-24-overview.jpg",
+      "overviewSha256": "f816de703a6055d2693d33f293b8149a7cf700b5d2f3b77417c3071f1abd30c9",
+      "poster": "assets/mizora/dish-24-explore.jpg",
+      "position": "50% 50%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    },
+    {
+      "id": "mizora-drink-25",
+      "name": "Sapporo Beer",
+      "source": "Sapporo.mp4",
+      "path": "assets/mizora-videos/mizora-drink-25.mp4",
+      "sourceBytes": 5836107,
+      "playbackBytes": 5737173,
+      "original": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "avg_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "5.041667",
+          "size": "5836107"
+        }
+      },
+      "playback": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "avg_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "5.041016",
+          "size": "5737173"
+        }
+      },
+      "sourceSha256": "cf6cd8e69ccb2037b88d288e2c555b7fd94b022464b1c6bffa45ab13bf9e4e71",
+      "playbackSha256": "dc96807b53838fff5affad3203d4fcf8239f30b65272aa0fdad453b9749bf5c9",
+      "videoBitstreamHash": "SHA256=c81b4afa18af6a224067e6904edc6b6c426011bc2b3e2814b30365a0ea5d64c9",
+      "bitstreamPreserved": true,
+      "overview": "assets/mizora-drinks/mizora-drink-25-subject.jpg",
+      "overviewSha256": "cd910ff8c7472ab8de4744bc556fba1cfed06fc4dc2f2f386a7cf562e0bddece",
+      "poster": "assets/mizora-drinks/mizora-drink-25-backdrop.jpg",
+      "position": "52% 44%",
+      "scale": 1,
+      "optimization": "Stream copy; audio removed; MP4 faststart. No video re-encoding."
+    }
+  ]
+}
