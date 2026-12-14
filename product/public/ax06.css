@@ -1,0 +1,162 @@
+/* AX-06: three scoped compositions, using the existing MIZORA palette and assets. */
+[data-restaurant="mizora"] .phone-screen .full-menu-cta {
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 12px;position:relative;
+ border:1px solid #bd8c61;border-radius:10px;background:linear-gradient(125deg,#a45b33,#784329);
+ color:#fff1dc;font:600 13px/1.2 'Instrument Sans',Arial,sans-serif;text-decoration:none;
+ box-shadow:inset 0 1px #ffd9a96b,0 5px 12px #69402124;cursor:pointer;
+ transition:background-color .18s,box-shadow .18s,transform .18s;
+}
+[data-restaurant="mizora"] .phone-screen .full-menu-cta .ic {width:18px;height:18px;color:inherit;flex:none;}
+[data-restaurant="mizora"] .phone-screen .full-menu-cta:hover {background:#75422b;box-shadow:inset 0 1px #ffd9a96b,0 7px 16px #69402130;}
+[data-restaurant="mizora"] .phone-screen .full-menu-cta:active {transform:translateY(1px);}
+[data-restaurant="mizora"] .phone-screen .full-menu-cta:focus-visible {outline:2px solid #673c24;outline-offset:3px;}
+.phone-screen .featured-overview {padding-top:18px;padding-bottom:24px;isolation:isolate;}
+.featured-overview::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 30% 20%,#fff5d463,transparent 58%),radial-gradient(ellipse at 95% 80%,#eacbaa6b,transparent 60%);}
+.featured-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 13px;}
+.featured-heading-title {display:flex;align-items:center;gap:6px;min-height:34px;border:1px solid #bf955e;border-radius:22px;padding:6px 10px;color:#4f2c1b;background:linear-gradient(130deg,#fff1ce,#f3d9ac8c);box-shadow:inset 0 1px #fff9e6,0 2px 6px #75432112;}
+.featured-heading-title>.ic {width:20px;height:20px;flex:none;stroke-width:1.55;}
+[data-restaurant="mizora"] .featured-heading h1 {font:italic 400 19px/1.15 Georgia,serif;letter-spacing:-.6px;margin:0;color:#4b2b1d;}
+.featured-heading .full-menu-cta {margin-left:auto;}
+[data-restaurant="mizora"] .featured-count {font:500 13px/1.4 'Instrument Sans',Arial,sans-serif;margin:0 0 9px;color:#5a3c28;}
+.featured-overview>.guest-charge-notice {margin:0 0 18px;font-size:11px;line-height:1.5;}
+.featured-grid {display:grid;gap:22px;}
+.featured-dish {min-width:0;}
+.featured-image {position:relative;isolation:isolate;overflow:hidden;border:1px solid #b68b65;border-radius:20px;box-shadow:0 10px 24px #5b332524,inset 0 1px #ffefd8;background:#3e2318;}
+.featured-open {display:block;position:relative;width:100%;padding:0;border:0;text-align:left;background:#3e2318;cursor:pointer;aspect-ratio:1.55;overflow:hidden;}
+.featured-open>img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+.featured-image-shade {position:absolute;inset:0;background:linear-gradient(180deg,#30170e26,transparent 35%,transparent 55%,#28110bcc);pointer-events:none;}
+.featured-photo-label {position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:7px 11px;border:1px solid #e6c382;border-radius:22px;color:#4d2f19;background:#fff0cfeF;box-shadow:0 2px 6px #2b110b16;font:italic 400 15px/1.15 Georgia,serif;}
+.featured-photo-label>.ic {width:18px;height:18px;}
+.featured-price {position:absolute;bottom:15px;left:16px;font:400 29px/1 Georgia,serif;color:#fff4df;text-shadow:0 2px 8px #2c1309;}
+.featured-image .featured-save {position:absolute;right:13px;bottom:12px;width:50px;height:50px;min-height:44px;border:1px solid #f5dfb9;border-radius:50%;background:#ffefd6;color:#633f2c;display:grid;place-items:center;box-shadow:0 3px 9px #28120840;}
+.featured-save>.ic {width:28px;height:28px;}
+.featured-save .wishlist-plus {right:-1px;bottom:-1px;}
+.featured-open:is(:hover,:focus-visible)>img {transform:scale(1.025);}
+.featured-open:focus-visible {outline:3px solid #f7d38d;outline-offset:-4px;}
+.featured-save:focus-visible {outline:2px solid #fff4cf;outline-offset:3px;}
+.featured-dish-copy {padding:15px 3px 0;}
+[data-restaurant="mizora"] .featured-dish-copy h2 {margin:0;font:400 27px/1.15 Georgia,serif;letter-spacing:-.7px;color:#47291a;}
+.featured-dish-copy h2 button {border:0;background:transparent;padding:0;text-align:left;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;}
+.featured-dish-copy h2 button:focus-visible {outline:2px solid #8e542d;outline-offset:4px;border-radius:3px;}
+.featured-dish-copy>p {font:400 13px/1.55 'Instrument Sans',Arial,sans-serif;color:#65432c;margin:8px 0 11px;}
+.featured-information {display:flex;align-items:center;flex-wrap:wrap;gap:14px;}
+.featured-energy {display:inline-flex;gap:6px;align-items:center;background:transparent;border:0;padding:5px 0;min-height:44px;color:#513621;font:500 13px/1.2 'Instrument Sans',Arial,sans-serif;cursor:pointer;}
+.featured-energy .food-icon {color:#b6792c;}
+.featured-allergens {display:flex;flex-wrap:wrap;gap:9px;}
+.featured-allergen {display:grid;justify-items:center;gap:3px;color:#503722;font:500 10px/1.2 'Instrument Sans',Arial,sans-serif;}
+.featured-allergen img {width:24px;height:24px;}
+[data-restaurant="mizora"] .phone-screen .featured-overview>.overview-disclaimer {margin-top:17px;color:#68472f;font-size:11px;line-height:1.65;}
+.featured-signature {display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 24px 8px;color:#ab773e;opacity:.8;}
+.featured-signature>span {height:1px;width:34%;background:linear-gradient(90deg,transparent,#b9894d);}
+.featured-signature>span:last-child {transform:rotate(180deg);}
+.featured-signature>.ic {width:28px;height:28px;flex:none;}
+.featured-empty {padding:30px 20px;text-align:center;border:1px solid #d5b68f;background:#fff1dca6;border-radius:18px;}
+.featured-empty>.ic {width:42px;height:42px;color:#ae7c46;margin-bottom:12px;}
+.featured-empty h2 {font:400 25px/1.2 Georgia,serif;margin:0 0 12px;}
+.featured-empty p {font-size:13px;line-height:1.6;}
+.featured-grid.is-multiple {gap:18px;}
+.is-multiple .featured-open {aspect-ratio:1.8;}
+.is-multiple .featured-dish-copy h2 {font-size:23px;}
+.is-multiple .featured-dish {padding-bottom:18px;border-bottom:1px solid #aa7e5340;}
+.featured-grid.is-multiple {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
+@media(max-width:350px){.featured-heading-title{padding:7px 10px;gap:5px;}.featured-heading h1{font-size:20px;}.featured-heading .full-menu-cta{font-size:13px;padding:8px 10px;gap:5px;}.featured-heading-title>.ic{width:21px;height:21px;}.featured-dish-copy h2{font-size:25px;}}
+
+/* Menu Engineering: existing measurements, median-relative plot, legible interpretation. */
+body .owner-main .ai-dashboard .ai-engineering {padding:22px;border:1px solid #dbbb9e;border-radius:20px;background:radial-gradient(ellipse at 5% 0,#fff9ec,transparent 65%),linear-gradient(130deg,#f9ecdc,#f2dfcc);box-shadow:inset 0 1px #fff9f0,0 8px 23px #62412610;}
+.ai-engineering .ai-engineering-heading {align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid #ae84613d;}
+.ai-engineering-heading .ai-engineering-eyebrow {color:#91613d;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;display:block;margin-bottom:5px;font-weight:600;}
+.owner-main .ai-dashboard .ai-engineering-heading h2 {font-size:36px;letter-spacing:-1px;}
+.ai-dashboard .ai-engineering-heading p {font-size:13px;margin-top:7px;}
+.ai-engineering-controls {display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.ai-engineering .ai-engineering-controls .ai-category {font-size:12px;gap:5px;}
+.ai-engineering-controls .ai-category select {min-height:40px;font-size:13px;}
+.ai-engineering-controls .ai-source {font-size:11px;padding:7px 10px;}
+.ai-engineering-layout {grid-template-columns:minmax(0,1fr);gap:24px;padding-top:10px;}
+.ai-dashboard .ai-engineering .ai-axis-heading {margin:0 0 12px 60px;font-size:15px;line-height:1.35;}
+.ai-axis-heading strong {font-weight:600;display:block;}
+.ai-axis-heading span {display:block;color:#70503a;font-size:12px;margin-top:4px;font-weight:400;}
+.ai-engineering .ai-scatter-wrap {padding-left:60px;}
+.ai-engineering .ai-scatter {height:350px;border:1px solid #b68e68;border-radius:13px;overflow:visible;box-shadow:inset 0 1px #fff9ec,0 4px 12px #67422412;}
+.ai-engineering .ai-quadrant {padding:15px;background:#efe1d2;color:#533b27;}
+.ai-engineering .ai-quadrant b {display:flex;align-items:center;gap:6px;font:600 15px/1.3 'Instrument Sans',Arial,sans-serif;}
+.ai-engineering .ai-quadrant b>.ic {width:18px;height:18px;color:inherit;}
+.ai-engineering .ai-quadrant>span {font-size:12px;line-height:1.4;}
+.ai-engineering .ai-gems {background:linear-gradient(145deg,#f7dfb2,#f4e3c9);border-radius:12px 0 0 0;color:#76501e;}
+.ai-engineering .ai-stars {background:linear-gradient(145deg,#e1e6c0,#edf0da);border-radius:0 12px 0 0;color:#4a5b2b;}
+.ai-engineering .ai-quiet {background:linear-gradient(145deg,#eddfd3,#f4e8df);border-radius:0 0 0 12px;}
+.ai-engineering .ai-viewed {background:linear-gradient(145deg,#efd3c4,#f3dfd5);border-radius:0 0 12px 0;color:#70412c;text-align:left;}
+.ai-engineering .ai-y-scale {top:8px;bottom:65px;font-size:12px;line-height:1.4;width:53px;align-items:flex-start;color:#684b35;}
+.ai-y-scale b {font-weight:600;color:#4d321f;}
+.ai-engineering .ai-dish-marker {background:transparent;border:0;box-shadow:none;width:44px;height:44px;display:grid;place-items:center;z-index:2;}
+.ai-marker-photo {display:block;width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff5e3;box-shadow:0 2px 6px #59361e40;transition:transform .15s;}
+.ai-marker-photo>img,.ai-marker-photo>.drink-photo {display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.ai-dish-marker:is(:hover,:focus-visible,.is-selected) .ai-marker-photo {transform:scale(1.12);border-color:#9c6037;}
+.ai-engineering .ai-dish-marker:is(:hover,:focus-visible,.is-selected) {outline:0;z-index:5;}
+.ai-dish-marker:focus-visible .ai-marker-photo {outline:2px solid #53351e;outline-offset:3px;}
+.ai-marker-tooltip {display:none;position:absolute;bottom:39px;left:50%;transform:translateX(-50%);width:max-content;max-width:240px;padding:10px 12px;border:1px solid #bd9670;border-radius:10px;background:#fff6e8;color:#4b321f;text-align:left;box-shadow:0 8px 18px #50301933;pointer-events:none;}
+.ai-marker-tooltip b {display:block;font:600 13px/1.4 'Instrument Sans',Arial,sans-serif;white-space:normal;}
+.ai-marker-tooltip>span {display:block;font-size:12px;line-height:1.4;margin-top:4px;}
+.ai-dish-marker[data-tooltip-side="left"] .ai-marker-tooltip {left:auto;right:0;transform:none;}
+.ai-dish-marker[data-tooltip-side="right"] .ai-marker-tooltip {left:0;transform:none;}
+.ai-dish-marker:is(:hover,:focus-visible) .ai-marker-tooltip {display:block;}
+.ai-x-scale {display:flex;justify-content:space-between;gap:8px;color:#70503a;font-size:12px;padding-top:10px;}
+.ai-dashboard .ai-engineering .ai-x-axis {display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 0;font-size:15px;font-weight:600;color:#4e3320;}
+.ai-x-axis>.ic {width:20px;}
+.ai-engineering .ai-median-values {margin:18px 0 0 60px;padding:14px 0;}
+.ai-engineering .ai-median-values dt {font-size:12px;}
+.ai-engineering .ai-median-values dd {font-size:26px;}
+.ai-scale-help {margin:16px 0 0 60px;color:#5d402c;font-size:13px;line-height:1.6;}
+.ai-scale-help summary {min-height:34px;cursor:pointer;font-weight:600;text-underline-offset:3px;}
+.ai-scale-help[open] summary {margin-bottom:8px;}
+.ai-dashboard .ai-scale-help p {font-size:12px;line-height:1.65;margin-top:9px;max-width:65ch;}
+.ai-engineering .ai-engineering-guide {border:0;padding:0;}
+.ai-guide-heading {display:flex;flex-direction:column;gap:4px;padding-bottom:12px;}
+.ai-guide-heading>span {font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#8a603e;}
+.ai-dashboard .ai-guide-heading h3 {font:400 25px/1.2 Georgia,serif;letter-spacing:-.4px;margin:0;color:#50321f;}
+.ai-engineering-guide>div:not(.ai-guide-heading) {display:grid;gap:8px;margin:0;}
+.ai-engineering .ai-guide-item {border:1px solid #c8a47f6b;border-radius:12px;padding:13px 15px;box-shadow:inset 0 1px #ffffff61;}
+.ai-guide-item>div {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.ai-engineering .ai-guide-item h4 {display:flex;align-items:center;gap:7px;font:600 14px/1.3 'Instrument Sans',Arial,sans-serif;margin:0;}
+.ai-guide-item h4>.ic {width:18px;height:18px;}
+.ai-engineering .ai-guide-item>div>span {font-size:12px;white-space:nowrap;}
+.ai-dashboard .ai-engineering .ai-guide-item p {font-size:12px;line-height:1.5;color:#5d4330;margin:7px 0 5px;}
+.ai-guide-item>small {display:block;font-size:12px;line-height:1.5;color:#66472d;}
+.ai-signal-note {display:flex;align-items:flex-start;gap:12px;border:1px solid #c5a17e59;border-radius:12px;padding:13px 15px;margin-top:20px;background:#fff6e29e;}
+.ai-signal-note>.ic {flex:none;margin-top:2px;}
+.ai-dashboard .ai-signal-note p {font-size:12px;line-height:1.65;color:#67462e;margin:0;}
+.ai-signal-note strong {color:#4b311e;}
+.ai-engineering .ai-footnote {font-size:11px;line-height:1.5;}
+.ai-engineering .ai-scatter-empty {font-size:13px;line-height:1.6;z-index:3;top:34%;}
+.ai-engineering .ai-dish-insight {background:#fff2df;padding:16px;border-radius:13px;}
+.ai-engineering .ai-dish-insight :is(p,strong,dt) {font-size:12px;line-height:1.5;}
+.ai-engineering .ai-dish-insight h3 {font-size:19px;}
+.ai-engineering .ai-dish-insight dd {font:400 22px Georgia,serif;}
+.ai-engineering-list {font-size:13px;line-height:1.5;}
+.ai-engineering .ai-engineering-list :is(table,button) {font-size:12px;}
+.ai-engineering-list summary {min-height:36px;cursor:pointer;}
+@media(max-width:1100px){.ai-engineering-layout{grid-template-columns:minmax(0,1fr);}.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:repeat(2,minmax(0,1fr));}.ai-engineering .ai-engineering-guide{padding-top:4px;}.ai-engineering-heading h2{font-size:31px;}}
+@media(max-width:600px){body .owner-main .ai-dashboard .ai-engineering{padding:15px;}.ai-engineering .ai-engineering-heading{gap:14px;}.ai-engineering-controls{width:100%;justify-content:space-between;}.ai-engineering .ai-scatter-wrap{padding-left:43px;}.ai-dashboard .ai-engineering .ai-axis-heading{margin-left:43px;font-size:14px;}.ai-axis-heading span{font-size:12px;}.ai-engineering .ai-y-scale{width:39px;font-size:11px;}.ai-engineering .ai-scatter{height:360px;}.ai-engineering .ai-quadrant{padding:12px 7px;}.ai-engineering .ai-quadrant b{font-size:13px;gap:3px;}.ai-engineering .ai-quadrant b>.ic{display:none;}.ai-engineering .ai-quadrant>span{font-size:11px;}.ai-engineering .ai-median-values{margin-left:0;}.ai-engineering .ai-median-values dt{font-size:11px;}.ai-engineering .ai-median-values dd{font-size:23px;}.ai-scale-help{margin-left:0;}.ai-x-scale{font-size:11px;}.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:1fr;}.ai-marker-tooltip{max-width:185px;}.ai-engineering .ai-guide-item{padding:13px;}}
+@media(prefers-reduced-motion:reduce){.full-menu-cta,.featured-open>img,.ai-marker-photo{transition:none!important;}.featured-open:is(:hover,:focus-visible)>img{transform:none;}}
+
+/* Requested follow-up: compact surfaces, clear nutrition affordance, full-width photo chart. */
+[data-restaurant="mizora"] .phone-screen .full-menu-cta::before {content:"";position:absolute;inset:-4px;border-radius:inherit;}
+[data-restaurant="mizora"] .phone-screen .full-menu-cta .ic {width:15px;height:15px;}
+[data-restaurant="mizora"] .phone-screen .nutrition-trigger {width:126px;max-width:126px;min-height:46px;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #fff1dd99;border-radius:10px;background:var(--warm-action,#faead8);color:#4d3323;text-align:left;white-space:normal;cursor:pointer;}
+.nutrition-trigger .nutrition-trigger-copy {display:grid;gap:2px;min-width:0;}
+.nutrition-trigger-copy b {font:500 12.5px/1.2 'Instrument Sans',Arial,sans-serif;white-space:nowrap;}
+.nutrition-trigger-copy small {font:400 9.5px/1.2 'Instrument Sans',Arial,sans-serif;color:#765c48;white-space:normal;}
+[data-restaurant="mizora"] .phone-screen .nutrition-trigger>.food-icon {width:15px;height:15px;flex:none;}
+.nutrition-trigger:focus-visible {outline:2px solid #89572e;outline-offset:3px;}
+.ai-engineering .ai-scatter {height:410px;}
+.ai-engineering-guide {margin-top:7px;}
+.ai-engineering-guide>div:not(.ai-guide-heading) {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.ai-engineering .ai-guide-item {min-width:0;}
+.ai-engineering .ai-guide-item>div {flex-wrap:wrap;}
+@media(max-width:1100px){.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.ai-engineering-guide>div:not(.ai-guide-heading){grid-template-columns:minmax(0,1fr);}.ai-marker-photo{width:24px;height:24px;}.ai-engineering .ai-scatter{height:400px;}}
+@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:106px;max-width:106px;padding:5px 6px;gap:4px;}[data-restaurant="mizora"] .phone-screen .nutrition-trigger>.food-icon{width:12px;height:12px;}.nutrition-trigger-copy small{font-size:9px;}[data-restaurant="mizora"] .featured-heading h1{font-size:19px;}}
+
+.ai-engineering-layout{row-gap:16px;}
+.ai-engineering-guide{margin-top:0;}
+.ai-engineering-guide .ai-guide-heading{margin:0;padding:0 0 12px;}
+@media(max-width:360px){[data-restaurant="mizora"] .phone-screen .nutrition-trigger{width:96px;max-width:96px;}.guest-stage .dish-information .badge-strip{gap:3px;}.guest-stage .dish-information .foodie-micro-badge{flex:0 0 auto;width:auto;min-width:22px;max-width:none;}.guest-stage .dish-information .foodie-micro-badge>span{font-size:9px;white-space:nowrap;overflow-wrap:normal;}}

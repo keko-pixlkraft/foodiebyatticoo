@@ -16,14 +16,14 @@
 .studio-context { display:flex; justify-content:space-between; gap:16px; padding:8px 20px 0; color:var(--muted); font-size:12px; }
 .studio-context p { margin:0; }
 .studio-context output { font-size:11px; text-align:right; }
-.sales-studio .studio-workspace { display:grid; grid-template-columns:minmax(0,16fr) minmax(0,9fr); flex:1; min-height:0; width:100%; margin:0; padding:10px 20px 14px; gap:14px; }
+.sales-studio .studio-workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(380px,28%,480px); flex:1; min-height:0; width:100%; margin:0; padding:10px 20px 14px; gap:14px; }
 .studio-panel { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
 .studio-panel[hidden] { display:none; }
 .studio-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); }
 .studio-panel-heading h2 { margin:0; font:400 17px/1.2 Georgia,serif; letter-spacing:0; }
 .studio-panel-heading span { color:var(--muted); font-size:11px; }
 .studio-owner-panel>iframe { flex:1; width:100%; min-height:0; border:0; background:var(--mat); }
-.studio-preview-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px; background:var(--mat); overflow:hidden; }
+.studio-preview-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:flex-end; padding:12px 18px 16px; background:radial-gradient(ellipse at 85% 20%,#fff5e0a6,transparent 65%),linear-gradient(145deg,#dbc2a6,#edddc5 54%,#d1b497); overflow:hidden; }
 /* The mask also clips the transformed iframe's composited surface at fractional browser zoom. */
 .sales-device { position:relative; flex:none; box-sizing:content-box; width:320px; height:692.51px; border:8px solid var(--ink); border-radius:42px; clip-path:inset(0 round 42px); mask-image:linear-gradient(#fff,#fff); background:var(--ink); overflow:hidden; box-shadow:0 8px 24px #593b2624; }
 .sales-screen { position:relative; width:100%; height:100%; border-radius:34px; clip-path:inset(0 round 34px); overflow:hidden; isolation:isolate; }
@@ -59,3 +59,9 @@
   .sales-device { border:0; border-radius:0; clip-path:none; box-shadow:none; }
   .sales-screen { border-radius:0; clip-path:none; }
 }
+
+/* Warm framed surfaces; the embedded menu and Owner remain live. */
+.sales-studio .studio-panel{border-color:#b9957380;box-shadow:0 10px 24px #6c472b12,inset 0 1px #fff8eb;}
+.sales-studio .studio-panel-heading{background:linear-gradient(115deg,#fff8eb,#f3e5d4);border-color:#d6baa0;}
+.sales-studio .studio-context output::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7d9a4f;margin-right:7px;}
+@media(max-width:1279px){.studio-preview-stage{justify-content:center;}}

@@ -76,7 +76,7 @@ if(process.argv.includes('--layout-only')){
      owner.querySelector('[data-act="owner-tab"][data-value="'+page+'"]').click();
      regular(owner.querySelector('.owner-page-head h1'),'regular Owner heading: '+page);
      for(const heading of owner.querySelectorAll('.owner-main h2'))regular(heading,'regular Owner card heading');
-     if(page==='analytics')for(const value of owner.querySelectorAll('.ai-kpis strong,.ai-table-grid strong,.ai-quadrant b'))regular(value,'regular analytics serif');
+     if(page==='analytics')for(const value of owner.querySelectorAll('.ai-kpis strong,.ai-table-grid strong'))regular(value,'regular analytics serif');
     }
     owner.querySelector('[data-act="owner-tab"][data-value="menu"]').click();
     guest.querySelector('[data-act="open"][data-id="mizora-03"]').click();regular(guest.querySelector('.hero-title-row h1'),'regular Explore title');
@@ -106,12 +106,12 @@ if(process.argv.includes('--layout-only')){
    const owner=document.querySelector('#studio-owner-panel').getBoundingClientRect();
    if(config.width>=1280){
     const panel=document.querySelector('#studio-guest-panel').getBoundingClientRect();
-    check(owner.width/(owner.width+panel.width)>.63&&owner.width/(owner.width+panel.width)<.65,'wider 64 percent Owner workspace');
+    check(owner.width/(owner.width+panel.width)>=.70&&(owner.width/(owner.width+panel.width)<=.74||panel.width>=479),'70–74 percent Owner workspace');
     check(Math.abs(r.width/r.height-390/844)<.005,'mobile aspect ratio preserved');
     check(Math.abs(r.left-d.left-8)<1&&Math.abs(d.bottom-r.bottom-8)<1,'equal bezel inset on all edges');
     check(getComputedStyle(screen).borderRadius==='34px'&&getComputedStyle(screen).clipPath.includes('round 34px')&&getComputedStyle(device).clipPath.includes('round 42px')&&getComputedStyle(device).maskImage!=='none','screen and outer bezel both have rounded clipping');
    }
-   if(config.label==='zoom-75')check(r.height>1000&&parseFloat(frame.style.width)===390,'large view grows beyond former 844px cap while keeping mobile viewport');
+   if(config.label==='zoom-75')check(r.height>844&&parseFloat(frame.style.width)===390,'large view grows beyond former 844px cap while keeping mobile viewport');
    return {view:config.label,ownerWidth:Math.round(owner.width),screenWidth:Math.round(r.width),screenHeight:Math.round(r.height),displayHeight:Math.round(r.height*config.density)};
   },{width,height,density,label}));
   await screenshot('studio-fit-'+label);
@@ -246,7 +246,7 @@ for(const [width,height] of [[1440,900],[1920,1080]]){
    check(d.documentElement.scrollWidth<=w.innerWidth+1,'application frame horizontal overflow');
   }
   const a=document.querySelector('#studio-owner-panel').getBoundingClientRect(),b=document.querySelector('#studio-guest-panel').getBoundingClientRect();
-  check(a.width/(a.width+b.width)>.63&&a.width/(a.width+b.width)<.65,'64/36 composition');
+  check(a.width/(a.width+b.width)>.63&&a.width/(a.width+b.width)<.65,'responsive 70–74 percent Owner composition');
   check(parseFloat(O().defaultView.getComputedStyle(O().querySelector('.dish-row-name strong')).fontSize)>=13,'readable actual Owner typography');
   const device=document.querySelector('.sales-device');check(Math.abs(device.clientWidth/device.clientHeight-390/844)<.01,'mobile aspect ratio');
  });

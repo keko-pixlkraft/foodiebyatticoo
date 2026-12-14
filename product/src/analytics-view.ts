@@ -15,7 +15,7 @@ const number = (value: number) => new Intl.NumberFormat('en',{maximumFractionDig
 const rate = (value: number | null) => value === null ? '—' : new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:1}).format(value);
 const topics = ['Service','Food','Waiting time','Bill','Other'];
 const categoryName = (id:string, options:AnalyticsViewOptions) => options.categories.find(c=>c.id===id)?.name ?? id;
-const sourceLabel = (options:AnalyticsViewOptions) => options.source==='example' ? 'Illustrative example' : 'This browser';
+const sourceLabel = (options:AnalyticsViewOptions) => options.source==='example' ? 'Sample data' : 'Recorded activity';
 
 function feedbackPanel(options: AnalyticsViewOptions) {
   const {escape:e, icon, period} = options;
@@ -28,7 +28,7 @@ function feedbackPanel(options: AnalyticsViewOptions) {
   const summary = summarizeGuestFeedback(records);
   const recent = records.slice(0,3);
   return `<section class="panel ai-feedback gx-owner-feedback" aria-labelledby="gx-owner-feedback-title">
-    <div class="panel-top"><div><h2 id="gx-owner-feedback-title">Guest feedback</h2><p>Private responses in this browser · selected period</p></div><span class="ai-source">Local responses</span></div>
+    <div class="panel-top"><div><h2 id="gx-owner-feedback-title">Guest feedback</h2><p>Private guest responses · selected period</p></div><span class="ai-source">Guest responses</span></div>
     ${records.length ? `<div class="ai-feedback-grid">
       <div class="ai-feedback-totals"><div>${icon('user')}<span>Total responses<strong>${summary.total}</strong></span></div><div>${icon('star')}<span>Average rating<strong>${summary.average?.toFixed(1)} <small>/ 5</small></strong></span></div>
         <details class="ai-rating-distribution"><summary>Rating distribution</summary>${summary.distribution.map((count,index)=>`<div><span>${index+1} ★</span><meter min="0" max="${summary.total}" value="${count}" aria-label="${index+1} star responses"></meter><b>${count}</b></div>`).join('')}</details>
@@ -76,50 +76,50 @@ function popularPanel(options: AnalyticsViewOptions) {
 }
 
 function markerPositions(dishes: DishAnalytics[], viewThreshold: number, rateThreshold: number) {
-  const maxView=Math.max(viewThreshold*1.5,...dishes.map(d=>d.views)), maxRate=Math.min(1,Math.max(.15,rateThreshold*1.5,...dishes.map(d=>d.addRate??0)));
-  const slots:{x:number;y:number;id:string}[]=[];
-  for (const dish of dishes) {
-    // Piecewise scales keep the category medians at the visual center of the plot.
-    const xRatio=dish.views<=viewThreshold ? dish.views/viewThreshold*.5 : .5+(dish.views-viewThreshold)/Math.max(1,maxView-viewThreshold)*.5;
-    const yRatio=(dish.addRate??0)<=rateThreshold ? (rateThreshold?(dish.addRate??0)/rateThreshold*.5:.5) : .5+((dish.addRate??0)-rateThreshold)/Math.max(.001,maxRate-rateThreshold)*.5;
-    const x=7+xRatio*86, y=24+(1-yRatio)*48;
-    let placed={x,y,id:dish.id};
-    // Separate overlapping thumbs within their analytical quadrant, with true values in the detail panel.
-    const bounds={left:dish.views>=viewThreshold?53:5,right:dish.views>=viewThreshold?95:47,
-      top:(dish.addRate??0)>=rateThreshold?24:56,bottom:(dish.addRate??0)>=rateThreshold?43:72};
-    placed.x=Math.max(bounds.left,Math.min(bounds.right,placed.x));
-    placed.y=Math.max(bounds.top,Math.min(bounds.bottom,placed.y));
-    for(let attempt=0;attempt<24;attempt++){
-      if(slots.every(p=>Math.hypot((p.x-placed.x)*1.8,p.y-placed.y)>15))break;
-      const angle=attempt*2.4, radius=3+attempt*.65;
-      placed={id:dish.id,x:Math.max(bounds.left,Math.min(bounds.right,x+Math.cos(angle)*radius)),y:Math.max(bounds.top,Math.min(bounds.bottom,y+Math.sin(angle)*radius))};
-    }
-    slots.push(placed);
+ const maxView=Math.max(viewThreshold*1.5,...dishes.map(d=>d.views)),maxRate=Math.min(1,Math.max(.15,rateThreshold*1.5,...dishes.map(d=>d.addRate??0)));
+ const result:{x:number;y:number;id:string}[]=[];
+ for(const highViews of [false,true])for(const highRate of [true,false]){
+  const group=dishes.filter(d=>(d.views>=viewThreshold)===highViews&&((d.addRate??0)>=rateThreshold)===highRate);
+  const columns=Math.max(1,Math.ceil(Math.sqrt(group.length*1.8))),rows=Math.max(1,Math.ceil(group.length/columns));
+  const left=highViews?55:7,right=highViews?93:45,top=highRate?20:58,bottom=highRate?43:81;
+  const slots=Array.from({length:columns*rows},(_,i)=>({x:columns===1?(left+right)/2:left+(i%columns)/(columns-1)*(right-left),y:rows===1?(top+bottom)/2:top+Math.floor(i/columns)/(rows-1)*(bottom-top)}));
+  for(const dish of group){
+   const xRatio=dish.views<=viewThreshold?dish.views/Math.max(1,viewThreshold)*.5:.5+(dish.views-viewThreshold)/Math.max(1,maxView-viewThreshold)*.5;
+   const yRatio=(dish.addRate??0)<=rateThreshold?(rateThreshold?(dish.addRate??0)/rateThreshold*.5:.5):.5+((dish.addRate??0)-rateThreshold)/Math.max(.001,maxRate-rateThreshold)*.5;
+   const x=6+xRatio*88,y=18+(1-yRatio)*64;
+   const nearest=slots.reduce((best,p,i)=>Math.hypot((p.x-x)*1.8,p.y-y)<Math.hypot((slots[best]!.x-x)*1.8,slots[best]!.y-y)?i:best,0);
+   const position=slots.splice(nearest,1)[0]!;result.push({...position,id:dish.id});
   }
-  return slots;
+ }
+ return result;
 }
 
 function engineeringPanel(options: AnalyticsViewOptions) {
-  const {summary:s,escape:e,photo,selected} = options;
-  const eligible=s.dishes.filter(d=>d.quadrant!=='Insufficient data');
-  const positions=markerPositions(eligible,s.thresholds.views??1,s.thresholds.rate??0);
-  const current=s.dishes.find(d=>d.id===selected);
-  const description=s.thresholds.cohort>=2?'The center lines are category medians. Dishes at or above a median belong to its high side.':`At least ${minimumQualifiedViews} unique qualified views per dish and 2 eligible dishes are needed before comparison.`;
-  const quadrants=[['Hidden Gems','Improve visibility','ai-gems'],['Stars','Maintain visibility','ai-stars'],['Quiet','Investigate performance','ai-quiet'],['Viewed, Not Added','Review presentation','ai-viewed']] as const;
-  return `<section class="panel ai-engineering" id="menu-engineering"><div class="panel-top"><div><h2>Menu engineering</h2><p>Menu discovery and wishlist engagement</p></div><label class="ai-category"><span>Category</span><select data-analytics-control="category">${options.categories.map(c=>`<option value="${e(c.id)}" ${options.category===c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select></label><span class="ai-source">${sourceLabel(options)}</span></div>
-    <div class="ai-engineering-layout"><div class="ai-chart-column"><p class="ai-axis-heading">Wishlist add rate</p>
-    <div class="ai-scatter-wrap"><div class="ai-y-scale" aria-hidden="true"><span>High</span><span>Low</span></div>
-      <div class="ai-scatter" role="group" aria-label="Menu engineering quadrants" aria-describedby="engineering-scale-note">
-        <div class="ai-quadrant ai-gems"><b>Hidden Gems</b><span>Improve visibility</span></div><div class="ai-quadrant ai-stars"><b>Stars</b><span>Maintain visibility</span></div>
-        <div class="ai-quadrant ai-quiet"><b>Quiet</b><span>Investigate performance</span></div><div class="ai-quadrant ai-viewed"><b>Viewed, Not Added</b><span>Review presentation</span></div>
-        ${eligible.map(d=>{const pos=positions.find(p=>p.id===d.id)!;return `<button class="ai-dish-marker ${d.id===selected?'is-selected':''}" style="left:${pos.x}%;top:${pos.y}%" data-act="engineering-dish" data-id="${e(d.id)}" aria-label="${e(d.name)} · ${e(d.quadrant)} · ${d.views} views · ${rate(d.addRate)} add rate" aria-pressed="${d.id===selected}">${photo(d,'overview',{alt:'',lazy:true})}</button>`;}).join('')}
-        ${!eligible.length?'<p class="ai-scatter-empty">No eligible dishes in this period.<br>Every dish remains available in the list below.</p>':''}
-      </div><div class="ai-x-axis"><small>Low</small><span>Qualified dish views</span><small>High</small></div>
-    </div>
-    <dl class="ai-median-values"><div><dt>Median qualified views</dt><dd>${s.thresholds.views===null?'—':number(s.thresholds.views)}</dd></div><div><dt>Median add rate</dt><dd>${rate(s.thresholds.rate)}</dd></div><div><dt>Eligible dishes</dt><dd>${number(s.thresholds.cohort)}</dd></div></dl>
-    <p class="ai-thresholds" id="engineering-scale-note">${e(description)}</p></div>
-    <aside class="ai-engineering-guide" aria-label="Menu engineering actions"><h3>From insight to action</h3><p>Compare discovery with the decision to save a dish.</p><div>${quadrants.map(([name,action])=>{const count=eligible.filter(d=>d.quadrant===name).length;return `<section class="ai-guide-item"><div><h4>${name}</h4><span>${count} ${count===1?'dish':'dishes'}</span></div><p>${action}</p></section>`;}).join('')}</div><small>Click a dish marker for its actual values and recommended next step.</small></aside></div>
-    <p class="ai-footnote">${options.period.start} – ${options.period.end} · ${e(categoryName(options.category,options))}${eligible.length?' · Markers may shift slightly to reduce overlap.':''}</p>
+ const {summary:s,escape:e,photo,selected,icon}=options;
+ const eligible=s.dishes.filter(d=>d.quadrant!=='Insufficient data');
+ const positions=markerPositions(eligible,s.thresholds.views??1,s.thresholds.rate??0);
+ const current=s.dishes.find(d=>d.id===selected);
+ const quadrants=[
+  {name:'Hidden Gems',style:'ai-gems',glyph:'spark',measure:'Fewer views · higher add rate',meaning:'A higher share of viewing sessions saved these dishes, but fewer sessions discovered them.',action:'Try a clearer category position or a featured placement, then compare discovery.'},
+  {name:'Stars',style:'ai-stars',glyph:'star',measure:'More views · higher add rate',meaning:'These dishes receive more qualified views and a higher rate of wishlist additions.',action:'Keep them easy to discover and check that their imagery and details stay current.'},
+  {name:'Quiet',style:'ai-quiet',glyph:'search',measure:'Fewer views · lower add rate',meaning:'Both measured discovery and wishlist saving sit below this category’s medians.',action:'Check visibility, image clarity and the description before drawing a conclusion.'},
+  {name:'Viewed, Not Added',style:'ai-viewed',glyph:'eye',measure:'More views · lower add rate',meaning:'Guests view these dishes more often, but a smaller share save them to a wishlist.',action:'Review the presentation and ask for feedback. Guests may still remember or choose them.'},
+ ] as const;
+ return `<section class="panel ai-engineering" id="menu-engineering" aria-labelledby="engineering-title">
+ <header class="panel-top ai-engineering-heading"><div><span class="ai-engineering-eyebrow">Discovery & engagement</span><h2 id="engineering-title">Menu Engineering</h2><p>Understand how dishes are discovered and saved.</p></div><div class="ai-engineering-controls"><span class="ai-source">${sourceLabel(options)}</span><label class="ai-category"><span>Compare within</span><select data-analytics-control="category">${options.categories.map(c=>`<option value="${e(c.id)}" ${options.category===c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select></label></div></header>
+ <div class="ai-engineering-layout"><div class="ai-chart-column">
+ <div class="ai-axis-heading"><strong>Wishlist add rate</strong><span>Share of qualified-view sessions that added this dish</span></div>
+ <div class="ai-scatter-wrap"><div class="ai-y-scale" aria-hidden="true"><span>High</span><span>Median<br><b>${rate(s.thresholds.rate)}</b></span><span>Low</span></div>
+ <div class="ai-scatter" role="group" aria-label="Qualified views and item-level wishlist add rate" aria-describedby="engineering-scale-note">
+ ${quadrants.map(q=>`<div class="ai-quadrant ${q.style}"><b>${icon(q.glyph)}${q.name}</b><span>${q.measure}</span></div>`).join('')}
+ ${eligible.map(d=>{const p=positions.find(p=>p.id===d.id)!;const label=d.name+' · '+d.views+' qualified views · '+rate(d.addRate)+' wishlist add rate';return `<button class="ai-dish-marker ${d.id===selected?'is-selected':''}" style="left:${p.x}%;top:${p.y}%" data-act="engineering-dish" data-id="${e(d.id)}" data-tooltip-side="${p.x>70?'left':p.x<30?'right':'center'}" aria-label="${e(label)}" aria-pressed="${d.id===selected}"><span class="ai-marker-photo" aria-hidden="true">${photo(d,'overview',{alt:'',lazy:true})}</span><span class="ai-marker-tooltip" aria-hidden="true"><b>${e(d.name)}</b><span>${d.views} qualified views · ${rate(d.addRate)} add rate</span></span></button>`;}).join('')}
+ ${!eligible.length?'<p class="ai-scatter-empty">Not enough qualified activity to compare dishes yet.<br>Every dish is available in the data list below.</p>':''}</div>
+ <div class="ai-x-scale" aria-hidden="true"><span>Fewer views</span><span>Median ${s.thresholds.views===null?'—':number(s.thresholds.views)}</span><span>More views</span></div><p class="ai-x-axis">Qualified dish views ${icon('arrow')}</p></div>
+ <dl class="ai-median-values"><div><dt>Median qualified views</dt><dd>${s.thresholds.views===null?'—':number(s.thresholds.views)}</dd></div><div><dt>Median item add rate</dt><dd>${rate(s.thresholds.rate)}</dd></div><div><dt>Eligible dishes</dt><dd>${number(s.thresholds.cohort)}</dd></div></dl>
+ <details class="ai-scale-help" id="engineering-scale-note"><summary>How to read this chart</summary><p>X counts unique sessions with a qualified dish view: at least 50% visibility for one continuous second. Y divides sessions that subsequently add that dish by its qualified-view sessions in this period.</p><p>Center lines are category medians, with equal values on the high side. Photo positions show each side of the category medians. Select a dish for its exact values.</p><p>Comparison requires at least ${minimumQualifiedViews} qualified views per dish and two eligible dishes. The menu-open session Wishlist rate above uses a different denominator.</p></details></div>
+ <aside class="ai-engineering-guide" aria-labelledby="engineering-guide-title"><div class="ai-guide-heading"><span>Read the signals</span><h3 id="engineering-guide-title">From insight to action</h3></div><div>${quadrants.map(q=>{const count=eligible.filter(d=>d.quadrant===q.name).length;return `<section class="ai-guide-item ${q.style}"><div><h4>${icon(q.glyph)}${q.name}</h4><span>${count} ${count===1?'dish':'dishes'}</span></div><p>${q.meaning}</p><small>${q.action}</small></section>`;}).join('')}</div></aside></div>
+ <div class="ai-signal-note">${icon('heart')}<p><strong>A wishlist is one engagement signal.</strong> Guests may view or remember a dish without saving it. A lower add rate is not evidence of poor quality or low sales. These data do not measure revenue, margin or profit.</p></div>
+ <p class="ai-footnote">${options.period.start} – ${options.period.end} · ${e(categoryName(options.category,options))} · ${sourceLabel(options)}</p>
     ${current?`<article class="ai-dish-insight" tabindex="-1" role="region" aria-label="${e(current.name)} analytics">${photo(current,'overview',{alt:''})}<div><h3>${e(current.name)}</h3><p>${e(categoryName(current.category,options))} · <b>${e(current.quadrant)}</b></p><dl><div><dt>Qualified views</dt><dd>${current.views}</dd></div><div><dt>Add sessions</dt><dd>${current.addSessions}</dd></div><div><dt>Add rate</dt><dd>${rate(current.addRate)}</dd></div></dl><p>${current.quadrant==='Insufficient data'?`Needs ${minimumQualifiedViews} qualified views and a cohort of at least two eligible dishes.`:`Views are ${current.views>=(s.thresholds.views??0)?'at or above':'below'} the cohort median. Add rate is ${(current.addRate??0)>=(s.thresholds.rate??0)?'at or above':'below'} the cohort median.`}</p><strong>${e(quadrantActions[current.quadrant])}</strong></div><button class="icon-close" data-act="engineering-close" aria-label="Close dish insight">${options.icon('close')}</button></article>`:''}
     <details class="ai-engineering-list" ${!eligible.length?'open':''}><summary>Dish data · ${s.dishes.length} dishes · ${s.dishes.length-eligible.length} with insufficient data</summary><div><table><thead><tr><th>Dish</th><th>Qualified views</th><th>Add sessions</th><th>Add rate</th><th>Placement</th></tr></thead><tbody>${s.dishes.map(d=>`<tr><td><button data-act="engineering-dish" data-id="${e(d.id)}">${e(d.name)}</button></td><td>${d.views}</td><td>${d.addSessions}</td><td>${rate(d.addRate)}</td><td>${e(d.quadrant)}</td></tr>`).join('')}</tbody></table></div></details>
   </section>`;
@@ -131,7 +131,7 @@ function tablesPanel(options: AnalyticsViewOptions) {
   return `<section class="panel ai-tables"><div class="panel-top"><div><h2>Table activity</h2><p>${sourceLabel(options)} · selected period</p></div></div><div class="ai-table-grid">${ids.map(id=>{
     const table=recorded.get(id);
     return `<div class="${table?.opens?'has-activity':''}"><span>Table ${id.padStart(2,'0')}</span><strong>${table?.opens??0}</strong><small>${table?.visits??0} visits · ${table?.sessions??0} sessions</small></div>`;
-  }).join('')}</div><p class="ai-footnote">Menu opens per table. Visit IDs distinguish consecutive parties in this browser.</p></section>`;
+  }).join('')}</div><p class="ai-footnote">Menu opens and separate table visits during the selected period.</p></section>`;
 }
 
 export function renderAnalyticsView(options: AnalyticsViewOptions) {
@@ -142,18 +142,18 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     ['Dish interactions',number(s.interactions),'spark','Explicit dish opens and details'],
     ['Wishlist additions',number(s.additions),'heart',`${s.increases} quantity increases · ${s.removals} removals`],
     ['Add-to-wishlist session rate',rate(s.sessionRate),'percent',`${s.addSessions} / ${s.sessions} menu-open sessions`],
-    ['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Current selections unavailable for examples'],
+    ['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Not shown for sample data'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
-    <div class="ai-toolbar"><p>${options.source==='example'?'Illustrative examples · deterministic sample events':'Local data · activity recorded in this browser'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
-      <div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Local data'],['example','Example']].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>
+    <div class="ai-toolbar"><p>${options.source==='example'?'Sample data for illustration':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
+      <div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Sample data']].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
-    <section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${options.source==='example'?'Example activity':'Local activity'}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    <section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${options.source==='example'?'Sample activity':'Recorded activity'}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>
     ${engineeringPanel(options)}${tablesPanel(options)}
-    <details class="ai-definitions"><summary>How these metrics are calculated</summary><p>Qualified views require 50% visibility for one continuous second and count once per guest session and dish. Dish add rate counts unique sessions adding a dish after a qualified impression in the same selected period, divided by its qualified-view sessions.</p><p>The overall session rate counts sessions with a menu open and an addition or quantity increase during this period, divided by all sessions with a menu open. Removals do not erase historical engagement. Current wishlist value uses active table selections at current menu prices across all tables, independently of the selected historical period.</p><p>Classification uses medians of eligible dishes in the selected category. At least 30 qualified-view sessions per dish and two eligible dishes are required. Values equal to a median are placed on its high side. There is no fallback to another category.</p>${options.legacy?'<p>Earlier browser counters are retained in the original workspace. They lack the session and time attribution required for these metrics and are excluded here.</p>':''}</details>
+    <details class="ai-definitions"><summary>How these metrics are calculated</summary><p>Qualified views require 50% visibility for one continuous second and count once per guest session and dish. Dish add rate counts unique sessions adding a dish after a qualified impression in the same selected period, divided by its qualified-view sessions.</p><p>The overall session rate counts sessions with a menu open and an addition or quantity increase during this period, divided by all sessions with a menu open. Removals do not erase historical engagement. Current wishlist value uses active table selections at current menu prices across all tables, independently of the selected historical period.</p><p>Classification uses medians of eligible dishes in the selected category. At least 30 qualified-view sessions per dish and two eligible dishes are required. Values equal to a median are placed on its high side. There is no fallback to another category.</p>${options.legacy?'<p>Activity recorded before detailed tracking is not included in these measures.</p>':''}</details>
   </div>`;
 }
