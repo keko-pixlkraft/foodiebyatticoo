@@ -324,7 +324,8 @@ function exploreVisual(d){
  const still=dishPhoto(d,'explore',{className:'hero-image',alt:dishText(d,'name'),position:EXPLORE_FOCUS[d.id]||'center center'});
  const video=d.customPhoto?null:d.media?.exploreVideo;
  if(!video)return still;
- return `<div class="explore-media" style="--explore-position:${e(video.position)};--explore-scale:${Number(video.scale)||1}"><img class="explore-poster" src="${e(video.poster)}" alt="${e(dishText(d,'name'))}" draggable="false"><video class="explore-video" data-explore-video="${e(d.id)}" data-src="${e(video.src)}" poster="${e(video.poster)}" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback></video></div>`;
+ const loadingPoster=video.loadingPoster||video.poster;
+ return `<div class="explore-media" style="--explore-position:${e(video.position)};--explore-scale:${Number(video.scale)||1}"><img class="explore-poster" src="${e(loadingPoster)}" alt="${e(dishText(d,'name'))}" draggable="false"><video class="explore-video" data-explore-video="${e(d.id)}" data-src="${e(video.src)}" data-fallback-poster="${e(video.poster)}" poster="${e(loadingPoster)}" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback></video></div>`;
 }
 const DEFAULT_DB = {
   restaurant: restaurantProfile?.name || 'Aurel House', tagline: restaurantProfile?.tagline || 'Restaurant & Bar', theme: defaultTheme,

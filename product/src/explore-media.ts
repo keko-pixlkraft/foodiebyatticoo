@@ -1,5 +1,5 @@
 export type ExploreFrame={image:string;position:string;scale:number};
-export type ExploreVideo={src:string;type:'video/mp4';poster:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
+export type ExploreVideo={src:string;type:'video/mp4';poster:string;loadingPoster?:string;position:string;scale:number;playback:{muted:true;loop:true;inline:true;preload:'none'}};
 /** Full-photo focal coordinates and zoom, independent of Explore/Overview crops. */
 export type MomentFrame={x?:number;y?:number;scale?:number;originY?:number;label?:string};
 export type MenuMedia={explore?:string;overview?:string;backdrop?:string;exploreFrame?:ExploreFrame;exploreVideo?:ExploreVideo;momentFrame?:MomentFrame;presentationRevision?:number};
@@ -75,7 +75,7 @@ export class ExploreMediaController{
     if(candidate){
      candidate.muted=true;candidate.defaultMuted=true;candidate.volume=0;
      candidate.addEventListener('playing',()=>{
-      if(this.eligible())candidate.classList.add('is-playing');else candidate.pause();
+      if(this.eligible())this.revealFirstFrame(candidate);else candidate.pause();
      });
      candidate.addEventListener('error',()=>this.fallback(candidate));
     }
@@ -84,9 +84,20 @@ export class ExploreMediaController{
   this.sync();
  }
  private eligible(){return this.allowed&&!document.hidden&&!this.motion.matches&&!this.connection?.saveData&&!['slow-2g','2g'].includes(this.connection?.effectiveType??'')&&!this.failed;}
+ private revealFirstFrame(video:HTMLVideoElement){
+  if(video.classList.contains('is-playing'))return;
+  // `playing` can precede the first presented frame. Keep the matching still until then.
+  const reveal=()=>{
+   if(this.video===video&&this.eligible()&&!video.paused&&video.readyState>=2)video.classList.add('is-playing');
+  };
+  if(typeof video.requestVideoFrameCallback==='function')video.requestVideoFrameCallback(reveal);
+  else requestAnimationFrame(()=>requestAnimationFrame(reveal));
+ }
  private fallback(video:HTMLVideoElement){
   if(this.video!==video)return;
   this.failed=true;video.pause();video.classList.remove('is-playing');
+  const photo=video.parentElement?.querySelector<HTMLImageElement>('.explore-poster'),src=video.dataset.fallbackPoster;
+  if(src){if(photo)photo.src=src;video.poster=src;}
  }
  private pause=()=>{this.video?.pause();};
  private sync=()=>{

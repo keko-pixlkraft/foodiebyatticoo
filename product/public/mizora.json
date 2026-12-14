@@ -521,7 +521,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-02-poster.jpg"
         }
       },
       "translations": {
@@ -1511,7 +1512,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-16-poster.jpg"
         }
       },
       "translations": {
@@ -1618,7 +1620,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-17-poster.jpg"
         }
       },
       "translations": {
@@ -1979,7 +1982,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-24-poster.jpg"
         }
       },
       "translations": {
@@ -2079,7 +2083,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-20-poster.jpg"
         }
       },
       "translations": {
@@ -2536,7 +2541,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-27-poster.jpg"
         }
       },
       "allergens": [
@@ -2748,7 +2754,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-29-poster.jpg"
         }
       },
       "allergens": [

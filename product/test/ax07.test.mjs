@@ -12,9 +12,9 @@ const menus=['mizora.json','mizora-drinks.json'].map(f=>({name:f,data:json('../p
 
 test('seven video assignments leave every other menu field and approved Overview byte unchanged',()=>{
  assert.deepEqual(inventory.map(r=>r.id),targetIds);assert.equal(dishes.length,58);assert.equal(new Set(dishes.map(d=>d.id)).size,58);
- for(const {name,data} of menus){const protectedData=structuredClone(data);for(const d of protectedData.dishes)if(targetIds.includes(d.id))delete d.media.exploreVideo;assert.equal(hash(JSON.stringify(protectedData)),baseline.menus[name].protectedHash);}
+ for(const {name,data} of menus){const protectedData=structuredClone(data);for(const d of protectedData.dishes){if(d.media?.exploreVideo)delete d.media.exploreVideo.loadingPoster;if(targetIds.includes(d.id))delete d.media.exploreVideo;}assert.equal(hash(JSON.stringify(protectedData)),baseline.menus[name].protectedHash);}
  for(const r of baseline.overview){assert.equal(dishes.find(d=>d.id===r.id).media.overview,r.path);assert.equal(hash(read('../public/'+r.path)),r.sha256);}
- for(const r of baseline.oldVideos){assert.deepEqual(dishes.find(d=>d.id===r.id).media.exploreVideo,r.media);assert.equal(hash(read('../public/'+r.path)),r.sha256);}
+ for(const r of baseline.oldVideos){const video=structuredClone(dishes.find(d=>d.id===r.id).media.exploreVideo);delete video.loadingPoster;assert.deepEqual(video,r.media);assert.equal(hash(read('../public/'+r.path)),r.sha256);}
 });
 
 test('silent fast-start H264 playback copies retain video bitstreams and existing static fallback',()=>{

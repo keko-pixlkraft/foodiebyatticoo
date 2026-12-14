@@ -158,7 +158,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-drink-01-poster.jpg"
         }
       },
       "source": "Restaurant-supplied drink image",
@@ -478,7 +479,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-drink-04-poster.jpg"
         },
         "exploreObjectPosition": "53% 43%",
         "overviewObjectPosition": "53% 50%",
@@ -2186,7 +2188,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-drink-19-poster.jpg"
         }
       },
       "source": "Restaurant-supplied drink image",
@@ -2850,7 +2853,8 @@
             "loop": true,
             "inline": true,
             "preload": "none"
-          }
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-drink-25-poster.jpg"
         }
       },
       "source": "Restaurant-supplied drink image",
