@@ -1064,7 +1064,21 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-07-explore.jpg",
-        "overview": "assets/mizora/dish-07-overview.jpg"
+        "overview": "assets/mizora/dish-07-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-07.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-07-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-07-poster.jpg"
+        }
       },
       "translations": {
         "de": {
@@ -1324,7 +1338,21 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-13-explore.jpg",
-        "overview": "assets/mizora/dish-13-overview.jpg"
+        "overview": "assets/mizora/dish-13-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-13.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-13-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-13-poster.jpg"
+        }
       },
       "translations": {
         "de": {
@@ -1711,7 +1739,21 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-18-explore.jpg",
-        "overview": "assets/mizora/dish-18-overview.jpg"
+        "overview": "assets/mizora/dish-18-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-18.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-18-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-18-poster.jpg"
+        }
       },
       "translations": {
         "de": {
@@ -1799,7 +1841,21 @@
       "matchNote": "Matched by menu description and visible presentation; identity supplied by demo brief.",
       "media": {
         "explore": "assets/mizora/dish-23-explore.jpg",
-        "overview": "assets/mizora/dish-23-overview.jpg"
+        "overview": "assets/mizora/dish-23-overview.jpg",
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-23.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora/dish-23-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-23-poster.jpg"
+        }
       },
       "translations": {
         "de": {
@@ -2333,7 +2389,21 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-25.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-25-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-25-poster.jpg"
+        }
       },
       "allergens": [
         "Soy",
@@ -2432,7 +2502,21 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-26.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-26-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-26-poster.jpg"
+        }
       },
       "allergens": [
         "Sesame"
@@ -2644,7 +2728,21 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-28.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-28-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-28-poster.jpg"
+        }
       },
       "allergens": [
         "Crustaceans",
@@ -2961,7 +3059,21 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-31.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-31-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-31-poster.jpg"
+        }
       },
       "allergens": [
         "Gluten",
@@ -3061,7 +3173,21 @@
           "position": "50% 50%",
           "scale": 1
         },
-        "presentationRevision": 4
+        "presentationRevision": 4,
+        "exploreVideo": {
+          "src": "assets/mizora-videos/mizora-32.mp4",
+          "type": "video/mp4",
+          "poster": "assets/mizora-fm04/dish-32-explore.jpg",
+          "position": "50% 50%",
+          "scale": 1,
+          "playback": {
+            "muted": true,
+            "loop": true,
+            "inline": true,
+            "preload": "none"
+          },
+          "loadingPoster": "assets/mizora-videos/mizora-32-poster.jpg"
+        }
       },
       "allergens": [
         "Gluten",
