@@ -15,6 +15,7 @@ test('seven video assignments leave every other menu field and approved Overview
  assert.deepEqual(inventory.map(r=>r.id),targetIds);assert.equal(dishes.length,58);assert.equal(new Set(dishes.map(d=>d.id)).size,58);
  for(const {name,data} of menus){
   const protectedData=structuredClone(data);
+  delete protectedData.demoFoodProfile;
   for(const dish of protectedData.dishes){
    if(targetIds.includes(dish.id)||laterVideoIds.has(dish.id))delete dish.media.exploreVideo;
    else if(dish.media?.exploreVideo)delete dish.media.exploreVideo.loadingPoster;

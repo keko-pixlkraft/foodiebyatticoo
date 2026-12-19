@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as rules from '../src/prototype.ts';
+import {applyDemoFoodProfile} from '../src/menu-organization.ts';
 
 test('maximum dish price is inclusive and rejects unknown or invalid prices', () => {
   assert.equal(typeof rules.matchesDishPriceLimit,'function');
@@ -53,17 +54,21 @@ test('allergen exclusion uses stored lists without changing verification status'
   assert.equal(rules.matchesDeclaredGuestFilters(dish,{...filters,exclude:['Unknown']},known),false);
 });
 
-test('MIZORA Fish exclusion yields 40 actual menu records; combined exclusions retain only matching records', () => {
+test('MIZORA exclusions account for the demo recipes and withhold records with unknown ingredients', () => {
   const read=name=>JSON.parse(readFileSync(new URL('../public/'+name,import.meta.url)));
-  const menu=[...read('mizora.json').dishes,...read('mizora-drinks.json').dishes].filter(d=>d.live);
+  const food=read('mizora.json');
+  const baseline=[...food.dishes,...read('mizora-drinks.json').dishes];
+  const menu=applyDemoFoodProfile(baseline,baseline,food.demoFoodProfile).filter(d=>d.live);
   const known=['Gluten','Crustaceans','Eggs','Fish','Peanuts','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'];
   const filters={preferences:[],exclude:['Fish'],spice:null,calorie:null,price:null};
-  const matches=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,filters,known));
-  assert.equal(menu.length,48);assert.equal(matches.length,40);
+  const matches=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,filters,known,true));
+  assert.equal(menu.length,56);
+  assert.ok(matches.some(d=>d.id==='mizora-drink-17'),'defined plain cucumber water remains visible');
+  assert.ok(!matches.some(d=>['mizora-22','mizora-drink-04'].includes(d.id)),'unknown Mochi and Champagne are omitted');
   assert.ok(matches.some(d=>d.id==='mizora-20'),'Yuzu Cheesecake has no listed Fish');
   assert.ok(!matches.some(d=>['mizora-03','mizora-18'].includes(d.id)),'Fish-listed crudo and lamb are excluded');
   assert.ok(menu.every(d=>d.allergensVerified===false),'sample declarations remain unverified');
-  const combined=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,{...filters,exclude:['Fish','Milk'],price:20,calorie:300},known));
+  const combined=menu.filter(d=>rules.matchesDeclaredGuestFilters(d,{...filters,exclude:['Fish','Milk'],price:20,calorie:300},known,true));
   assert.ok(combined.length>0);
   assert.ok(combined.every(d=>!d.allergens.includes('Fish')&&!d.allergens.includes('Milk')&&d.price<=20&&d.nutrition.kcal<300));
 });

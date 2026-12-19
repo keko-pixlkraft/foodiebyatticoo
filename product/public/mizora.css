@@ -222,6 +222,8 @@
 .chili-options .food-icon { width:18px; height:21px; }
 .chili-options button[aria-pressed="true"] .food-icon { color:#612e34; }
 [data-restaurant="mizora"] .icon-filter-sheet .filter-warning { padding:0; margin:2px 0 8px; color:#b6a18f; background:none; border:0; font:350 9px/1.6 'Instrument Sans',Arial,sans-serif; }
+[data-restaurant="mizora"] .icon-filter-sheet .demo-food-note { margin:8px 0 0; font-size:11px; }
+[data-restaurant="mizora"] .venue-menu .demo-filter-results { margin:0 0 8px; color:inherit; font-size:11px; }
 [data-restaurant="mizora"] .icon-filter-sheet .filter-sheet-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 20px max(18px,env(safe-area-inset-bottom)); border-top:1px solid #f3e6d418; background:#1b1615; flex-shrink:0; }
 [data-restaurant="mizora"] .icon-filter-sheet .filter-reset { border:0; background:none; color:#cbb6a4; font-size:10px; padding:10px 0; }
 [data-restaurant="mizora"] .icon-filter-sheet .filter-sheet-actions .primary-btn { display:flex; align-items:center; justify-content:center; gap:9px; min-height:42px; padding:12px 16px; border:0; border-radius:8px; box-shadow:none; color:#211918; background:#e6d8c7; font-size:11px; }

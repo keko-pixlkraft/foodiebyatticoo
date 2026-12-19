@@ -3351,5 +3351,413 @@
     "mizora-30",
     "mizora-31",
     "mizora-32"
-  ]
+  ],
+  "demoFoodProfile": {
+    "revision": 1,
+    "items": {
+      "mizora-01": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fish and fresh wasabi. The mild level describes the fish; wasabi is on the side. Dipping sauce is a separate accompaniment."
+        },
+        "allergens": [
+          "Fish"
+        ]
+      },
+      "mizora-03": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Avocado purée, lime pearls made with plant-based setting agents, and fresh yuzu juice."
+        },
+        "allergens": [
+          "Fish"
+        ]
+      },
+      "mizora-04": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Tuna and caviar with gluten-free kimchi seasoning, tamari and sesame. Use rice-based nori crisps."
+        },
+        "allergens": [
+          "Fish",
+          "Soy",
+          "Sesame"
+        ]
+      },
+      "mizora-06": {
+        "spice": 0
+      },
+      "mizora-02": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Beef tartare with egg yolk, pickled mustard seeds and potato wafers prepared with oil."
+        },
+        "allergens": [
+          "Eggs",
+          "Mustard"
+        ]
+      },
+      "mizora-08": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "lactoseFree"
+          ],
+          "note": "Vegetable salad with egg-and-mustard wasabi aioli made with oil and without fish seasoning."
+        },
+        "allergens": [
+          "Eggs",
+          "Mustard"
+        ]
+      },
+      "mizora-09": {
+        "spice": 0
+      },
+      "mizora-12": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Beet, green apple, avocado, sesame, alcohol-free gluten-free tamari and lotus crisps prepared separately. The fictional Kosher and Halal scenarios use appropriately sourced ingredients and separate preparation."
+        },
+        "allergens": [
+          "Sesame",
+          "Soy"
+        ]
+      },
+      "mizora-07": {
+        "spice": 0
+      },
+      "mizora-10": {
+        "spice": 0
+      },
+      "mizora-14": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Whole branzino, olive oil, herbs, kalamata olives and citrus."
+        },
+        "allergens": [
+          "Fish"
+        ]
+      },
+      "mizora-17": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Steak with mushroom stock, bok choy and a gluten-free tamari ginger dressing."
+        },
+        "allergens": [
+          "Soy"
+        ]
+      },
+      "mizora-19": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Crisp Brussels sprouts with honey, gluten-free tamari and balsamic."
+        },
+        "allergens": [
+          "Soy"
+        ]
+      },
+      "mizora-20": {
+        "spice": 0
+      },
+      "mizora-21": {
+        "spice": 0
+      },
+      "mizora-22": {
+        "spice": 0,
+        "allergens": null
+      },
+      "mizora-25": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Edamame, tahini, lemon, olive oil and wheat flatbread. The fictional Kosher and Halal scenarios use appropriately sourced ingredients and separate preparation."
+        },
+        "allergens": [
+          "Gluten",
+          "Soy",
+          "Sesame"
+        ]
+      },
+      "mizora-26": {
+        "spice": 0
+      },
+      "mizora-27": {
+        "spice": 0
+      },
+      "mizora-28": {
+        "spice": 0,
+        "recipe": {
+          "preferences": [],
+          "note": "Shrimp with garlic, herbs, oil and lemon juice. Sulphites remain possible if used to treat the shrimp."
+        },
+        "allergens": [
+          "Crustaceans",
+          "Sulphites"
+        ]
+      },
+      "mizora-29": {
+        "spice": 0
+      },
+      "mizora-30": {
+        "spice": 0
+      },
+      "mizora-31": {
+        "spice": 0
+      },
+      "mizora-05": {
+        "spice": 1
+      },
+      "mizora-11": {
+        "spice": 1
+      },
+      "mizora-13": {
+        "spice": 1,
+        "recipe": {
+          "preferences": [
+            "glutenFree"
+          ],
+          "note": "Grilled shrimp with gluten-free rice miso, butter and shiso."
+        },
+        "allergens": [
+          "Crustaceans",
+          "Milk",
+          "Soy"
+        ]
+      },
+      "mizora-15": {
+        "spice": 1
+      },
+      "mizora-16": {
+        "spice": 1,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Black cod with mushroom stock, ginger, bok choy, gluten-free rice miso and chili sauce."
+        },
+        "allergens": [
+          "Fish",
+          "Soy"
+        ]
+      },
+      "mizora-23": {
+        "spice": 1,
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Ribeye with olive oil, rosemary and a medium-hot yuzu kosho marinade. No butter in this demo preparation."
+        },
+        "allergens": []
+      },
+      "mizora-24": {
+        "spice": 1,
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Corn with chili and feta made with microbial rennet."
+        },
+        "allergens": [
+          "Milk"
+        ]
+      },
+      "mizora-18": {
+        "spice": 2,
+        "recipe": {
+          "preferences": [
+            "halal"
+          ],
+          "note": "Hot chipotle glaze with a measured chili dose and shiso yogurt. Fictional Halal preparation uses Halal-sourced lamb, alcohol-free glaze and separate utensils. The furikake contains sesame and fish."
+        },
+        "allergens": [
+          "Milk",
+          "Sesame",
+          "Fish"
+        ]
+      },
+      "mizora-32": {
+        "spice": 2,
+        "recipe": {
+          "preferences": [],
+          "note": "Penne with a hot tomato and red chili sauce, basil and a cheese garnish."
+        },
+        "allergens": [
+          "Gluten",
+          "Milk"
+        ]
+      },
+      "mizora-drink-01": {
+        "allergens": null
+      },
+      "mizora-drink-02": {
+        "allergens": null
+      },
+      "mizora-drink-03": {
+        "allergens": null
+      },
+      "mizora-drink-04": {
+        "allergens": null
+      },
+      "mizora-drink-05": {
+        "allergens": null
+      },
+      "mizora-drink-06": {
+        "allergens": null
+      },
+      "mizora-drink-07": {
+        "allergens": null
+      },
+      "mizora-drink-08": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree"
+          ],
+          "note": "Cranberry juice, water and cane sugar."
+        }
+      },
+      "mizora-drink-09": {
+        "allergens": null
+      },
+      "mizora-drink-10": {
+        "allergens": null
+      },
+      "mizora-drink-11": {
+        "allergens": null
+      },
+      "mizora-drink-12": {
+        "allergens": null
+      },
+      "mizora-drink-13": {
+        "allergens": null
+      },
+      "mizora-drink-14": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree"
+          ],
+          "note": "Fresh grapefruit juice."
+        }
+      },
+      "mizora-drink-15": {
+        "allergens": null
+      },
+      "mizora-drink-16": {
+        "allergens": null
+      },
+      "mizora-drink-17": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree"
+          ],
+          "note": "Water, cucumber and ice."
+        }
+      },
+      "mizora-drink-18": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree"
+          ],
+          "note": "Fresh orange juice."
+        }
+      },
+      "mizora-drink-19": {
+        "allergens": null
+      },
+      "mizora-drink-20": {
+        "allergens": null
+      },
+      "mizora-drink-21": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree",
+            "glutenFree"
+          ],
+          "note": "Fresh pineapple juice."
+        }
+      },
+      "mizora-drink-22": {
+        "allergens": null
+      },
+      "mizora-drink-23": {
+        "allergens": null
+      },
+      "mizora-drink-24": {
+        "allergens": null
+      },
+      "mizora-drink-25": {
+        "allergens": [
+          "Gluten"
+        ]
+      },
+      "mizora-drink-26": {
+        "allergens": null
+      }
+    }
+  }
 }

@@ -197,12 +197,13 @@ export function formatGuestPriceLimit(limit: number | null, currency: string, lo
 
 type DeclaredFilterDish = {
   price?: unknown;
-  allergens?: readonly string[];
+  allergens?: readonly string[] | null;
   allergensVerified?: boolean;
   allergensComplete?: boolean;
   dietaryVerified?: boolean;
   kosherVerified?: boolean;
   dietary?: Record<string, boolean | number | undefined>;
+  demoRecipe?: { preferences: readonly string[] };
   nutrition?: Nutrition | null;
 };
 type DeclaredGuestFilters = {
@@ -216,17 +217,23 @@ export function hasVerifiedAllergenDeclaration(dish: DeclaredFilterDish, knownAl
   return dish.allergensVerified === true && dish.allergensComplete !== false && Array.isArray(dish.allergens) &&
     dish.allergens.every(key => knownAllergens.includes(key));
 }
-export function matchesDeclaredGuestFilters(dish: DeclaredFilterDish, filters: DeclaredGuestFilters, knownAllergens: readonly string[]): boolean {
-  const declared=filters.preferences.filter(key=>key!=='kosher');
-  if(declared.length&&(dish.dietaryVerified!==true||declared.some(key=>dish.dietary?.[key]!==true)))return false;
-  if(filters.preferences.includes('kosher')&&(dish.kosherVerified!==true||dish.dietary?.kosher!==true))return false;
+export function hasDeclaredPreference(dish: DeclaredFilterDish, key: string, mizoraDemo = false): boolean {
+  const verified = key === 'kosher' ? dish.kosherVerified : dish.dietaryVerified;
+  if (verified === true) return dish.dietary?.[key] === true;
+  return mizoraDemo && dish.demoRecipe?.preferences.includes(key) === true;
+}
+
+export function matchesDeclaredGuestFilters(dish: DeclaredFilterDish, filters: DeclaredGuestFilters, knownAllergens: readonly string[], mizoraDemo = false): boolean {
+  if (!filters.preferences.every(key => hasDeclaredPreference(dish, key, mizoraDemo))) return false;
   if (filters.exclude.length) {
     // Exclusion uses the supplied list, including estimates; verification remains a separate status.
     if (!Array.isArray(dish.allergens) || dish.allergens.some(key => !knownAllergens.includes(key)) || filters.exclude.some(key => !knownAllergens.includes(key) || dish.allergens!.includes(key))) return false;
+    if (mizoraDemo && !dish.allergens.length && !hasVerifiedAllergenDeclaration(dish, knownAllergens) &&
+        !(dish.demoRecipe && dish.allergensComplete === true)) return false;
   }
   if (filters.spice !== null) {
     const spice = dish.dietary?.spice;
-    if (typeof spice !== 'number' || !Number.isFinite(spice) || spice < 0 || spice > filters.spice) return false;
+    if (typeof spice !== 'number' || !Number.isFinite(spice) || spice < 0 || (mizoraDemo ? spice !== filters.spice : spice > filters.spice)) return false;
   }
   return matchesCalorieLimit(dish.nutrition, filters.calorie) && matchesDishPriceLimit(dish.price, filters.price);
 }

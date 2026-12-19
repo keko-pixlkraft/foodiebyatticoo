@@ -1,6 +1,39 @@
 export type MenuLanguage='en'|'de'|'es'|'ru'|'fr'|'pt-BR';
 export type MainMenuCollection={id:string;name:string;de:string;es:string;ru?:string;fr?:string;'pt-BR'?:string;video:string;poster:string;position:string};
 export type MenuStructure={collections:MainMenuCollection[];sectionOrder:string[]};
+type DemoRecipe = {note: string; preferences: readonly string[]};
+type DemoFoodEntry = {spice?: 0 | 1 | 2; allergens?: readonly string[] | null; recipe?: DemoRecipe};
+type DemoFoodProfile = {revision: number; items: Record<string, DemoFoodEntry>};
+type DemoFoodItem = {
+ id: string;
+ name?: string;
+ summary?: string;
+ components?: readonly string[];
+ dietary?: Record<string, boolean | number | undefined>;
+ dietaryVerified?: boolean;
+ kosherVerified?: boolean;
+ allergensVerified?: boolean;
+ allergenOwnerEdited?: boolean;
+ demoFoodRevision?: number;
+};
+
+/** Layer fictional recipe data over the canonical menu without replacing owner-authored records. */
+export function applyDemoFoodProfile<T extends DemoFoodItem>(items: readonly T[], baseline: readonly DemoFoodItem[], profile?: DemoFoodProfile): T[] {
+ if (!profile) return [...items];
+ const defaults = new Map(baseline.map(item => [item.id, item]));
+ return items.map(item => {
+  const entry = profile.items[item.id], seed = defaults.get(item.id);
+  if (!entry || !seed || item.demoFoodRevision === profile.revision || item.allergenOwnerEdited || item.allergensVerified || item.dietaryVerified || item.kosherVerified) return item;
+  if (item.name !== seed.name || item.summary !== seed.summary || JSON.stringify(item.components ?? []) !== JSON.stringify(seed.components ?? [])) return item;
+  return {
+   ...item,
+   ...(entry.spice === undefined ? {} : {dietary: {...item.dietary, spice: entry.spice}}),
+   ...(entry.allergens === undefined ? {} : {allergens: entry.allergens, allergensComplete: entry.allergens !== null && entry.recipe !== undefined}),
+   ...(entry.recipe ? {demoRecipe: entry.recipe} : {}),
+   demoFoodRevision: profile.revision,
+  };
+ });
+}
 type EstimatedItem={id:string;nutrition?:unknown;allergens?:string[]|null;allergensVerified?:boolean;nutritionOwnerEdited?:boolean;allergenOwnerEdited?:boolean;fm04EstimateRevision?:number;allergenEstimate?:unknown;nutritionEstimate?:unknown};
 /** Fill previously blank FM-04 fields once, leaving owner-entered values authoritative. */
 export function applyMenuEstimates<T extends EstimatedItem>(items:T[],baseline:readonly T[]):T[]{
