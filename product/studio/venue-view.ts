@@ -120,7 +120,7 @@ export function venueView(local:boolean){
   <header class="vp-top"><div class="vp-wrap">
    <div class="vp-brand"><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo"><span>Platform Control</span></div>
    <button id="vp-jump">${icon('venue')}Venues</button>
-   ${local?`<button id="create" class="vp-primary">${icon('plus')}Add venue</button>`:'<span class="vp-demo">MIZORA · Demo</span>'}
+   ${local?`<button id="create" class="vp-primary">${icon('plus')}Add venue</button>`:''}
   </div></header>
   <main class="vp-wrap">
    <div class="vp-heading"><div><h1>Venue portfolio</h1><p id="subtitle">Guest activity across all venues</p></div>
@@ -139,6 +139,7 @@ export function venueView(local:boolean){
     <label class="vp-search" hidden>${icon('search')}<input type="search" aria-label="Search venues" placeholder="Search venues"></label>
    </div>
    <div id="rows"></div><p role="status" id="vp-status"></p>
+   ${local?'':'<footer class="vp-data-note">Guest activity is based on illustrative data.</footer>'}
   </main>`;
  const search=el<HTMLInputElement>('.vp-search input'),rows=el('#rows');
  function syncUrl(){

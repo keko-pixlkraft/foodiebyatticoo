@@ -25,7 +25,7 @@ body.venue-portal[data-surface=owner]{
 .vp-top #vp-jump{font-size:15px;position:relative;color:#783518;min-height:78px}
 #vp-jump:after{content:"";position:absolute;inset:auto 10px -1px;height:3px;background:#a55029;border-radius:9px}
 #vp-jump .owner-glyph{width:30px;height:30px}
-.vp-demo{color:var(--muted-brown);font-weight:550;padding-left:28px;border-left:1px solid var(--hairline);font-size:13px}
+.vp-data-note{color:var(--muted-brown);font-size:12px;margin-top:16px}
 .venue-portal #app .vp-primary{color:#fff7e7;background:linear-gradient(120deg,#a85930,#76361d);border-color:#7b3b2080;box-shadow:inset 0 1px #ffd4af52,0 3px 9px #75351420;padding-inline:16px}
 .vp-primary .owner-glyph{filter:drop-shadow(0 1px 1px #51210c99)}
 .vp-heading{justify-content:space-between;gap:18px;flex-wrap:wrap;margin:clamp(24px,2.4vw,40px) 0 22px}
@@ -155,7 +155,6 @@ body.venue-portal[data-surface=owner]{
  .vp-top #vp-jump{font-size:13px;padding:4px}
  .vp-top #vp-jump svg{width:23px}
  .vp-brand img{width:92px}
- .vp-demo{font-size:11px;padding-left:9px}
  .venue-portal #app #create{padding:7px 9px;font-size:12px;gap:3px;min-height:36px}
  #create .owner-glyph{width:16px}
  .vp-heading{gap:14px;margin:20px 0 14px}
@@ -197,7 +196,6 @@ body.venue-portal[data-surface=owner]{
  .vp-stat{padding-inline:7px}
  .vp-stat span{font-size:11px}
  .vp-stat strong{font-size:23px}
- .vp-demo{border:none;padding:0;font-size:10px}
  .vp-top #vp-jump svg{display:none}
  .vp-actions :is(a,button),.venue-portal #app .vp-actions .vp-primary{font-size:11px}
 }
