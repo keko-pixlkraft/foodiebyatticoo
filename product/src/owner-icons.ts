@@ -38,6 +38,12 @@ const book=path('copper','M3 6q7-3 13 1 6-4 13-1v21q-7-2-13 1-6-3-13-1Z')+
   path('ivory','M3 5q7-3 13 1 6-4 13-1v19q-7-2-13 1-6-3-13-1Z')+line('M16 6v19M6.5 10q3-1 6 0M6.5 14q3-1 6 0M6.5 18h4')+
   path('salmon','M20 5V15l3-2.5 3 2.5V4Z');
 const art:Record<string,string>={
+  venue:box('ivory',4,10,24,18,2)+box('slate',8,17,7,7,1)+box('copper',19,17,6,11,1)+
+    path('ivory','M6 4h20l4 7q0 6-7 2-3 4-7 0-4 4-7 0-7 4-7-2Z')+
+    path('copper','M6 4h5l-2 9q-7 4-7-2ZM15 4h5l1 9q-2 3-6 0ZM24 4h2l4 7q0 5-5 3Z')+
+    line('M3 28h26M8 5h16',edge,1.3)+dot(21,23,1,light),
+  dusk:oval('gold',16,15,8.5)+path('copper','M3 18h26l-3 5H6Z')+
+    line('M2 18h28M7 25h18m-14 4h10M2 13h2m1-8 2 2m9-6v2m11 2-2 2m3 6h2','#ffdda3',1.8),
   menuBook:book+`<g transform="translate(12 11) scale(.67)" stroke-width="2">${pencil}</g>`,
   offers:path('copper','M2 9 25 3l2 6q-4 3 1 5l1 5-23 6Z')+
    path('ivory','M3 10h26v6a3 3 0 0 0 0 6v6H3v-6a3 3 0 0 0 0-6Z')+

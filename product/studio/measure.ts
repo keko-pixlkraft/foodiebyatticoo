@@ -55,3 +55,11 @@ export function summarize(rows:Observation[],products:Product[],changes:Change[]
 }
 export type Insight=ReturnType<typeof summarize>;
 export type Summary=Omit<Insight,'ranked'|'changes'>;
+// Send just two dish names and their counts to the portfolio. No photos or guest records.
+export function venueSummary({ranked,changes:_,...summary}:Insight){
+ const top=(key:'views'|'adds')=>{
+  const best=ranked.reduce<typeof ranked[number]|undefined>((a,b)=>b[key]>(a?.[key]??0)?b:a,undefined);
+  return best?{name:best.name,count:best[key],ties:ranked.filter(d=>d[key]===best[key]).length-1}:null;
+ };
+ return {summary,mostViewed:top('views'),mostSaved:top('adds')};
+}

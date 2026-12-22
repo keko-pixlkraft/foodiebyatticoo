@@ -2,37 +2,15 @@
 [data-palette="Lagoon"]{--tone:#175e60;--tint:#cbe4de}
 [data-palette="Olive"]{--tone:#525d36;--tint:#e1e3c7}
 [data-palette="Slate"]{--tone:#38495c;--tint:#d4dde7}
-.studio .owner-logo img{max-width:100%;height:auto}
-.studio .owner-nav svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:21px}
-.studio .totals{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;font-size:14px}
-.studio .totals div{padding:0 clamp(14px,2vw,40px)}
-.studio .totals div+div{border-left:1px solid #9257344a}
-.studio .totals strong{font:normal clamp(26px,2.4vw,40px) Georgia,serif;display:block;margin-top:6px}
-.studio .totals div{display:flex;flex-direction:column;justify-content:space-between}
-.studio .directory,.studio .tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.studio main .directory{margin:36px 0 16px}
+.studio .directory{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .studio .directory h2{margin:0;font:normal 26px Georgia,serif}
-.studio #rows{padding:0 22px}
-.studio #rows>p{padding:25px 0}
-.studio article{display:grid;align-items:center;grid-template-columns:112px minmax(140px,1fr) minmax(120px,.5fr) auto;gap:22px;padding:24px 0;font-size:14px}
-.studio article+article{border-top:1px solid #9257344a}
-.studio .mark,.studio #sample{display:grid;place-items:center;overflow:hidden;height:74px;padding:12px;border-radius:12px;background:linear-gradient(125deg,#ffffff22,transparent),var(--tone);color:#fff7ea;font:24px Georgia,serif;box-shadow:inset 0 1px 0 #ffffff35}
-.studio :is(.mark,#sample) img{width:100%;height:50px;object-fit:contain}
-.studio article h3{margin:0;font:normal 24px Georgia,serif;overflow-wrap:anywhere}
-.studio article small{display:block;color:#714932;font-size:13px;margin-top:6px}
-.studio .tools{justify-content:flex-end;column-gap:22px}
-.studio button:is([data-edit],.remove,.close){appearance:none;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
-.studio .tools [data-edit]{border:1px solid #92573470;border-radius:10px;padding:11px 16px;background:#fff9ef45}
+.studio #sample{display:grid;place-items:center;overflow:hidden;height:74px;padding:12px;border-radius:12px;background:linear-gradient(125deg,#ffffff22,transparent),var(--tone);color:#fff7ea;font:24px Georgia,serif;box-shadow:inset 0 1px 0 #ffffff35}
+.studio #sample img{width:100%;height:50px;object-fit:contain}
+.studio button:is(.remove,.close){appearance:none;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
 .studio button.close{font-size:26px}
-.studio .tools a:not(.secondary-btn){padding-block:12px}
 .studio :is(a,button,input,select):focus-visible{outline:2px solid #95472a;outline-offset:3px}
-.studio .sidebar-bottom .restaurant-tile{border:none}
-.studio .tools :is(a,button){transition:background .16s ease,box-shadow .16s ease}
-.studio .tools :is([data-edit],.secondary-btn):hover{box-shadow:0 3px 12px #643f2120}
 .studio a,.studio .remove{color:inherit;text-decoration:none}
-.studio .tools :is(a,button):not(.secondary-btn):hover,.studio .remove:hover{text-decoration:underline;text-underline-offset:5px}
-.studio .tools .secondary-btn{background:#734c37;color:white}
-.studio meter{accent-color:var(--tone);width:65%}
+.studio .remove:hover{text-decoration:underline;text-underline-offset:5px}
 .studio dialog{box-sizing:border-box;width:min(560px,96vw);max-height:92dvh;background:#f9eee0;color:#3d271a;border:1px solid #fff9ee;border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 96px #24170d55}
 .studio dialog::backdrop{background:#27170966;backdrop-filter:blur(8px)}
 .studio .close{font-size:26px;min-width:36px}
@@ -59,24 +37,7 @@ body[data-surface=guest][data-palette]:not([data-palette=Champagne]) .phone-scre
  background:linear-gradient(165deg,var(--tone),var(--tint) 32%,#fff5e8 85%)!important}
 body[data-surface=guest][data-palette]:not([data-palette=Champagne]) :is(.quick-tab.is-active,.mizora-dock){background:var(--tone)!important}
 body[data-surface=guest][data-palette]:not([data-palette=Champagne]) .mizora-dock button:not(.is-active){background:#0002!important}
-@media(max-width:1150px){
- .studio article{grid-template-columns:100px 1fr auto;gap:14px}
- .studio .tools{grid-column:2/-1;justify-content:start}
-}
 @media(max-width:900px){
- .studio .owner-shell{display:block!important;overflow:auto!important}
- .studio .owner-sidebar{display:flex!important;position:static!important;height:auto!important;width:100%!important;padding:12px!important;flex-direction:row;align-items:center;justify-content:space-between}
- .studio .owner-sidebar .owner-logo{display:block!important;margin:0!important;width:105px;padding:6px}
- .studio .owner-nav{display:flex!important;flex-direction:row;gap:4px}
- .studio .owner-nav button{width:auto;padding:8px;font-size:13px}
- .studio .sidebar-bottom,.studio .owner-nav svg{display:none!important}
- .studio .owner-main{height:auto;overflow:visible;padding:20px 14px!important}
- .studio .totals{font-size:12px}
- .studio article{grid-template-columns:78px 1fr}
- .studio .tools,.studio article>div:nth-child(3){grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:13px}
- .studio .tools .secondary-btn{padding:9px;font-size:13px}
- .studio article small{margin:0}
- .studio #rows{padding:0 12px}
  .studio .swatches,.studio .fields{grid-template-columns:1fr 1fr}
  .studio .fields>label{grid-column:1/-1}
 }

@@ -30,24 +30,6 @@ function service(periods:Summary['periods']){
  ${bars(periods.map(p=>p.views),times,'views',labels.map(v=>v+':00'),periods.map(p=>p.leader))}
  <p>${!high?'Dish views will appear here by time of day.':top.length>1?'Shared peak · '+num(high)+' views in '+top.length+' time windows':times[peak]+' · '+num(high)+' view'+(high===1?'':'s')+(top[0].leader?' · '+esc(top[0].leader):'')}</p></div>`;
 }
-export function portfolioSignals(summaries:Summary[]){
- if(!summaries.length)return '';
- const sum=(k:'sessions'|'views'|'selected'|'likes'|'ms'|'explores')=>summaries.reduce((n,s)=>n+s[k],0);
- const days=summaries[0].daily.map((d,i)=>({...d,opens:summaries.reduce((n,s)=>n+s.daily[i].opens,0)}));
- const periods=summaries[0].periods.map((p,i)=>({...p,leader:null,views:summaries.reduce((n,s)=>n+s.periods[i].views,0)}));
- const labels=days.map(d=>dayLabel(d.date));
- const count=days.reduce((n,d)=>n+d.opens,0);
- return `<div class="sig-stats">
- ${stat('session','Menu visits',num(sum('sessions')),num(count)+(count===1?' menu open':' menu opens'))}
- ${stat('view','Dish views',num(sum('views')),'Once per dish per visit')}
- ${stat('heart','Selection rate',rate(sum('selected'),sum('sessions')),num(sum('selected'))+(sum('selected')===1?' visit with a selection':' visits with a selection'))}
- ${stat('time','Viewing time',seconds(sum('ms'),sum('explores')),'Average per dish in Explore')}
- ${stat('like','Likes',num(sum('likes')),'Current total')}
- </div><div class="sig-charts"><div class="sig-trend"><div class="sig-eyebrow">Across venues</div>
- <h3>Menu opens <em>${num(count)}</em></h3>
- ${bars(days.map(d=>d.opens),labels,'opens',labels.map((s,i)=>i===days.length-1||i%Math.ceil(days.length/5)===0&&i<days.length-2?s:''))}
- <p>${count?'Daily opens in each venue’s local time.':'Waiting for the first guest to open a menu.'}</p></div>${service(periods)}</div>`;
-}
 function highlights(s:Insight){
  type Dish=Insight['ranked'][number];
  const cards=[];
