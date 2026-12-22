@@ -12,8 +12,8 @@ const icons={
  time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',
  like:'M3 10h4v11H3zM7 11l5-6 1-3c3 0 3 3 2 7h5c1.6 0 2 1.2 1.6 3l-2 7q-.5 2-3 2H7'
 };
-function stat(icon:keyof typeof icons,label:string,value:string,note:string){
- return `<div class="sig-stat"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[icon]}"/></svg>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
+function stat(icon:keyof typeof icons,label:string,value:string,note:string,glyph?:string){
+ return `<div class="sig-stat"><span>${glyph||`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[icon]}"/></svg>`}${label}</span><strong>${value}</strong><small>${note}</small></div>`;
 }
 function bars(values:number[],labels:string[],unit:string,short:string[],leaders:(string|null|undefined)[]=[]){
  const max=Math.max(...values,1);
@@ -61,7 +61,7 @@ function highlights(s:Insight){
  }
  return cards.length?'<div class="sig-highlights">'+cards.join('')+'</div>':'';
 }
-export function ownerSignals(s:Insight,source:string){
+export function ownerSignals(s:Insight,source:string,illustration?:(name:string)=>string){
  const title=source==='empty'?'Empty preview':'Guest activity';
  const rows=s.ranked.map(d=>`<tr><th scope="row"><div>${d.photo?'<img loading="lazy" src="'+esc(d.photo)+'" alt="">':''}${esc(d.name)}</div></th><td>${d.views}</td><td>${d.adds}</td><td><span class="sig-meter" style="--level:${d.views?100*d.adds/d.views:0}%">${rate(d.adds,d.views)}</span></td><td>${seconds(d.ms,d.explores)}</td><td>${d.likes}</td></tr>`).join('');
  const changes=s.changes.map(c=>{
@@ -72,9 +72,9 @@ export function ownerSignals(s:Insight,source:string){
  return `<section class="sig-owner panel" aria-label="Guest engagement"><div class="sig-eyebrow">${title} · All dishes</div><h2>What catches your guests’ attention?</h2>
  ${highlights(s)}
  <div class="sig-charts"><div class="sig-stats">
- ${stat('time','Viewing time',seconds(s.ms,s.explores),'Average per dish in Explore')}
- ${stat('heart','Selected after viewing',rate(s.adds,s.views),num(s.adds)+' of '+num(s.views)+' dish views')}
- ${stat('like','Likes',num(s.likes),'Current total')}
+ ${stat('time','Viewing time',seconds(s.ms,s.explores),'Average per dish in Explore',illustration?.('clock'))}
+ ${stat('heart','Selected after viewing',rate(s.adds,s.views),num(s.adds)+' of '+num(s.views)+' dish views',illustration?.('heart'))}
+ ${stat('like','Likes',num(s.likes),'Current total',illustration?.('like'))}
  </div>${service(s.periods)}</div>
  <h3>Dish performance</h3><p>A view counts once per visit when at least half the dish is visible for a second. Viewing time pauses when guests leave the screen or stop interacting for 30 seconds.</p>
  ${rows?`<div class="sig-table" tabindex="0"><table><thead><tr><th>Dish</th><th>Views</th><th>Selected</th><th>Selected after view</th><th>Avg. time</th><th>Likes now</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="sig-empty">Dish results appear here once guests start exploring the menu.</div>'}

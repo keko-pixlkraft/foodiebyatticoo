@@ -138,11 +138,11 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
   if(options.unavailable) return `<section class="panel ai-dashboard"><h2>Analytics unavailable</h2><p>Browser storage could not be read reliably. No activity totals can be shown.</p><button class="secondary-btn" data-act="analytics-retry">Try again</button><button class="secondary-btn" data-act="analytics-source" data-value="example">View illustrative example</button></section>`;
   const {summary:s,escape:e,icon,period} = options;
   const metrics=[
-    ['Menu opens',number(s.menuViews),'eye',`${s.sessions} visits`],
-    ['Dish details',number(s.interactions),'spark','Opens and detail taps'],
+    ['Menu opens',number(s.menuViews),'book',`${s.sessions} visits`],
+    ['Dish details',number(s.interactions),'search','Opens and detail taps'],
     [options.shared?'Selection adds':'Wishlist additions',number(s.additions),'heart',`${s.increases} quantity increases · ${s.removals} removals`],
     [options.shared?'Selection rate':'Add-to-wishlist session rate',rate(s.sessionRate),'percent',`${s.addSessions} / ${s.sessions} visits with a selection`],
-    options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'layers','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Not shown for sample data'],
+    options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Not shown for sample data'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
     <div class="ai-toolbar"><p>${options.source==='example'?(options.mizora?'MIZORA · Demo':'Demo'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>

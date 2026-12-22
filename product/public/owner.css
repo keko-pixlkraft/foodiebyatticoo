@@ -389,3 +389,74 @@ html:has(body[data-surface="owner"]) { scrollbar-gutter:stable; }body[data-surfa
   border-color:var(--owner-action);
 }
 [data-background="warm"] .settings-layout .preferences-list dd { color:var(--owner-muted); }
+
+/* Optical sizing for the owner illustrations. No extra hit targets or icon tiles. */
+.owner-shell .owner-glyph {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 #fff8df75) drop-shadow(0 1px 1px #57260624);
+}
+.owner-shell .owner-sidebar .owner-nav button { gap: 12px; padding: 8px 14px; }
+.owner-shell .owner-nav button .owner-glyph { width: 29px; height: 29px; }
+.owner-shell :is(.owner-sidebar,.owner-mobile-bar,.active) .owner-glyph {
+  filter: drop-shadow(0 1.5px 1px #2c130952);
+}
+.owner-shell :is(.owner-filter-tabs .active,.offer-templates button) {
+  --oc-detail: #ffdfab;
+}
+.owner-shell .owner-mobile-bar button .owner-glyph { width: 23px; height: 23px; }
+.owner-shell .owner-filter-tabs button { padding: 7px 15px; gap: 13px; }
+.owner-shell .owner-filter-tabs button .owner-glyph { width: 30px; height: 30px; }
+.owner-shell .menu-summary .owner-metric { column-gap: 17px; }
+.owner-shell .menu-summary .owner-glyph { width: 42px; height: 42px; }
+.owner-shell .qr-summary .owner-glyph { width: 31px; height: 31px; }
+.owner-shell .illustrated-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.owner-shell :is(.illustrated-heading,.settings-card-heading,.request-form-heading,.qr-intro-title) > .owner-glyph {
+  width: 35px; height: 35px;
+}
+.owner-shell .media-change-options .owner-glyph { width: 29px; height: 29px; }
+.owner-shell .offer-templates button { display: inline-flex; gap: 6px; align-items: center; padding: 7px 10px; }
+.owner-shell .offer-templates .owner-glyph { width: 25px; height: 25px; }
+.owner-shell .offer-list-item > .owner-glyph { width: 33px; height: 33px; }
+.owner-shell .offer-list-item > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.owner-shell .offer-list-item > b { max-width: 30%; overflow-wrap: anywhere; }
+.owner-shell .ai-kpis article > .owner-glyph,
+.owner-shell .sig-owner .sig-stat .owner-glyph { width: 31px; height: 31px; }
+.owner-shell .row-edit .owner-glyph { width: 17px; height: 17px; filter: none; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .owner-shell :is(.owner-nav,.owner-filter-tabs,.offer-templates) button .owner-glyph {
+    transition: transform .18s ease-out;
+  }
+  .owner-shell :is(.owner-nav,.owner-filter-tabs,.offer-templates) button:is(:hover,:focus-visible) .owner-glyph {
+    transform: translateY(-1px) scale(1.05);
+  }
+}
+@media (max-width:1300px) {
+  .owner-shell .owner-filter-tabs button { padding-inline: 9px; gap: 8px; }
+  .owner-shell .owner-filter-tabs button .owner-glyph { width: 26px; height: 26px; }
+  .owner-shell .menu-summary .owner-glyph { width: 34px; height: 34px; }
+  .owner-shell .qr-summary .owner-glyph,
+  .owner-shell .ai-kpis article > .owner-glyph { width: 24px; height: 24px; }
+  .owner-shell .qr-summary .owner-metric { grid-template-columns: auto 1fr; column-gap: 8px; padding-inline: 10px; }
+  .owner-shell .qr-summary .owner-metric > .owner-glyph { display: block; }
+}
+@media (max-width:1100px) {
+  .owner-shell .owner-sidebar .owner-nav button { padding-inline: 8px; gap: 8px; }
+  .owner-shell .owner-nav button .owner-glyph { width: 25px; height: 25px; }
+  .owner-shell .menu-summary .owner-metric { column-gap: 10px; }
+}
+@media (max-width:760px) {
+  .owner-shell .menu-summary .owner-glyph { width: 29px; height: 29px; }
+  .owner-shell .qr-summary .owner-metric { grid-template-columns: 1fr; justify-items: center; padding: 0 4px; border-top: 0; }
+  .owner-shell .qr-summary .owner-metric > .owner-glyph { grid-row: auto; margin-bottom: 3px; }
+  .owner-shell .offer-list-item { padding: 11px; gap: 7px; }
+  .owner-shell .offer-list-item > .owner-glyph { width: 26px; height: 26px; }
+  .owner-shell .sig-owner .sig-stat .owner-glyph { width: 24px; height: 24px; }
+}
