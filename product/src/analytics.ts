@@ -146,8 +146,13 @@ export class AnalyticsRecorder {
   }
 }
 
+let calendar:Intl.DateTimeFormat|undefined,calendarZone:string|undefined;
 export function localDateKey(value: string | number, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));
+  if(!calendar||calendarZone!==timeZone){
+    calendar=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
+    calendarZone=timeZone;
+  }
+  const parts = calendar.formatToParts(new Date(value));
   return ['year','month','day'].map(type => parts.find(part => part.type === type)?.value).join('-');
 }
 export function analyticsPeriod(days: number, now: number, timeZone: string): Period {

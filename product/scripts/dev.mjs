@@ -5,6 +5,7 @@ import { extname, resolve } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
+import {presentationFiles} from './presentation-files.mjs';
 const publicDirectory = new URL('../public/', import.meta.url);
 const entryFiles = new Set(['index.html', 'demo.html', 'demo.css', 'app.js', 'styles.css', 'owner.css', 'prototype.js', 'analytics.js', 'analytics-browser.js', 'analytics-view.js', 'analytics.css', 'mizora.json', 'mizora-drinks.json', 'moments.css', 'moments.js', 'explore-media.js', 'guest-welcome.js','main-menu.js','menu-organization.js','guest-navigation.js', 'guest-welcome.css', 'charges-view.js', 'ax06.css','featured-view.js','fm05.css','main-menu.css', 'ax03.css', 'mizora.css', 'sales-demo.html', 'sales-demo.css', 'sales-demo.js', 'sales-session.js']);
 const mediaPath = /^assets\/(?:mizora-fm04\/dish-(?:02|2[5-9]|3[0-2])-(?:explore|overview)\.jpg|mizora-main-menu\/(?:lunch|dinner(?:-v2)?|sushi|desserts|drinks)\.(?:mp4|jpg)|mizora-videos\/mizora-(?:drink-(?:01|04|19|25)|02|07|13|16|17|18|20|23|24|25|26|27|28|29|31|32)(?:\.mp4|-poster\.jpg)|mizora-drinks\/mizora-drink-[0-9]{2}-(?:(?:subject|backdrop)\.jpg|moment\.png)|brand\/(?:foodie-logo-final(?:-transparent)?\.png|foodie-dot\.svg|foodie-dot-32\.png|foodie-touch-180\.png)|background-refresh\/(?:mobile|desktop)\.webp|icons-v2\/(?:ICON_MANIFEST\.json|licenses\/MenuDesign_README_UNMODIFIED\.txt|(?:allergens|preferences|utility)\/[a-z0-9-]+\.svg)|(?:explore|overview)\/[a-z0-9-]+\.webp|mizora\/(?:dish-[0-9]{2}-(?:fm03-)?(?:explore|overview)\.jpg|logo(?:-transparent)?\.png|(?:establishment|slate-background)\.png)|qr-mizora\/table-[0-9]{2}\.svg|brands\/(?:google-g\.png|facebook-logo-primary\.png|instagram-glyph-white\.svg|(?:instagram|tiktok)-round\.webp)|flags\/(?:us|gb|de|es|ru|fr|br)\.svg|fonts\/(?:(?:geist|instrument-sans)\.woff2|libre-caslon-text\.ttf)|qr\/table-[0-9]{2}\.(?:png|svg))$/;
@@ -30,8 +31,9 @@ export function createPreviewServer({ built = false } = {}) {
     }
 
     const [pathname] = request.url.split('?');
-    const path = pathname === '/sales-demo' ? 'sales-demo.html' : (pathname === '/guest' || pathname === '/owner') ? (built?'app.html':'index.html') : pathname === '/' ? 'index.html' : pathname.slice(1);
-    const extraFile = built && ['app.html', 'demo.css', 'assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
+    const path = pathname === '/atticoo' ? 'portfolio.html' : pathname === '/sales-demo' ? 'sales-demo.html' : (pathname === '/guest' || pathname === '/owner') ? (built?'app.html':'index.html') : pathname === '/' ? 'index.html' : pathname.slice(1);
+    const presentationFile=Object.hasOwn(presentationFiles,path);
+    const extraFile = presentationFile || built && ['app.html', 'demo.css', 'assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
     if (!pathname.startsWith('/') || (!entryFiles.has(path) && !mediaPath.test(path) && !extraFile)) {
       response.writeHead(404).end();
       return;
@@ -63,7 +65,10 @@ export function createPreviewServer({ built = false } = {}) {
         return;
       }
       const typedModule = ['prototype.js','analytics.js','analytics-browser.js','analytics-view.js','sales-demo.js','sales-session.js','moments.js','explore-media.js','guest-welcome.js','main-menu.js','menu-organization.js','guest-navigation.js','charges-view.js','featured-view.js'].includes(path);
-      const contents = typedModule && !built
+      const contents = presentationFile && !built
+        ? await readFile(new URL(presentationFiles[path],import.meta.url),'utf8')
+          .then(text=>Buffer.from(path.endsWith('.js')?stripTypeScriptTypes(text):text))
+        : typedModule && !built
         ? await readFile(new URL('../src/'+path.replace('.js','.ts'), import.meta.url), 'utf8')
           .then((source) => Buffer.from(stripTypeScriptTypes(source)))
         : await readFile(new URL(path, built ? new URL('../dist/', import.meta.url) : publicDirectory));

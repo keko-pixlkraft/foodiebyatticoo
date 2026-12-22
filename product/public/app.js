@@ -6,6 +6,8 @@ import { createGuestFeedback, guestFeedbackCategories, guestFeedbackStatuses, su
 
 import {AnalyticsRecorder, LocalAnalyticsRepository, aggregateAnalytics, analyticsPeriod, currentWishlistValue, exampleAnalytics} from './analytics.js';
 import {QualifiedImpressions} from './analytics-browser.js';
+import {previewReport,previewReactions,mizoraZone} from './showcase.js';
+import {ownerSignals} from './signals.js';
 import {renderAnalyticsView} from './analytics-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation,momentImagePresentation} from './explore-media.js';
@@ -17,13 +19,14 @@ import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,
 import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from './charges-view.js';
 import {LocalMomentsRepository,initialMoments,activeCampaigns,campaignStatus,campaignConflicts,validateCampaign,validatePairing,pairingFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
 
-const restaurantId = new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora';
-const restaurantProfile = restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
+const studio=window.foodieStudio;
+const restaurantId = studio?.profile.id || (new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora');
+const restaurantProfile = studio?.profile || (restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
   if (!response.ok) throw new Error('Unable to load MIZORA menu');
   return response.json();
-}) : null;
-const drinkCatalog=restaurantProfile?await fetch('./mizora-drinks.json').then(r=>{if(!r.ok)throw Error('Unable to load drink inventory');return r.json();}):null;
-if(restaurantProfile){restaurantProfile.dishes.push(...drinkCatalog.dishes);restaurantProfile.categories.push(...drinkCatalog.categories);}
+}) : null);
+const drinkCatalog=restaurantProfile&&!studio?await fetch('./mizora-drinks.json').then(r=>{if(!r.ok)throw Error('Unable to load drink inventory');return r.json();}):null;
+if(drinkCatalog){restaurantProfile.dishes.push(...drinkCatalog.dishes);restaurantProfile.categories.push(...drinkCatalog.categories);}
 const iconManifest=restaurantProfile?await fetch('./assets/icons-v2/ICON_MANIFEST.json').then(response=>{if(!response.ok)throw Error('Unable to load approved icon manifest');return response.json();}):null;
 const defaultTheme = restaurantProfile?.theme || aurelTheme;
 const themePresets = restaurantProfile ? [{name:'MIZORA',theme:defaultTheme},...sharedPresets.slice(1)] : sharedPresets;
@@ -31,7 +34,7 @@ const themePresets = restaurantProfile ? [{name:'MIZORA',theme:defaultTheme},...
 await (async () => {
 'use strict';
 let salesContext;
-try { salesContext=resolveSalesContext(window); }
+try { salesContext=studio?null:resolveSalesContext(window); }
 catch {
   document.getElementById('app').innerHTML='<main class="sales-unavailable"><h1>This presentation has ended</h1><p>Open a new interactive demo to continue.</p><a href="/sales-demo">Launch Interactive Demo</a></main>';
   return;
@@ -40,11 +43,11 @@ const localStorage=salesContext?salesContext.storage:browserStorage(window,'loca
 const sessionStorage=salesContext?salesContext.sessionStorage:browserStorage(window,'sessionStorage');
 const momentsRepository=new LocalMomentsRepository(localStorage,restaurantId);
 const defaultMomentsPreview=restaurantId==='mizora';
-let moments=momentsRepository.load(defaultMomentsPreview);
+let moments=studio?.settings.moments||momentsRepository.load(defaultMomentsPreview);
 let momentGeneration=0,momentStamp='',momentPrices=new Map(),momentActive=[];
 function currentMomentOffers(){const stamp=momentGeneration+':'+Math.floor(Date.now()/1000);if(stamp!==momentStamp){momentStamp=stamp;momentPrices.clear();momentActive=activeCampaigns(moments,Date.now());}return momentActive;}
 if(salesContext)document.body.dataset.salesDemo='true';
-const DB_KEY = restaurantProfile ? 'foodie:attico:mizora:demo:v1' : 'foodie.menu:aurel:demo:v8';
+const DB_KEY = studio?'foodie:studio:'+(studio.preview?studio.source+':':'')+restaurantId:restaurantProfile ? 'foodie:attico:mizora:demo:v1' : 'foodie.menu:aurel:demo:v8';
 const M0_DB_KEY = 'foodie.menu:aurel:demo:v1';
 const AUREL_CATS = [
  {id:'all',name:'All'}, {id:'raw',name:'Raw & Sushi'},
@@ -320,7 +323,7 @@ const WISHLIST_I18N={
  es:{wishlist:'Favoritos',saveDish:'Guardar en favoritos',removeDish:'Quitar de favoritos',savedDish:'Guardado en favoritos',removedDish:'Eliminado de favoritos',wishlistEmpty:'Tus próximos favoritos',wishlistHint:'Guarda los platos que te gustaría probar.',menuReturn:'Menú',shareDish:'Compartir plato',linkCopied:'Enlace copiado',shareFailed:'No se pudo compartir ni copiar el enlace',unavailable:'No disponible actualmente'}
 ,"ru":{ wishlist: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", saveDish: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", removeDish: "\u0423\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E", savedDish: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", removedDish: "\u0423\u0434\u0430\u043B\u0435\u043D\u043E \u0438\u0437 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E", wishlistEmpty: "\u0412\u0430\u0448\u0438 \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u043B\u044E\u0431\u0438\u043C\u044B\u0435 \u0431\u043B\u044E\u0434\u0430", wishlistHint: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u0431\u043B\u044E\u0434\u0430, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0445\u043E\u0442\u0438\u0442\u0435 \u043F\u043E\u043F\u0440\u043E\u0431\u043E\u0432\u0430\u0442\u044C.", menuReturn: "\u041C\u0435\u043D\u044E", shareDish: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F \u0431\u043B\u044E\u0434\u043E\u043C", linkCopied: "\u0421\u0441\u044B\u043B\u043A\u0430 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0430", shareFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0438\u043B\u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443", unavailable: "\u0421\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E" },"fr":{ wishlist: "Envies", saveDish: "Ajouter aux envies", removeDish: "Retirer des envies", savedDish: "Ajout\u00E9 aux envies", removedDish: "Retir\u00E9 des envies", wishlistEmpty: "Vos prochains coups de c\u0153ur", wishlistHint: "Gardez les plats que vous aimeriez go\u00FBter.", menuReturn: "Carte", shareDish: "Partager ce plat", linkCopied: "Lien copi\u00E9", shareFailed: "Impossible de partager ou copier ce lien", unavailable: "Actuellement indisponible" },"pt-BR":{ wishlist: "Favoritos", saveDish: "Adicionar aos favoritos", removeDish: "Remover dos favoritos", savedDish: "Adicionado aos favoritos", removedDish: "Removido dos favoritos", wishlistEmpty: "Seus pr\u00F3ximos favoritos", wishlistHint: "Salve os pratos que gostaria de provar.", menuReturn: "Card\u00E1pio", shareDish: "Compartilhar prato", linkCopied: "Link copiado", shareFailed: "N\u00E3o foi poss\u00EDvel compartilhar ou copiar o link", unavailable: "Indispon\u00EDvel no momento" }};
 const EXPLORE_I18N={en:{swipe:'Swipe up / down',previousDish:'Previous dish',nextDish:'Next dish'},de:{swipe:'Nach oben / unten wischen',previousDish:'Vorheriges Gericht',nextDish:'Nächstes Gericht'},es:{swipe:'Desliza arriba / abajo',previousDish:'Plato anterior',nextDish:'Siguiente plato'},"ru":{ swipe: "\u041B\u0438\u0441\u0442\u0430\u0439\u0442\u0435 \u0432\u0432\u0435\u0440\u0445 / \u0432\u043D\u0438\u0437", previousDish: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0435 \u0431\u043B\u044E\u0434\u043E", nextDish: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0435 \u0431\u043B\u044E\u0434\u043E" },"fr":{ swipe: "Balayez vers le haut / le bas", previousDish: "Plat pr\u00E9c\u00E9dent", nextDish: "Plat suivant" },"pt-BR":{ swipe: "Deslize para cima / baixo", previousDish: "Prato anterior", nextDish: "Pr\u00F3ximo prato" }};
-function tr(key){if(key==='kosher')return guestIconEntry('kosher')?.short[ui.lang]||'Kosher';if(key==='backTo')return {en:'Back to',de:'Zurück zu',es:'Volver a',"ru":"\u041D\u0430\u0437\u0430\u0434:","fr":"Retour :","pt-BR":"Voltar para"}[ui.lang];return ICON_COPY[ui.lang]?.[key] || WISHLIST_I18N[ui.lang]?.[key] || EXPLORE_I18N[ui.lang]?.[key] || (restaurantProfile && MIZORA_I18N[ui.lang]?.[key]) || NUTRITION_I18N[ui.lang]?.[key]||UI_I18N[ui.lang]?.[key]||ICON_COPY.en?.[key]||WISHLIST_I18N.en?.[key]||EXPLORE_I18N.en?.[key]||(restaurantProfile&&MIZORA_I18N.en?.[key])||NUTRITION_I18N.en?.[key]||UI_I18N.en[key]||key;}
+function tr(key){if(reactions&&key==='saveDish')return reactions.labels[ui.lang][1];if(key==='kosher')return guestIconEntry('kosher')?.short[ui.lang]||'Kosher';if(key==='backTo')return {en:'Back to',de:'Zurück zu',es:'Volver a',"ru":"\u041D\u0430\u0437\u0430\u0434:","fr":"Retour :","pt-BR":"Voltar para"}[ui.lang];return ICON_COPY[ui.lang]?.[key] || WISHLIST_I18N[ui.lang]?.[key] || EXPLORE_I18N[ui.lang]?.[key] || (restaurantProfile && MIZORA_I18N[ui.lang]?.[key]) || NUTRITION_I18N[ui.lang]?.[key]||UI_I18N[ui.lang]?.[key]||ICON_COPY.en?.[key]||WISHLIST_I18N.en?.[key]||EXPLORE_I18N.en?.[key]||(restaurantProfile&&MIZORA_I18N.en?.[key])||NUTRITION_I18N.en?.[key]||UI_I18N.en[key]||key;}
 function dishText(d,key){const saved=d?.translations?.[ui.lang]?.[key]||DISH_I18N[d?.id]?.[ui.lang]?.[key];if(saved)return saved;const seed=SEED.find(item=>item.id===d?.id);return (seed&&d?.[key]===seed[key]?seed.translations?.[ui.lang]?.[key]:null)||d?.[key]||'';}
 function catCollectionLabel(id){const c=restaurantProfile.mainMenu.collections.find(c=>c.id===id);return c?.[ui.lang]||c?.name||'';}
 function catLabel(id){const category=CATS.find(c=>c.id===id);return restaurantProfile ? category?.[ui.lang] || category?.name || id : tr(id)||catsName(id);}
@@ -335,7 +338,7 @@ function validReviewUrl(value){try{const u=new URL(value);return u.protocol==='h
 
 const pad=n=>String(n).padStart(2,'0');
 function dishPhoto(d, ratio, { className = '', alt = '', position = '', lazy = false } = {}) {
-  const url = d.customPhoto || d.media?.[ratio] || (SEED.some(item => item.id === d.id) ? `assets/${ratio}/${d.id}.webp` : '');
+  const url = d.customPhoto || d.media?.[ratio] || (!studio&&SEED.some(item => item.id === d.id) ? `assets/${ratio}/${d.id}.webp` : '');
   if (!url) return `<span class="photo-unavailable">${e(ui.surface === 'guest' ? tr('noPhoto') : 'No photo yet')}</span>`;
   if(ratio==='explore'&&(d.media?.exploreFrame||d.kind==='drink'&&d.media?.backdrop)&&!d.customPhoto){
     const frame=d.media.exploreFrame;
@@ -373,6 +376,11 @@ const DEFAULT_DB = {
 };
 function loadDB() {
   const baseline = clone(DEFAULT_DB);
+  if(studio){
+    const {moments:_,...saved}=studio.settings;
+    return {...baseline,...saved,restaurant:restaurantProfile.name,tagline:restaurantProfile.tagline,
+      dishes:clone(restaurantProfile.dishes),guestLang:localStorage.getItem(DB_KEY+':lang')||'en'};
+  }
   try {
     const current = localStorage.getItem(DB_KEY);
     const stored = JSON.parse(current ?? (restaurantProfile ? null : localStorage.getItem(M0_DB_KEY)) ?? 'null');
@@ -416,13 +424,19 @@ function loadDB() {
   } catch { return baseline; }
 }
 let db=loadDB();
+const presentation=!studio&&restaurantId==='mizora';
+const reportPreview=studio?.previewData??(presentation?previewReport(restaurantId):null);
+const reactions=studio?.engagement??(presentation?previewReactions(restaurantId,()=>db.dishes):null);
+if(presentation)await reactions.refresh();
 const entryParams=new URLSearchParams(location.search);
 const entryDish=restaurantProfile&&db.dishes.find(d=>d.id===entryParams.get('dish')&&d.live);
 const entryLanguage=['en','de','es','ru','fr','pt-BR'].includes(entryParams.get('lang'))?entryParams.get('lang'):null;
 const queryTable=(()=>{try{return new URLSearchParams(location.search).get('table')}catch{return null}})();
-const embedMode=(()=>{try{const x=new URLSearchParams(location.search).get('embed');return x==='guest'||x==='owner'?x:location.pathname==='/guest'?'guest':location.pathname==='/owner'?'owner':''}catch{return ''}})();
+const embedMode=studio?.mode||(()=>{try{const x=new URLSearchParams(location.search).get('embed');return x==='guest'||x==='owner'?x:location.pathname==='/guest'?'guest':location.pathname==='/owner'?'owner':''}catch{return ''}})();
 document.body.dataset.embed=embedMode;
-document.body.dataset.restaurant=restaurantId;
+document.body.dataset.restaurant=studio?'mizora':restaurantId;
+const simpleVenue=studio&&!restaurantProfile.mainMenu.collections.length;
+if(simpleVenue) document.body.dataset.simple='true';
 const backgroundPreview=entryParams.get('background');
 document.body.dataset.background=['original','refresh'].includes(backgroundPreview)?backgroundPreview:'warm';
 const typePreview=entryParams.get('type');
@@ -438,7 +452,7 @@ let ui = {
 };
 if (!db.tables.some(t => t.active && t.number === ui.table)) ui.table = db.tables.find(t => t.active)?.number ?? null;
 if(embedMode)ui.surface=embedMode;
-ui.welcome=!!restaurantProfile&&!salesContext&&ui.surface==='guest';
+ui.welcome=!!restaurantProfile&&!simpleVenue&&!salesContext&&ui.surface==='guest';
 const root=document.getElementById('app');
 const exploreMedia=new ExploreMediaController(root);
 const mainMenuMedia=new MainMenuVideoController(root);
@@ -451,9 +465,20 @@ if(restaurantProfile){
   if(CATS.some(c=>c.id===entryParams.get('category')))ui.category=entryParams.get('category');
  }
 }
+if(simpleVenue&&ui.mode==='main-menu')ui.mode='overview';
+if(presentation){
+ ui.analyticsSource='example';
+ const days=Number(entryParams.get('days'));
+ ui.analyticsDays=[7,14,30].includes(days)?days:7;
+ if(ui.surface==='owner'&&entryParams.get('tab')==='analytics')ui.ownerTab='analytics';
+}
+if(studio&&ui.surface==='owner'){
+ ui.analyticsSource=studio.source;ui.analyticsDays=studio.days;
+ if(entryParams.get('tab')==='analytics')ui.ownerTab='analytics';
+}
 let storageEnabled=true,toastTimer=null;
-const analyticsStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key),key:index=>localStorage.key(index),get length(){return localStorage.length;}};
-const analyticsSessionStorage={getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value)};
+const analyticsStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>{if(studio?.preview)return;localStorage.setItem(key,value);studio?.track(JSON.parse(value));},removeItem:key=>localStorage.removeItem(key),key:index=>localStorage.key(index),get length(){return localStorage.length;}};
+const analyticsSessionStorage=studio?.preview?{getItem:()=>null,setItem:()=>{}}:{getItem:key=>sessionStorage.getItem(key),setItem:(key,value)=>sessionStorage.setItem(key,value)};
 const analyticsRepository=new LocalAnalyticsRepository(analyticsStorage,restaurantId);
 const analyticsRecorder=new AnalyticsRecorder(analyticsRepository,analyticsSessionStorage,restaurantId);
 const analyticsImpressions=new QualifiedImpressions((id,mode)=>{
@@ -477,11 +502,18 @@ function recordGuestAnalytics(type,id,metadata){
   }
 }
 function observeAnalyticsImpressions(){
-  if(ui.surface!=='guest'||ui.mode==='main-menu'||ui.welcome||ui.modal||document.hidden){analyticsImpressions.stop();momentObserver.disconnect();return;}
-  if(!syncAnalyticsContext()){analyticsImpressions.stop();momentObserver.disconnect();return;}
+  if(ui.surface!=='guest'||ui.mode==='main-menu'||ui.welcome||ui.modal||document.hidden){studio?.engagement?.focus();analyticsImpressions.stop();momentObserver.disconnect();return;}
+  if(!syncAnalyticsContext()){studio?.engagement?.focus();analyticsImpressions.stop();momentObserver.disconnect();return;}
+  studio?.engagement?.focus(ui.mode==='explore'?ui.selected||'':'',analyticsRecorder.session.id);
   analyticsImpressions.observe(root,ui.mode,analyticsRecorder.session.id,()=>ui.surface==='guest'&&!ui.modal);observeMoments();
 }
-function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex)}}
+function save(){
+ if(studio){
+  if(ui.surface==='owner')studio.save(db,moments);
+  else localStorage.setItem(DB_KEY+':lang',ui.lang);
+  return;
+ }
+ try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex)}}
 function dish(id){return db.dishes.find(d=>d.id===id)}
 function allLive(){return db.dishes.filter(d=>restaurantProfile?itemAvailable(d,moments,Date.now()):d.live)}
 function listed(){const items=allLive().filter(d=>(ui.category==='all'||d.category===ui.category)&&(!restaurantProfile||belongsToCollection(d,ui.mainMenuCollection))&&(!ui.momentFilter||moments.campaigns.find(c=>c.id===ui.momentFilter)?.items.some(item=>item.itemId===d.id))&&canShow(d));return restaurantProfile?sortMenuItems(items,restaurantProfile.mainMenu.sectionOrder):items;}
@@ -525,6 +557,7 @@ const WISHLIST_VISIT_COPY={
  de:{title:'Unsere Merkliste',shared:'Gemeinsame Tischauswahl',items:'Ausgewählte Gerichte',total:'Geschätzte Summe',explore:'Weiter entdecken',newVisit:'Neuer Besuch',confirm:'Einen neuen Besuch starten und die aktuelle Tischauswahl leeren?',local:'In diesem Browser zwischen Tabs geteilt',empty:'Noch keine Gerichte ausgewählt',plus:'Einmal hinzufügen',minus:'Einmal abziehen',remove:'Gericht entfernen',error:'Die Auswahl konnte nicht gespeichert werden.'},
  es:{title:'Nuestros favoritos',shared:'Selección compartida de la mesa',items:'Platos seleccionados',total:'Total estimado',explore:'Seguir explorando',newVisit:'Nueva visita',confirm:'¿Iniciar una nueva visita y borrar la selección actual de esta mesa?',local:'Compartida entre pestañas de este navegador',empty:'Todavía no hay platos seleccionados',plus:'Añadir uno',minus:'Quitar uno',remove:'Eliminar plato',error:'No se pudo guardar la selección.'},
 "ru":{ title: "\u041D\u0430\u0448\u0435 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", shared: "\u041E\u0431\u0449\u0438\u0439 \u0432\u044B\u0431\u043E\u0440 \u0441\u0442\u043E\u043B\u0430", items: "\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435 \u043F\u043E\u0437\u0438\u0446\u0438\u0438", total: "\u041F\u0440\u0438\u043C\u0435\u0440\u043D\u0430\u044F \u0441\u0443\u043C\u043C\u0430", explore: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440", newVisit: "\u041D\u043E\u0432\u044B\u0439 \u0432\u0438\u0437\u0438\u0442", confirm: "\u041D\u0430\u0447\u0430\u0442\u044C \u043D\u043E\u0432\u044B\u0439 \u0432\u0438\u0437\u0438\u0442 \u0438 \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u0442\u0435\u043A\u0443\u0449\u0438\u0439 \u0432\u044B\u0431\u043E\u0440 \u0441\u0442\u043E\u043B\u0430?", local: "\u041E\u0431\u0449\u0435\u0435 \u0434\u043B\u044F \u0432\u043A\u043B\u0430\u0434\u043E\u043A \u044D\u0442\u043E\u0433\u043E \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430", empty: "\u041F\u043E\u043A\u0430 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0432\u044B\u0431\u0440\u0430\u043D\u043E", plus: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043E\u0434\u043D\u0443 \u043F\u043E\u0440\u0446\u0438\u044E", minus: "\u0423\u0431\u0440\u0430\u0442\u044C \u043E\u0434\u043D\u0443 \u043F\u043E\u0440\u0446\u0438\u044E", remove: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043F\u043E\u0437\u0438\u0446\u0438\u044E", error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432\u044B\u0431\u043E\u0440." },"fr":{ title: "Nos envies", shared: "S\u00E9lection partag\u00E9e de la table", items: "Articles s\u00E9lectionn\u00E9s", total: "Total estim\u00E9", explore: "Continuer la d\u00E9couverte", newVisit: "Nouvelle visite", confirm: "Commencer une nouvelle visite et vider la s\u00E9lection de cette table ?", local: "Partag\u00E9 entre les onglets de ce navigateur", empty: "Aucun article s\u00E9lectionn\u00E9", plus: "Ajouter une unit\u00E9", minus: "Retirer une unit\u00E9", remove: "Retirer l\u2019article", error: "Impossible d\u2019enregistrer la s\u00E9lection." },"pt-BR":{ title: "Nossos favoritos", shared: "Sele\u00E7\u00E3o compartilhada da mesa", items: "Itens selecionados", total: "Total estimado", explore: "Continuar explorando", newVisit: "Nova visita", confirm: "Iniciar nova visita e limpar a sele\u00E7\u00E3o atual da mesa?", local: "Compartilhado entre abas deste navegador", empty: "Nada selecionado ainda", plus: "Adicionar uma unidade", minus: "Remover uma unidade", remove: "Remover item", error: "N\u00E3o foi poss\u00EDvel salvar a sele\u00E7\u00E3o." }};
+if(reactions)for(const [lang,copy] of Object.entries(WISHLIST_VISIT_COPY))copy.title=reactions.labels[lang][0];
 let currentTableVisit=null;
 let visitTimer=null, expiredWishlistId=null;
 const wishlistExpiredCopy={
@@ -532,6 +565,11 @@ const wishlistExpiredCopy={
  de:'Die Merkliste ist nach 30 Minuten Inaktivität abgelaufen. Du kannst eine neue Auswahl beginnen.',
  es:'La lista caducó tras 30 minutos de inactividad. Puedes empezar una nueva selección.',
 "ru":"\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0438\u0441\u0442\u0435\u043A\u043B\u043E \u043F\u043E\u0441\u043B\u0435 30 \u043C\u0438\u043D\u0443\u0442 \u0431\u0435\u0437\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F. \u041C\u043E\u0436\u043D\u043E \u043D\u0430\u0447\u0430\u0442\u044C \u043D\u043E\u0432\u044B\u0439 \u0432\u044B\u0431\u043E\u0440.","fr":"Cette s\u00E9lection a expir\u00E9 apr\u00E8s 30 minutes d\u2019inactivit\u00E9. Vous pouvez en commencer une nouvelle.","pt-BR":"Os favoritos expiraram ap\u00F3s 30 minutos de inatividade. Voc\u00EA pode iniciar nova sele\u00E7\u00E3o."};
+if(reactions)Object.assign(wishlistExpiredCopy,{
+ en:'Your selection expired after 30 minutes of inactivity.',de:'Deine Auswahl ist nach 30 Minuten Inaktivität abgelaufen.',
+ es:'Tu selección caducó tras 30 minutos de inactividad.',ru:'Выбор сброшен после 30 минут бездействия.',
+ fr:'Votre sélection a expiré après 30 minutes d’inactivité.','pt-BR':'Sua seleção expirou após 30 minutos de inatividade.'
+});
 function readTableVisits(){
  const stored=JSON.parse(localStorage.getItem(tableWishlistKey));
  return stored?.visits?stored:{visits:{},personalMigrated:false};
@@ -740,21 +778,26 @@ function languageFlag(language) {
   return `<img class="language-flag" src="assets/flags/${option.flag}.svg" width="24" height="18" alt="" aria-hidden="true">`;
 }
 
+function venueLogo(){
+ const logo=studio?restaurantProfile.logo:'assets/mizora/logo-transparent.png';
+ return logo?'<img src="'+e(logo)+'" alt="'+e(db.restaurant)+'">':'<b class="studio-wordmark">'+e(db.restaurant)+'</b>';
+}
 function mizoraHeader() {
   const explore=ui.mode==='explore';
   const language=GUEST_LANGUAGES.find(item=>item.id===ui.lang);
   const header=`<header class="restaurant-header compact-guest-header">
-    ${!explore?'<div class="mizora-logo"><img src="assets/mizora/logo-transparent.png" alt="MIZORA"></div>':`<button class="guest-menu-return" data-act="${ui.pairingOrigin?'pairing-return':'menu-return'}">${icon('back')}${e(ui.pairingOrigin?momentCopy().back:tr('menuReturn'))}</button>`}
+    ${!explore?'<div class="mizora-logo">'+venueLogo()+'</div>':`<button class="guest-menu-return" data-act="${ui.pairingOrigin?'pairing-return':'menu-return'}">${icon('back')}${e(ui.pairingOrigin?momentCopy().back:tr('menuReturn'))}</button>`}
+
     <div class="guest-header-tools"><button class="guest-information-trigger" data-act="guest-information" aria-label="${e(({en:'Restaurant menu',de:'Restaurantmenü',es:'Menú del restaurante',"ru":"\u041C\u0435\u043D\u044E \u0440\u0435\u0441\u0442\u043E\u0440\u0430\u043D\u0430","fr":"Carte du restaurant","pt-BR":"Card\u00E1pio do restaurante"})[ui.lang])}" aria-haspopup="dialog" aria-expanded="${ui.modal==='guest-information'}">${icon('menu')}</button><button class="lang-pill language-flag-control" data-act="language" aria-label="${e(tr('language')+' · '+language.name)}" aria-haspopup="dialog" aria-expanded="${ui.modal==='language'}">${languageFlag(ui.lang)}</button></div>
   </header>`;
-  const categories=`<nav class="quick-tabs" id="quick-tabs" aria-label="${e(tr('category'))}">${CATS.filter(c=>c.id==='all'||!ui.mainMenuCollection||allLive().some(d=>d.category===c.id&&belongsToCollection(d,ui.mainMenuCollection))).map(c=>`<button class="quick-tab ${ui.category===c.id?'is-active':''}" data-act="category" data-value="${c.id}" aria-pressed="${ui.category===c.id}">${e(catLabel(c.id))}</button>`).join('')}</nav>`;
+  const categories=`<nav class="quick-tabs" id="quick-tabs" aria-label="${e(tr('category'))}">${CATS.filter(c=>c.id==='all'||(!simpleVenue&&!ui.mainMenuCollection)||allLive().some(d=>d.category===c.id&&belongsToCollection(d,ui.mainMenuCollection))).map(c=>`<button class="quick-tab ${ui.category===c.id?'is-active':''}" data-act="category" data-value="${c.id}" aria-pressed="${ui.category===c.id}">${e(catLabel(c.id))}</button>`).join('')}</nav>`;
   return `<div class="guest-status" aria-hidden="true"><div class="island"></div></div>${ui.mode==='main-menu'?header:explore?categories+header:header+categories}`;
 }
 
 function mizoraDock() {
   const cartLabel=WISHLIST_VISIT_COPY[ui.lang].title;
   return `<nav class="guest-cartbar mizora-dock" aria-label="${e(tr('selection'))}">
-    ${[['main-menu',mainMenuCopy[ui.lang].title,'mode'],['overview',tr('overview'),'mode'],['filters',tr('filters'),'filters'],['wishlist',cartLabel,'wishlist']].map(([id,label,action])=>{
+    ${[['main-menu',mainMenuCopy[ui.lang].title,'mode'],['overview',tr('overview'),'mode'],['filters',tr('filters'),'filters'],['wishlist',cartLabel,'wishlist']].filter(([id])=>!simpleVenue||id!=='main-menu').map(([id,label,action])=>{
       const selected=ui.modal ? ui.modal===id : ui.mode===id||(ui.mode==='explore'&&id==='overview');
       const badge=id==='wishlist'?Object.values(currentTableVisit?.items||{}).reduce((sum,count)=>sum+count,0):id==='filters'?activeFilterCount():0;
       return `<button data-act="${action}" ${action==='mode'?`data-value="${id}"`:''} class="${selected?'is-active':''}" aria-label="${e(label)}${badge?' ('+badge+')':''}" aria-pressed="${selected}"><span class="dock-icon">${id==='main-menu'?icon('book'):id==='filters'?icon('filter'):id==='wishlist'?icon('heart'):foodIcon(id)}${badge?`<b class="dock-badge">${badge}</b>`:''}</span><span>${e(label)}</span></button>`;
@@ -786,7 +829,7 @@ function heroExplore(){
    <div class="hero-shade"></div>
    ${restaurantProfile?'':`<div class="hero-fab-stack"><button class="fab-cart-add" ${ui.table === null ? 'disabled' : ''} data-act="add" data-id="${e(d.id)}" aria-label="${e(tr('add'))} ${e(dishText(d,'name'))}">${icon('cart')}<span class="fab-plus">+</span>${qty?`<b>${qty}</b>`:''}</button></div>`}
    <div class="hero-content hero-content-minimal">
-     <div class="hero-kicker"><span>${e(catLabel(d.category))}</span>${restaurantProfile?`<button class="dish-share" data-act="share-dish" aria-label="${e(tr('shareDish'))}" ${ui.sharePending?'disabled':''}>${icon('share')}</button>`:`<span class="swipe-indicator">↕ ${e(tr('swipe'))}</span>`}</div>
+     <div class="hero-kicker"><span>${e(catLabel(d.category))}</span>${restaurantProfile?`<div class="dish-actions">${reactions?.button(d.id,ui.lang)||''}<button class="dish-share" data-act="share-dish" aria-label="${e(tr('shareDish'))}" ${ui.sharePending?'disabled':''}>${icon('share')}</button></div>`:`<span class="swipe-indicator">↕ ${e(tr('swipe'))}</span>`}</div>
      <div class="hero-title-row"><h1>${e(dishText(d,'name'))}${d.raw?'<sup class="raw-mark">*</sup>':''}</h1><span class="hero-price">${fmt(guestPrice(d))}</span></div>
      <p class="hero-summary">${e(dishText(d,'summary'))}</p>
      ${restaurantProfile?mizoraDishInformation(d)+compactPairing(d)+renderChargeDisclosure(normalizeChargeSettings(db.charges),ui.lang,e):`<div class="hero-subline"><button class="outline-pill details-pill" data-act="details" aria-label="${e(tr('details'))} ${e(dishText(d,'name'))}">${icon('eye')} ${e(tr('details'))}</button></div>`}
@@ -957,6 +1000,7 @@ const INFORMATION_COPY={
 "ru":{ title: "\u0412\u0430\u0448\u0438 \u0432\u043F\u0435\u0447\u0430\u0442\u043B\u0435\u043D\u0438\u044F", website: "\u0421\u0430\u0439\u0442", reviews: "\u041E\u0442\u0437\u044B\u0432\u044B Google", events: "\u0421\u043E\u0431\u044B\u0442\u0438\u044F", empty: "\u041F\u0440\u0435\u0434\u0441\u0442\u043E\u044F\u0449\u0438\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u044F \u043F\u043E\u043A\u0430 \u043D\u0435 \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u044B", back: "\u041A \u0432\u0430\u0448\u0438\u043C \u0432\u043F\u0435\u0447\u0430\u0442\u043B\u0435\u043D\u0438\u044F\u043C", prompt: "\u041A\u0430\u043A \u043F\u0440\u043E\u0448\u0451\u043B \u0432\u0430\u0448 \u0432\u0438\u0437\u0438\u0442?", invite: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u0435\u0441\u044C \u0432\u043F\u0435\u0447\u0430\u0442\u043B\u0435\u043D\u0438\u044F\u043C\u0438 \u043B\u0438\u0447\u043D\u043E \u0441 \u0440\u0443\u043A\u043E\u0432\u043E\u0434\u0441\u0442\u0432\u043E\u043C MIZORA.", topic: "\u041E \u0447\u0451\u043C \u0432\u044B \u0445\u043E\u0442\u0438\u0442\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u0430\u0442\u044C?", topics: ["\u041E\u0431\u0441\u043B\u0443\u0436\u0438\u0432\u0430\u043D\u0438\u0435", "\u0415\u0434\u0430", "\u0412\u0440\u0435\u043C\u044F \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F", "\u0421\u0447\u0451\u0442", "\u0414\u0440\u0443\u0433\u043E\u0435"], message: "\u0427\u0442\u043E-\u043D\u0438\u0431\u0443\u0434\u044C \u0435\u0449\u0451? (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E)", placeholder: "\u0420\u0430\u0441\u0441\u043A\u0430\u0436\u0438\u0442\u0435 \u043E \u0432\u043F\u0435\u0447\u0430\u0442\u043B\u0435\u043D\u0438\u044F\u0445 \u0432 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u0438\u0445 \u0441\u043B\u043E\u0432\u0430\u0445\u2026", private: "\u0422\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0440\u0435\u0441\u0442\u043E\u0440\u0430\u043D\u0430", local: "\u041E\u0442\u0437\u044B\u0432 \u0432 \u0440\u0435\u0436\u0438\u043C\u0435 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.", send: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u043B\u0438\u0447\u043D\u044B\u0439 \u043E\u0442\u0437\u044B\u0432", saved: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E \u0434\u043B\u044F \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430. \u041D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u043E.", error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043E\u0442\u0437\u044B\u0432. \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.", stars: "\u0437\u0432\u0451\u0437\u0434" },"fr":{ title: "Votre exp\u00E9rience", website: "Site web", reviews: "Avis Google", events: "\u00C9v\u00E9nements", empty: "Aucun \u00E9v\u00E9nement annonc\u00E9", back: "Retour \u00E0 votre exp\u00E9rience", prompt: "Comment s\u2019est pass\u00E9e votre visite ?", invite: "Partagez votre exp\u00E9rience en priv\u00E9 avec la direction de MIZORA.", topic: "Que souhaitez-vous nous dire ?", topics: ["Service", "Cuisine", "Temps d\u2019attente", "Addition", "Autre"], message: "Autre chose ? (facultatif)", placeholder: "D\u00E9crivez votre exp\u00E9rience en quelques mots\u2026", private: "R\u00E9serv\u00E9 au restaurant", local: "Le retour de cet aper\u00E7u reste sur cet appareil.", send: "Envoyer un retour priv\u00E9", saved: "Enregistr\u00E9 pour cet aper\u00E7u. Non envoy\u00E9.", error: "Impossible d\u2019enregistrer le retour. R\u00E9essayez.", stars: "\u00E9toiles" },"pt-BR":{ title: "Sua experi\u00EAncia", website: "Site", reviews: "Avalia\u00E7\u00F5es Google", events: "Eventos", empty: "Nenhum evento anunciado", back: "Voltar \u00E0 sua experi\u00EAncia", prompt: "Como foi sua visita?", invite: "Compartilhe sua experi\u00EAncia em particular com a gest\u00E3o do MIZORA.", topic: "O que gostaria de nos contar?", topics: ["Atendimento", "Comida", "Tempo de espera", "Conta", "Outro"], message: "Algo mais? (opcional)", placeholder: "Conte sua experi\u00EAncia em poucas palavras\u2026", private: "Privado para o restaurante", local: "O coment\u00E1rio da pr\u00E9via fica neste dispositivo.", send: "Enviar coment\u00E1rio privado", saved: "Salvo nesta pr\u00E9via. N\u00E3o foi enviado.", error: "N\u00E3o foi poss\u00EDvel salvar o coment\u00E1rio. Tente novamente.", stars: "estrelas" }};
 const feedbackKey=DB_KEY+':guest-feedback:v1';
 function readFeedback(){
+ if(studio)return studio.feedback;
  try {const records=JSON.parse(localStorage.getItem(feedbackKey));return Array.isArray(records)?records.filter(record=>record?.restaurantId===restaurantId&&Number.isInteger(record.rating)&&record.rating>=1&&record.rating<=5):[];}
  catch{return [];}
 }
@@ -989,7 +1033,18 @@ function eventDateLabel(item) {
   return Number.isNaN(date.getTime())?item.date:new Intl.DateTimeFormat(ui.lang,{day:'numeric',month:'short',year:'numeric'}).format(date)+(item.time?' · '+item.time:'');
 }
 function mizoraInformation() {
- const copy=INFORMATION_COPY[ui.lang];
+ const copy={...INFORMATION_COPY[ui.lang]};
+ if(studio){
+  copy.invite=copy.invite.replaceAll('MIZORA',()=>db.restaurant);
+  [copy.local,copy.saved]={
+   en:['Private feedback is saved in this local workspace.','Your feedback has been saved.'],
+   de:['Feedback wird in dieser lokalen Umgebung gespeichert.','Dein Feedback wurde gespeichert.'],
+   es:['Los comentarios se guardan en este entorno local.','Tu comentario se ha guardado.'],
+   fr:['Les avis sont enregistrés dans cet espace local.','Votre avis a été enregistré.'],
+   ru:['Отзыв сохраняется в локальной системе.','Ваш отзыв сохранён.'],
+   'pt-BR':['O comentário é salvo neste ambiente local.','Seu comentário foi salvo.']
+  }[ui.lang];
+ }
  const events=db.restaurantEvents.filter(item=>item.published&&['today','upcoming'].includes(eventTiming(item))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
  const unavailable={en:'Unavailable',de:'Nicht verfügbar',es:'No disponible',"ru":"\u041D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E","fr":"Indisponible","pt-BR":"Indispon\u00EDvel"}[ui.lang];
  const instagram='<img src="assets/brands/instagram-round.webp" width="36" height="36" alt="">';
@@ -1016,17 +1071,18 @@ function mizoraInformation() {
   <p class="gx-local-note">${e(copy.local)}</p><p class="gx-feedback-error" role="alert" hidden></p><button type="submit" class="gx-primary" disabled>${e(copy.send)} ${icon('arrow')}</button>
  </form>`;
  const body=`<div class="gx-scroll restaurant-information-scroll"><nav class="gx-links" aria-label="${e(copy.title)}">${linkRow}</nav>
-  <section class="gx-feedback">${form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section><footer class="guest-platform-brand">${platformLogo()}</footer></div>`;
+  <section class="gx-feedback">${studio?.preview?'Feedback is off in this preview.':form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section><footer class="guest-platform-brand">${platformLogo()}</footer></div>`;
  return guestExperienceSheet(copy.title,db.restaurant,body,'restaurant-information-sheet');
 }
-function submitGuestFeedback(form){
- if(ui.feedbackSaved||form!==root.querySelector('#gx-feedback-form'))return;
+async function submitGuestFeedback(form){
+ if(ui.feedbackSending||ui.feedbackSaved||form!==root.querySelector('#gx-feedback-form'))return;
  const data=new FormData(form),error=form.querySelector('.gx-feedback-error');
  try{
   const feedback=createGuestFeedback(Number(data.get('rating')),String(data.get('category')||''),String(data.get('message')||''),{
    id:crypto.randomUUID?.()||uid(), restaurantId, table:ui.table, visitId:currentTableVisit?.id??null, createdAt:new Date().toISOString(),
   });
-  localStorage.setItem(feedbackKey,JSON.stringify([feedback,...readFeedback()]));
+  if(studio){ui.feedbackSending=true;try{await studio.submitFeedback(feedback);}finally{ui.feedbackSending=false;}}
+   else localStorage.setItem(feedbackKey,JSON.stringify([feedback,...readFeedback()]));
   ui.feedbackSaved=true;
   render();
   root.querySelector('.gx-confirmation')?.focus();
@@ -1086,7 +1142,7 @@ function mizoraReview() {
   const copy=MIZORA_CART_COPY[ui.lang];
   const available=validReviewUrl(reviewLink());
   return `<div class="guest-modal-backdrop mizora-review-backdrop" data-act="close-modal"><section class="mizora-review-card" role="dialog" aria-modal="true" aria-label="${e(copy.reviewTitle)}"><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button>
-    ${googleBrandMark()}<p class="review-eyebrow">${e(copy.reviewLabel)}</p><h2>${e(copy.reviewHeading)}</h2><p class="review-copy">${e(copy.reviewCopy)}</p>
+    ${googleBrandMark()}<p class="review-eyebrow">${e(copy.reviewLabel)}</p><h2>${e(copy.reviewHeading)}</h2><p class="review-copy">${e(studio?copy.reviewCopy.replaceAll('MIZORA',()=>db.restaurant):copy.reviewCopy)}</p>
     ${available?`<button class="review-open" data-act="open-review">${e(copy.reviewOpen)}${icon('arrow')}</button>`:`<p class="review-availability" role="status">${e(copy.reviewUnavailable)}</p>`}
     <button class="review-back" data-act="guest-information">${icon('back')}${e(INFORMATION_COPY[ui.lang].back)}</button>
   </section></div>`;
@@ -1122,7 +1178,7 @@ function guestThemeAttributes(theme) {
   if (accent === defaultTheme.accent && surface === defaultTheme.surface && button === defaultTheme.button) return '';
   return `data-guest-theme="${button}" style="--guest-accent:${accent};--guest-surface:${surface};--guest-accent-ink:${readableInk(accent)};--guest-surface-ink:${readableInk(surface)}"`;
 }
-function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='main-menu'?renderMainMenu(restaurantProfile.mainMenu,ui.lang,e):ui.mode==='overview'?guestOverview():''}${guestCartBar()}${drinksShortcut()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
+function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang,studio?venueLogo():undefined,studio?e(db.restaurant):undefined):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='main-menu'?renderMainMenu(restaurantProfile.mainMenu,ui.lang,e):ui.mode==='overview'?guestOverview():''}${guestCartBar()}${drinksShortcut()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
 
 const MOMENT_COPY={
  en:{heading:'Foodie Moments',happy:'Happy Hour',pick:"Chef’s Pick",active:'Active',scheduled:'Scheduled',demo:'Demo preview',demoPrice:'Proposed demo price',pair:'Pairs beautifully with',suggestion:'Curated suggestion · unverified',back:'Back to dish',view:'View selection',regular:'Current menu prices apply. Offers are not locked.',expired:'An offer has ended or changed. Your estimated total uses current prices.',clear:'Full menu',glass:'Glass',bottle:'Bottle',can:'Can',pour:'Pour'},
@@ -1130,7 +1186,7 @@ const MOMENT_COPY={
  es:{heading:'Foodie Moments',happy:'Happy Hour',pick:'Selección del chef',active:'Activo',scheduled:'Programado',demo:'Vista de demo',demoPrice:'Precio propuesto de demo',pair:'Combina muy bien con',suggestion:'Sugerencia seleccionada · sin verificar',back:'Volver al plato',view:'Ver selección',regular:'Se aplican los precios actuales. Las ofertas no quedan reservadas.',expired:'Una oferta terminó o cambió. El total usa los precios actuales.',clear:'Menú completo',glass:'Copa',bottle:'Botella',can:'Lata',pour:'Medida'},
 "ru":{ heading: "\u041C\u043E\u043C\u0435\u043D\u0442\u044B Foodie", happy: "\u0421\u0447\u0430\u0441\u0442\u043B\u0438\u0432\u044B\u0435 \u0447\u0430\u0441\u044B", pick: "\u0412\u044B\u0431\u043E\u0440 \u0448\u0435\u0444\u0430", active: "\u0414\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442", scheduled: "\u0417\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043E", demo: "\u0414\u0435\u043C\u043E\u043D\u0441\u0442\u0440\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0439 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440", demoPrice: "\u041F\u0440\u0435\u0434\u043B\u0430\u0433\u0430\u0435\u043C\u0430\u044F \u0446\u0435\u043D\u0430 \u043F\u0440\u0438\u043C\u0435\u0440\u0430", pair: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u043C \u043A \u0431\u043B\u044E\u0434\u0443", suggestion: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u044F \u00B7 \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0430", back: "\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u043A \u0431\u043B\u044E\u0434\u0443", view: "\u041F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432\u044B\u0431\u043E\u0440", regular: "\u0414\u0435\u0439\u0441\u0442\u0432\u0443\u044E\u0442 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u0446\u0435\u043D\u044B. \u0410\u043A\u0446\u0438\u0438 \u043D\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u0443\u044E\u0442\u0441\u044F.", expired: "\u0410\u043A\u0446\u0438\u044F \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u043B\u0430\u0441\u044C \u0438\u043B\u0438 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0430\u0441\u044C. \u0421\u0443\u043C\u043C\u0430 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u043D\u0430 \u043F\u043E \u0442\u0435\u043A\u0443\u0449\u0438\u043C \u0446\u0435\u043D\u0430\u043C.", clear: "\u0412\u0441\u0451 \u043C\u0435\u043D\u044E", glass: "\u0411\u043E\u043A\u0430\u043B", bottle: "\u0411\u0443\u0442\u044B\u043B\u043A\u0430", can: "\u0411\u0430\u043D\u043A\u0430", pour: "\u041F\u043E\u0440\u0446\u0438\u044F" },"fr":{ heading: "Moments Foodie", happy: "Happy Hour", pick: "Choix du chef", active: "Actif", scheduled: "Pr\u00E9vu", demo: "Aper\u00E7u de d\u00E9monstration", demoPrice: "Prix propos\u00E9 pour la d\u00E9monstration", pair: "\u00C0 accompagner de", suggestion: "Suggestion \u00B7 non v\u00E9rifi\u00E9e", back: "Retour au plat", view: "Voir la s\u00E9lection", regular: "Les prix actuels s\u2019appliquent. Les offres ne sont pas garanties.", expired: "Une offre a pris fin ou chang\u00E9. Le total utilise les prix actuels.", clear: "Toute la carte", glass: "Verre", bottle: "Bouteille", can: "Canette", pour: "Dose" },"pt-BR":{ heading: "Momentos Foodie", happy: "Happy Hour", pick: "Escolha do chef", active: "Ativo", scheduled: "Agendado", demo: "Pr\u00E9via de demonstra\u00E7\u00E3o", demoPrice: "Pre\u00E7o proposto para demonstra\u00E7\u00E3o", pair: "Combina com", suggestion: "Sugest\u00E3o \u00B7 n\u00E3o verificada", back: "Voltar ao prato", view: "Ver sele\u00E7\u00E3o", regular: "Valem os pre\u00E7os atuais. Ofertas n\u00E3o s\u00E3o garantidas.", expired: "Uma oferta terminou ou mudou. O total usa os pre\u00E7os atuais.", clear: "Card\u00E1pio completo", glass: "Ta\u00E7a", bottle: "Garrafa", can: "Lata", pour: "Dose" }};
 function momentCopy(){return MOMENT_COPY[ui.lang];}
-function persistMoments(){momentsRepository.save(moments);momentGeneration++;}
+function persistMoments(){if(studio){if(ui.surface==='owner')queueMicrotask(save);}else momentsRepository.save(moments);momentGeneration++;}
 function handleMomentAction(act,node){
  const id=node.dataset.id;
  if(act==='moment-mode'){moments.previewDemo=node.dataset.value==='demo';ui.momentEditor=null;ui.momentFilter=null;persistMoments();render();return;}
@@ -1148,7 +1204,7 @@ function handleMomentAction(act,node){
  if(act==='pairing-return'){const origin=ui.pairingOrigin;ui.pairingOrigin=null;ui.pairingVisited=null;if(origin&&dish(origin.id)?.live){ui.category=origin.category;ui.mainMenuCollection=origin.mainMenuCollection;ui.momentFilter=origin.momentFilter;ui.selected=origin.id;ui.mode='explore';}else ui.mode='overview';render();}
 }
 function recordMoment(type,{campaignId=null,pairingId=null,itemId=null,scope=moments.previewDemo?'demo':'restaurant'}={},stable=false){
- if(ui.surface!=='guest'||!syncAnalyticsContext())return;
+ if(studio?.preview||ui.surface!=='guest'||!syncAnalyticsContext())return;
  const session=analyticsRecorder.session;
  const id=stable?`${type}:${session.id}:${campaignId||pairingId||itemId}`:crypto.randomUUID();
  try{momentsRepository.append({event_id:id,schema_version:1,event_type:type,restaurant_id:restaurantId,guest_session_id:session.id,table_visit_id:currentTableVisit?.id??null,table_id:currentTableVisit?String(currentTableVisit.table):null,dish_id:itemId,campaign_id:campaignId,pairing_id:pairingId,scope,occurred_at:new Date().toISOString()});}catch{}
@@ -1166,7 +1222,7 @@ function foodieMoments(){
  const drinks=campaign.items.map(i=>dish(i.itemId)).filter(d=>d&&itemAvailable(d,moments,Date.now()));
  const featured=campaigns.find(c=>c.kind==='featured'&&campaignStatus(c,Date.now())==='active'&&c.items.some(i=>dish(i.itemId)?.live));
  const momentPhoto=d=>{
-  const url=d.customPhoto||d.media?.backdrop||d.media?.exploreFrame?.image||d.media?.overview||(SEED.some(item=>item.id===d.id)?`assets/overview/${d.id}.webp`:'');
+  const url=d.customPhoto||d.media?.backdrop||d.media?.exploreFrame?.image||d.media?.overview||(!studio&&SEED.some(item=>item.id===d.id)?`assets/overview/${d.id}.webp`:'');
   const frame=momentImagePresentation(d.customPhoto?undefined:d.media?.momentFrame);
   return `<span class="moment-product-frame" style="--moment-x:${frame.x}%;--moment-y:${frame.y}%;--moment-scale:${frame.scale};--moment-origin-y:${frame.originY}%">${url?`<img class="moment-product-photo" src="${e(url)}" alt="" loading="lazy" decoding="async" draggable="false">`:`<span class="photo-unavailable">${e(tr('noPhoto'))}</span>`}</span>`;
  };
@@ -1222,7 +1278,7 @@ function saveDishMoments(record,fd){
 function ownerOffers(){
  const scope=moments.previewDemo?'demo':'restaurant';
  const campaign=moments.campaigns.find(c=>c.id===ui.momentEditor&&c.scope===scope);
- const c=campaign||{id:'',title:'',kind:ui.momentKind||'happy_hour',status:'draft',visible:true,priority:10,schedule:{timeZone:scope==='demo'?'America/New_York':moments.timeZone,weekdays:[1,2,3,4,5],start:'17:00',end:'19:00',startDate:null,endDate:null},items:[]};
+ const c=campaign||{id:'',title:'',kind:ui.momentKind||'happy_hour',status:'draft',visible:true,priority:10,schedule:{timeZone:scope==='demo'?'America/New_York':moments.timeZone||studio?.profile.zone,weekdays:[1,2,3,4,5],start:'17:00',end:'19:00',startDate:null,endDate:null},items:[]};
  const selected=moments.campaigns.filter(item=>item.scope===scope);
  return `${ownerToolbar('Offers & Specials','One menu. Thoughtful moments, curated pairings and clearly scheduled offers.')}
  <div class="offers-mode"><div><strong>${scope==='demo'?'Illustrative demo campaigns':'Restaurant workspace'}</strong><p>${scope==='demo'?'Sample schedules and promotions — not approved MIZORA offers.':'No promotion becomes active until a timezone, schedule and publication status are configured.'}</p></div><button class="secondary-btn" data-act="moment-mode" data-value="${scope==='demo'?'restaurant':'demo'}">${scope==='demo'?'Use restaurant workspace':'Preview demo moments'}</button></div>
@@ -1248,12 +1304,13 @@ function ownerNavigation(mobile = false) {
 function ownerSide() {
   return `<aside class="owner-sidebar"><div class="owner-logo">${platformLogo()}</div>
     ${ownerNavigation()}
-    <div class="sidebar-bottom"><div class="restaurant-tile">${restaurantProfile?'<img src="assets/mizora/logo-transparent.png" alt="MIZORA">':`<b>${e(db.restaurant)}</b>`}<small>${e(db.tagline)}</small></div>${ownerGuestPreview('Guest menu','sidebar-preview')}</div>
+    <div class="sidebar-bottom"><div class="restaurant-tile">${restaurantProfile?venueLogo():`<b>${e(db.restaurant)}</b>`}<small>${e(db.tagline)}</small></div>${ownerGuestPreview('Guest menu','sidebar-preview')}</div>
   </aside>`;
 }
 
 function ownerGuestPreview(label='Preview menu',className='secondary-btn') {
   const content=icon('eye')+' '+e(label);
+  if(studio)return '<a class="'+className+'" href="/guest?restaurant='+restaurantId+'&source='+ui.analyticsSource+'&table='+(ui.table||'')+'" target="_blank" rel="noopener">'+content+'</a>';
   if(salesContext)return `<button class="${className}" data-act="sales-guest-preview">${content}</button>`;
   return embedMode==='owner'
     ? `<a class="${className}" href="?restaurant=${restaurantId}&embed=guest&table=${ui.table===null?'':pad(ui.table)}" target="_blank" rel="noopener noreferrer">${content}</a>`
@@ -1261,7 +1318,7 @@ function ownerGuestPreview(label='Preview menu',className='secondary-btn') {
 }
 
 function ownerToolbar(name, description, actions = '') {
-  return `<header class="owner-page-head"><div><p class="owner-breadcrumb">${e(db.restaurant)} <span>/ Owner Control</span></p><h1>${name}</h1><p>${description}</p></div><div class="head-buttons"><span class="owner-workspace-status"><i></i>Workspace ready</span>${actions}${ownerGuestPreview()}</div></header>`;
+  return `<header class="owner-page-head"><div><p class="owner-breadcrumb">${presentation&&!salesContext?'<a href="/atticoo?days='+ui.analyticsDays+'">Atticoo</a> / ':studio?'<a href="/atticoo?source='+ui.analyticsSource+'&days='+ui.analyticsDays+'">Atticoo</a> / ':''}${e(db.restaurant)} <span>/ Owner Control</span></p><h1>${name}</h1><p>${description}</p></div><div class="head-buttons"><span class="owner-workspace-status"><i></i>Workspace ready</span>${actions}${ownerGuestPreview()}</div></header>`;
 }
 
 function ownerDishTiles(dishes) {
@@ -1337,6 +1394,7 @@ function mediaRequests() {
 }
 
 function tableQrAsset(number) {
+  if(studio)return '/local/qr?restaurant='+restaurantId+'&table='+number;
   return restaurantProfile ? 'assets/qr-mizora/table-'+pad(number)+'.svg' : 'assets/qr/table-'+pad(number)+'.png';
 }
 async function downloadQr(number) {
@@ -1352,34 +1410,35 @@ function qrPage() {
   const active=db.tables.filter(t=>t.active).length,filter=ui.qrFilter||'all';
   const tables=db.tables.filter(t=>(filter==='all'||(filter==='active'?t.active:!t.active))&&(!ui.qrSearch||('table '+pad(t.number)).includes(ui.qrSearch.toLowerCase())));
   return `${ownerToolbar('Table QR codes','Unique table codes for a considered guest menu experience.',`<button class="primary-btn" data-act="new-table" ${db.tables.length>=24?'disabled':''}>${icon('plus')} Add table</button>`)}
-    <div class="qr-intro panel"><div class="qr-intro-title">${icon('qr')}<div><h2>${db.tables.length} tables · ${e(db.restaurant)}</h2><p>${restaurantProfile?'Public demo menu · opens Overview for each table. Browser changes remain local.':'Local previews · QR destinations are placeholders, not live restaurant links.'}</p></div></div><div class="qr-summary">${ownerMetric('Total tables',db.tables.length,'layers')}${ownerMetric('Active',active,'check')}${ownerMetric('Paused',db.tables.length-active,'pause')}</div></div>
+    <div class="qr-intro panel"><div class="qr-intro-title">${icon('qr')}<div><h2>${db.tables.length} tables · ${e(db.restaurant)}</h2><p>${studio?'Local preview · links work only on this computer.':restaurantProfile?'Public demo menu · opens Overview for each table. Browser changes remain local.':'Local previews · QR destinations are placeholders, not live restaurant links.'}</p></div></div><div class="qr-summary">${ownerMetric('Total tables',db.tables.length,'layers')}${ownerMetric('Active',active,'check')}${ownerMetric('Paused',db.tables.length-active,'pause')}</div></div>
     <div class="owner-section-tools qr-tools"><nav class="status-tabs" aria-label="Table status">${[['all','All tables',db.tables.length],['active','Active',active],['paused','Paused',db.tables.length-active]].map(([key,label,count])=>`<button data-act="qr-filter" data-value="${key}" aria-pressed="${filter===key}">${label}<small>${count}</small></button>`).join('')}</nav><div class="qr-search-tools"><div class="search-wrap">${icon('search')}<input id="table-search" type="search" placeholder="Search tables…" aria-label="Search tables" value="${e(ui.qrSearch||'')}"></div><div class="layout-switch" aria-label="Table layout"><button data-act="qr-layout" data-value="grid" aria-pressed="${ui.qrLayout!=='list'}" aria-label="Table grid">${icon('grid')}</button><button data-act="qr-layout" data-value="list" aria-pressed="${ui.qrLayout==='list'}" aria-label="Table list">${icon('menu')}</button></div></div></div>
     <div class="qr-grid ${ui.qrLayout==='list'?'qr-list-layout':''}">${tables.map(t=>{const cart=db.carts[pad(t.number)]||{},count=Object.values(cart).reduce((sum,quantity)=>sum+quantity,0);return `<article class="table-qr panel"><div class="table-qr-head"><span class="table-number">Table ${pad(t.number)}</span><span class="status-pill ${t.active?'':'paused'}"><i></i>${t.active?'Active':'Paused'}</span></div><img class="qr-image" src="${tableQrAsset(t.number)}" alt="${e(db.restaurant)} · Table ${pad(t.number)} · ${restaurantProfile?'menu QR':'placeholder QR'}"><div class="qr-stats"><span>${icon('layers')}<span>Menu items <b>${count}</b></span></span><span>${icon('table')}<span>Subtotal <b>${moneyText(cartAmount(cart))}</b></span></span></div><div class="qr-actions"><button class="tiny-action" data-act="test-table" data-value="${t.number}" ${t.active?'':'disabled'}>${icon('eye')} Preview</button><button class="tiny-action" data-act="download-qr" data-value="${t.number}" aria-label="Download table ${pad(t.number)} QR as PNG">${icon('download')} PNG</button><a class="tiny-action" href="${tableQrAsset(t.number)}" download="${restaurantId}_Table_${pad(t.number)}_DEMO.${restaurantProfile?'svg':'png'}" aria-label="Download original table QR">${icon('download')} ${restaurantProfile?'SVG':'File'}</a><button class="tiny-action" data-act="copy-qr" data-value="${t.number}" aria-label="${restaurantProfile?'Copy guest menu link':'Copy placeholder destination'}">${icon('copy')} Copy</button><button class="qr-pause" data-act="toggle-table" data-value="${t.number}">${icon('pause')} ${t.active?'Pause table':'Activate table'}</button></div></article>`;}).join('')}</div>${!tables.length?'<p class="owner-empty">No tables match your selection.</p>':''}`;
 }
 function analyticsSnapshot(){
- const now=Date.now(),timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const now=Date.now(),timeZone=studio?.profile.zone||(presentation?mizoraZone:Intl.DateTimeFormat().resolvedOptions().timeZone);
  const period=analyticsPeriod(ui.analyticsDays||30,now,timeZone),source=ui.analyticsSource||'local';
+ const preview=reportPreview&&source!=='local'?reportPreview(db.dishes,period,source==='empty'):null;
  let events=[],unavailable=source==='local'&&!analyticsRecorder.available,value=null;
- try{events=source==='example'?exampleAnalytics(db.dishes,restaurantId,now,timeZone):analyticsRepository.list();}
+ try{events=preview?preview.events:source==='example'?exampleAnalytics(db.dishes,restaurantId,now,timeZone):studio?.events??analyticsRepository.list();}
  catch{unavailable=true;}
  if(source==='local')try{
   const visits=restaurantProfile?Object.values(readTableVisits().visits):[];
   value=currentWishlistValue(visits,db.dishes.map(d=>({...d,price:guestPrice(d)})),restaurantId,restaurantProfile?.currency||'EUR',now);
  }catch{value=null;}
- return {events,period,source,unavailable,summary:aggregateAnalytics(events,db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
+ return {events,period,source,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
 }
 function analytics() {
  const snapshot=analyticsSnapshot();
- return ownerToolbar('Analytics','Understand how guests discover and engage with your menu.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
-  ...snapshot,categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
-  feedback:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
+ return ownerToolbar('Analytics','See what guests view, like and add to their selection.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
+  ...snapshot,insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source):'',shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
+  feedback:studio&&snapshot.source!=='local'?[]:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
   escape:e,icon,money:fmt,photo:dishPhoto,
  });
 }
 function settings(){return `${ownerToolbar('Settings','Manage reviews, guest languages, local data and restaurant preferences.')}<div class="settings-layout">${restaurantProfile?renderChargeSettings(normalizeChargeSettings(db.charges),e,icon('percent'),icon('check')):''}
  <section class="panel feedback-settings"><div class="settings-card-heading">${icon('star')}<div><h2>Guest feedback & review links</h2><p>Optional ways for guests to connect with your restaurant.</p></div></div><form id="profile-form">${(restaurantProfile?['websiteUrl','instagramUrl','tiktokUrl','facebookUrl','reviewUrl']:['instagramUrl','reviewUrl']).map(linkSettingField).join('')}<label class="review-enabled"><input type="checkbox" name="reviewEnabled" ${db.reviewEnabled!==false?'checked':''}> Show review link in guest menu</label><p class="settings-hint" id="review-link-hint">HTTPS Google links only. Reviews are voluntary, with no incentives, ratings gate or automatic pop-up.</p><button class="primary-btn" type="submit">${icon('check')} Save feedback settings</button></form></section>
  <section class="panel language-settings"><div class="settings-card-heading">${icon('globe')}<div><h2>Guest languages</h2><p>Six languages, included in your guest menu.</p></div></div><div class="language-summary" aria-label="Included guest languages">${GUEST_LANGUAGES.map(l=>`<span>${languageFlag(l.id)}${l.id.toUpperCase()}</span>`).join('')}</div><p class="helper-copy">English, Deutsch, Español, Русский, Français and Português (Brasil) are bundled offline. The guest language button changes the interface, categories and available menu descriptions.</p><div class="translation-entry"><div>${icon('globe')}<span><b>Dish translations in Menu Editing</b><small>Edit names and descriptions for each language.</small></span></div><button class="secondary-btn" data-act="owner-translations">${icon('pencil')} Open translations</button></div></section>
- <section class="panel data-settings"><div class="settings-card-heading">${icon('layers')}<div><h2>Restaurant data</h2><p>Menu and settings for ${e(db.restaurant)}.</p></div></div><div class="settings-action-row">${icon('layers')}<span><b>Selected restaurant</b><small>${e(db.restaurant)} · ${db.dishes.length} dishes · ${db.tables.length} tables</small></span><span class="data-tag">On this device</span></div><div class="settings-action-row">${icon('clock')}<span><b>Restore original menu</b><small>Restore the supplied menu and settings.</small></span><button class="secondary-btn" data-act="reset">Restore menu</button></div><div class="settings-action-row">${icon('download')}<span><b>Export restaurant data</b><small>Download menu, tables, events, requests and settings.</small></span><button class="secondary-btn" data-act="export">${icon('download')} Export</button></div><p class="workspace-note">Changes are saved on this device.</p></section>
+ <section class="panel data-settings"><div class="settings-card-heading">${icon('layers')}<div><h2>Restaurant data</h2><p>Menu and settings for ${e(db.restaurant)}.</p></div></div><div class="settings-action-row">${icon('layers')}<span><b>Selected restaurant</b><small>${e(db.restaurant)} · ${db.dishes.length} dishes · ${db.tables.length} tables</small></span><span class="data-tag">${studio?'Local database':'On this device'}</span></div>${studio?'':`<div class="settings-action-row">${icon('clock')}<span><b>Restore original menu</b><small>Restore the supplied menu and settings.</small></span><button class="secondary-btn" data-act="reset">Restore menu</button></div>`}<div class="settings-action-row">${icon('download')}<span><b>Export restaurant data</b><small>Download menu, tables, events, requests and settings.</small></span><button class="secondary-btn" data-act="export">${icon('download')} Export</button></div><p class="workspace-note">${studio?'Saved changes update the local guest menu.':'Changes are saved on this device.'}</p></section>
  <section class="panel preferences-settings"><div class="settings-card-heading">${icon('settings')}<div><h2>Restaurant preferences</h2><p>The current configuration of your guest experience.</p></div></div><dl class="preferences-list"><div><dt>${icon('dish')} Menu profile</dt><dd>${e(db.restaurant)}</dd></div><div><dt>${icon('image')} Photography</dt><dd>9:16 Explore · 4:3 Overview</dd></div><div><dt>${icon('qr')} QR destinations</dt><dd>Preview links</dd></div><div><dt>${icon('leaf')} Dietary information</dt><dd>${db.dishes.every(d=>d.dietaryVerified)?'Restaurant checked':'Confirmation required'}</dd></div></dl><p class="settings-hint">Dietary and allergen estimates require restaurant confirmation. Cross-contact cannot be checked here.</p>${ownerGuestPreview('Open guest menu')}</section></div>`;}
 
 function nutritionEditor(d) {
@@ -1456,7 +1515,7 @@ function editor(){if(!ui.editor)return '';const d=ui.editor==='new'?{id:'',name:
 function owner() {
   const sections = {menu:ownerMenu, offers:ownerOffers, media:mediaRequests, events:ownerEvents, qr:qrPage, analytics, settings};
   if(!sections[ui.ownerTab])ui.ownerTab='menu';
-  return `<div class="owner-shell">${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand">${platformLogo()}${restaurantProfile?'<img src="assets/mizora/logo-transparent.png" alt="MIZORA">':`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}</main>${ownerNavigation(true)}${editor()}</div>`;
+  return `<div class="owner-shell">${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand">${platformLogo()}${restaurantProfile?venueLogo():`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}</main>${ownerNavigation(true)}${editor()}</div>`;
 }
 
 let dialogTrigger = null;
@@ -1555,6 +1614,7 @@ function copyText(s){if(navigator.clipboard&&window.isSecureContext)return navig
 const guestActivityActions=new Set(['main-collection','full-menu','drinks-shortcut','drinks-return','chefs-pick','guest-information','guest-back','menu-return','open','mode','category','language','set-language','filters','toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price','nutrition','details','share-dish','feedback-category']);
 const handleActions=async(act,node)=>{
 const val=node.dataset.value, id=node.dataset.id;
+if(act==='dish-like'&&reactions){try{await reactions.toggle(id);}catch{renderToastOnly(WISHLIST_VISIT_COPY[ui.lang].error);}return;}
 if(act.startsWith('moment-')||act==='pairing-open'||act==='pairing-return'){handleMomentAction(act,node);return;}
 if(ui.surface==='guest'&&guestActivityActions.has(act))trackGuestActivity();
 if(['toggle-diet','set-spice','toggle-allergen','clear-filters','apply-filters','set-calorie','set-price'].includes(act))ui.overviewReturn=null;
@@ -1670,7 +1730,8 @@ switch(act){
   }
   break;
  case 'analytics-retry':analyticsRecorder.available=true;render();break;
- case 'analytics-source':ui.analyticsSource=val==='example'?'example':'local';ui.analyticsDish=null;render();break;
+ case 'analytics-source':ui.analyticsSource=val==='example'?'example':studio&&val==='empty'?'empty':'local';
+ ui.analyticsDish=null;studio?.sourceChanged(ui.analyticsSource,ui.analyticsDays);render();break;
  case 'engineering-dish':ui.analyticsDish=id;render();root.querySelector('.ai-dish-insight')?.focus({preventScroll:true});root.querySelector('.ai-dish-insight')?.scrollIntoView({block:'nearest',behavior:'instant'});break;
  case 'engineering-close':ui.analyticsDish=null;render();break;
  case 'toggle-dish':if(!dish(id)?.live&&!drinkReady(dish(id))){renderToastOnly('Confirm serving format and price in Edit dish first.');break;}{const item=dish(id);if(item){item.live=!item.live;save();render();}break;}
@@ -1695,19 +1756,19 @@ switch(act){
   if (ui.table === null && table.active) ui.table = table.number;
   save();render();break;
  }
- case 'test-table':{const table=db.tables.find(t=>t.number===Number(val));if(!table?.active){alert('This table is paused. Activate it to open the guest preview.');break;}ui.table=Number(val);ui.mode=restaurantProfile?'overview':ui.mode;ui.modal=null;db.events.qrPreviews++;save();flipSurface('guest');break}
- case 'copy-qr':{const link=restaurantProfile?guestLink(publicGuestOrigin,restaurantId,{table:Number(val)}):`https://example.com/${restaurantId}?table=${pad(val)}`;try{const copied=await copyText(link);renderToastOnly(copied===false?'Unable to copy the link':restaurantProfile?'Copied guest menu link':'Copied placeholder link');}catch{renderToastOnly('Unable to copy the link');}break}
+ case 'test-table':{const table=db.tables.find(t=>t.number===Number(val));if(!table?.active){alert('This table is paused. Activate it to open the guest preview.');break;}if(studio){window.open(guestLink(location.origin,restaurantId,{table:Number(val)}),'_blank','noopener');return;}ui.table=Number(val);ui.mode=restaurantProfile?'overview':ui.mode;ui.modal=null;db.events.qrPreviews++;save();flipSurface('guest');break}
+ case 'copy-qr':{const link=restaurantProfile?guestLink(studio?location.origin:publicGuestOrigin,restaurantId,{table:Number(val)}):`https://example.com/${restaurantId}?table=${pad(val)}`;try{const copied=await copyText(link);renderToastOnly(copied===false?'Unable to copy the link':restaurantProfile?'Copied guest menu link':'Copied placeholder link');}catch{renderToastOnly('Unable to copy the link');}break}
  case 'analytics-export':{const snapshot=analyticsSnapshot();downloadPayload({schema_version:1,restaurant_id:restaurantId,exported_at:new Date().toISOString(),...snapshot},'Foodie_Atticoo_'+restaurantId+'_'+snapshot.source+'_Analytics.json');break;}
  case 'owner-translations':ui.editor=db.dishes[0]?.id||'new';render();root.querySelector('.editor-language-group')?.scrollIntoView({block:'start'});break;
  case 'export':downloadJSON();break;
- case 'reset':if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
+ case 'reset':if(studio)return;if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
  default:break;
 }}
 root.addEventListener('change',ev=>{
   const input=ev.target;
   if(input.dataset.analyticsControl&&ui.surface==='owner'&&ui.ownerTab==='analytics'){
    const control=input.dataset.analyticsControl;
-   if(control==='days'&&[7,14,30].includes(Number(input.value)))ui.analyticsDays=Number(input.value);
+   if(control==='days'&&[7,14,30].includes(Number(input.value))){ui.analyticsDays=Number(input.value);if(studio){studio.sourceChanged(ui.analyticsSource,ui.analyticsDays);studio.insights=null;void studio.reload(ui.analyticsDays);}}
    if(control==='category'&&CATS.some(c=>c.id===input.value)){ui.analyticsCategory=input.value;ui.analyticsDish=null;}
    if(control==='sort'&&['views','interactions','uniqueAdds','addRate'].includes(input.value))ui.analyticsSort=input.value;
    render();root.querySelector('[data-analytics-control="'+control+'"]')?.focus({preventScroll:true});return;
@@ -1716,7 +1777,7 @@ root.addEventListener('change',ev=>{
     const records=readFeedback(),record=records.find(item=>item.id===input.dataset.feedbackStatus);
     if(record&&guestFeedbackStatuses.includes(input.value)){
       const prior=record.status;
-      try{record.status=input.value;localStorage.setItem(feedbackKey,JSON.stringify(records));root.querySelectorAll('[data-feedback-status]').forEach(select=>{if(select.dataset.feedbackStatus===record.id)select.value=record.status;});}
+      try{record.status=input.value;if(studio)void studio.review(record);else localStorage.setItem(feedbackKey,JSON.stringify(records));root.querySelectorAll('[data-feedback-status]').forEach(select=>{if(select.dataset.feedbackStatus===record.id)select.value=record.status;});}
       catch{input.value=prior;root.querySelector('.gx-feedback-status-error').hidden=false;}
     }
     return;
@@ -1749,7 +1810,7 @@ root.addEventListener('submit',ev=>{
   if(ev.target.id!=='media-request-form')return;
   ev.preventDefault();const form=ev.target,data=new FormData(form),item=dish(form.dataset.dish);
   if(!item)return;
-  const mediaId=item.customPhoto||item.media?.overview||(SEED.some(d=>d.id===item.id)?'assets/overview/'+item.id+'.webp':'');
+  const mediaId=item.customPhoto||item.media?.overview||(!studio&&SEED.some(d=>d.id===item.id)?'assets/overview/'+item.id+'.webp':'');
   if(!mediaId){ui.mediaError='This dish needs a photograph before requesting an update.';render();return;}
   try{const request=createMediaRequest({restaurantId,dishId:item.id,mediaId,requestedChanges:data.getAll('change'),note:String(data.get('note')||''),priority:String(data.get('priority')||'normal'),createdAt:new Date().toISOString()});
     db.mediaRequestLog.push({...request,id:uid()});db.mediaRequests[item.id]='requested';ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';save();render();root.querySelector('#media-request-form .primary-btn')?.focus({preventScroll:true});renderToastOnly('Update request saved locally');
@@ -1912,6 +1973,19 @@ if(salesContext){
  });
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(queuedRender);unsubscribe();salesContext.release();},{once:true});
 }
+if(studio)studio.onchange=()=>{
+ if(ui.surface==='owner'){
+  if(ui.analyticsSource==='local'&&ui.ownerTab==='analytics'&&!ui.modal&&!ui.editor)render();
+  return;
+ }
+ const openForm=root.querySelector('#gx-feedback-form');
+ db=loadDB();document.title='Foodie by Atticoo · '+db.restaurant;
+ moments=studio.settings.moments;momentGeneration++;
+ if(!db.tables.some(t=>t.active&&t.number===ui.table)){ui.table=null;currentTableVisit=null;}
+ ensureGuestSelected();
+ if(!ui.selected&&ui.mode==='explore')ui.mode='overview';
+ if(!openForm)render();
+};
 if (ui.surface === 'guest'&&!ui.welcome) {
   await reconcileTableVisit().catch(()=>{});
   event('views');

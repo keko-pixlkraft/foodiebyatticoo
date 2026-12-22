@@ -3,9 +3,14 @@ import { stripTypeScriptTypes } from 'node:module';
 
 // Publish only presentation files. Raw client materials and engineering documents
 // never become part of the hosted application.
+import {presentationFiles} from './presentation-files.mjs';
 const source = new URL('../public/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 await mkdir(output, { recursive: true });
+for (const [file,src] of Object.entries(presentationFiles)) {
+  const contents=await readFile(new URL(src,import.meta.url),'utf8');
+  await writeFile(new URL(file,output),file.endsWith('.js')?stripTypeScriptTypes(contents):contents);
+}
 for (const name of ['app.js', 'styles.css', 'owner.css', 'mizora.css', 'analytics.css', 'mizora.json', 'mizora-drinks.json', 'moments.css', 'guest-welcome.css', 'ax06.css','fm05.css','main-menu.css', 'ax03.css', 'demo.css', 'demo.html', 'sales-demo.html', 'sales-demo.css', 'assets']) {
   await cp(new URL(name, source), new URL(name, output), { recursive: true });
 }
