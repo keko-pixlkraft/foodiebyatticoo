@@ -14,10 +14,22 @@ for (const [file,src] of Object.entries(presentationFiles)) {
 for (const name of ['app.js', 'styles.css', 'owner.css', 'mizora.css', 'analytics.css', 'mizora.json', 'mizora-drinks.json', 'moments.css', 'guest-welcome.css', 'ax06.css','fm05.css','main-menu.css', 'ax03.css', 'demo.css', 'demo.html', 'sales-demo.html', 'sales-demo.css', 'assets']) {
   await cp(new URL(name, source), new URL(name, output), { recursive: true });
 }
-await cp(new URL('index.html', source), new URL('app.html', output));
+const online=process.env.FOODIE_ONLINE==='1'||process.env.VERCEL_ENV==='production';
+if(online){
+  for(const name of ['bridge','admin','online']){
+    const code=await readFile(new URL('../studio/'+name+'.ts',import.meta.url),'utf8');
+    await writeFile(new URL(name+'.js',output),stripTypeScriptTypes(code).replace('../src/analytics.js','./analytics.js'));
+  }
+  const portal=await readFile(new URL('../studio/admin.html',import.meta.url),'utf8');
+  await writeFile(new URL('portfolio.html',output),portal.replace('<html lang="en"','<html lang="en" data-online="true" data-connected="true"'));
+  await cp(new URL('../studio/login.html',import.meta.url),new URL('sign-in.html',output));
+  await cp(new URL('../cloud/entry.js',import.meta.url),new URL('entry.js',output));
+  const page=await readFile(new URL('index.html',source),'utf8');
+  await writeFile(new URL('app.html',output),page.replace('src="app.js"','src="entry.js"'));
+}else await cp(new URL('index.html', source), new URL('app.html', output));
 await cp(new URL('demo.html', source), new URL('index.html', output));
 for (const name of ['prototype','analytics','analytics-browser','analytics-view','sales-demo','sales-session','moments','explore-media','guest-welcome','main-menu','menu-organization','guest-navigation','charges-view','featured-view']) {
   const rules = await readFile(new URL('../src/'+name+'.ts', import.meta.url), 'utf8');
   await writeFile(new URL(name+'.js', output), stripTypeScriptTypes(rules));
 }
-console.log('Built Foodie by Atticoo → product/dist (static, no backend).');
+console.log('Built Foodie by Atticoo → product/dist',online?'(connected)':'(presentation)');

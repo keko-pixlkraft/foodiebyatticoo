@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foodie by Atticoo · Sign in</title><link rel="icon" href="/assets/brand/foodie-dot.svg">
+<style>
+@font-face{font-family:Instrument;src:url('/assets/fonts/instrument-sans.woff2')}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#ebd5c0 url('/assets/background-refresh/desktop.webp') center/cover;display:grid;place-items:center;color:#362117;font:15px/1.5 Instrument,sans-serif}
+main{width:min(420px,92vw);padding:clamp(22px,6vw,42px);border:1px solid #fff9eb;border-radius:22px;background:linear-gradient(140deg,#fffaf1,#f8e6d3f0);box-shadow:0 12px 40px #592d181f}
+img{width:125px}h1{font:normal 34px Georgia;margin:30px 0 20px;letter-spacing:-.03em}
+input,button{display:block;width:100%;margin:5px 0 17px;border-radius:10px;font:inherit;padding:12px;border:1px solid #97533563;background:#fff9ef;color:inherit}
+button{color:white;background:#854427;cursor:pointer;font-weight:600;margin:24px 0 0}button:disabled{opacity:.6}p{color:#8e3717}p:empty{margin:0}
+</style></head>
+<body><main><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo">
+<h1>Sign in</h1><form><label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Continue</button><p role="alert"></p></form></main>
+<script type="module">
+const form=document.querySelector('form');
+async function enter(data){
+ form.querySelector('button').disabled=true;
+ try{
+  const result=await fetch('/local/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(result.ok){
+   if(location.pathname==='/sign-in.html'){
+    const user=await result.json();
+    const next=new URL(new URLSearchParams(location.search).get('return')||'/atticoo',location.origin);
+    if(next.origin!==location.origin||!['/atticoo','/owner'].includes(next.pathname))next.href=location.origin+'/atticoo';
+    if(!user.platform&&(next.pathname!=='/owner'||next.searchParams.get('restaurant')!==user.venue))next.href=location.origin+'/owner?restaurant='+encodeURIComponent(user.venue)+'&tab=analytics';
+    location.replace(next);return;
+   }
+   const url=new URL(location.href);url.searchParams.delete('login');location.replace(url);return;
+  }
+  form.querySelector('p').textContent=(await result.json()).error;
+ }catch{form.querySelector('p').textContent='Connection unavailable. Try again.';}
+ form.querySelector('button').disabled=false;
+}
+form.onsubmit=event=>{event.preventDefault();enter(Object.fromEntries(new FormData(form)))};
+if(location.hash.startsWith('#grant=')){
+ const grant=location.hash.slice(7);history.replaceState(null,'',location.pathname+location.search);enter({grant});
+}
+</script></body></html>

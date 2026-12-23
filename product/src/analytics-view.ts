@@ -4,7 +4,7 @@ import {guestFeedbackCategories, summarizeGuestFeedback} from './prototype.js';
 import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
-  shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
+  connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
   category: string; sort: 'views' | 'interactions' | 'uniqueAdds' | 'addRate'; selected: string | null;
   feedback: GuestFeedback[]; value: {value:number; units:number} | null; tables: {number:number; active:boolean}[];
   unavailable: boolean; legacy: boolean;
@@ -15,7 +15,7 @@ const number = (value: number) => new Intl.NumberFormat('en',{maximumFractionDig
 const rate = (value: number | null) => value === null ? '—' : new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:1}).format(value);
 const topics = ['Service','Food','Waiting time','Bill','Other'];
 const categoryName = (id:string, options:AnalyticsViewOptions) => options.categories.find(c=>c.id===id)?.name ?? id;
-const sourceLabel = (options:AnalyticsViewOptions) => options.source==='example' ? 'Menu activity' : options.source==='empty'?'Empty preview':'Recorded activity';
+const sourceLabel = (options:AnalyticsViewOptions) => options.connected&&options.mizora?'MIZORA Preview':options.source==='example' ? 'Menu activity' : options.source==='empty'?'Empty preview':'Recorded activity';
 
 function feedbackPanel(options: AnalyticsViewOptions) {
   const {escape:e, icon, period} = options;
@@ -130,7 +130,7 @@ function tablesPanel(options: AnalyticsViewOptions) {
   const ids=[...new Set([...options.tables.map(t=>String(t.number)),...recorded.keys()])].sort((a,b)=>Number(a)-Number(b));
   return `<section class="panel ai-tables"><div class="panel-top"><div><h2>Table activity</h2><p>${sourceLabel(options)} · selected period</p></div></div><div class="ai-table-grid">${ids.map(id=>{
     const table=recorded.get(id);
-    return `<div class="${table?.opens?'has-activity':''}"><span>Table ${id.padStart(2,'0')}</span><strong>${table?.opens??0}</strong><small>${table?.visits??0} visits · ${table?.sessions??0} sessions</small></div>`;
+    return `<div class="${table?.opens?'has-activity':''}"><span>Table ${id.padStart(2,'0')}</span><strong>${table?.opens??0}</strong><small>${table?.visits??0} visits · ${table?.sessions??0} sessions</small>${options.connected?`<small>${options.engagement?.qrEntries?.[id]??0} table link opens</small>`:''}</div>`;
   }).join('')}</div><p class="ai-footnote">Menu opens and separate table visits during the selected period.</p></section>`;
 }
 
@@ -142,11 +142,11 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     ['Dish details',number(s.interactions),'search','Opens and detail taps'],
     [options.shared?'Selection adds':'Wishlist additions',number(s.additions),'heart',`${s.increases} quantity increases · ${s.removals} removals`],
     [options.shared?'Selection rate':'Add-to-wishlist session rate',rate(s.sessionRate),'percent',`${s.addSessions} / ${s.sessions} visits with a selection`],
-    options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Not shown for sample data'],
+    options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Only available for recorded visits'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
-    <div class="ai-toolbar"><p>${options.source==='example'?(options.mizora?'MIZORA · Demo':'Demo'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
-      ${options.presentation?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Demo'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
+    <div class="ai-toolbar"><p>${options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
+      ${options.presentation||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}

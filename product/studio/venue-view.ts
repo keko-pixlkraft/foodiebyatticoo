@@ -75,9 +75,11 @@ function detail(v:Venue){
  const best=(item:Venue['mostViewed'],unit:string)=>item?
   `<b>${esc(item.name)}</b><small>${count(item.count,unit)}${item.ties?' · tied with '+item.ties+' more':''}</small>`:'<b>—</b>';
  const peak=Math.max(...s.periods.map(p=>p.views));
+ const entries=Object.values(s.qrEntries).reduce((a,b)=>a+b,0);
  const slots=periods.filter((_,i)=>peak&&s.periods[i].views===peak);
  return `<div class="vp-detail-body"><header><h3>Guest activity · ${esc(v.name)}</h3><span>${date(s.start)} – ${date(s.end)} · ${esc(v.zone.split('/').pop()!.replaceAll('_',' '))} time</span></header>
   <dl>${[['Menu visits',num(s.sessions)],['Dish views',num(s.views)],['Visits with a save',num(s.selected)],['Selection rate',rate(s.selected,s.sessions)],['Avg. viewing time',avg(s.ms,s.explores)],['Likes · all time',num(s.likes)]].map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+  ${entries?`<p>${count(entries,'table link open')}</p>`:''}
   ${s.views?`<div class="vp-picks">
     <div>${icon('dish')}<div>Most viewed${best(v.mostViewed,'view')}</div></div>
     <div>${icon('heart')}<div>Most saved after viewing${best(v.mostSaved,'save')}</div></div>
@@ -109,6 +111,7 @@ function venueRow(v:Venue,open:boolean,source:Source,days:number,local:boolean){
 
 // The same controls drive the read-only presentation and the local multi-venue workspace.
 export function venueView(local:boolean){
+ const connected=document.documentElement.dataset.connected==='true';
  const url=new URL(location.href);
  let active=url.searchParams.get('venue')||'';
  let initial=true;
@@ -119,14 +122,15 @@ export function venueView(local:boolean){
  el('#app').innerHTML=`${ownerIconDefs}
   <header class="vp-top"><div class="vp-wrap">
    <div class="vp-brand"><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo"><span>Platform Control</span></div>
+   ${connected?'<button id="foodie-logout">Sign out</button>':''}
    <button id="vp-jump">${icon('venue')}Venues</button>
    ${local?`<button id="create" class="vp-primary">${icon('plus')}Add venue</button>`:''}
   </div></header>
   <main class="vp-wrap">
    <div class="vp-heading"><div><h1>Venue portfolio</h1><p id="subtitle">Guest activity across all venues</p></div>
     <div class="vp-controls">
-     ${local?`<div class="vp-group" role="group" aria-label="Analytics data source">
-       <button data-source="local">Recorded activity</button><button data-source="example">Demo</button><button data-source="empty">Empty preview</button>
+     ${local&&!connected?`<div class="vp-group" role="group" aria-label="Analytics data source">
+       <button data-source="local">Recorded activity</button><button data-source="example">Preview</button><button data-source="empty">Empty preview</button>
       </div>`:''}
      <div class="vp-group" role="group" aria-label="Reporting period">
       ${[7,14,30].map(n=>`<button data-days="${n}">${n} days</button>`).join('')}
@@ -139,7 +143,7 @@ export function venueView(local:boolean){
     <label class="vp-search" hidden>${icon('search')}<input type="search" aria-label="Search venues" placeholder="Search venues"></label>
    </div>
    <div id="rows"></div><p role="status" id="vp-status"></p>
-   ${local?'':'<footer class="vp-data-note">Guest activity is based on illustrative data.</footer>'}
+   ${connected?'<footer class="vp-data-note">MIZORA Preview includes initial activity and new visits.</footer>':local?'':'<footer class="vp-data-note">MIZORA Preview · Simulated guest activity</footer>'}
   </main>`;
  const search=el<HTMLInputElement>('.vp-search input'),rows=el('#rows');
  function syncUrl(){

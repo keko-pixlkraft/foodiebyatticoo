@@ -1,4 +1,4 @@
-export type Observation={id:string;day:string;hour:number;kind:string;sid:string;item:string|null;revision:number;ms:number};
+export type Observation={id:string;day:string;hour:number;kind:string;sid:string;item:string|null;revision:number;ms:number;table?:string|null};
 export type Change={item:string;day:string;revision:number;start:number;price:number;old:number};
 export type Product={id:string;name:string;likes:number;photo:string|null};
 const empty=()=>({views:0,adds:0});
@@ -7,6 +7,7 @@ export function summarize(rows:Observation[],products:Product[],changes:Change[]
  const daily=Array.from({length:days},(_,i)=>({date:new Date(Date.parse(start)+i*86400000).toISOString().slice(0,10),opens:0}));
  const dates=new Map(daily.map(d=>[d.date,d]));
  const slots=Array.from({length:6},()=>({views:0,items:new Map<string,number>()}));
+ const qrEntries:Record<string,number>={};
  const opens=new Set<string>(),selected=new Set<string>(),seen=new Set<string>();
  const dishes=new Map(products.map(p=>[p.id,{...p,...empty(),ms:0,explores:0}]));
  const prices=new Map(changes.filter(c=>dates.has(c.day)&&dishes.has(c.item)).map(c=>[c.item,{...c,name:dishes.get(c.item)!.name,before:empty(),after:empty()}]));
@@ -18,6 +19,9 @@ export function summarize(rows:Observation[],products:Product[],changes:Change[]
   const day=dates.get(row.day);
   if(!day||seen.has(row.id))continue;
   seen.add(row.id);
+  if(row.kind==='qr_entry'&&row.table&&/^\d{1,3}$/.test(row.table)){
+   qrEntries[row.table]=(qrEntries[row.table]??0)+1;continue;
+  }
   if(row.kind==='menu_open'){opens.add(row.sid);day.opens++;continue;}
   if(!row.item)continue;
   const saving=row.kind==='wishlist_add'||row.kind==='wishlist_increase';
@@ -50,7 +54,7 @@ export function summarize(rows:Observation[],products:Product[],changes:Change[]
   return {views,leader:first?dishes.get(first[0])?.name:null};
  });
  const ranked=[...dishes.values()].filter(d=>d.views||d.explores||d.likes).sort((a,b)=>b.views-a.views||b.adds-a.adds||b.ms-a.ms||b.likes-a.likes);
- return {start,end,daily,sessions:opens.size,selected:[...opens].filter(id=>selected.has(id)).length,views,adds,ms,explores:duration.size,
+ return {start,end,daily,qrEntries,sessions:opens.size,selected:[...opens].filter(id=>selected.has(id)).length,views,adds,ms,explores:duration.size,
   likes:products.reduce((n,p)=>n+p.likes,0),periods,ranked,changes:[...prices.values()]};
 }
 export type Insight=ReturnType<typeof summarize>;

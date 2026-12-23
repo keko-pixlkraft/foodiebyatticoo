@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atticoo · Venue portfolio</title><link rel="icon" href="/assets/brand/foodie-dot.svg">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/owner.css">
+<link rel="stylesheet" href="/mizora.css"><link rel="stylesheet" href="/ax06.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/portfolio.css">
+<script type="module" src="/admin.js"></script></head>
+<body data-surface="owner" data-background="warm" data-embed="owner" data-restaurant="mizora" data-type-preview="georgia-regular" class="studio venue-portal">
+<div id="app"></div>
+<dialog aria-labelledby="title"><form>
+<div class="directory"><h2 id="title">Add venue</h2><button class="close" type="button" aria-label="Close">×</button></div>
+<div class="fields">
+<label>Venue name<input name="name" required minlength="2" maxlength="55" placeholder="Venue name"></label>
+<label>Menu address<input name="id" required pattern="[a-z][a-z0-9\-]{1,39}" placeholder="venue-name"></label>
+<label>Format<select name="type"><option>Restaurant</option><option>Beach club</option><option>Hotel</option><option>Bar</option></select></label>
+<label>Time zone<select name="zone"></select></label>
+<label class="wide">Tagline<input name="tagline" maxlength="90" placeholder="A short introduction"></label>
+<fieldset class="wide"><legend>Guest palette</legend><div class="swatches"></div></fieldset>
+<label class="wide">Venue logo · PNG, JPEG or WebP<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="wide" id="sample"></div>
+<button type="button" class="remove">Use venue name instead</button>
+</div>
+<p role="alert"></p><button class="primary-btn">Create venue</button>
+</form></dialog></body></html>
