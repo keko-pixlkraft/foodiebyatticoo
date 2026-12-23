@@ -1,5 +1,9 @@
 const query=new URLSearchParams(location.search);
-if(query.has('salesSession')||query.get('restaurant')==='aurel-house'){
+if(query.has('salesSession')){
+ const result=await fetch('/local/sales-access',{cache:'no-store'});
+ if(result.ok)await import('/app.js');
+ else document.getElementById('app').textContent='Presentation unavailable. Sign in to the sales demo again.';
+}else if(query.get('restaurant')==='aurel-house'){
  await import('/app.js');
 }else{
  document.documentElement.dataset.connected='true';

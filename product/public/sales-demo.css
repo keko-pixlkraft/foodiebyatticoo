@@ -13,6 +13,8 @@
 .studio-controls #studio-open { color:var(--paper); background:var(--accent); border-color:var(--accent); }
 .studio-controls button:hover { border-color:var(--accent-hover); }
 .studio-controls [hidden] { display:none; }
+.studio-controls #studio-signout { border-color:transparent; color:var(--muted); background:transparent; }
+.studio-controls #studio-signout:hover { text-decoration:underline; text-underline-offset:3px; }
 .studio-context { display:flex; justify-content:space-between; gap:16px; padding:8px 20px 0; color:var(--muted); font-size:12px; }
 .studio-context p { margin:0; }
 .studio-context output { font-size:11px; text-align:right; }

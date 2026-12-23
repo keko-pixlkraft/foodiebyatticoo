@@ -3,6 +3,9 @@
   "framework": null,
   "buildCommand": "npm --prefix product run build",
   "outputDirectory": "product/dist",
+  "functions": {
+    "api/foodie.mjs": { "includeFiles": "product/{package.json,public/sales-demo.html}" }
+  },
   "rewrites": [
     { "source": "/local/:route", "destination": "/api/foodie?route=:route" },
     { "source": "/atticoo", "destination": "/portfolio.html" },

@@ -12,7 +12,7 @@ button{color:white;background:#854427;cursor:pointer;font-weight:600;margin:24px
 <body><main><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo">
 <h1>Sign in</h1><form><label>Email<input type="email" name="email" autocomplete="username" required></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-<button>Continue</button><p role="alert"></p></form></main>
+<button>Continue</button><p role="alert"></p></form><small style="color:#765541">Version __FOODIE_VERSION__</small></main>
 <script type="module">
 const form=document.querySelector('form');
 async function enter(data){
@@ -23,7 +23,12 @@ async function enter(data){
    if(location.pathname==='/sign-in.html'){
     const user=await result.json();
     const next=new URL(new URLSearchParams(location.search).get('return')||'/atticoo',location.origin);
-    if(next.origin!==location.origin||!['/atticoo','/owner'].includes(next.pathname))next.href=location.origin+'/atticoo';
+    if(next.origin!==location.origin||!['/atticoo','/owner','/sales-demo'].includes(next.pathname))next.href=location.origin+'/atticoo';
+    if(next.pathname==='/sales-demo'&&!user.platform){
+     form.querySelector('p').textContent='Use your Atticoo platform account for the sales demo.';
+     form.querySelector('button').disabled=false;
+     return;
+    }
     if(!user.platform&&(next.pathname!=='/owner'||next.searchParams.get('restaurant')!==user.venue))next.href=location.origin+'/owner?restaurant='+encodeURIComponent(user.venue)+'&tab=analytics';
     location.replace(next);return;
    }

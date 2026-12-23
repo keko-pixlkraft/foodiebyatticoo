@@ -1,6 +1,19 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {SalesSession,resolveSalesContext,exposeSalesSession,browserStorage} from '../src/sales-session.ts';
+import {readFileSync} from 'node:fs';
+import {salesShell,salesWorkspace} from '../scripts/release.mjs';
+
+test('public shell excludes both frames and only the authorized workspace contains the controls',()=>{
+ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+ const template=read('public/sales-demo.html'),shell=salesShell(template),workspace=salesWorkspace(template);
+ assert.match(shell,/data-sales-gate/);
+ assert.doesNotMatch(shell,/<iframe|studio-reset|studio-open/);
+ assert.match(workspace,/studio-owner"/);
+ assert.match(workspace,/studio-guest"/);
+ assert.ok(workspace.includes('Version '+JSON.parse(read('package.json')).version));
+ assert.throws(()=>salesShell('<main>unexpected markup</main>'));
+});
 
 test('one presentation shares synchronous state while sessions and normal persistence remain independent',()=>{
  const first=new SalesSession(),second=new SalesSession(),owner=first.connect('owner'),guest=first.connect('guest'),other=second.connect('guest');

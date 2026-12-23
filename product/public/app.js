@@ -1077,7 +1077,7 @@ function mizoraInformation() {
   <p class="gx-local-note">${e(copy.local)}</p><p class="gx-feedback-error" role="alert" hidden></p><button type="submit" class="gx-primary" disabled>${e(copy.send)} ${icon('arrow')}</button>
  </form>`;
  const body=`<div class="gx-scroll restaurant-information-scroll"><nav class="gx-links" aria-label="${e(copy.title)}">${linkRow}</nav>
-  <section class="gx-feedback">${studio?.preview?'Feedback is off in this preview.':form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section><footer class="guest-platform-brand">${platformLogo()}</footer></div>`;
+  <section class="gx-feedback">${studio?.preview?'Feedback is off in this preview.':form}</section><section class="guest-events"><h3>${e(copy.events)}</h3>${events.length?events.map(item=>`<article class="guest-event"><time datetime="${e(item.date)}">${e(eventDateLabel(item))}</time><h4>${e(item.title)}</h4>${item.description?`<p>${e(item.description)}</p>`:''}</article>`).join(''):`<p class="guest-events-empty">${e(copy.empty)}</p>`}</section><footer class="guest-platform-brand">${platformLogo()}<small class="product-version">Version __FOODIE_VERSION__</small></footer></div>`;
  return guestExperienceSheet(copy.title,db.restaurant,body,'restaurant-information-sheet');
 }
 async function submitGuestFeedback(form){
@@ -1521,7 +1521,7 @@ function editor(){if(!ui.editor)return '';const d=ui.editor==='new'?{id:'',name:
 function owner() {
   const sections = {menu:ownerMenu, offers:ownerOffers, media:mediaRequests, events:ownerEvents, qr:qrPage, analytics, settings};
   if(!sections[ui.ownerTab])ui.ownerTab='menu';
-  return `<div class="owner-shell">${ownerIconDefs}${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand">${platformLogo()}${restaurantProfile?venueLogo():`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}</main>${ownerNavigation(true)}${editor()}</div>`;
+  return `<div class="owner-shell">${ownerIconDefs}${ownerSide()}<main class="owner-main" data-owner-page="${ui.ownerTab}"><div class="owner-mobile-brand">${platformLogo()}${restaurantProfile?venueLogo():`<b>${e(db.restaurant)}</b>`}</div>${sections[ui.ownerTab]()}<small class="product-version">Version __FOODIE_VERSION__</small></main>${ownerNavigation(true)}${editor()}</div>`;
 }
 
 let dialogTrigger = null;

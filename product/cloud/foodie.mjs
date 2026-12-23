@@ -1,9 +1,13 @@
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {salesWorkspace} from '../scripts/release.mjs';
 import qr from '../scripts/vendor/qrcode-generator.cjs';
 const base='https://vyykiktxpggpuoawtlqr.supabase.co';
 const apikey='sb_publishable_4pwyAorbS07QPp983nT6Ew_uK_wrvcf';
 const site='https://foodiebyatticoo.vercel.app';
 const secret=process.env.FOODIE_GATEWAY?.trim();
+const workspace=jwt=>fetch(base+'/rest/v1/rpc/foodie_workspace',{method:'POST',
+ headers:{apikey,Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:'{}',redirect:'error',signal:AbortSignal.timeout(8000)});
 const sign=text=>createHmac('sha256',secret).update(text).digest('hex');
 const cookie=(name,value,age)=>'__Host-'+name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 const auth=(path,body,jwt)=>fetch(base+'/auth/v1/'+path,{method:'POST',headers:{apikey,'content-type':'application/json',...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify(body),redirect:'error'});
@@ -38,6 +42,15 @@ export default async function handler(req,res){
   }
   const cookies=Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim().split('=')));
   const jwt=cookies['__Host-foodie']||'';
+  if(!post&&(path==='sales-demo'||path==='sales-access')){
+   if(!jwt)return reply(401,{error:'Sign in to open the presentation.'});
+   const roles=await workspace(jwt);
+   if(!roles.ok)return reply([401,403].includes(roles.status)?401:503,{error:'Unable to verify your session.'});
+   if(!(await roles.json()).some(row=>row.access_level==='platform'))return reply(403,{error:'Atticoo access required.'});
+   if(path==='sales-access')return reply(200,{allowed:true});
+   const template=await readFile(new URL('../public/sales-demo.html',import.meta.url),'utf8');
+   return reply(200,{html:salesWorkspace(template)});
+  }
   if(path==='logout'&&post){
    res.setHeader('Set-Cookie',cookie('foodie','',0));
    if(jwt)await auth('logout?scope=local',{},jwt).catch(()=>{});
@@ -48,7 +61,7 @@ export default async function handler(req,res){
    const response=await auth('token?grant_type=password',{email:body.email,password:body.password});
    if(!response.ok)return reply(401,{error:'Check your email and password.'});
    const session=await response.json();
-   const roles=await fetch(base+'/rest/v1/rpc/foodie_workspace',{method:'POST',headers:{apikey,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:'{}'});
+   const roles=await workspace(session.access_token);
    if(!roles.ok)return reply(503,{error:'Unable to check access.'});
    const venues=await roles.json();
    if(!venues.length)return reply(403,{error:'No venue assigned.'});

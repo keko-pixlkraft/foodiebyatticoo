@@ -143,7 +143,7 @@ export function venueView(local:boolean){
     <label class="vp-search" hidden>${icon('search')}<input type="search" aria-label="Search venues" placeholder="Search venues"></label>
    </div>
    <div id="rows"></div><p role="status" id="vp-status"></p>
-   ${connected?'<footer class="vp-data-note">MIZORA Preview includes initial activity and new visits.</footer>':local?'':'<footer class="vp-data-note">MIZORA Preview · Simulated guest activity</footer>'}
+   <footer class="vp-data-note">${connected?'MIZORA Preview includes initial activity and new visits. · ':local?'':'MIZORA Preview · Simulated guest activity · '}<span>Version __FOODIE_VERSION__</span></footer>
   </main>`;
  const search=el<HTMLInputElement>('.vp-search input'),rows=el('#rows');
  function syncUrl(){

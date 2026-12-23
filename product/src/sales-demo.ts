@@ -1,5 +1,31 @@
 import {SalesSession,exposeSalesSession} from './sales-session.js';
 
+const gated=document.body.hasAttribute('data-sales-gate');
+const signIn='/sign-in.html?return=%2Fsales-demo';
+async function authorize(initial=false){
+  const response=await fetch(initial?'/local/sales-demo':'/local/sales-access',{cache:'no-store'});
+  if(response.status===401||response.status===403){
+    location.replace(signIn);
+    return false;
+  }
+  if(!response.ok)throw Error('Presentation unavailable');
+  if(initial){
+    const {html}=await response.json();
+    document.body.className='sales-studio';
+    document.body.dataset.studioView='owner';
+    document.body.innerHTML=html;
+  }
+  return true;
+}
+if(gated){
+  try{
+    if(await authorize(true))startPresentation();
+  }catch{
+    document.body.textContent='Unable to open the presentation. Please reload to try again.';
+  }
+}else startPresentation();
+
+function startPresentation(){
 const owner=document.querySelector<HTMLIFrameElement>('#studio-owner')!;
 const guest=document.querySelector<HTMLIFrameElement>('#studio-guest')!;
 const status=document.querySelector<HTMLOutputElement>('#studio-status')!;
@@ -99,4 +125,33 @@ for(const tab of tabs){
     selectView(tabs[index].dataset.studioView!);tabs[index].focus();
   });
 }
-window.addEventListener('pagehide',()=>{previewSizing.disconnect();for(const observer of readiness.values())observer.disconnect();session.destroy();},{once:true});
+let checking=false;
+async function confirmAccess(){
+  if(checking||document.hidden)return;
+  checking=true;
+  try{
+    if(!await authorize())session.destroy();
+  }catch{
+    status.textContent='Connection interrupted. Checking access again shortly.';
+  }finally{checking=false;}
+}
+const timer=gated?window.setInterval(confirmAccess,60000):undefined;
+if(gated){
+  document.addEventListener('visibilitychange',confirmAccess);
+  const logout=document.querySelector<HTMLButtonElement>('#studio-signout')!;
+  logout.hidden=false;
+  logout.onclick=async()=>{
+    logout.disabled=true;
+    try{
+      const response=await fetch('/local/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      if(!response.ok)throw Error('Sign out failed');
+      session.destroy();popup?.close();location.replace(signIn);
+    }catch{logout.disabled=false;status.textContent='Unable to sign out. Please try again.';}
+  };
+}
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+window.addEventListener('pagehide',()=>{
+  clearInterval(timer);document.removeEventListener('visibilitychange',confirmAccess);
+  previewSizing.disconnect();for(const observer of readiness.values())observer.disconnect();session.destroy();
+},{once:true});
+}
