@@ -9,6 +9,14 @@ export function attribution(event:AnalyticsEvent){
 export function pairKey(ref:PairingRef,target:string){
   return JSON.stringify([ref.scope,ref.source,target]);
 }
+export function combinePairings(initial:PairResult[],recorded:PairResult[]){
+  const rows=new Map<string,PairResult>();
+  for(const row of [...initial,...recorded]){
+    const key=pairKey(row,row.target),previous=rows.get(key);
+    rows.set(key,previous?{...row,seen:row.seen+previous.seen,opened:row.opened+previous.opened,added:row.added+previous.added}:row);
+  }
+  return [...rows.values()];
+}
 // Events are venue- and period-scoped by eventsInPeriod. An open is evidence of
 // visibility even on a quick tap. A save alone never implies a recommendation.
 export function summarizePairings(events:readonly AnalyticsEvent[]):PairResult[]{
@@ -40,7 +48,7 @@ export function withMenu(rows:PairResult[],pairs:Pairing[]){
   return [...current,...[...historical.values()].map(row=>({...row,current:false}))];
 }
 
-// Illustrative only. No synthetic observations are persisted or sent to the server.
+// The presentation stores only totals, never synthetic guest observations.
 export function previewPairings(events:readonly AnalyticsEvent[],pairs:Pairing[]):PairResult[]{
   const rows=pairs.map(p=>({source:p.sourceId,target:p.targetId,scope:p.scope,seen:0,opened:0,added:0}));
   const sources=new Map<string,PairResult[]>();

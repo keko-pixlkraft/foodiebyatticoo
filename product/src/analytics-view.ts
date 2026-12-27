@@ -4,7 +4,7 @@ import {guestFeedbackCategories, summarizeGuestFeedback} from './prototype.js';
 import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
-  filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; showBrowserSource?:boolean;
+  filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
   category: string; sort: 'views' | 'interactions' | 'uniqueAdds' | 'addRate'; selected: string | null;
   feedback: GuestFeedback[]; value: {value:number; units:number} | null; tables: {number:number; active:boolean}[];
@@ -146,7 +146,7 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Only available for recorded visits'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
-    <div class="ai-toolbar"><p>${options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
+    <div class="ai-toolbar"><p>${options.includesPreview?'MIZORA Preview · Starting figures + new visits':options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
       ${(options.presentation&&!options.showBrowserSource)||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>

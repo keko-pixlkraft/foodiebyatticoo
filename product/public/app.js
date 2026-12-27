@@ -1639,9 +1639,10 @@ function analyticsSnapshot(){
   const visits=restaurantProfile?Object.values(readTableVisits().visits):[];
   value=currentWishlistValue(visits,db.dishes.map(d=>({...d,price:guestPrice(d)})),restaurantId,restaurantProfile?.currency||'EUR',now);
  }catch{value=null;}
- let filters,pairings;
+ let filters,pairings,includesPreview=false;
  if(filterReportsEnabled){
    const saved=source==='local'&&studio?.reports?.days===period.days?studio.reports:null;
+   includesPreview=!!saved?.includesPreview;
    const illustrative=source==='example'&&restaurantId==='mizora';
    const scope=moments.previewDemo?'demo':'restaurant';
    const pairs=moments.pairings.filter(p=>p.scope===scope&&p.published&&dish(p.sourceId)?.live&&dish(p.targetId)?.live);
@@ -1649,7 +1650,7 @@ function analyticsSnapshot(){
    pairings=withMenu(saved?.pairings??(illustrative?previewPairings(events,pairs):summarizePairings(eventsInPeriod(events.filter(attribution),restaurantId,period))),pairs);
    events=events.filter(event=>!['filters_applied','pairing_opened','pairing_seen'].includes(event.event_type));
  }
- return {events,period,source,filters,pairings,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
+ return {events,period,source,filters,pairings,includesPreview,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
 }
 function analytics() {
  const snapshot=analyticsSnapshot();
@@ -1661,7 +1662,7 @@ function analytics() {
    collection:k=>({drinks:'Drinks',desserts:'Desserts',lunch:'Lunch',dinner:'Dinner',sushi:'Sushi'})[k]||k}):'';
  return ownerToolbar('Analytics','See what guests view, like and add to their selection.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
   filterEnabled:filterReportsEnabled,filterPanel,pairPanel,showBrowserSource:presentation&&!salesContext&&(inFilterReport()||inPairReport()),
-  ...snapshot,insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
+  ...snapshot,includesPreview:snapshot.includesPreview&&(inFilterReport()||inPairReport()),insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
   feedback:studio&&snapshot.source!=='local'?[]:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
   escape:e,icon,money:fmt,photo:dishPhoto,
  });

@@ -38,6 +38,28 @@ function totals(c:ReturnType<typeof counter>){
 export type FilterReport = ReturnType<typeof summarizeFilters>;
 export type FilterMetric = keyof ReturnType<typeof totals>;
 
+// The initial MIZORA groups and recorded visits are disjoint. Sum the original
+// visit counters rather than counting a visit again for every filter it used.
+export function combineFilters(initial:FilterReport,recorded:FilterReport):FilterReport{
+  type Counts=ReturnType<typeof totals>;
+  function add(a:Counts,b:Counts){
+    return {visits:a.visits+b.visits,empty:a.empty+b.empty,limited:a.limited+b.limited,beverages:a.beverages+b.beverages};
+  }
+  function group<T extends Counts>(rows:T[],key:(r:T)=>string){
+    const map=new Map<string,T>();
+    for(const row of rows){
+      const id=key(row),prev=map.get(id);
+      map.set(id,prev?{...prev,...add(prev,row)}:row);
+    }
+    return [...map.values()].sort((a,b)=>b.visits-a.visits||b.empty-a.empty);
+  }
+  return {...add(initial,recorded),
+    choices:group([...initial.choices,...recorded.choices],c=>c.dimension+'/'+c.value),
+    // JSONB can reorder object keys, so compare criteria in a fixed order.
+    combinations:group([...initial.combinations,...recorded.combinations],({criteria:c})=>
+      JSON.stringify([c.category,c.collection,c.special,c.currency,c.preferences,c.exclude,c.price,c.calorie,c.spice]))};
+}
+
 // Input is validated, venue-scoped and chronological. Keep the first result for
 // each exact search per visit. Never reconstruct historical hits from today's menu.
 export function summarizeFilters(events:readonly AnalyticsEvent[]){
@@ -76,13 +98,17 @@ export function previewFilters(events:readonly AnalyticsEvent[], resolve:(c:Crit
     {preferences:['lactoseFree']},{calorie:500},{price:20},{spice:1,price:40},{preferences:['kosher']},
     {preferences:['vegan'],price:40},{exclude:['Milk','Eggs']},{preferences:['halal']},
     {preferences:['vegetarian']},{price:40},{exclude:['Gluten']},{calorie:300,price:20},
-    {price:60},{spice:0},{preferences:['glutenFree']},{price:20,category:'starters'}
+    {price:60},{spice:0},{preferences:['glutenFree']},{price:20,category:'starters'},
+    {preferences:['vegan'],price:20},{preferences:['vegan'],category:'desserts'},
+    {price:40},{exclude:['Fish']},{preferences:['vegan']},{price:20,category:'starters'},
+    {calorie:500},{preferences:['glutenFree']},{preferences:['vegetarian']},{price:60},
+    {price:40,category:'starters'},{price:20,category:'desserts'},{price:40,category:'sushi'}
   ];
   const cache=new Map<number,FilterSearch>(), result:AnalyticsEvent[]=[];
   for(const ev of events){
     if(ev.event_type!=='menu_open')continue;
-    let seed=0;
-    for(const ch of ev.guest_session_id)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+    let seed=2166136261;
+    for(const ch of ev.guest_session_id)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
     if(seed%5>1)continue;
     const index=(seed>>>5)%cases.length;
     const {category=null,...c}=cases[index];
