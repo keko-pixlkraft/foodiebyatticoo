@@ -6,12 +6,21 @@ type Identity = {
   event_id: string; schema_version: 1; restaurant_id: string; table_id: string | null;
   table_visit_id: string | null; guest_session_id: string; dish_id: string | null; occurred_at: string;
 };
+export type FilterSearch = {
+  preferences: string[]; exclude: string[]; price: number|null; calorie: number|null; spice: number|null;
+  category: string|null; collection: string|null; special: boolean; currency: string;
+  available: number; food: number; drinks: number; foodAvailable: number;
+};
+export type PairingRef={source:string; scope:'demo'|'restaurant'};
 type Metadata = {
+  pairing_seen: PairingRef;
+  pairing_opened: PairingRef;
+  filters_applied: FilterSearch;
   menu_open: {language: Language};
   language_selected: {language: Language};
   dish_impression: {mode: Presentation; visible_ratio: number; visible_ms: number};
   dish_interaction: {kind: 'open' | 'nutrition' | 'allergens'};
-  wishlist_add: WishlistChange;
+  wishlist_add: WishlistChange & {pairing?:PairingRef};
   wishlist_increase: WishlistChange;
   wishlist_decrease: WishlistChange;
   wishlist_remove: WishlistChange;
@@ -30,8 +39,31 @@ export type VisitSelection = {id: string; restaurantId: string; table: number; c
 export type Period = {start: string; end: string; days: number; timeZone: string};
 const token = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9:_-]{1,180}$/.test(value);
 const languages = ['en', 'de', 'es', 'ru', 'fr', 'pt-BR'];
-const eventNames: EventType[] = ['menu_open','language_selected','dish_impression','dish_interaction','wishlist_add','wishlist_increase','wishlist_decrease','wishlist_remove','visit_started'];
+const eventNames: EventType[] = ['menu_open','language_selected','dish_impression','dish_interaction','wishlist_add','wishlist_increase','wishlist_decrease','wishlist_remove','visit_started','filters_applied','pairing_seen','pairing_opened'];
+function validPair(value:unknown,target:unknown){
+  if(!value||typeof value!=='object'||Array.isArray(value)||!token(target))return false;
+  const ref=value as Record<string,unknown>;
+  return exactKeys(ref,['source','scope'])&&token(ref.source)&&ref.source!==target&&(ref.scope==='demo'||ref.scope==='restaurant');
+}
 const exactKeys = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+
+const preferences = ['vegetarian','vegan','glutenFree','lactoseFree','halal','kosher'];
+const exclusions = ['Gluten','Crustaceans','Eggs','Fish','Peanuts','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'];
+function validSearch(m: Record<string,unknown>) {
+  const choice = (v:unknown, allowed:string[]):v is string[] => Array.isArray(v) && v.length<=allowed.length &&
+    new Set(v).size===v.length && v.every(k=>allowed.includes(k));
+  const count = (v:unknown): v is number => typeof v==='number' && Number.isInteger(v) && v>=0 && v<=100000;
+  return exactKeys(m,['preferences','exclude','price','calorie','spice','category','collection','special','currency','available','foodAvailable','food','drinks']) &&
+    choice(m.preferences,preferences) && choice(m.exclude,exclusions) &&
+    (m.category===null || token(m.category)) && (m.collection===null || token(m.collection)) &&
+    typeof m.special==='boolean' && typeof m.currency==='string' && /^[A-Z]{3}$/.test(m.currency) &&
+    (m.price===null || count(m.price) && [20,40,60,80,100,150,200].includes(m.price)) &&
+    (m.spice===null || count(m.spice) && m.spice<=2) &&
+    (m.calorie===null || count(m.calorie) && [300,500,700].includes(m.calorie)) &&
+    (m.preferences.length+m.exclude.length>0 || m.price!==null || m.calorie!==null || m.spice!==null) &&
+    count(m.available) && count(m.foodAvailable) && count(m.food) && count(m.drinks) &&
+    m.food<=m.foodAvailable && m.foodAvailable+m.drinks<=m.available;
+}
 
 export function isAnalyticsEvent(value: unknown): value is AnalyticsEvent {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -48,13 +80,18 @@ export function isAnalyticsEvent(value: unknown): value is AnalyticsEvent {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
   const meta = data as Record<string, unknown>;
   switch (event.event_type) {
+    case 'pairing_seen':
+    case 'pairing_opened': return validPair(meta,event.dish_id);
+    case 'filters_applied': return event.dish_id===null && event.table_id===null && validSearch(meta);
     case 'menu_open':
     case 'language_selected': return event.dish_id === null && exactKeys(meta,['language']) && languages.includes(String(meta.language));
     case 'dish_impression': return token(event.dish_id) && exactKeys(meta,['mode','visible_ratio','visible_ms']) && ['explore','overview'].includes(String(meta.mode)) && typeof meta.visible_ratio === 'number' && meta.visible_ratio >= .5 && meta.visible_ratio <= 1 && typeof meta.visible_ms === 'number' && meta.visible_ms >= 1000 && Number.isFinite(meta.visible_ms);
     case 'dish_interaction': return token(event.dish_id) && exactKeys(meta,['kind']) && ['open','nutrition','allergens'].includes(String(meta.kind));
     case 'visit_started': return event.dish_id === null && token(event.table_visit_id) && exactKeys(meta,['reason']) && ['initial','reset','inactivity'].includes(String(meta.reason));
     default: {
-      if (!token(event.dish_id) || !exactKeys(meta,['quantity_before','quantity_after','unit_price','currency'])) return false;
+      const keys=['quantity_before','quantity_after','unit_price','currency'];
+      if(event.event_type==='wishlist_add'&&validPair(meta.pairing,event.dish_id))keys.push('pairing');
+      if (!token(event.dish_id) || !exactKeys(meta,keys)) return false;
       const before = meta.quantity_before, after = meta.quantity_after;
       if (!Number.isSafeInteger(before) || !Number.isSafeInteger(after) || Number(before) < 0 || Number(after) < 0) return false;
       if (typeof meta.unit_price !== 'number' || !Number.isFinite(meta.unit_price) || meta.unit_price < 0 || !/^[A-Z]{3}$/.test(String(meta.currency))) return false;
@@ -98,7 +135,7 @@ export class LocalAnalyticsRepository implements AnalyticsRepository {
   }
 }
 
-type Session = {id: string; visit: string | null; table: string | null; activity: number};
+type Session = {id: string; visit: string | null; table: string | null; activity: number; filterVisit?:string};
 export class AnalyticsRecorder {
   session: Session | null = null;
   available = true;
@@ -144,6 +181,19 @@ export class AnalyticsRecorder {
   impression(dish: string, mode: Presentation): boolean {
     return this.record('dish_impression',dish,{mode,visible_ratio:.5,visible_ms:1000},`impression:${this.session?.id}:${dish}`);
   }
+  // Keep filter searches separate from table visits, likes and selections.
+  search(metadata:FilterSearch):boolean {
+    if(!this.session)return false;
+    try {
+      const now=this.clock();
+      this.session.filterVisit??=this.id();
+      this.session.activity=now;
+      this.saveSession();
+      return this.repository.append({event_id:this.id(),event_type:'filters_applied',schema_version:1,
+        restaurant_id:this.restaurantId,table_id:null,table_visit_id:null,guest_session_id:this.session.filterVisit,
+        dish_id:null,occurred_at:new Date(now).toISOString(),metadata});
+    }catch{this.available=false;return false;}
+  }
 }
 
 let calendar:Intl.DateTimeFormat|undefined,calendarZone:string|undefined;
@@ -172,15 +222,20 @@ export const quadrantActions: Record<Quadrant,string> = {
   'Viewed, Not Added':'Review imagery, description, price or positioning','Insufficient data':'Collect at least 30 qualified views for this dish',
 };
 
-export function aggregateAnalytics(events: readonly AnalyticsEvent[], menu: readonly MenuRecord[], restaurantId: string,
-  period: Period, category = 'all') {
+export function eventsInPeriod(events: readonly AnalyticsEvent[], restaurantId: string, period: Period) {
   const ids = new Set<string>();
-  const window = events.filter(event => {
+  return events.filter(event => {
     if (!isAnalyticsEvent(event) || event.restaurant_id !== restaurantId || ids.has(event.event_id)) return false;
     ids.add(event.event_id);
     const date = localDateKey(event.occurred_at,period.timeZone);
     return date >= period.start && date <= period.end;
-  }).sort((a,b) => a.occurred_at.localeCompare(b.occurred_at));
+  }).sort((a,b) => a.occurred_at.localeCompare(b.occurred_at) ||
+    Number(b.event_type==='pairing_opened')-Number(a.event_type==='pairing_opened'));
+}
+
+export function aggregateAnalytics(events: readonly AnalyticsEvent[], menu: readonly MenuRecord[], restaurantId: string,
+  period: Period, category = 'all') {
+  const window = eventsInPeriod(events, restaurantId, period);
   const opened = new Set(window.filter(event => event.event_type === 'menu_open').map(event => event.guest_session_id));
   const added = new Set<string>();
   const daily = Array.from({length:period.days},(_,index) => ({date:new Date(Date.parse(period.start+'T12:00:00Z')+index*86400_000).toISOString().slice(0,10),value:0}));

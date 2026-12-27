@@ -16,7 +16,7 @@ if(!crypto.randomUUID)Object.defineProperty(crypto,'randomUUID',{value:()=>{
  bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
  return Array.from(bytes,(n,i)=>([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0')).join('');
 }});
-const source=connected?'local':sourceOf(new URLSearchParams(location.search).get('source')??(id==='mizora'?'example':'local'));
+const source=connected?'local':sourceOf(new URLSearchParams(location.search).get('source')??'local');
 const preview=mode==='guest'&&source!=='local';
 const suffix='?restaurant='+encodeURIComponent(id);
 async function request<T>(path:string,body?:object,params=''):Promise<T>{
@@ -25,7 +25,7 @@ async function request<T>(path:string,body?:object,params=''):Promise<T>{
  const data=await res.json();
  if(connected&&mode==='owner'&&(res.status===401||res.status===403))cloud?cloud.signIn():location.reload();
  if(!res.ok)throw Error(data.error);
- if(cloud&&path==='activity')return {...cloud.activity(id,data.report,Number(new URLSearchParams(params).get('days'))),feedback:data.feedback,version:data.report.version} as T;
+ if(cloud&&path==='activity')return {...cloud.activity(id,data.report,Number(new URLSearchParams(params).get('days'))),reports:data.report.reports,feedback:data.feedback,version:data.report.version} as T;
  if(cloud&&(path==='menu'||path==='owner'))Object.assign(data,{connected:true,online:true,guestOrigin:location.origin});
  return data;
 }
@@ -75,7 +75,7 @@ async function start(){
     if(retry)window.setTimeout(()=>void submit(false),800);
     else console.warn('Activity not recorded');
    };
-   void submit(connected);
+   void submit(true);
   }
  }
  if(connected&&mode==='guest'&&table&&performance.getEntriesByType('navigation').every(n=>(n as PerformanceNavigationTiming).type==='navigate')){

@@ -10,7 +10,7 @@ export type Schedule={timeZone:string|null;weekdays:number[];start:string;end:st
 export type Campaign={id:string;restaurantId:string;scope:Scope;kind:MomentKind;title:string;status:'draft'|'published'|'paused';visible:boolean;priority:number;schedule:Schedule;items:{itemId:string;promotionalCents:number|null}[]};
 export type Pairing={id:string;restaurantId:string;scope:Scope;sourceId:string;targetId:string;published:boolean;verified:boolean};
 export type Quote={visitId:string;itemId:string;campaignId:string;priceCents:number;scope:Scope};
-export type MomentsState={version:1;visibilityRevision?:2;demoSeedRevision?:4;restaurantId:string;timeZone:string|null;previewDemo:boolean;campaigns:Campaign[];pairings:Pairing[];quotes:Quote[]};
+export type MomentsState={version:1;visibilityRevision?:2;demoSeedRevision?:4;pairingRevision?:2;restaurantId:string;timeZone:string|null;previewDemo:boolean;campaigns:Campaign[];pairings:Pairing[];quotes:Quote[]};
 export type MomentEventType='moment_impression'|'moment_opened'|'featured_dish_opened'|'pairing_opened'|'pairing_item_added'|'promotion_item_wishlisted';
 export type MomentEvent={event_id:string;schema_version:1;event_type:MomentEventType;restaurant_id:string;guest_session_id:string;table_visit_id:string|null;table_id:string|null;dish_id:string|null;campaign_id:string|null;pairing_id:string|null;scope:Scope;occurred_at:string};
 type Port=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
@@ -92,12 +92,65 @@ export function validateCampaign(c:Campaign,menu:readonly MenuItem[],campaigns:r
  if(campaignConflicts(c,campaigns).some(other=>other.priority===c.priority))return 'Overlapping prices need distinct priorities. Set an explicit higher or lower priority; discounts never stack.';
  return null;
 }
+export const pairingLimit=3;
+export function pairingsFor(sourceId:string,state:MomentsState,menu:readonly MenuItem[],now:number):Pairing[]{
+ const scope=state.previewDemo?'demo':'restaurant';
+ const source=menu.find(d=>d.id===sourceId);
+ if(!source||!itemAvailable(source,state,now))return [];
+ const targets=new Set<string>();
+ return state.pairings.filter(p=>{
+  if(p.restaurantId!==state.restaurantId||p.scope!==scope||!p.published||p.sourceId!==sourceId||p.targetId===sourceId||targets.has(p.targetId))return false;
+  const target=menu.find(d=>d.id===p.targetId);
+  if(!target||!itemAvailable(target,state,now))return false;
+  targets.add(p.targetId);return true;
+ }).slice(0,pairingLimit);
+}
 export function pairingFor(sourceId:string,state:MomentsState,menu:readonly MenuItem[],now:number):Pairing|null{
- return state.pairings.find(p=>p.restaurantId===state.restaurantId&&p.scope===(state.previewDemo?'demo':'restaurant')&&p.published&&p.sourceId===sourceId&&p.targetId!==sourceId&&menu.some(d=>d.id===p.sourceId&&itemAvailable(d,state,now))&&menu.some(d=>d.id===p.targetId&&d.kind==='drink'&&itemAvailable(d,state,now)))??null;
+ return pairingsFor(sourceId,state,menu,now)[0]??null;
 }
 export function validatePairing(p:Pairing,menu:readonly MenuItem[],restaurantId:string):boolean{
  const own=menu.filter(d=>!d.restaurantId||d.restaurantId===restaurantId);
- return p.restaurantId===restaurantId&&p.sourceId!==p.targetId&&own.some(d=>d.id===p.sourceId&&d.kind!=='drink')&&own.some(d=>d.id===p.targetId&&d.kind==='drink'&&d.live);
+ return p.restaurantId===restaurantId&&p.sourceId!==p.targetId&&own.some(d=>d.id===p.sourceId)&&own.some(d=>d.id===p.targetId&&d.live);
+}
+/** A paused dish may remain in an existing set. Availability is always checked at display time. */
+export function validPairingList(list:Pairing[],itemIds:Set<string>,restaurantId:string):boolean{
+ const groups=new Map<string,Set<string>>(),ids=new Set<string>();
+ return list.length<=itemIds.size*pairingLimit*2&&list.every(p=>{
+  if(!p||p.restaurantId!==restaurantId||typeof p.id!=='string'||!p.id||p.id.length>280||ids.has(p.id)
+    ||typeof p.published!=='boolean'||typeof p.verified!=='boolean'||!['demo','restaurant'].includes(p.scope)
+    ||p.sourceId===p.targetId||!itemIds.has(p.sourceId)||!itemIds.has(p.targetId))return false;
+  const key=p.scope+':'+p.sourceId;
+  const group=groups.get(key)??new Set<string>();
+  if(group.has(p.targetId)||group.size>=pairingLimit)return false;
+  group.add(p.targetId);groups.set(key,group);ids.add(p.id);return true;
+ });
+}
+export function replacePairings(state:MomentsState,menu:readonly MenuItem[],sourceId:string,targets:string[],verified:boolean):Pairing[]|null{
+ const {restaurantId}=state,scope=state.previewDemo?'demo':'restaurant';
+ const own=(p:Pairing)=>p.scope===scope&&p.sourceId===sourceId;
+ const next=state.pairings.filter(p=>!own(p));
+ for(const targetId of targets){
+  const previous=state.pairings.find(p=>own(p)&&p.targetId===targetId);
+  const p:Pairing={id:previous?.id??crypto.randomUUID(),restaurantId,scope,sourceId,targetId,published:true,verified};
+  if(!previous&&!validatePairing(p,menu,restaurantId))return null;
+  next.push(p);
+ }
+ const items=new Set(menu.filter(d=>!d.restaurantId||d.restaurantId===restaurantId).map(d=>d.id));
+ return validPairingList(next,items,restaurantId)?next:null;
+}
+function demoPairings():Pairing[]{
+ return [
+  ['crudo','mizora-03','mizora-drink-26'],['tartare','mizora-02','mizora-drink-24'],
+  ['crudo-roll','mizora-03','mizora-29'],['tartare-sprouts','mizora-02','mizora-19'],
+  ['ribeye-corn','mizora-23','mizora-24'],['ribeye-red','mizora-23','mizora-drink-02'],['ribeye-salad','mizora-23','mizora-08']
+ ].map(([id,sourceId,targetId])=>({id:'mizora-demo-pairing-'+id,restaurantId:'mizora',scope:'demo',sourceId,targetId,published:true,verified:false}));
+}
+/** Upgrade only the original untouched demonstration. Empty and edited sets belong to the owner. */
+export function upgradePairings(state:MomentsState):MomentsState{
+ if(state.pairingRevision===2||state.restaurantId!=='mizora')return state;
+ const current=state.pairings.filter(p=>p.scope==='demo'),seed=demoPairings();
+ const untouched=current.length===2&&seed.slice(0,2).every(p=>current.some(old=>old.id===p.id&&old.sourceId===p.sourceId&&old.targetId===p.targetId&&old.published&&!old.verified));
+ return {...state,pairingRevision:2,pairings:untouched?[...state.pairings,...seed.slice(2)]:state.pairings};
 }
 export function initialMoments(restaurantId:string,previewDemo=false):MomentsState{
  // Explicitly illustrative New York schedule; never a confirmed MIZORA timezone or promotion.
@@ -105,10 +158,7 @@ export function initialMoments(restaurantId:string,previewDemo=false):MomentsSta
  return {version:1,visibilityRevision:2,demoSeedRevision:4,restaurantId,timeZone:null,previewDemo,campaigns:restaurantId!=='mizora'?[]:[
   {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Saver',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700},{itemId:'mizora-drink-16',promotionalCents:1800},{itemId:'mizora-drink-22',promotionalCents:1600},{itemId:'mizora-drink-04',promotionalCents:2400}]},
   {id:'mizora-demo-chefs-pick',restaurantId,scope:'demo',kind:'featured',title:"Chef’s Pick",status:'published',visible:true,priority:5,schedule:{...schedule,start:'00:00',end:'23:59'},items:[{itemId:'mizora-03',promotionalCents:null}]},
- ],pairings:restaurantId!=='mizora'?[]:[
-  {id:'mizora-demo-pairing-crudo',restaurantId,scope:'demo',sourceId:'mizora-03',targetId:'mizora-drink-26',published:true,verified:false},
-  {id:'mizora-demo-pairing-tartare',restaurantId,scope:'demo',sourceId:'mizora-02',targetId:'mizora-drink-24',published:true,verified:false},
- ],quotes:[]};
+ ],pairingRevision:2,pairings:restaurantId==='mizora'?demoPairings():[],quotes:[]};
 }
 export interface MomentsRepository {load(previewDemo?:boolean):MomentsState;save(state:MomentsState):void;append(event:MomentEvent):boolean;}
 export class LocalMomentsRepository implements MomentsRepository {
@@ -120,7 +170,7 @@ export class LocalMomentsRepository implements MomentsRepository {
   const fallback=initialMoments(this.restaurantId,previewDemo);
   try{const value=JSON.parse(this.storage.getItem(this.key)??'null') as MomentsState|null;
    if(!value||value.version!==1||value.restaurantId!==this.restaurantId)return fallback;
-   const state:MomentsState={...fallback,...value,campaigns:Array.isArray(value.campaigns)?value.campaigns.filter(c=>c.restaurantId===this.restaurantId):[],pairings:Array.isArray(value.pairings)?value.pairings.filter(p=>p.restaurantId===this.restaurantId):[],quotes:Array.isArray(value.quotes)?value.quotes:[]};
+   const state:MomentsState={...fallback,...value,pairingRevision:value.pairingRevision,campaigns:Array.isArray(value.campaigns)?value.campaigns.filter(c=>c.restaurantId===this.restaurantId):[],pairings:Array.isArray(value.pairings)?value.pairings.filter(p=>p.restaurantId===this.restaurantId):[],quotes:Array.isArray(value.quotes)?value.quotes:[]};
    const migrateDemoSeed=this.restaurantId==='mizora'&&value.demoSeedRevision===undefined;
    if(migrateDemoSeed){
     const seed=fallback.campaigns.find(c=>c.id==='mizora-demo-happy-hour')!,originals=seed.items.slice(0,3);
@@ -136,7 +186,7 @@ export class LocalMomentsRepository implements MomentsRepository {
     state.visibilityRevision=2;
    }
    if(migrateDemoSeed){try{this.storage.setItem(this.key,JSON.stringify(state));}catch{/* Keep the non-destructive migration usable for this visit. */}}
-   return state;
+   return upgradePairings(state);
   }catch{return fallback;}
  }
  save(state:MomentsState){if(state.restaurantId!==this.restaurantId)throw Error('Restaurant mismatch');this.storage.setItem(this.key,JSON.stringify(state));}

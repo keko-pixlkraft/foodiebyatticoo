@@ -4,6 +4,7 @@ import {guestFeedbackCategories, summarizeGuestFeedback} from './prototype.js';
 import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
+  filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; showBrowserSource?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
   category: string; sort: 'views' | 'interactions' | 'uniqueAdds' | 'addRate'; selected: string | null;
   feedback: GuestFeedback[]; value: {value:number; units:number} | null; tables: {number:number; active:boolean}[];
@@ -146,11 +147,16 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
     <div class="ai-toolbar"><p>${options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
-      ${options.presentation||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
+      ${(options.presentation&&!options.showBrowserSource)||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
-    <section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    ${options.filterEnabled?`<nav class="fi-nav" aria-label="Analytics reports">
+      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel}">${icon('chart')}Overview</button>
+      <button data-act="analytics-page" data-value="filters" aria-pressed="${!!options.filterPanel}">${icon('search')}Filter intelligence</button>
+      <button data-act="analytics-page" data-value="pairings" aria-pressed="${!!options.pairPanel}">${icon('dish')}Pairing analytics</button>
+    </nav>`:''}
+    ${options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${options.insights??''}
     ${options.presentation?(options.feedback.length?feedbackPanel(options):''):options.shared&&options.source!=='local'?'':feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>
@@ -160,6 +166,6 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
       <p>The selection rate counts the share of menu visits where someone added a dish or increased its quantity. Removing a dish later does not undo that action.</p>
       <p>Menu Engineering compares dishes with at least 30 views. It needs at least two such dishes in the chosen category. The middle values for views and add rate divide the chart. Ties go on the higher side.</p>
       ${options.shared?'':'<p>Current wishlist value uses active table selections at current prices, regardless of the period.</p>'}
-      ${options.legacy&&options.source==='local'?'<p>Activity recorded before detailed tracking is not included in these measures.</p>':''}</details>
+      ${options.legacy&&options.source==='local'?'<p>Activity recorded before detailed tracking is not included in these measures.</p>':''}</details>`}
   </div>`;
 }
