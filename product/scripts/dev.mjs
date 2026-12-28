@@ -34,7 +34,8 @@ export function createPreviewServer({ built = false } = {}) {
     const [pathname] = request.url.split('?');
     const path = pathname === '/atticoo' ? 'portfolio.html' : pathname === '/sales-demo' ? 'sales-demo.html' : (pathname === '/guest' || pathname === '/owner') ? (built?'app.html':'index.html') : pathname === '/' ? 'index.html' : pathname.slice(1);
     const presentationFile=Object.hasOwn(presentationFiles,path);
-    const extraFile = presentationFile || built && ['app.html', 'demo.css', 'assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
+    const extraFile = presentationFile || (built && path === 'app.html')
+      || ['assets/demo/guest-preview.webp', 'assets/demo/owner-preview.webp'].includes(path);
     if (!pathname.startsWith('/') || (!entryFiles.has(path) && !mediaPath.test(path) && !extraFile)) {
       response.writeHead(404).end();
       return;

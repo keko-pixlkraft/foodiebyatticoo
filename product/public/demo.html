@@ -14,34 +14,53 @@
 </head>
 <body>
   <a class="skip-link" href="#experiences">Choose your experience</a>
-  <header class="masthead"><a class="wordmark" href="/" aria-label="Foodie by Atticoo home"><img src="assets/brand/foodie-logo-final-transparent.png" width="2022" height="778" alt="Foodie by Atticoo"></a><span class="edition">The MIZORA experience</span></header>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Foodie by Atticoo home"><img src="assets/brand/foodie-logo-final-transparent.png" width="2022" height="778" alt="Foodie by Atticoo"></a>
+    <img class="restaurant" src="assets/mizora/logo-transparent.png" alt="MIZORA" width="240" height="82">
+  </header>
   <main>
-    <section class="intro" aria-label="MIZORA presentation">
-      <h1>One restaurant.<br>Two perspectives.</h1>
-      <img src="assets/mizora/logo-transparent.png" alt="MIZORA" width="240" height="82">
-    </section>
+    <h1>One restaurant. <em>Two perspectives.</em></h1>
     <nav class="experiences" id="experiences" aria-label="Choose your experience">
       <a class="experience guest" href="/guest?restaurant=mizora" aria-labelledby="guest-title guest-cta">
         <div class="visual guest-visual">
-          <img class="guest-photo" src="assets/mizora/dish-08-overview.jpg" alt="MIZORA House Salad" width="800" height="600">
-          <div class="guest-interface"><img src="assets/demo/guest-preview.webp" alt="MIZORA’s guest menu on a phone" width="390" height="740"></div>
+          <img class="guest-photo" src="assets/mizora-main-menu/sushi.jpg" alt="" fetchpriority="high">
+          <div class="device phone"><img src="assets/demo/guest-preview.webp" alt="MIZORA’s lunch and dinner menus" width="390" height="822"></div>
         </div>
         <div class="card-copy">
           <h2 id="guest-title">Guest View</h2>
-          <p>Browse MIZORA’s menu, explore each dish and save your favorites.</p>
-          <div class="card-footer"><span class="entry-cta" id="guest-cta">Open guest menu</span></div>
+          <p>Explore the dishes, discover pairings and save your selection.</p>
+          <div class="card-footer" id="guest-cta">
+            <span class="entry-cta">Open guest menu</span>
+            <span class="access">No sign-in needed</span>
+          </div>
         </div>
       </a>
       <a class="experience owner" href="/owner?restaurant=mizora" aria-labelledby="owner-title owner-cta">
-        <div class="visual owner-visual"><img src="assets/demo/owner-preview.webp" alt="MIZORA Owner Control menu editor" width="1280" height="768"></div>
+        <div class="visual owner-visual">
+          <div class="device tablet"><img src="assets/demo/owner-preview.webp" alt="MIZORA menu editor in Owner Control" width="1340" height="814"></div>
+        </div>
         <div class="card-copy">
           <h2 id="owner-title">Owner Control</h2>
-          <p>Manage dishes, media, events and tables. Review guest activity.</p>
-          <div class="card-footer"><span class="entry-cta" id="owner-cta">Open Owner Control</span></div>
+          <p>Update the menu, set up offers and see what guests view and save.</p>
+          <div class="card-footer" id="owner-cta">
+            <span class="entry-cta">Open Owner Control</span>
+            <span class="access protected">Sign-in required</span>
+          </div>
         </div>
       </a>
     </nav>
-    <section class="live-entry" aria-labelledby="live-title"><div><h2 id="live-title">Experience Foodie Live</h2><p>See how your restaurant menu updates in real time.</p></div><a class="entry-cta" href="/sales-demo">Launch Interactive Demo</a></section>
+    <section class="live-entry" aria-labelledby="live-title">
+      <svg viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M32 34H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v5M3 27h29M19 34l-1 7m10-7 1 7m-16 0h19"/>
+        <rect x="36" y="17" width="17" height="27" rx="3.5"/>
+        <path d="M43 40h3"/>
+      </svg>
+      <div>
+        <h2 id="live-title">Experience Foodie Live</h2>
+        <p>Edit a copy of the menu and see the guest preview update as you go.</p>
+      </div>
+      <a class="demo-link protected" href="/sales-demo">Launch interactive demo<span class="sr-only"> (sign-in required)</span></a>
+    </section>
   </main>
   <footer><span>Foodie by Atticoo <i aria-hidden="true">/</i> MIZORA · Version __FOODIE_VERSION__</span><p>MIZORA Preview · No live orders</p></footer>
 </body>
