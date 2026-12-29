@@ -42,6 +42,24 @@ export function campaignStatus(campaign:Campaign,now:number):'active'|'scheduled
  // Overnight offers ending today may still be active above; otherwise their start-date range is over.
  return campaign.schedule.endDate&&today>campaign.schedule.endDate?'expired':'scheduled';
 }
+// Date of the first service after publishing. Dates are local calendar keys,
+// so advancing one day also works across daylight-saving changes.
+export function firstFeatureDay(c:Campaign,now:number,zone:string):string|null{
+ if(c.kind!=='featured')return null;
+ const state=campaignStatus(c,now),s=c.schedule;
+ if(state==='active')return localClock(now,zone).date;
+ if(state!=='scheduled'||zone!==s.timeZone)return null;
+ const today=localClock(now,zone);
+ const start=s.startDate&&s.startDate>today.date?s.startDate:today.date;
+ for(let i=0;i<=7;i++){
+  const d=new Date(Date.parse(start+'T12:00Z')+i*86400000);
+  const day=d.toISOString().slice(0,10);
+  if(s.endDate&&day>s.endDate)return null;
+  if(day===today.date&&today.minute>=clockMinutes(s.start))continue;
+  if(s.weekdays.includes(d.getUTCDay()))return day;
+ }
+ return null;
+}
 export const activeCampaigns=(state:MomentsState,now:number)=>state.campaigns.filter(c=>c.restaurantId===state.restaurantId&&c.scope===(state.previewDemo?'demo':'restaurant')&&campaignStatus(c,now)==='active');
 const baseCents=(item:MenuItem)=>item.pricing?.priceCents??Math.round(item.price*100);
 export function itemPrice(item:MenuItem,state:MomentsState,now:number,active=activeCampaigns(state,now)){

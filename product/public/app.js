@@ -10,11 +10,14 @@ import {QualifiedImpressions} from './analytics-browser.js';
 import {previewReport,previewReactions,mizoraZone} from './showcase.js';
 import {ownerSignals} from './signals.js';
 import {renderAnalyticsView} from './analytics-view.js';
-import {eventsInPeriod} from './analytics.js';
+import {menuOpportunities,minimumQualifiedViews,eventsInPeriod} from './analytics.js';
 import {searchSnapshot,summarizeFilters,previewFilters,dimensions} from './filter-intelligence.js';
 import {attribution, pairKey, summarizePairings, previewPairings, withMenu} from './pairing-analytics.js';
 import {pairingView} from './pairing-view.js';
-import {filterView} from './filter-view.js';
+import {filterView,describeFilters} from './filter-view.js';
+import {changeLog,comparisonDays,measureChange,illustrativeResults,replacement,coverageEdit} from './opportunity-impact.js';
+import {impactView} from './impact-view.js';
+import {opportunitiesView} from './opportunities-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation,momentImagePresentation} from './explore-media.js';
 import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
@@ -23,7 +26,7 @@ import {MainMenuVideoController,renderMainMenu,mainMenuCopy} from './main-menu.j
 import {GuestNavigationController} from './guest-navigation.js';
 import {defaultChargeSettings,normalizeChargeSettings,percentagePartsPerMillion,selectionEstimate,validateChargeSettings,restaurantChargeDefaults,resolveRestaurantCharges} from './prototype.js';
 import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from './charges-view.js';
-import {LocalMomentsRepository,initialMoments,activeCampaigns,campaignStatus,campaignConflicts,validateCampaign,replacePairings,pairingLimit,pairingsFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
+import {LocalMomentsRepository,initialMoments,activeCampaigns,firstFeatureDay,campaignStatus,campaignConflicts,validateCampaign,replacePairings,pairingLimit,pairingsFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
 
 const studio=window.foodieStudio;
 const restaurantId = studio?.profile.id || (new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora');
@@ -568,7 +571,12 @@ function save(){
   else localStorage.setItem(DB_KEY+':lang',ui.lang);
   return;
  }
- try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex)}}
+ try{localStorage.setItem(DB_KEY,JSON.stringify(db));storageEnabled=true}catch(ex){storageEnabled=false;console.warn('Local storage not available',ex);return;}
+ if(localImpact&&ui.surface==='owner'){
+  if(ui.ownerTab==='menu')recordChanges(()=>checkCoverage(impactMenu));
+  impactMenu=db.dishes.map(d=>({...d}));
+ }
+}
 function dish(id){return db.dishes.find(d=>d.id===id)}
 function allLive(){return db.dishes.filter(d=>restaurantProfile?itemAvailable(d,moments,Date.now()):d.live)}
 function filterPool(category,collection,moment){
@@ -1442,10 +1450,15 @@ function savePairings(d,fd,fail){
  if(!next)return fail('Choose different dishes or drinks from this menu.');
  moments.pairings=next;
  try{persistMoments();}catch{moments.pairings=previous;return fail('Could not save your pairings. Please try again.');}
+ recordChanges(()=>{
+  const active=rows=>rows.filter(p=>p.sourceId===d.id&&p.scope===impactScope()&&p.published&&dish(p.targetId)?.live).map(p=>p.targetId);
+  return d.live?[replacement(d.id,active(previous),active(next))]:[];
+ });
  return true;
 }
 root.addEventListener('change',ev=>{
  const field=ev.target;
+ if(field.id==='impact-history'){impactIndex=Number(field.value);render();root.querySelector('#impact-history')?.focus({preventScroll:true});return;}
  if(field.id==='pairing-source'&&field.value)editPairings(field.value);
  if(!field.matches('[data-pair-choice]'))return;
  const editor=field.closest('.pair-editor'),target=dish(field.value);
@@ -1620,13 +1633,77 @@ const filterReportsEnabled=!!restaurantProfile&&(document.documentElement.datase
 const filterReportState={metric:'visits',dimension:'All',page:0};
 const inFilterReport=()=>filterReportsEnabled&&ui.analyticsPage==='filters';
 const inPairReport=()=>filterReportsEnabled&&ui.analyticsPage==='pairings';
+const inOpportunities=()=>filterReportsEnabled&&ui.analyticsPage==='opportunities';
+const reportPages=['filters','pairings','opportunities'];
 const pairReportState={source:'',sort:'added'};
 if(ui.surface==='owner'){
  if(entryParams.get('tab')==='offers'&&restaurantProfile)ui.ownerTab='offers';
- if(ui.ownerTab==='analytics'&&['filters','pairings'].includes(entryParams.get('report'))){
+ if(ui.ownerTab==='analytics'&&reportPages.includes(entryParams.get('report'))){
   ui.analyticsPage=entryParams.get('report');
   if(presentation&&!salesContext&&entryParams.get('source')==='local')ui.analyticsSource='local';
  }
+}
+// A local comparison uses raw, venue-scoped activity, never the demo totals or hosted rollups.
+const localImpact=!studio&&!!restaurantProfile;
+const impactScope=()=>moments.previewDemo?'demo':'restaurant';
+const impactLog=()=>changeLog(localStorage,restaurantId,impactScope());
+let impactIndex=0,impactError=false,showExampleImpact=null;
+let impactMenu=localImpact?db.dishes.map(d=>({...d})):[];
+
+// Never let analytics storage failures interfere with a successful owner edit.
+function recordChanges(changes,feature=null){
+ if(!localImpact||ui.surface!=='owner')return;
+ try{
+  const log=impactLog(),day=analyticsPeriod(7,Date.now(),mizoraZone).end;
+  if(feature)log.stopFeature(feature.id,day);
+  for(const change of changes()){
+   if(!change)continue;
+   const start=feature?firstFeatureDay(feature,Date.now(),mizoraZone):day;
+   if(!start)continue;
+   log.record(change,start,feature?.id);impactIndex=0;
+   setToast((start>day?'Comparison scheduled':'Comparison started')+' · Analytics → Opportunities');
+  }
+ }catch{impactError=true;setToast('Edit saved. Local comparison unavailable.');}
+}
+function checkCoverage(previous){
+ const now=Date.now(),edits=new Map();
+ const filters=analyticsRepository.list().filter(event=>event.event_type==='filters_applied');
+ if(!filters.length)return [];
+ const labels={category:id=>CATS.find(c=>c.id===id)?.name||id,collection:id=>id};
+ for(const days of [7,14,30]){
+  const interval=analyticsPeriod(days,now,mizoraZone);
+  for(const row of summarizeFilters(eventsInPeriod(filters,restaurantId,interval)).combinations){
+   const f=row.criteria;
+   if(f.special||row.visits<5||f.currency!==restaurantProfile.currency)continue;
+   const match=menu=>searchSnapshot(menu.filter(d=>itemAvailable(d,moments,now)&&
+      (!f.category||f.category===d.category)&&belongsToCollection(d,f.collection)),f,f,matchesMenuSearch);
+   const desc=describeFilters(row,labels);
+   const edit=coverageEdit(row,desc.scope+' · '+desc.name,match(previous),match(db.dishes));
+   if(edit)edits.set(edit.id,edit);
+  }
+ }
+ return [...edits.values()];
+}
+function changePanel(snapshot){
+ const {period,source}=snapshot,remote=studio?.connected?snapshot.reports?.impact:null;
+ if(!localImpact&&!remote)return '';
+ const preview=remote?remote.preview.length>0&&(showExampleImpact??!remote.recorded.length):source==='example'&&restaurantId==='mizora';
+ if(!preview&&source!=='local')return '';
+ let recorded=[];
+ if(remote)recorded=remote.recorded.map(r=>r.change);
+ else try{recorded=impactLog().read();}catch{impactError=true;}
+ const examples=preview?(remote?.preview??illustrativeResults(period.end)):[];
+ const history=preview?examples.map(r=>r.change):recorded;
+ const index=history[impactIndex]?impactIndex:0;
+ const result=preview?examples[index]:remote?remote.recorded[index]:history[index]&&measureChange(history[index],history,snapshot.impactEvents,
+  restaurantId,impactScope(),period,{eventsInPeriod,aggregateAnalytics,summarizePairings,summarizeFilters});
+ return impactView(history,result,{preview,index,error:impactError,recorded:recorded.length,today:period.end,
+  hosted:!!remote,hasExamples:!!remote?.preview.length,
+  dates:comparisonDays,escape:e,icon,name:id=>dish(id)?.name||'Removed dish',photo:id=>dish(id)?pairPhoto(dish(id)):icon('dish')});
+}
+function focusComparison(){
+ const panel=root.querySelector('.impact');
+ panel?.focus({preventScroll:true});panel?.scrollIntoView({block:'nearest'});
 }
 function analyticsSnapshot(){
  const now=Date.now(),timeZone=studio?.profile.zone||(presentation?mizoraZone:Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -1639,6 +1716,7 @@ function analyticsSnapshot(){
   const visits=restaurantProfile?Object.values(readTableVisits().visits):[];
   value=currentWishlistValue(visits,db.dishes.map(d=>({...d,price:guestPrice(d)})),restaurantId,restaurantProfile?.currency||'EUR',now);
  }catch{value=null;}
+ const impactEvents=localImpact&&inOpportunities()&&source==='local'?events:[];
  let filters,pairings,includesPreview=false;
  if(filterReportsEnabled){
    const saved=source==='local'&&studio?.reports?.days===period.days?studio.reports:null;
@@ -1650,19 +1728,33 @@ function analyticsSnapshot(){
    pairings=withMenu(saved?.pairings??(illustrative?previewPairings(events,pairs):summarizePairings(eventsInPeriod(events.filter(attribution),restaurantId,period))),pairs);
    events=events.filter(event=>!['filters_applied','pairing_opened','pairing_seen'].includes(event.event_type));
  }
- return {events,period,source,filters,pairings,includesPreview,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,ui.analyticsCategory||'all'),value};
+ return {impactEvents,reports:studio?.reports,events,period,source,filters,pairings,includesPreview,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,inOpportunities()?'all':ui.analyticsCategory||'all'),value};
 }
 function analytics() {
  const snapshot=analyticsSnapshot();
  const pairPanel=inPairReport()?pairingView(snapshot.pairings,{...pairReportState,escape:e,scope:moments.previewDemo?'demo':'restaurant',
    preview:snapshot.source==='example',name:id=>dish(id)?.name||'Removed item',exists:id=>!!dish(id),photo:id=>dish(id)?pairPhoto(dish(id)):''}):'';
- const filterPanel=inFilterReport()?filterView(snapshot.filters,{...filterReportState,escape:e,icon,
-   foodIcon:k=>k==='energy'?foodIcon('energy'):guestIconImage(k,'fi-symbol'),
-   category:k=>CATS.find(c=>c.id===k)?.name||k,
-   collection:k=>({drinks:'Drinks',desserts:'Desserts',lunch:'Lunch',dinner:'Dinner',sushi:'Sushi'})[k]||k}):'';
+ const labels={category:k=>CATS.find(c=>c.id===k)?.name||k,
+   collection:k=>({drinks:'Drinks',desserts:'Desserts',lunch:'Lunch',dinner:'Dinner',sushi:'Sushi'})[k]||k};
+ const filterPanel=inFilterReport()?filterView(snapshot.filters,{...filterReportState,...labels,escape:e,icon,
+   foodIcon:k=>k==='energy'?foodIcon('energy'):guestIconImage(k,'fi-symbol')}):'';
+ let opportunityPanel='';
+ if(inOpportunities()){
+   const scope=moments.previewDemo?'demo':'restaurant';
+   const featured=new Set(moments.campaigns.filter(c=>c.scope===scope&&c.kind==='featured'&&c.status==='published')
+     .flatMap(c=>c.items.map(i=>i.itemId)));
+   const ideas=menuOpportunities(snapshot.summary.dishes,featured,snapshot.pairings,snapshot.filters);
+   opportunityPanel=studio?.reports&&snapshot.source==='local'&&studio.reports.days!==snapshot.period.days
+     ?'<section class="panel fi-empty" role="status">Updating this period…</section>'
+     :opportunitiesView(ideas,{...labels,escape:e,icon,minimumViews:minimumQualifiedViews,
+       preview:snapshot.source==='example'||snapshot.includesPreview||!!(studio?.connected&&restaurantId==='mizora'),
+       showChanges:localImpact||!!studio?.reports?.impact,days:snapshot.period.days,describe:r=>describeFilters(r,labels),
+       name:id=>dish(id)?.name||'Removed item',photo:id=>pairPhoto(dish(id))})+changePanel(snapshot);
+ }
+ const detailReport=inFilterReport()||inPairReport()||inOpportunities();
  return ownerToolbar('Analytics','See what guests view, like and add to their selection.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
-  filterEnabled:filterReportsEnabled,filterPanel,pairPanel,showBrowserSource:presentation&&!salesContext&&(inFilterReport()||inPairReport()),
-  ...snapshot,includesPreview:snapshot.includesPreview&&(inFilterReport()||inPairReport()),insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
+  filterEnabled:filterReportsEnabled,filterPanel,pairPanel,opportunityPanel,showBrowserSource:presentation&&!salesContext&&detailReport,
+  ...snapshot,includesPreview:snapshot.includesPreview&&detailReport,insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
   feedback:studio&&snapshot.source!=='local'?[]:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
   escape:e,icon,money:fmt,photo:dishPhoto,
  });
@@ -1965,11 +2057,55 @@ switch(act){
   break;
  case 'analytics-retry':analyticsRecorder.available=true;render();break;
  case 'analytics-page':
-  ui.analyticsPage=['filters','pairings'].includes(val)?val:'overview';
+  ui.analyticsPage=reportPages.includes(val)?val:'overview';
   if(presentation&&ui.analyticsPage==='overview')ui.analyticsSource='example';
   render();root.querySelector('[data-act="analytics-page"][aria-pressed="true"]')?.focus({preventScroll:true});break;
+ case 'op-results':focusComparison();break;
+ case 'op-examples':
+ case 'op-recorded':
+  if(studio?.connected&&inOpportunities()){
+   showExampleImpact=act==='op-examples';impactIndex=0;render();focusComparison();
+  }else if(localImpact&&inOpportunities()){ui.analyticsSource='local';impactIndex=0;render();focusComparison();}
+  break;
+ case 'op-impact':
+  if(inOpportunities()&&(localImpact||studio?.reports?.impact)){
+   impactIndex=Number(val);render();
+   root.querySelector('.im-options [aria-pressed=true]')?.focus({preventScroll:true});
+  }
+  break;
+ case 'op-feature':{
+  if(ui.surface!=='owner'||!inOpportunities()||!dish(id)?.live)break;
+  ui.ownerTab='offers';ui.editor=null;ui.momentEditor=null;ui.momentKind='featured';render();
+  const form=root.querySelector('#offer-form');
+  const item=Array.from(form.querySelectorAll('[name=item]')).find(el=>el.value===id);
+  if(item){
+   item.checked=true;
+   item.closest('fieldset').querySelector('div').prepend(item.closest('label'));
+   const title=form.querySelector('[name=title]');
+   title.value=dish(id).name.slice(0,title.maxLength);
+   title.focus({preventScroll:true});form.scrollIntoView({block:'start'});
+  }
+  break;
+ }
+ case 'op-copy':{
+  if(ui.surface!=='owner'||!inOpportunities())break;
+  const panel=root.querySelector('.op-review'),msg=panel.querySelector('.op-message');
+  const lines=Array.from(panel.querySelectorAll('.op-line'),row=>
+    [row.querySelector('h3'),row.querySelector('.op-copy p'),row.querySelector('.op-action p')].map(el=>el.textContent).join(' · '));
+  const brief=[panel.querySelector('header small').textContent,root.querySelector('.ai-toolbar p span').textContent,
+    panel.querySelector('header p').textContent,...lines].join('\n\n');
+  try{if(await copyText(brief)===false)throw Error('Clipboard unavailable');msg.textContent='Brief copied.';}
+  catch{const field=document.createElement('textarea');field.readOnly=true;field.value=brief;field.setAttribute('aria-label','Menu brief');msg.replaceChildren(field);field.select();}
+  break;
+ }
+ case 'op-filters':
+  if(ui.surface==='owner'&&inOpportunities()&&['limited','empty','beverages'].includes(val)){
+   Object.assign(filterReportState,{metric:val,dimension:'All',page:0});
+   ui.analyticsPage='filters';render();root.querySelector('[data-act="fi-metric"][aria-pressed=true]')?.focus();
+  }
+  break;
  case 'pair-report-edit':
-  if(ui.surface==='owner'&&inPairReport()){
+  if(ui.surface==='owner'&&(inPairReport()||inOpportunities())){
    ui.ownerTab='offers';ui.editor=null;render();
    if(id)editPairings(id);
    root.querySelector('.pair-library')?.scrollIntoView({block:'center'});
@@ -1982,12 +2118,12 @@ switch(act){
   filterReportState.page=Number(val)||0;render();
   root.querySelector('.fi-results footer button:not(:disabled)')?.focus({preventScroll:true});break;
  case 'fi-review':
-  if(ui.surface==='owner'&&inFilterReport()){
+  if(ui.surface==='owner'&&(inFilterReport()||inOpportunities())){
    ui.filter=CATS.some(c=>c.id===val)?val:'all';ui.search='';ui.ownerTab='menu';render();
    root.querySelector('.owner-page-head')?.scrollIntoView({block:'start'});
   }
   break;
- case 'analytics-source':filterReportState.page=0;ui.analyticsSource=val==='example'?'example':studio&&val==='empty'?'empty':'local';
+ case 'analytics-source':impactIndex=0;filterReportState.page=0;ui.analyticsSource=val==='example'?'example':studio&&val==='empty'?'empty':'local';
  ui.analyticsDish=null;studio?.sourceChanged(ui.analyticsSource,ui.analyticsDays);render();break;
  case 'engineering-dish':ui.analyticsDish=id;render();root.querySelector('.ai-dish-insight')?.focus({preventScroll:true});root.querySelector('.ai-dish-insight')?.scrollIntoView({block:'nearest',behavior:'instant'});break;
  case 'engineering-close':ui.analyticsDish=null;render();break;
@@ -2018,7 +2154,7 @@ switch(act){
  case 'analytics-export':{const snapshot=analyticsSnapshot();downloadPayload({schema_version:1,restaurant_id:restaurantId,exported_at:new Date().toISOString(),...snapshot},'Foodie_Atticoo_'+restaurantId+'_'+snapshot.source+'_Analytics.json');break;}
  case 'owner-translations':ui.editor=db.dishes[0]?.id||'new';render();root.querySelector('.editor-language-group')?.scrollIntoView({block:'start'});break;
  case 'export':downloadJSON();break;
- case 'reset':if(studio)return;if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
+ case 'reset':if(studio)return;if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);if(localImpact)impactMenu=db.dishes.map(d=>({...d}));moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
  default:break;
 }}
 root.addEventListener('change',ev=>{
@@ -2060,7 +2196,13 @@ root.addEventListener('submit',ev=>{
  if(error){fail(error);return;}
  const conflicts=campaignConflicts(campaign,moments.campaigns);
  if(conflicts.length&&!fd.has('ack_overlap')){fail('Overlaps with '+conflicts.map(c=>c.title+' (priority '+c.priority+')').join(', ')+'. Confirm the explicit priority rule before saving.');return;}
- try{moments.campaigns=moments.campaigns.filter(c=>c.id!==campaign.id).concat(campaign);if(scope==='restaurant'&&validTimeZone(campaign.schedule.timeZone))moments.timeZone=campaign.schedule.timeZone;persistMoments();ui.momentEditor=campaign.id;render();}
+ const prior= moments.campaigns.find(c=>c.id===campaign.id);
+ const changedFeature=(prior?.kind==='featured'||campaign.kind==='featured')&&
+   (!prior||prior.kind!==campaign.kind||prior.visible!==campaign.visible||prior.status!==campaign.status||
+    prior.items[0]?.itemId!==campaign.items[0]?.itemId||JSON.stringify(prior.schedule)!==JSON.stringify(campaign.schedule));
+ try{moments.campaigns=moments.campaigns.filter(c=>c.id!==campaign.id).concat(campaign);if(scope==='restaurant'&&validTimeZone(campaign.schedule.timeZone))moments.timeZone=campaign.schedule.timeZone;persistMoments();ui.momentEditor=campaign.id;
+  if(changedFeature)recordChanges(()=>items.filter(i=>dish(i.itemId)?.live).map(i=>({kind:'feature',id:i.itemId})),campaign);
+  render();}
  catch{fail('Could not save this moment in the local workspace.');}
 });
 root.addEventListener('input',ev=>{

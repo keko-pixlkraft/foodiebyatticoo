@@ -1,3 +1,6 @@
+import type {FilterReport} from './filter-intelligence.ts';
+import type {PairResult} from './pairing-analytics.ts';
+
 export const analyticsVersion = 1;
 export const minimumQualifiedViews = 30;
 export type Language = 'en' | 'de' | 'es' | 'ru' | 'fr' | 'pt-BR';
@@ -299,6 +302,64 @@ export function aggregateAnalytics(events: readonly AnalyticsEvent[], menu: read
 }
 export type AnalyticsSummary = ReturnType<typeof aggregateAnalytics>;
 export type DishAnalytics = AnalyticsSummary['dishes'][number];
+
+// Shortlist tests, never infer sales. Inputs are already scoped to a venue and
+// reporting window. Filter data stays aggregated, with no link to dish visits.
+type Candidate = Pick<DishAnalytics,'id'|'category'|'live'|'views'|'addRate'|'addSessions'> & {kind?:string};
+type CurrentPair = PairResult & {current:boolean};
+export function menuOpportunities(dishes:readonly Candidate[], featured:ReadonlySet<string>,
+  pairings:readonly CurrentPair[], filters:FilterReport) {
+  const live = new Set(dishes.filter(d=>d.live).map(d=>d.id));
+  const groups = new Map<string,Candidate[]>();
+  for(const d of dishes){
+    if(!d.live || d.kind==='drink' || d.views < minimumQualifiedViews || d.addRate === null) continue;
+    const group = groups.get(d.category) ?? [];
+    group.push(d);
+    groups.set(d.category,group);
+  }
+  const features = [];
+  for(const group of groups.values()){
+    if(group.length < 3) continue;
+    for(const d of group){
+      // A dish should not move its own benchmark, especially in small categories.
+      const peers = group.filter(other=>other.id!==d.id);
+      const views = median(peers.map(other=>other.views))!;
+      const rate = median(peers.map(other=>other.addRate!))!;
+      if(featured.has(d.id) || d.views > views*.9 || d.addRate! - rate < .05-Number.EPSILON) continue;
+      features.push({dish:d,views,rate});
+    }
+  }
+  features.sort((a,b)=>(b.dish.addRate!-b.rate)-(a.dish.addRate!-a.rate) || b.dish.views-a.dish.views);
+
+  // Compare recommendations for the same starting item only. Different
+  // placements can affect discovery, so compare saves per open, not raw adds.
+  const pairs = pairings.filter(p=>p.current && live.has(p.source) && live.has(p.target)
+    && p.seen>=30 && p.opened>=10 && p.opened<=p.seen && p.added<=p.opened);
+  const comparisons = [];
+  for(const item of pairs){
+    for(const peer of pairs){
+      if(item.source!==peer.source || item.scope!==peer.scope || item.target===peer.target) continue;
+      const gap = peer.added/peer.opened - item.added/item.opened;
+      if(gap >= .1-Number.EPSILON) comparisons.push({item,peer,gap});
+    }
+  }
+  comparisons.sort((a,b)=>b.gap-a.gap || b.item.opened-a.item.opened);
+
+  const gaps = [];
+  for(const row of filters.combinations){
+    // A drinks-only search may also be limited. Never add these counts.
+    for(const metric of ['empty','beverages','limited'] as const){
+      if(row[metric]>=5 && row[metric]*2>=row.visits) {
+        gaps.push({row,metric});
+        break;
+      }
+    }
+  }
+  const severity={empty:0,beverages:1,limited:2};
+  gaps.sort((a,b)=>severity[a.metric]-severity[b.metric] || b.row[b.metric]-a.row[a.metric] || b.row.visits-a.row.visits);
+  return {feature:features.at(0), pairing:comparisons.at(0), gap:gaps.at(0)};
+}
+export type MenuOpportunities = ReturnType<typeof menuOpportunities>;
 
 export function currentWishlistValue(visits: readonly VisitSelection[], menu: readonly MenuRecord[], restaurantId: string, currency: string, now: number) {
   const prices = new Map(menu.map(d => [d.id,d.price]));

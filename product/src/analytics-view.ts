@@ -4,7 +4,7 @@ import {guestFeedbackCategories, summarizeGuestFeedback} from './prototype.js';
 import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
-  filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
+  filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; opportunityPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
   category: string; sort: 'views' | 'interactions' | 'uniqueAdds' | 'addRate'; selected: string | null;
   feedback: GuestFeedback[]; value: {value:number; units:number} | null; tables: {number:number; active:boolean}[];
@@ -152,11 +152,12 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
     ${options.filterEnabled?`<nav class="fi-nav" aria-label="Analytics reports">
-      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel}">${icon('chart')}Overview</button>
+      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel&&!options.opportunityPanel}">${icon('chart')}Overview</button>
       <button data-act="analytics-page" data-value="filters" aria-pressed="${!!options.filterPanel}">${icon('search')}Filter intelligence</button>
       <button data-act="analytics-page" data-value="pairings" aria-pressed="${!!options.pairPanel}">${icon('dish')}Pairing analytics</button>
+      <button data-act="analytics-page" data-value="opportunities" aria-pressed="${!!options.opportunityPanel}">${icon('spark')}Opportunities</button>
     </nav>`:''}
-    ${options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    ${options.opportunityPanel||options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${options.insights??''}
     ${options.presentation?(options.feedback.length?feedbackPanel(options):''):options.shared&&options.source!=='local'?'':feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>
