@@ -26,7 +26,7 @@ async function request<T>(path:string,body?:object,params=''):Promise<T>{
  if(connected&&mode==='owner'&&(res.status===401||res.status===403))cloud?cloud.signIn():location.reload();
  if(!res.ok)throw Error(data.error);
  if(cloud&&path==='activity')return {...cloud.activity(id,data.report,Number(new URLSearchParams(params).get('days'))),reports:data.report.reports,feedback:data.feedback,version:data.report.version} as T;
- if(cloud&&(path==='menu'||path==='owner'))Object.assign(data,{connected:true,online:true,guestOrigin:id==='cala-luma'?'https://cala-luma-foodie.vercel.app':location.origin});
+ if(cloud&&(path==='menu'||path==='owner'))Object.assign(data,{connected:true,online:true,guestOrigin:id==='cala-luma'?'https://cala-luma-foodie.vercel.app':location.hostname==='cala-luma-foodie.vercel.app'?'https://foodiebyatticoo.vercel.app':location.origin});
  return data;
 }
 function notice(error:Error){

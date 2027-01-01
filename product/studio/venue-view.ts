@@ -100,7 +100,7 @@ function venueRow(v:Venue,open:boolean,source:Source,days:number,local:boolean){
    </button>
    <div class="vp-actions">
     ${local?`<button data-edit="${id}">${icon('palette')}Branding</button>`:''}
-    <a href="${id==='cala-luma'&&document.documentElement.dataset.online==='true'?'https://cala-luma-foodie.vercel.app':''}/guest${url}" target="_blank" rel="noopener">${icon('book')}Guest view</a>
+    <a href="${document.documentElement.dataset.online==='true'?(id==='cala-luma'?'https://cala-luma-foodie.vercel.app':location.hostname==='cala-luma-foodie.vercel.app'?'https://foodiebyatticoo.vercel.app':''):''}/guest${url}" target="_blank" rel="noopener">${icon('book')}Guest view</a>
     <a href="/owner${url}&amp;days=${days}">${icon('menuBook')}Owner Control</a>
     <a class="vp-primary" href="/owner${url}&amp;days=${days}&amp;tab=analytics${id==='cala-luma'?'&amp;report=beach':''}">${icon('chart')}Analytics</a>
    </div>

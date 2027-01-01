@@ -1,5 +1,5 @@
 const query=new URLSearchParams(location.search);
-if(location.hostname==='cala-luma-foodie.vercel.app'&&!query.has('salesSession')){
+if(location.hostname==='cala-luma-foodie.vercel.app'&&!query.has('salesSession')&&!query.get('restaurant')){
  query.set('restaurant','cala-luma');
  history.replaceState(null,'',location.pathname+'?'+query+location.hash);
 }
