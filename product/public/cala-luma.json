@@ -1,0 +1,5477 @@
+{
+  "id": "cala-luma",
+  "name": "CALA LUMA",
+  "tagline": "Beach Club · Marbella",
+  "zone": "Europe/Madrid",
+  "currency": "EUR",
+  "logo": "assets/cala-luma/logo.svg",
+  "theme": {
+    "accent": "#13685f",
+    "surface": "#faf6ec",
+    "button": "pill"
+  },
+  "menuRevision": 2,
+  "categories": [
+    {
+      "id": "all",
+      "name": "All",
+      "de": "Alle",
+      "es": "Todo",
+      "fr": "Tout",
+      "ru": "Все",
+      "pt-BR": "Tudo"
+    },
+    {
+      "id": "bites",
+      "name": "Beach Bites",
+      "de": "Kleine Gerichte",
+      "es": "Picoteo",
+      "fr": "À grignoter",
+      "ru": "Закуски",
+      "pt-BR": "Petiscos"
+    },
+    {
+      "id": "salads",
+      "name": "Fresh Salads",
+      "de": "Salate",
+      "es": "Ensaladas",
+      "fr": "Salades",
+      "ru": "Салаты",
+      "pt-BR": "Saladas"
+    },
+    {
+      "id": "sushi",
+      "name": "Raw Bar & Sushi",
+      "de": "Rohbar und Sushi",
+      "es": "Crudos y sushi",
+      "fr": "Crus et sushis",
+      "ru": "Сырые блюда и суши",
+      "pt-BR": "Crus e sushi"
+    },
+    {
+      "id": "seafood",
+      "name": "Seafood",
+      "de": "Meeresfrüchte",
+      "es": "Del mar",
+      "fr": "De la mer",
+      "ru": "Морепродукты",
+      "pt-BR": "Frutos do mar"
+    },
+    {
+      "id": "grill",
+      "name": "Beach Grill",
+      "de": "Strandgrill",
+      "es": "Parrilla",
+      "fr": "Grillades",
+      "ru": "Гриль",
+      "pt-BR": "Grelhados"
+    },
+    {
+      "id": "sharing",
+      "name": "To Share",
+      "de": "Zum Teilen",
+      "es": "Para compartir",
+      "fr": "À partager",
+      "ru": "На компанию",
+      "pt-BR": "Para compartilhar"
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "de": "Beilagen",
+      "es": "Guarniciones",
+      "fr": "Accompagnements",
+      "ru": "Гарниры",
+      "pt-BR": "Acompanhamentos"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "de": "Desserts",
+      "es": "Postres",
+      "fr": "Desserts",
+      "ru": "Десерты",
+      "pt-BR": "Sobremesas"
+    },
+    {
+      "id": "cocktails",
+      "name": "Cocktails",
+      "de": "Cocktails",
+      "es": "Cócteles",
+      "fr": "Cocktails",
+      "ru": "Коктейли",
+      "pt-BR": "Coquetéis"
+    },
+    {
+      "id": "wines",
+      "name": "Wine & Cava",
+      "de": "Wein und Cava",
+      "es": "Vino y cava",
+      "fr": "Vin et cava",
+      "ru": "Вино и кава",
+      "pt-BR": "Vinhos e cava"
+    },
+    {
+      "id": "juices",
+      "name": "Zero Proof",
+      "de": "Alkoholfrei",
+      "es": "Sin alcohol",
+      "fr": "Sans alcool",
+      "ru": "Без алкоголя",
+      "pt-BR": "Sem álcool"
+    }
+  ],
+  "mainMenu": {
+    "collections": [
+      {
+        "id": "lunch",
+        "name": "Beach Kitchen",
+        "de": "Strandküche",
+        "es": "Cocina de playa",
+        "fr": "Cuisine de plage",
+        "ru": "Пляжная кухня",
+        "pt-BR": "Cozinha de praia",
+        "video": "",
+        "poster": "assets/cala-luma/ceviche.webp",
+        "position": "50% 50%"
+      },
+      {
+        "id": "drinks",
+        "name": "Pool Bar",
+        "de": "Poolbar",
+        "es": "Bar de piscina",
+        "fr": "Bar piscine",
+        "ru": "Бар у бассейна",
+        "pt-BR": "Bar da piscina",
+        "video": "",
+        "poster": "assets/cala-luma/granita.webp",
+        "position": "50% 50%"
+      },
+      {
+        "id": "dinner",
+        "name": "To Share",
+        "de": "Zum Teilen",
+        "es": "Para compartir",
+        "fr": "À partager",
+        "ru": "На компанию",
+        "pt-BR": "Para compartilhar",
+        "video": "",
+        "poster": "assets/cala-luma/paella.webp",
+        "position": "50% 50%"
+      }
+    ],
+    "sectionOrder": [
+      "bites",
+      "salads",
+      "sushi",
+      "seafood",
+      "grill",
+      "sharing",
+      "sides",
+      "desserts",
+      "cocktails",
+      "wines",
+      "juices"
+    ]
+  },
+  "dishes": [
+    {
+      "id": "luma-ceviche",
+      "restaurantId": "cala-luma",
+      "name": "Sea Bass Ceviche",
+      "summary": "Pink grapefruit, avocado, lime & chilli",
+      "components": [
+        "Pink grapefruit",
+        "avocado",
+        "lime & chilli"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/ceviche.webp",
+        "explore": "assets/cala-luma/cevicheportrait.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/cevicheportrait.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Wolfsbarsch-Ceviche",
+          "summary": "Grapefruit, Avocado, Limette und Chili"
+        },
+        "es": {
+          "name": "Ceviche de lubina",
+          "summary": "Pomelo rosa, aguacate, lima y chile"
+        },
+        "fr": {
+          "name": "Ceviche de bar",
+          "summary": "Pamplemousse, avocat, citron vert et piment"
+        },
+        "ru": {
+          "name": "Севиче из сибаса",
+          "summary": "Грейпфрут, авокадо, лайм и чили"
+        },
+        "pt-BR": {
+          "name": "Ceviche de robalo",
+          "summary": "Toranja, abacate, limão e pimenta"
+        }
+      },
+      "allergens": [
+        "Fish"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 245,
+        "protein": 23,
+        "carbs": 11,
+        "fat": 12,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "sushi",
+      "price": 24,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 10,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-granita",
+      "restaurantId": "cala-luma",
+      "name": "Watermelon Granita",
+      "summary": "Watermelon, fresh mint, lime · Alcohol-free",
+      "components": [
+        "Watermelon",
+        "fresh mint",
+        "lime · Alcohol-free"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/granita.webp",
+        "explore": "assets/cala-luma/granitaportrait.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/granitaportrait.webp",
+          "position": "51% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Wassermelonen-Granita",
+          "summary": "Wassermelone, Minze, Limette · Alkoholfrei"
+        },
+        "es": {
+          "name": "Granizado de sandía",
+          "summary": "Sandía, menta, lima · Sin alcohol"
+        },
+        "fr": {
+          "name": "Granité de pastèque",
+          "summary": "Pastèque, menthe, citron vert · Sans alcool"
+        },
+        "ru": {
+          "name": "Арбузная гранита",
+          "summary": "Арбуз, мята, лайм · Без алкоголя"
+        },
+        "pt-BR": {
+          "name": "Granita de melancia",
+          "summary": "Melancia, hortelã, limão · Sem álcool"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 112,
+        "protein": 1,
+        "carbs": 27,
+        "fat": 0,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "juices",
+      "price": 12,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 20,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo",
+        "volume": null
+      },
+      "pricing": {
+        "priceCents": 1200,
+        "currency": "EUR",
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-cod",
+      "restaurantId": "cala-luma",
+      "name": "Salt Cod Croquetas",
+      "summary": "Salt cod, lemon aioli, golden crumb",
+      "components": [
+        "Salt cod",
+        "lemon aioli",
+        "golden crumb"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/cod.webp",
+        "explore": "assets/cala-luma/cod.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/cod.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Kabeljau-Kroketten",
+          "summary": "Zitronenaioli, knusprige Panade"
+        },
+        "es": {
+          "name": "Croquetas de bacalao",
+          "summary": "Alioli de limón y pan rallado crujiente"
+        },
+        "fr": {
+          "name": "Croquettes de morue",
+          "summary": "Aïoli citronné et chapelure dorée"
+        },
+        "ru": {
+          "name": "Крокеты из трески",
+          "summary": "Лимонный айоли, золотистая корочка"
+        },
+        "pt-BR": {
+          "name": "Croquetes de bacalhau",
+          "summary": "Aioli de limão e crosta dourada"
+        }
+      },
+      "allergens": [
+        "Fish",
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 380,
+        "protein": 20,
+        "carbs": 32,
+        "fat": 19,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 15,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 30,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-padron",
+      "restaurantId": "cala-luma",
+      "name": "Blistered Padrón Peppers",
+      "summary": "Padrón peppers, sea salt, olive oil",
+      "components": [
+        "Padrón peppers",
+        "sea salt",
+        "olive oil"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/padron.webp",
+        "explore": "assets/cala-luma/padron.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/padron.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Gebratene Padrón-Paprika",
+          "summary": "Meersalz, Olivenöl"
+        },
+        "es": {
+          "name": "Pimientos de Padrón",
+          "summary": "Sal marina y aceite de oliva"
+        },
+        "fr": {
+          "name": "Piments de Padrón",
+          "summary": "Sel marin et huile d’olive"
+        },
+        "ru": {
+          "name": "Перчики падрон",
+          "summary": "Морская соль и оливковое масло"
+        },
+        "pt-BR": {
+          "name": "Pimentos de Padrón",
+          "summary": "Sal marinho e azeite"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 135,
+        "protein": 3,
+        "carbs": 11,
+        "fat": 9,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 10,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 40,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-toast",
+      "restaurantId": "cala-luma",
+      "name": "Pan con Tomate",
+      "summary": "Sourdough, ripe tomato, garlic",
+      "components": [
+        "Sourdough",
+        "ripe tomato",
+        "garlic"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/toast.webp",
+        "explore": "assets/cala-luma/toast.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/toast.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Tomatenbrot",
+          "summary": "Sauerteigbrot, Tomate, Knoblauch"
+        },
+        "es": {
+          "name": "Pan con tomate",
+          "summary": "Masa madre, tomate y ajo"
+        },
+        "fr": {
+          "name": "Pain à la tomate",
+          "summary": "Pain au levain, tomate et ail"
+        },
+        "ru": {
+          "name": "Тост с томатами",
+          "summary": "Хлеб на закваске, томат и чеснок"
+        },
+        "pt-BR": {
+          "name": "Pão com tomate",
+          "summary": "Pão de fermentação natural, tomate e alho"
+        }
+      },
+      "allergens": [
+        "Gluten"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 250,
+        "protein": 7,
+        "carbs": 37,
+        "fat": 8,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 12,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 50,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-gazpacho",
+      "restaurantId": "cala-luma",
+      "name": "Yellow Gazpacho",
+      "summary": "Golden tomato, cucumber, basil",
+      "components": [
+        "Golden tomato",
+        "cucumber",
+        "basil"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/gazpacho.webp",
+        "explore": "assets/cala-luma/gazpacho.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/gazpacho.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Gelbe Gazpacho",
+          "summary": "Gelbe Tomate, Gurke, Basilikum"
+        },
+        "es": {
+          "name": "Gazpacho amarillo",
+          "summary": "Tomate amarillo, pepino y albahaca"
+        },
+        "fr": {
+          "name": "Gaspacho jaune",
+          "summary": "Tomate jaune, concombre et basilic"
+        },
+        "ru": {
+          "name": "Жёлтый гаспачо",
+          "summary": "Жёлтый томат, огурец и базилик"
+        },
+        "pt-BR": {
+          "name": "Gaspacho amarelo",
+          "summary": "Tomate amarelo, pepino e manjericão"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 165,
+        "protein": 4,
+        "carbs": 17,
+        "fat": 9,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 13,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 60,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-bravas",
+      "restaurantId": "cala-luma",
+      "name": "Luma Bravas",
+      "summary": "Crisp potatoes, paprika, garlic aioli",
+      "components": [
+        "Crisp potatoes",
+        "paprika",
+        "garlic aioli"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/bravas.webp",
+        "explore": "assets/cala-luma/bravas.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/bravas.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Luma Bravas",
+          "summary": "Kartoffeln, Paprika, Aioli"
+        },
+        "es": {
+          "name": "Bravas Luma",
+          "summary": "Patatas, pimentón y alioli"
+        },
+        "fr": {
+          "name": "Bravas Luma",
+          "summary": "Pommes de terre, paprika et aïoli"
+        },
+        "ru": {
+          "name": "Картофель бравас",
+          "summary": "Картофель, паприка и айоли"
+        },
+        "pt-BR": {
+          "name": "Bravas Luma",
+          "summary": "Batatas, páprica e aioli"
+        }
+      },
+      "allergens": [
+        "Eggs"
+      ],
+      "dietary": {
+        "spice": 3
+      },
+      "nutrition": {
+        "kcal": 412,
+        "protein": 6,
+        "carbs": 46,
+        "fat": 22,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 14,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 70,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-tacos",
+      "restaurantId": "cala-luma",
+      "name": "Baja Fish Tacos",
+      "summary": "White fish, purple slaw, lime",
+      "components": [
+        "White fish",
+        "purple slaw",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/tacos.webp",
+        "explore": "assets/cala-luma/tacos.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/tacos.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Baja-Fischtacos",
+          "summary": "Weißfisch, Rotkohl, Limette"
+        },
+        "es": {
+          "name": "Tacos de pescado Baja",
+          "summary": "Pescado blanco, lombarda y lima"
+        },
+        "fr": {
+          "name": "Tacos de poisson Baja",
+          "summary": "Poisson blanc, chou rouge et citron vert"
+        },
+        "ru": {
+          "name": "Тако с рыбой",
+          "summary": "Белая рыба, красная капуста и лайм"
+        },
+        "pt-BR": {
+          "name": "Tacos de peixe",
+          "summary": "Peixe branco, repolho roxo e limão"
+        }
+      },
+      "allergens": [
+        "Fish",
+        "Gluten",
+        "Eggs"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 486,
+        "protein": 25,
+        "carbs": 47,
+        "fat": 21,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 22,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 80,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-fig",
+      "restaurantId": "cala-luma",
+      "name": "Figs & Serrano",
+      "summary": "Fresh figs, Serrano ham, rosemary honey",
+      "components": [
+        "Fresh figs",
+        "Serrano ham",
+        "rosemary honey"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/fig.webp",
+        "explore": "assets/cala-luma/fig.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/fig.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Feigen und Serrano",
+          "summary": "Feigen, Serrano, Rosmarinhonig"
+        },
+        "es": {
+          "name": "Higos y serrano",
+          "summary": "Higos, serrano y miel de romero"
+        },
+        "fr": {
+          "name": "Figues et serrano",
+          "summary": "Figues, serrano et miel de romarin"
+        },
+        "ru": {
+          "name": "Инжир и хамон",
+          "summary": "Инжир, хамон и розмариновый мёд"
+        },
+        "pt-BR": {
+          "name": "Figos e serrano",
+          "summary": "Figos, serrano e mel de alecrim"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 290,
+        "protein": 15,
+        "carbs": 26,
+        "fat": 14,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 19,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 90,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-fritters",
+      "restaurantId": "cala-luma",
+      "name": "Courgette Fritters",
+      "summary": "Courgette, mint, yoghurt",
+      "components": [
+        "Courgette",
+        "mint",
+        "yoghurt"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/fritters.webp",
+        "explore": "assets/cala-luma/fritters.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/fritters.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Zucchinipuffer",
+          "summary": "Zucchini, Minze, Joghurt"
+        },
+        "es": {
+          "name": "Buñuelos de calabacín",
+          "summary": "Calabacín, menta y yogur"
+        },
+        "fr": {
+          "name": "Beignets de courgette",
+          "summary": "Courgette, menthe et yaourt"
+        },
+        "ru": {
+          "name": "Оладьи из кабачков",
+          "summary": "Кабачок, мята и йогурт"
+        },
+        "pt-BR": {
+          "name": "Bolinhos de abobrinha",
+          "summary": "Abobrinha, hortelã e iogurte"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 345,
+        "protein": 13,
+        "carbs": 31,
+        "fat": 19,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "bites",
+      "price": 16,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 100,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-melon",
+      "restaurantId": "cala-luma",
+      "name": "Watermelon & Feta",
+      "summary": "Watermelon, feta, mint",
+      "components": [
+        "Watermelon",
+        "feta",
+        "mint"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/melon.webp",
+        "explore": "assets/cala-luma/melon.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/melon.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Wassermelone und Feta",
+          "summary": "Wassermelone, Feta, Minze"
+        },
+        "es": {
+          "name": "Sandía y feta",
+          "summary": "Sandía, feta y menta"
+        },
+        "fr": {
+          "name": "Pastèque et feta",
+          "summary": "Pastèque, feta et menthe"
+        },
+        "ru": {
+          "name": "Арбуз и фета",
+          "summary": "Арбуз, фета и мята"
+        },
+        "pt-BR": {
+          "name": "Melancia e feta",
+          "summary": "Melancia, feta e hortelã"
+        }
+      },
+      "allergens": [
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 225,
+        "protein": 9,
+        "carbs": 23,
+        "fat": 11,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 18,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 110,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-peach",
+      "restaurantId": "cala-luma",
+      "name": "Grilled Peach Burrata",
+      "summary": "Peach, burrata, rocket, basil",
+      "components": [
+        "Peach",
+        "burrata",
+        "rocket",
+        "basil"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/peach.webp",
+        "explore": "assets/cala-luma/peach.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/peach.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Burrata mit Grillpfirsich",
+          "summary": "Pfirsich, Burrata, Rucola, Basilikum"
+        },
+        "es": {
+          "name": "Burrata con melocotón asado",
+          "summary": "Melocotón, burrata, rúcula y albahaca"
+        },
+        "fr": {
+          "name": "Burrata et pêche grillée",
+          "summary": "Pêche, burrata, roquette et basilic"
+        },
+        "ru": {
+          "name": "Буррата с персиком гриль",
+          "summary": "Персик, буррата, руккола и базилик"
+        },
+        "pt-BR": {
+          "name": "Burrata com pêssego grelhado",
+          "summary": "Pêssego, burrata, rúcula e manjericão"
+        }
+      },
+      "allergens": [
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 420,
+        "protein": 18,
+        "carbs": 24,
+        "fat": 28,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 24,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 120,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-quinoa",
+      "restaurantId": "cala-luma",
+      "name": "Summer Quinoa Bowl",
+      "summary": "Quinoa, roast pumpkin, chickpeas, parsley",
+      "components": [
+        "Quinoa",
+        "roast pumpkin",
+        "chickpeas",
+        "parsley"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/quinoa.webp",
+        "explore": "assets/cala-luma/quinoa.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/quinoa.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Sommerliche Quinoa-Bowl",
+          "summary": "Quinoa, Kürbis, Kichererbsen, Petersilie"
+        },
+        "es": {
+          "name": "Bol de quinoa de verano",
+          "summary": "Quinoa, calabaza, garbanzos y perejil"
+        },
+        "fr": {
+          "name": "Bol de quinoa d’été",
+          "summary": "Quinoa, courge, pois chiches et persil"
+        },
+        "ru": {
+          "name": "Летняя киноа",
+          "summary": "Киноа, тыква, нут и петрушка"
+        },
+        "pt-BR": {
+          "name": "Bowl de quinoa de verão",
+          "summary": "Quinoa, abóbora, grão-de-bico e salsa"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 410,
+        "protein": 14,
+        "carbs": 61,
+        "fat": 12,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 21,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 130,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-crab",
+      "restaurantId": "cala-luma",
+      "name": "Crab & Mango",
+      "summary": "Crab, mango, avocado, little gem",
+      "components": [
+        "Crab",
+        "mango",
+        "avocado",
+        "little gem"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/crab.webp",
+        "explore": "assets/cala-luma/crab.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/crab.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Krabbe und Mango",
+          "summary": "Krabbe, Mango, Avocado, Romana"
+        },
+        "es": {
+          "name": "Cangrejo y mango",
+          "summary": "Cangrejo, mango, aguacate y cogollos"
+        },
+        "fr": {
+          "name": "Crabe et mangue",
+          "summary": "Crabe, mangue, avocat et sucrine"
+        },
+        "ru": {
+          "name": "Краб и манго",
+          "summary": "Краб, манго, авокадо и салат"
+        },
+        "pt-BR": {
+          "name": "Caranguejo e manga",
+          "summary": "Caranguejo, manga, abacate e alface"
+        }
+      },
+      "allergens": [
+        "Crustaceans"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 320,
+        "protein": 24,
+        "carbs": 24,
+        "fat": 14,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 29,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 140,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-nicoise",
+      "restaurantId": "cala-luma",
+      "name": "Costa Niçoise",
+      "summary": "Tuna, egg, green beans, olives",
+      "components": [
+        "Tuna",
+        "egg",
+        "green beans",
+        "olives"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/nicoise.webp",
+        "explore": "assets/cala-luma/nicoise.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/nicoise.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Salat Niçoise",
+          "summary": "Thunfisch, Ei, Bohnen, Oliven"
+        },
+        "es": {
+          "name": "Ensalada nizarda",
+          "summary": "Atún, huevo, judías verdes y aceitunas"
+        },
+        "fr": {
+          "name": "Salade niçoise",
+          "summary": "Thon, œuf, haricots verts et olives"
+        },
+        "ru": {
+          "name": "Салат нисуаз",
+          "summary": "Тунец, яйцо, фасоль и оливки"
+        },
+        "pt-BR": {
+          "name": "Salada niçoise",
+          "summary": "Atum, ovo, vagem e azeitonas"
+        }
+      },
+      "allergens": [
+        "Fish",
+        "Eggs"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 395,
+        "protein": 35,
+        "carbs": 21,
+        "fat": 19,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "salads",
+      "price": 26,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 150,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-fennel",
+      "restaurantId": "cala-luma",
+      "name": "Orange & Fennel",
+      "summary": "Fennel, blood orange, olives",
+      "components": [
+        "Fennel",
+        "blood orange",
+        "olives"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/fennel.webp",
+        "explore": "assets/cala-luma/fennel.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/fennel.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Orange und Fenchel",
+          "summary": "Fenchel, Blutorange, Oliven"
+        },
+        "es": {
+          "name": "Naranja e hinojo",
+          "summary": "Hinojo, naranja sanguina y aceitunas"
+        },
+        "fr": {
+          "name": "Orange et fenouil",
+          "summary": "Fenouil, orange sanguine et olives"
+        },
+        "ru": {
+          "name": "Апельсин и фенхель",
+          "summary": "Фенхель, красный апельсин и оливки"
+        },
+        "pt-BR": {
+          "name": "Laranja e funcho",
+          "summary": "Funcho, laranja sanguínea e azeitonas"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 188,
+        "protein": 3,
+        "carbs": 22,
+        "fat": 10,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 17,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 160,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-chicken",
+      "restaurantId": "cala-luma",
+      "name": "Lemon Chicken Bowl",
+      "summary": "Chicken, couscous, cucumber, lemon",
+      "components": [
+        "Chicken",
+        "couscous",
+        "cucumber",
+        "lemon"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/chicken.webp",
+        "explore": "assets/cala-luma/chicken.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/chicken.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Zitronen-Hähnchen-Bowl",
+          "summary": "Hähnchen, Couscous, Gurke, Zitrone"
+        },
+        "es": {
+          "name": "Bol de pollo al limón",
+          "summary": "Pollo, cuscús, pepino y limón"
+        },
+        "fr": {
+          "name": "Bol de poulet au citron",
+          "summary": "Poulet, couscous, concombre et citron"
+        },
+        "ru": {
+          "name": "Боул с лимонной курицей",
+          "summary": "Курица, кускус, огурец и лимон"
+        },
+        "pt-BR": {
+          "name": "Bowl de frango ao limão",
+          "summary": "Frango, cuscuz, pepino e limão"
+        }
+      },
+      "allergens": [
+        "Gluten"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 510,
+        "protein": 39,
+        "carbs": 48,
+        "fat": 18,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "salads",
+      "price": 24,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 170,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-makis",
+      "restaurantId": "cala-luma",
+      "name": "Mango Prawn Maki",
+      "summary": "Prawn, mango, sesame",
+      "components": [
+        "Prawn",
+        "mango",
+        "sesame"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/makis.webp",
+        "explore": "assets/cala-luma/makis.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/makis.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Mango-Garnelen-Maki",
+          "summary": "Garnele, Mango, Sesam"
+        },
+        "es": {
+          "name": "Maki de mango y gamba",
+          "summary": "Gamba, mango y sésamo"
+        },
+        "fr": {
+          "name": "Maki mangue et crevette",
+          "summary": "Crevette, mangue et sésame"
+        },
+        "ru": {
+          "name": "Маки с манго и креветкой",
+          "summary": "Креветка, манго и кунжут"
+        },
+        "pt-BR": {
+          "name": "Maki de manga e camarão",
+          "summary": "Camarão, manga e gergelim"
+        }
+      },
+      "allergens": [
+        "Crustaceans",
+        "Gluten",
+        "Eggs",
+        "Soy",
+        "Sesame"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 395,
+        "protein": 17,
+        "carbs": 50,
+        "fat": 14,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sushi",
+      "price": 24,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 180,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-vegmaki",
+      "restaurantId": "cala-luma",
+      "name": "Garden Roll",
+      "summary": "Avocado, cucumber, radish",
+      "components": [
+        "Avocado",
+        "cucumber",
+        "radish"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/vegmaki.webp",
+        "explore": "assets/cala-luma/vegmaki.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/vegmaki.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Gemüserolle",
+          "summary": "Avocado, Gurke, Rettich"
+        },
+        "es": {
+          "name": "Rollo vegetal",
+          "summary": "Aguacate, pepino y rábano"
+        },
+        "fr": {
+          "name": "Rouleau végétal",
+          "summary": "Avocat, concombre et radis"
+        },
+        "ru": {
+          "name": "Овощной ролл",
+          "summary": "Авокадо, огурец и редис"
+        },
+        "pt-BR": {
+          "name": "Rolinho vegetal",
+          "summary": "Abacate, pepino e rabanete"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Soy"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 286,
+        "protein": 6,
+        "carbs": 46,
+        "fat": 9,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sushi",
+      "price": 18,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 190,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-tuna",
+      "restaurantId": "cala-luma",
+      "name": "Almadraba Tataki",
+      "summary": "Tuna, sesame, ponzu",
+      "components": [
+        "Tuna",
+        "sesame",
+        "ponzu"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/tuna.webp",
+        "explore": "assets/cala-luma/tuna.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/tuna.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Thunfisch-Tataki",
+          "summary": "Thunfisch, Sesam, Ponzu"
+        },
+        "es": {
+          "name": "Tataki de atún",
+          "summary": "Atún, sésamo y ponzu"
+        },
+        "fr": {
+          "name": "Tataki de thon",
+          "summary": "Thon, sésame et ponzu"
+        },
+        "ru": {
+          "name": "Татаки из тунца",
+          "summary": "Тунец, кунжут и пондзу"
+        },
+        "pt-BR": {
+          "name": "Tataki de atum",
+          "summary": "Atum, gergelim e ponzu"
+        }
+      },
+      "allergens": [
+        "Fish",
+        "Gluten",
+        "Soy",
+        "Sesame"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 268,
+        "protein": 35,
+        "carbs": 10,
+        "fat": 9,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "sushi",
+      "price": 29,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 200,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-salmon",
+      "restaurantId": "cala-luma",
+      "name": "Salmon Tiradito",
+      "summary": "Salmon, yellow chilli, coriander",
+      "components": [
+        "Salmon",
+        "yellow chilli",
+        "coriander"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/salmon.webp",
+        "explore": "assets/cala-luma/salmon.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/salmon.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Lachs-Tiradito",
+          "summary": "Lachs, gelbe Chili, Koriander"
+        },
+        "es": {
+          "name": "Tiradito de salmón",
+          "summary": "Salmón, ají amarillo y cilantro"
+        },
+        "fr": {
+          "name": "Tiradito de saumon",
+          "summary": "Saumon, piment jaune et coriandre"
+        },
+        "ru": {
+          "name": "Тирадито из лосося",
+          "summary": "Лосось, жёлтый чили и кинза"
+        },
+        "pt-BR": {
+          "name": "Tiradito de salmão",
+          "summary": "Salmão, pimenta amarela e coentro"
+        }
+      },
+      "allergens": [
+        "Fish"
+      ],
+      "dietary": {
+        "spice": 2
+      },
+      "nutrition": {
+        "kcal": 242,
+        "protein": 26,
+        "carbs": 6,
+        "fat": 13,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "sushi",
+      "price": 26,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 210,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-oyster",
+      "restaurantId": "cala-luma",
+      "name": "Oysters on Ice",
+      "summary": "Six oysters, shallots, sherry vinegar",
+      "components": [
+        "Six oysters",
+        "shallots",
+        "sherry vinegar"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/oyster.webp",
+        "explore": "assets/cala-luma/oyster.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/oyster.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Austern auf Eis",
+          "summary": "Sechs Austern, Schalotten, Sherryessig"
+        },
+        "es": {
+          "name": "Ostras sobre hielo",
+          "summary": "Seis ostras, chalotas y vinagre de Jerez"
+        },
+        "fr": {
+          "name": "Huîtres sur glace",
+          "summary": "Six huîtres, échalotes et vinaigre de Xérès"
+        },
+        "ru": {
+          "name": "Устрицы на льду",
+          "summary": "Шесть устриц, шалот и хересный уксус"
+        },
+        "pt-BR": {
+          "name": "Ostras no gelo",
+          "summary": "Seis ostras, chalotas e vinagre de Jerez"
+        }
+      },
+      "allergens": [
+        "Molluscs",
+        "Sulphites"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 142,
+        "protein": 14,
+        "carbs": 12,
+        "fat": 4,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "sushi",
+      "price": 36,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 220,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-scallop",
+      "restaurantId": "cala-luma",
+      "name": "Scallop Carpaccio",
+      "summary": "Scallops, green apple, lime",
+      "components": [
+        "Scallops",
+        "green apple",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/scallop.webp",
+        "explore": "assets/cala-luma/scallop.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/scallop.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Jakobsmuschel-Carpaccio",
+          "summary": "Jakobsmuscheln, grüner Apfel, Limette"
+        },
+        "es": {
+          "name": "Carpaccio de vieiras",
+          "summary": "Vieiras, manzana verde y lima"
+        },
+        "fr": {
+          "name": "Carpaccio de Saint-Jacques",
+          "summary": "Saint-Jacques, pomme verte et citron vert"
+        },
+        "ru": {
+          "name": "Карпаччо из гребешка",
+          "summary": "Гребешки, зелёное яблоко и лайм"
+        },
+        "pt-BR": {
+          "name": "Carpaccio de vieiras",
+          "summary": "Vieiras, maçã verde e limão"
+        }
+      },
+      "allergens": [
+        "Molluscs"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 210,
+        "protein": 22,
+        "carbs": 12,
+        "fat": 8,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": true,
+      "category": "sushi",
+      "price": 28,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 230,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-sardine",
+      "restaurantId": "cala-luma",
+      "name": "Espeto de Sardinas",
+      "summary": "Sardines, lemon, sea salt",
+      "components": [
+        "Sardines",
+        "lemon",
+        "sea salt"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/sardine.webp",
+        "explore": "assets/cala-luma/sardine.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/sardine.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Sardinenspieß",
+          "summary": "Sardinen, Zitrone, Meersalz"
+        },
+        "es": {
+          "name": "Espeto de sardinas",
+          "summary": "Sardinas, limón y sal marina"
+        },
+        "fr": {
+          "name": "Brochette de sardines",
+          "summary": "Sardines, citron et sel marin"
+        },
+        "ru": {
+          "name": "Сардины на шампуре",
+          "summary": "Сардины, лимон и морская соль"
+        },
+        "pt-BR": {
+          "name": "Espeto de sardinhas",
+          "summary": "Sardinhas, limão e sal marinho"
+        }
+      },
+      "allergens": [
+        "Fish"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 355,
+        "protein": 37,
+        "carbs": 0,
+        "fat": 23,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 19,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 240,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-bream",
+      "restaurantId": "cala-luma",
+      "name": "Dorada a la Plancha",
+      "summary": "Sea bream, courgette, capers",
+      "components": [
+        "Sea bream",
+        "courgette",
+        "capers"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/bream.webp",
+        "explore": "assets/cala-luma/bream.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/bream.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Gegrillte Dorade",
+          "summary": "Dorade, Zucchini, Kapern"
+        },
+        "es": {
+          "name": "Dorada a la plancha",
+          "summary": "Dorada, calabacín y alcaparras"
+        },
+        "fr": {
+          "name": "Daurade grillée",
+          "summary": "Daurade, courgette et câpres"
+        },
+        "ru": {
+          "name": "Дорада на гриле",
+          "summary": "Дорада, цукини и каперсы"
+        },
+        "pt-BR": {
+          "name": "Dourada grelhada",
+          "summary": "Dourada, abobrinha e alcaparras"
+        }
+      },
+      "allergens": [
+        "Fish"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 395,
+        "protein": 42,
+        "carbs": 9,
+        "fat": 21,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 34,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 250,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-mussels",
+      "restaurantId": "cala-luma",
+      "name": "Saffron Mussels",
+      "summary": "Mussels, saffron, white wine, parsley",
+      "components": [
+        "Mussels",
+        "saffron",
+        "white wine",
+        "parsley"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/mussels.webp",
+        "explore": "assets/cala-luma/mussels.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/mussels.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Safranmuscheln",
+          "summary": "Miesmuscheln, Safran, Weißwein, Petersilie"
+        },
+        "es": {
+          "name": "Mejillones al azafrán",
+          "summary": "Mejillones, azafrán, vino blanco y perejil"
+        },
+        "fr": {
+          "name": "Moules au safran",
+          "summary": "Moules, safran, vin blanc et persil"
+        },
+        "ru": {
+          "name": "Мидии с шафраном",
+          "summary": "Мидии, шафран, белое вино и петрушка"
+        },
+        "pt-BR": {
+          "name": "Mexilhões com açafrão",
+          "summary": "Mexilhões, açafrão, vinho branco e salsa"
+        }
+      },
+      "allergens": [
+        "Molluscs",
+        "Sulphites"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 345,
+        "protein": 28,
+        "carbs": 16,
+        "fat": 15,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 25,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 260,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-lobster",
+      "restaurantId": "cala-luma",
+      "name": "Lobster Brioche",
+      "summary": "Lobster, brioche, chives, lemon mayo",
+      "components": [
+        "Lobster",
+        "brioche",
+        "chives",
+        "lemon mayo"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/lobster.webp",
+        "explore": "assets/cala-luma/lobster.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/lobster.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Hummer-Brioche",
+          "summary": "Hummer, Brioche, Schnittlauch, Zitronenmayonnaise"
+        },
+        "es": {
+          "name": "Brioche de bogavante",
+          "summary": "Bogavante, brioche, cebollino y mayonesa de limón"
+        },
+        "fr": {
+          "name": "Brioche au homard",
+          "summary": "Homard, brioche, ciboulette et mayonnaise citronnée"
+        },
+        "ru": {
+          "name": "Бриошь с омаром",
+          "summary": "Омар, бриошь, шнитт-лук и лимонный майонез"
+        },
+        "pt-BR": {
+          "name": "Brioche de lagosta",
+          "summary": "Lagosta, brioche, cebolinha e maionese de limão"
+        }
+      },
+      "allergens": [
+        "Crustaceans",
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 560,
+        "protein": 31,
+        "carbs": 41,
+        "fat": 30,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 38,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 270,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-octo",
+      "restaurantId": "cala-luma",
+      "name": "Pulpo a la Gallega",
+      "summary": "Octopus, potatoes, paprika",
+      "components": [
+        "Octopus",
+        "potatoes",
+        "paprika"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/octo.webp",
+        "explore": "assets/cala-luma/octo.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/octo.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Oktopus auf galicische Art",
+          "summary": "Oktopus, Kartoffeln, Paprika"
+        },
+        "es": {
+          "name": "Pulpo a la gallega",
+          "summary": "Pulpo, patata y pimentón"
+        },
+        "fr": {
+          "name": "Poulpe à la galicienne",
+          "summary": "Poulpe, pommes de terre et paprika"
+        },
+        "ru": {
+          "name": "Осьминог по-галисийски",
+          "summary": "Осьминог, картофель и паприка"
+        },
+        "pt-BR": {
+          "name": "Polvo à galega",
+          "summary": "Polvo, batatas e páprica"
+        }
+      },
+      "allergens": [
+        "Molluscs"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 368,
+        "protein": 28,
+        "carbs": 28,
+        "fat": 16,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 28,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 280,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-clams",
+      "restaurantId": "cala-luma",
+      "name": "Clams al Ajillo",
+      "summary": "Clams, garlic, white wine",
+      "components": [
+        "Clams",
+        "garlic",
+        "white wine"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/clams.webp",
+        "explore": "assets/cala-luma/clams.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/clams.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Venusmuscheln mit Knoblauch",
+          "summary": "Venusmuscheln, Knoblauch, Weißwein"
+        },
+        "es": {
+          "name": "Almejas al ajillo",
+          "summary": "Almejas, ajo y vino blanco"
+        },
+        "fr": {
+          "name": "Palourdes à l’ail",
+          "summary": "Palourdes, ail et vin blanc"
+        },
+        "ru": {
+          "name": "Моллюски с чесноком",
+          "summary": "Моллюски, чеснок и белое вино"
+        },
+        "pt-BR": {
+          "name": "Amêijoas ao alho",
+          "summary": "Amêijoas, alho e vinho branco"
+        }
+      },
+      "allergens": [
+        "Molluscs",
+        "Sulphites"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 280,
+        "protein": 24,
+        "carbs": 10,
+        "fat": 14,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 29,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 290,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-sole",
+      "restaurantId": "cala-luma",
+      "name": "Sole Meunière",
+      "summary": "Sole, brown butter, capers, lemon",
+      "components": [
+        "Sole",
+        "brown butter",
+        "capers",
+        "lemon"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/sole.webp",
+        "explore": "assets/cala-luma/sole.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/sole.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Seezunge Müllerin",
+          "summary": "Seezunge, braune Butter, Kapern, Zitrone"
+        },
+        "es": {
+          "name": "Lenguado a la meunière",
+          "summary": "Lenguado, mantequilla tostada, alcaparras y limón"
+        },
+        "fr": {
+          "name": "Sole meunière",
+          "summary": "Sole, beurre noisette, câpres et citron"
+        },
+        "ru": {
+          "name": "Морской язык меньер",
+          "summary": "Морской язык, ореховое масло, каперсы и лимон"
+        },
+        "pt-BR": {
+          "name": "Linguado à meunière",
+          "summary": "Linguado, manteiga dourada, alcaparras e limão"
+        }
+      },
+      "allergens": [
+        "Fish",
+        "Gluten",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 478,
+        "protein": 39,
+        "carbs": 13,
+        "fat": 30,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "seafood",
+      "price": 42,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 300,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-beef",
+      "restaurantId": "cala-luma",
+      "name": "Beach Smash Burger",
+      "summary": "Beef, cheddar, pickles, brioche",
+      "components": [
+        "Beef",
+        "cheddar",
+        "pickles",
+        "brioche"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/beef.webp",
+        "explore": "assets/cala-luma/beef.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/beef.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Smashburger",
+          "summary": "Rind, Cheddar, Gewürzgurken, Brioche"
+        },
+        "es": {
+          "name": "Hamburguesa smash",
+          "summary": "Ternera, cheddar, pepinillos y brioche"
+        },
+        "fr": {
+          "name": "Smash burger",
+          "summary": "Bœuf, cheddar, cornichons et brioche"
+        },
+        "ru": {
+          "name": "Смэш-бургер",
+          "summary": "Говядина, чеддер, маринованные огурцы и бриошь"
+        },
+        "pt-BR": {
+          "name": "Smash burger",
+          "summary": "Carne bovina, cheddar, picles e brioche"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 729,
+        "protein": 41,
+        "carbs": 49,
+        "fat": 41,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 26,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 310,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-falafel",
+      "restaurantId": "cala-luma",
+      "name": "Green Falafel Pita",
+      "summary": "Falafel, pita, tahini, red onion",
+      "components": [
+        "Falafel",
+        "pita",
+        "tahini",
+        "red onion"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/falafel.webp",
+        "explore": "assets/cala-luma/falafel.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/falafel.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Falafel-Pita",
+          "summary": "Falafel, Pita, Tahini, rote Zwiebel"
+        },
+        "es": {
+          "name": "Pita de falafel",
+          "summary": "Falafel, pita, tahini y cebolla roja"
+        },
+        "fr": {
+          "name": "Pita aux falafels",
+          "summary": "Falafel, pita, tahini et oignon rouge"
+        },
+        "ru": {
+          "name": "Пита с фалафелем",
+          "summary": "Фалафель, пита, тахини и красный лук"
+        },
+        "pt-BR": {
+          "name": "Pita de falafel",
+          "summary": "Falafel, pita, tahine e cebola roxa"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Sesame"
+      ],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 472,
+        "protein": 17,
+        "carbs": 60,
+        "fat": 18,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 19,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 320,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-club",
+      "restaurantId": "cala-luma",
+      "name": "Marbella Club Sandwich",
+      "summary": "Chicken, bacon, egg, lettuce",
+      "components": [
+        "Chicken",
+        "bacon",
+        "egg",
+        "lettuce"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/club.webp",
+        "explore": "assets/cala-luma/club.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/club.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Club-Sandwich Marbella",
+          "summary": "Hähnchen, Speck, Ei, Salat"
+        },
+        "es": {
+          "name": "Sándwich club Marbella",
+          "summary": "Pollo, beicon, huevo y lechuga"
+        },
+        "fr": {
+          "name": "Club sandwich Marbella",
+          "summary": "Poulet, bacon, œuf et laitue"
+        },
+        "ru": {
+          "name": "Клаб-сэндвич Марбелья",
+          "summary": "Курица, бекон, яйцо и салат"
+        },
+        "pt-BR": {
+          "name": "Club sandwich Marbella",
+          "summary": "Frango, bacon, ovo e alface"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 629,
+        "protein": 39,
+        "carbs": 53,
+        "fat": 29,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 24,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 330,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-lamb",
+      "restaurantId": "cala-luma",
+      "name": "Lamb Kofta",
+      "summary": "Lamb, flatbread, sumac, tzatziki",
+      "components": [
+        "Lamb",
+        "flatbread",
+        "sumac",
+        "tzatziki"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/lamb.webp",
+        "explore": "assets/cala-luma/lamb.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/lamb.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Lamm-Köfte",
+          "summary": "Lamm, Fladenbrot, Sumach, Tzatziki"
+        },
+        "es": {
+          "name": "Kofta de cordero",
+          "summary": "Cordero, pan plano, zumaque y tzatziki"
+        },
+        "fr": {
+          "name": "Keftas d’agneau",
+          "summary": "Agneau, pain plat, sumac et tzatziki"
+        },
+        "ru": {
+          "name": "Кюфта из ягнёнка",
+          "summary": "Ягнёнок, лепёшка, сумах и дзадзики"
+        },
+        "pt-BR": {
+          "name": "Kafta de cordeiro",
+          "summary": "Cordeiro, pão sírio, sumagre e tzatziki"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 2
+      },
+      "nutrition": {
+        "kcal": 617,
+        "protein": 36,
+        "carbs": 44,
+        "fat": 33,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 29,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 340,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-aubergine",
+      "restaurantId": "cala-luma",
+      "name": "Ember Aubergine",
+      "summary": "Aubergine, tahini, pomegranate, pine nuts",
+      "components": [
+        "Aubergine",
+        "tahini",
+        "pomegranate",
+        "pine nuts"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/aubergine.webp",
+        "explore": "assets/cala-luma/aubergine.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/aubergine.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Aubergine vom Grill",
+          "summary": "Aubergine, Tahini, Granatapfel, Pinienkerne"
+        },
+        "es": {
+          "name": "Berenjena a la brasa",
+          "summary": "Berenjena, tahini, granada y piñones"
+        },
+        "fr": {
+          "name": "Aubergine braisée",
+          "summary": "Aubergine, tahini, grenade et pignons"
+        },
+        "ru": {
+          "name": "Баклажан на углях",
+          "summary": "Баклажан, тахини, гранат и кедровые орехи"
+        },
+        "pt-BR": {
+          "name": "Berinjela na brasa",
+          "summary": "Berinjela, tahine, romã e pinoli"
+        }
+      },
+      "allergens": [
+        "Tree nuts",
+        "Sesame"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 380,
+        "protein": 10,
+        "carbs": 40,
+        "fat": 20,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 22,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 350,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-steak",
+      "restaurantId": "cala-luma",
+      "name": "Presa Ibérica",
+      "summary": "Iberian pork, peppers, salsa verde",
+      "components": [
+        "Iberian pork",
+        "peppers",
+        "salsa verde"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/steak.webp",
+        "explore": "assets/cala-luma/steak.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/steak.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Iberico-Schwein",
+          "summary": "Iberico-Schwein, Paprika, Salsa verde"
+        },
+        "es": {
+          "name": "Presa ibérica",
+          "summary": "Cerdo ibérico, pimientos y salsa verde"
+        },
+        "fr": {
+          "name": "Porc ibérique",
+          "summary": "Porc ibérique, poivrons et salsa verde"
+        },
+        "ru": {
+          "name": "Иберийская свинина",
+          "summary": "Иберийская свинина, перец и зелёный соус"
+        },
+        "pt-BR": {
+          "name": "Porco ibérico",
+          "summary": "Porco ibérico, pimentão e salsa verde"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 518,
+        "protein": 45,
+        "carbs": 8,
+        "fat": 34,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 35,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 360,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-pasta",
+      "restaurantId": "cala-luma",
+      "name": "Lemon Ricotta Ravioli",
+      "summary": "Ricotta, lemon, brown butter, sage",
+      "components": [
+        "Ricotta",
+        "lemon",
+        "brown butter",
+        "sage"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/pasta.webp",
+        "explore": "assets/cala-luma/pasta.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/pasta.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Zitronen-Ricotta-Ravioli",
+          "summary": "Ricotta, Zitrone, braune Butter, Salbei"
+        },
+        "es": {
+          "name": "Raviolis de ricotta y limón",
+          "summary": "Ricotta, limón, mantequilla tostada y salvia"
+        },
+        "fr": {
+          "name": "Raviolis ricotta et citron",
+          "summary": "Ricotta, citron, beurre noisette et sauge"
+        },
+        "ru": {
+          "name": "Равиоли с рикоттой и лимоном",
+          "summary": "Рикотта, лимон, сливочное масло и шалфей"
+        },
+        "pt-BR": {
+          "name": "Ravióli de ricota e limão",
+          "summary": "Ricota, limão, manteiga dourada e sálvia"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 540,
+        "protein": 22,
+        "carbs": 61,
+        "fat": 23,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "grill",
+      "price": 26,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 370,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-rice",
+      "restaurantId": "cala-luma",
+      "name": "Black Rice",
+      "summary": "Cuttlefish, rice, garlic aioli",
+      "components": [
+        "Cuttlefish",
+        "rice",
+        "garlic aioli"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/rice.webp",
+        "explore": "assets/cala-luma/rice.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/rice.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Schwarzer Reis",
+          "summary": "Sepia, Reis, Aioli"
+        },
+        "es": {
+          "name": "Arroz negro",
+          "summary": "Sepia, arroz y alioli"
+        },
+        "fr": {
+          "name": "Riz à l’encre",
+          "summary": "Seiche, riz et aïoli"
+        },
+        "ru": {
+          "name": "Чёрный рис",
+          "summary": "Каракатица, рис и айоли"
+        },
+        "pt-BR": {
+          "name": "Arroz negro",
+          "summary": "Choco, arroz e aioli"
+        }
+      },
+      "allergens": [
+        "Molluscs",
+        "Fish",
+        "Eggs"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 860,
+        "protein": 38,
+        "carbs": 126,
+        "fat": 22,
+        "serving": "1 platter",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sharing",
+      "price": 46,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 380,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-mezze",
+      "restaurantId": "cala-luma",
+      "name": "Mezze for Two",
+      "summary": "Hummus, aubergine, olives, pita",
+      "components": [
+        "Hummus",
+        "aubergine",
+        "olives",
+        "pita"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/mezze.webp",
+        "explore": "assets/cala-luma/mezze.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/mezze.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Mezze für zwei",
+          "summary": "Hummus, Aubergine, Oliven, Pita"
+        },
+        "es": {
+          "name": "Mezze para dos",
+          "summary": "Hummus, berenjena, aceitunas y pita"
+        },
+        "fr": {
+          "name": "Mezzés pour deux",
+          "summary": "Houmous, aubergine, olives et pita"
+        },
+        "ru": {
+          "name": "Мезе на двоих",
+          "summary": "Хумус, баклажан, оливки и пита"
+        },
+        "pt-BR": {
+          "name": "Mezze para dois",
+          "summary": "Homus, berinjela, azeitonas e pita"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Sesame"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 825,
+        "protein": 27,
+        "carbs": 105,
+        "fat": 33,
+        "serving": "1 platter",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sharing",
+      "price": 36,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 390,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-paella",
+      "restaurantId": "cala-luma",
+      "name": "Arroz del Mar",
+      "summary": "Langoustines, mussels, saffron, rice",
+      "components": [
+        "Langoustines",
+        "mussels",
+        "saffron",
+        "rice"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/paella.webp",
+        "explore": "assets/cala-luma/paella.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/paella.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Meeresfrüchte-Paella",
+          "summary": "Kaisergranat, Muscheln, Safran, Reis"
+        },
+        "es": {
+          "name": "Arroz del mar",
+          "summary": "Cigalas, mejillones, azafrán y arroz"
+        },
+        "fr": {
+          "name": "Paëlla de la mer",
+          "summary": "Langoustines, moules, safran et riz"
+        },
+        "ru": {
+          "name": "Паэлья с морепродуктами",
+          "summary": "Лангустины, мидии, шафран и рис"
+        },
+        "pt-BR": {
+          "name": "Paella de frutos do mar",
+          "summary": "Lagostins, mexilhões, açafrão e arroz"
+        }
+      },
+      "allergens": [
+        "Molluscs",
+        "Crustaceans",
+        "Fish"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 1060,
+        "protein": 60,
+        "carbs": 150,
+        "fat": 24,
+        "serving": "1 platter",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sharing",
+      "price": 68,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 400,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-board",
+      "restaurantId": "cala-luma",
+      "name": "Andalusian Board",
+      "summary": "Serrano ham, Manchego, almonds, olives",
+      "components": [
+        "Serrano ham",
+        "Manchego",
+        "almonds",
+        "olives"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/board.webp",
+        "explore": "assets/cala-luma/board.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/board.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Andalusische Platte",
+          "summary": "Serrano, Manchego, Mandeln, Oliven"
+        },
+        "es": {
+          "name": "Tabla andaluza",
+          "summary": "Serrano, manchego, almendras y aceitunas"
+        },
+        "fr": {
+          "name": "Planche andalouse",
+          "summary": "Serrano, manchego, amandes et olives"
+        },
+        "ru": {
+          "name": "Андалусская доска",
+          "summary": "Хамон, манчего, миндаль и оливки"
+        },
+        "pt-BR": {
+          "name": "Tábua andaluza",
+          "summary": "Serrano, manchego, amêndoas e azeitonas"
+        }
+      },
+      "allergens": [
+        "Milk",
+        "Tree nuts"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 950,
+        "protein": 54,
+        "carbs": 26,
+        "fat": 70,
+        "serving": "1 platter",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sharing",
+      "price": 44,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "dinner"
+      ],
+      "editorialOrder": 410,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-tomato",
+      "restaurantId": "cala-luma",
+      "name": "Heirloom Tomatoes",
+      "summary": "Tomatoes, sherry vinegar, oregano",
+      "components": [
+        "Tomatoes",
+        "sherry vinegar",
+        "oregano"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/tomato.webp",
+        "explore": "assets/cala-luma/tomato.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/tomato.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Bunte Tomaten",
+          "summary": "Tomaten, Sherryessig, Oregano"
+        },
+        "es": {
+          "name": "Tomates de temporada",
+          "summary": "Tomates, vinagre de Jerez y orégano"
+        },
+        "fr": {
+          "name": "Tomates anciennes",
+          "summary": "Tomates, vinaigre de Xérès et origan"
+        },
+        "ru": {
+          "name": "Разноцветные томаты",
+          "summary": "Томаты, хересный уксус и орегано"
+        },
+        "pt-BR": {
+          "name": "Tomates da estação",
+          "summary": "Tomates, vinagre de Jerez e orégano"
+        }
+      },
+      "allergens": [
+        "Sulphites"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 150,
+        "protein": 3,
+        "carbs": 15,
+        "fat": 9,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sides",
+      "price": 12,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 420,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-fries",
+      "restaurantId": "cala-luma",
+      "name": "Rosemary Fries",
+      "summary": "Potatoes, rosemary, sea salt",
+      "components": [
+        "Potatoes",
+        "rosemary",
+        "sea salt"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/fries.webp",
+        "explore": "assets/cala-luma/fries.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/fries.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Rosmarin-Pommes",
+          "summary": "Kartoffeln, Rosmarin, Meersalz"
+        },
+        "es": {
+          "name": "Patatas al romero",
+          "summary": "Patatas, romero y sal marina"
+        },
+        "fr": {
+          "name": "Frites au romarin",
+          "summary": "Pommes de terre, romarin et sel marin"
+        },
+        "ru": {
+          "name": "Картофель фри с розмарином",
+          "summary": "Картофель, розмарин и морская соль"
+        },
+        "pt-BR": {
+          "name": "Batatas ao alecrim",
+          "summary": "Batatas, alecrim e sal marinho"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 356,
+        "protein": 5,
+        "carbs": 51,
+        "fat": 15,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sides",
+      "price": 10,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 430,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-carrot",
+      "restaurantId": "cala-luma",
+      "name": "Honey Roast Carrots",
+      "summary": "Carrots, feta, honey, pistachios",
+      "components": [
+        "Carrots",
+        "feta",
+        "honey",
+        "pistachios"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/carrot.webp",
+        "explore": "assets/cala-luma/carrot.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/carrot.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Honigmöhren",
+          "summary": "Karotten, Feta, Honig, Pistazien"
+        },
+        "es": {
+          "name": "Zanahorias con miel",
+          "summary": "Zanahorias, feta, miel y pistachos"
+        },
+        "fr": {
+          "name": "Carottes au miel",
+          "summary": "Carottes, feta, miel et pistaches"
+        },
+        "ru": {
+          "name": "Морковь с мёдом",
+          "summary": "Морковь, фета, мёд и фисташки"
+        },
+        "pt-BR": {
+          "name": "Cenouras com mel",
+          "summary": "Cenouras, feta, mel e pistaches"
+        }
+      },
+      "allergens": [
+        "Milk",
+        "Tree nuts"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 233,
+        "protein": 7,
+        "carbs": 25,
+        "fat": 12,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sides",
+      "price": 13,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 440,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-beans",
+      "restaurantId": "cala-luma",
+      "name": "Charred Green Beans",
+      "summary": "Green beans, almonds, lemon",
+      "components": [
+        "Green beans",
+        "almonds",
+        "lemon"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/beans.webp",
+        "explore": "assets/cala-luma/beans.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/beans.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Gegrillte grüne Bohnen",
+          "summary": "Grüne Bohnen, Mandeln, Zitrone"
+        },
+        "es": {
+          "name": "Judías verdes a la brasa",
+          "summary": "Judías verdes, almendras y limón"
+        },
+        "fr": {
+          "name": "Haricots verts grillés",
+          "summary": "Haricots verts, amandes et citron"
+        },
+        "ru": {
+          "name": "Зелёная фасоль гриль",
+          "summary": "Зелёная фасоль, миндаль и лимон"
+        },
+        "pt-BR": {
+          "name": "Vagem grelhada",
+          "summary": "Vagem, amêndoas e limão"
+        }
+      },
+      "allergens": [
+        "Tree nuts"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 195,
+        "protein": 7,
+        "carbs": 17,
+        "fat": 11,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sides",
+      "price": 11,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 450,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-potato",
+      "restaurantId": "cala-luma",
+      "name": "Papas Arrugadas",
+      "summary": "Potatoes, green mojo, red mojo",
+      "components": [
+        "Potatoes",
+        "green mojo",
+        "red mojo"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/potato.webp",
+        "explore": "assets/cala-luma/potato.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/potato.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Kanarische Kartoffeln",
+          "summary": "Kartoffeln, grüner und roter Mojo"
+        },
+        "es": {
+          "name": "Papas arrugadas",
+          "summary": "Patatas, mojo verde y rojo"
+        },
+        "fr": {
+          "name": "Pommes de terre au mojo",
+          "summary": "Pommes de terre, mojo vert et rouge"
+        },
+        "ru": {
+          "name": "Канарский картофель",
+          "summary": "Картофель, зелёный и красный мохо"
+        },
+        "pt-BR": {
+          "name": "Batatas com mojo",
+          "summary": "Batatas, mojo verde e vermelho"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 1
+      },
+      "nutrition": {
+        "kcal": 260,
+        "protein": 5,
+        "carbs": 42,
+        "fat": 8,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "sides",
+      "price": 12,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 460,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-tart",
+      "restaurantId": "cala-luma",
+      "name": "Lemon Meringue Tart",
+      "summary": "Lemon curd, pastry, meringue",
+      "components": [
+        "Lemon curd",
+        "pastry",
+        "meringue"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/tart.webp",
+        "explore": "assets/cala-luma/tart.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/tart.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Zitronen-Baiser-Tarte",
+          "summary": "Zitronencreme, Mürbeteig, Baiser"
+        },
+        "es": {
+          "name": "Tarta de limón y merengue",
+          "summary": "Crema de limón, masa quebrada y merengue"
+        },
+        "fr": {
+          "name": "Tarte citron meringuée",
+          "summary": "Crème citron, pâte sablée et meringue"
+        },
+        "ru": {
+          "name": "Лимонная тарталетка",
+          "summary": "Лимонный крем, песочное тесто и меренга"
+        },
+        "pt-BR": {
+          "name": "Torta de limão",
+          "summary": "Creme de limão, massa e merengue"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 396,
+        "protein": 6,
+        "carbs": 52,
+        "fat": 18,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "desserts",
+      "price": 14,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 470,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-basque",
+      "restaurantId": "cala-luma",
+      "name": "Basque Cheesecake",
+      "summary": "Cream cheese, cherries",
+      "components": [
+        "Cream cheese",
+        "cherries"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/basque.webp",
+        "explore": "assets/cala-luma/basque.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/basque.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Baskischer Käsekuchen",
+          "summary": "Frischkäse, Kirschen"
+        },
+        "es": {
+          "name": "Tarta de queso vasca",
+          "summary": "Queso crema y cerezas"
+        },
+        "fr": {
+          "name": "Cheesecake basque",
+          "summary": "Fromage frais et cerises"
+        },
+        "ru": {
+          "name": "Баскский чизкейк",
+          "summary": "Сливочный сыр и вишня"
+        },
+        "pt-BR": {
+          "name": "Cheesecake basco",
+          "summary": "Cream cheese e cerejas"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 479,
+        "protein": 10,
+        "carbs": 34,
+        "fat": 33,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "desserts",
+      "price": 15,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 480,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-sorbet",
+      "restaurantId": "cala-luma",
+      "name": "Mango Sorbet",
+      "summary": "Mango, lime",
+      "components": [
+        "Mango",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/sorbet.webp",
+        "explore": "assets/cala-luma/sorbet.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/sorbet.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Mangosorbet",
+          "summary": "Mango, Limette"
+        },
+        "es": {
+          "name": "Sorbete de mango",
+          "summary": "Mango y lima"
+        },
+        "fr": {
+          "name": "Sorbet mangue",
+          "summary": "Mangue et citron vert"
+        },
+        "ru": {
+          "name": "Манговый сорбет",
+          "summary": "Манго и лайм"
+        },
+        "pt-BR": {
+          "name": "Sorbet de manga",
+          "summary": "Manga e limão"
+        }
+      },
+      "allergens": [],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 156,
+        "protein": 1,
+        "carbs": 38,
+        "fat": 0,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "desserts",
+      "price": 11,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 490,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-churro",
+      "restaurantId": "cala-luma",
+      "name": "Churros & Chocolate",
+      "summary": "Churros, dark chocolate",
+      "components": [
+        "Churros",
+        "dark chocolate"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/churro.webp",
+        "explore": "assets/cala-luma/churro.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/churro.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Churros mit Schokolade",
+          "summary": "Churros, dunkle Schokolade"
+        },
+        "es": {
+          "name": "Churros con chocolate",
+          "summary": "Churros y chocolate negro"
+        },
+        "fr": {
+          "name": "Churros au chocolat",
+          "summary": "Churros et chocolat noir"
+        },
+        "ru": {
+          "name": "Чуррос с шоколадом",
+          "summary": "Чуррос и тёмный шоколад"
+        },
+        "pt-BR": {
+          "name": "Churros com chocolate",
+          "summary": "Churros e chocolate amargo"
+        }
+      },
+      "allergens": [
+        "Gluten",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 452,
+        "protein": 7,
+        "carbs": 61,
+        "fat": 20,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "desserts",
+      "price": 14,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 500,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-pavlova",
+      "restaurantId": "cala-luma",
+      "name": "Berry Pavlova",
+      "summary": "Meringue, cream, berries",
+      "components": [
+        "Meringue",
+        "cream",
+        "berries"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/pavlova.webp",
+        "explore": "assets/cala-luma/pavlova.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/pavlova.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Beeren-Pavlova",
+          "summary": "Baiser, Sahne, Beeren"
+        },
+        "es": {
+          "name": "Pavlova de frutos rojos",
+          "summary": "Merengue, nata y frutos rojos"
+        },
+        "fr": {
+          "name": "Pavlova aux fruits rouges",
+          "summary": "Meringue, crème et fruits rouges"
+        },
+        "ru": {
+          "name": "Павлова с ягодами",
+          "summary": "Меренга, сливки и ягоды"
+        },
+        "pt-BR": {
+          "name": "Pavlova de frutas vermelhas",
+          "summary": "Merengue, creme e frutas vermelhas"
+        }
+      },
+      "allergens": [
+        "Eggs",
+        "Milk"
+      ],
+      "dietary": {
+        "spice": 0
+      },
+      "nutrition": {
+        "kcal": 318,
+        "protein": 5,
+        "carbs": 47,
+        "fat": 12,
+        "serving": "1 portion",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "desserts",
+      "price": 15,
+      "kind": "food",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "lunch"
+      ],
+      "editorialOrder": 510,
+      "organizationRevision": 1
+    },
+    {
+      "id": "luma-hugo",
+      "restaurantId": "cala-luma",
+      "name": "Elderflower Fizz",
+      "summary": "Elderflower, cava, mint, lime",
+      "components": [
+        "Elderflower",
+        "cava",
+        "mint",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/hugo.webp",
+        "explore": "assets/cala-luma/hugo.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/hugo.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Holunderblüten-Fizz",
+          "summary": "Holunderblüte, Cava, Minze, Limette"
+        },
+        "es": {
+          "name": "Fizz de saúco",
+          "summary": "Flor de saúco, cava, menta y lima"
+        },
+        "fr": {
+          "name": "Fizz de sureau",
+          "summary": "Fleur de sureau, cava, menthe et citron vert"
+        },
+        "ru": {
+          "name": "Бузинный физз",
+          "summary": "Бузина, кава, мята и лайм"
+        },
+        "pt-BR": {
+          "name": "Fizz de sabugueiro",
+          "summary": "Sabugueiro, cava, hortelã e limão"
+        }
+      },
+      "allergens": [
+        "Sulphites"
+      ],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 165,
+        "protein": 0,
+        "carbs": 19,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 16,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 520,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1600,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-citrus",
+      "restaurantId": "cala-luma",
+      "name": "Marbella Sunset",
+      "summary": "Blood orange, cava, bitter orange",
+      "components": [
+        "Blood orange",
+        "cava",
+        "bitter orange"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/citrus.webp",
+        "explore": "assets/cala-luma/citrus.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/citrus.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Marbella Sunset",
+          "summary": "Blutorange, Cava, Bitterorange"
+        },
+        "es": {
+          "name": "Marbella Sunset",
+          "summary": "Naranja sanguina, cava y naranja amarga"
+        },
+        "fr": {
+          "name": "Marbella Sunset",
+          "summary": "Orange sanguine, cava et orange amère"
+        },
+        "ru": {
+          "name": "Marbella Sunset",
+          "summary": "Красный апельсин, кава и горький апельсин"
+        },
+        "pt-BR": {
+          "name": "Marbella Sunset",
+          "summary": "Laranja sanguínea, cava e laranja amarga"
+        }
+      },
+      "allergens": [
+        "Sulphites"
+      ],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 178,
+        "protein": 0,
+        "carbs": 21,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 17,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 530,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1700,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-basil",
+      "restaurantId": "cala-luma",
+      "name": "Basil Smash",
+      "summary": "Gin, basil, lemon",
+      "components": [
+        "Gin",
+        "basil",
+        "lemon"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/basil.webp",
+        "explore": "assets/cala-luma/basil.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/basil.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Basil Smash",
+          "summary": "Gin, Basilikum, Zitrone"
+        },
+        "es": {
+          "name": "Basil Smash",
+          "summary": "Ginebra, albahaca y limón"
+        },
+        "fr": {
+          "name": "Basil Smash",
+          "summary": "Gin, basilic et citron"
+        },
+        "ru": {
+          "name": "Бэзил смэш",
+          "summary": "Джин, базилик и лимон"
+        },
+        "pt-BR": {
+          "name": "Basil Smash",
+          "summary": "Gin, manjericão e limão"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 182,
+        "protein": 0,
+        "carbs": 16,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 18,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 540,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1800,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-coco",
+      "restaurantId": "cala-luma",
+      "name": "Coconut Colada",
+      "summary": "Rum, coconut, pineapple",
+      "components": [
+        "Rum",
+        "coconut",
+        "pineapple"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/coco.webp",
+        "explore": "assets/cala-luma/coco.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/coco.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Kokos-Colada",
+          "summary": "Rum, Kokos, Ananas"
+        },
+        "es": {
+          "name": "Colada de coco",
+          "summary": "Ron, coco y piña"
+        },
+        "fr": {
+          "name": "Colada coco",
+          "summary": "Rhum, noix de coco et ananas"
+        },
+        "ru": {
+          "name": "Кокосовая колада",
+          "summary": "Ром, кокос и ананас"
+        },
+        "pt-BR": {
+          "name": "Colada de coco",
+          "summary": "Rum, coco e abacaxi"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 294,
+        "protein": 2,
+        "carbs": 32,
+        "fat": 8,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 19,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 550,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1900,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-sour",
+      "restaurantId": "cala-luma",
+      "name": "Passion Fruit Sour",
+      "summary": "Vodka, passion fruit, egg white",
+      "components": [
+        "Vodka",
+        "passion fruit",
+        "egg white"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/sour.webp",
+        "explore": "assets/cala-luma/sour.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/sour.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Maracuja Sour",
+          "summary": "Wodka, Maracuja, Eiweiß"
+        },
+        "es": {
+          "name": "Sour de maracuyá",
+          "summary": "Vodka, maracuyá y clara de huevo"
+        },
+        "fr": {
+          "name": "Sour passion",
+          "summary": "Vodka, fruit de la passion et blanc d’œuf"
+        },
+        "ru": {
+          "name": "Маракуйя сауэр",
+          "summary": "Водка, маракуйя и белок"
+        },
+        "pt-BR": {
+          "name": "Sour de maracujá",
+          "summary": "Vodca, maracujá e clara"
+        }
+      },
+      "allergens": [
+        "Eggs"
+      ],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 198,
+        "protein": 2,
+        "carbs": 19,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 18,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 560,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1800,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-berry",
+      "restaurantId": "cala-luma",
+      "name": "Frozen Strawberry Daiquiri",
+      "summary": "Rum, strawberry, lime",
+      "components": [
+        "Rum",
+        "strawberry",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/berry.webp",
+        "explore": "assets/cala-luma/berry.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/berry.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Erdbeer-Daiquiri",
+          "summary": "Rum, Erdbeere, Limette"
+        },
+        "es": {
+          "name": "Daiquiri de fresa",
+          "summary": "Ron, fresa y lima"
+        },
+        "fr": {
+          "name": "Daïquiri fraise",
+          "summary": "Rhum, fraise et citron vert"
+        },
+        "ru": {
+          "name": "Клубничный дайкири",
+          "summary": "Ром, клубника и лайм"
+        },
+        "pt-BR": {
+          "name": "Daiquiri de morango",
+          "summary": "Rum, morango e limão"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 205,
+        "protein": 1,
+        "carbs": 26,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 18,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 570,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1800,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-mule",
+      "restaurantId": "cala-luma",
+      "name": "Ginger Mule",
+      "summary": "Vodka, ginger beer, lime",
+      "components": [
+        "Vodka",
+        "ginger beer",
+        "lime"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/mule.webp",
+        "explore": "assets/cala-luma/mule.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/mule.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Ingwer Mule",
+          "summary": "Wodka, Ginger Beer, Limette"
+        },
+        "es": {
+          "name": "Mule de jengibre",
+          "summary": "Vodka, cerveza de jengibre y lima"
+        },
+        "fr": {
+          "name": "Mule au gingembre",
+          "summary": "Vodka, bière de gingembre et citron vert"
+        },
+        "ru": {
+          "name": "Имбирный мул",
+          "summary": "Водка, имбирное пиво и лайм"
+        },
+        "pt-BR": {
+          "name": "Mule de gengibre",
+          "summary": "Vodca, ginger beer e limão"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 190,
+        "protein": 0,
+        "carbs": 21,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "cocktails",
+      "price": 17,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 580,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1700,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-rose",
+      "restaurantId": "cala-luma",
+      "name": "Ronda Rosado",
+      "summary": "Rosé, Ronda, 150 ml",
+      "components": [
+        "Rosé",
+        "Ronda",
+        "150 ml"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/rose.webp",
+        "explore": "assets/cala-luma/rose.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/rose.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Ronda Rosado",
+          "summary": "Rosé, Ronda, 150 ml"
+        },
+        "es": {
+          "name": "Ronda Rosado",
+          "summary": "Rosado, Ronda, 150 ml"
+        },
+        "fr": {
+          "name": "Ronda Rosado",
+          "summary": "Rosé, Ronda, 150 ml"
+        },
+        "ru": {
+          "name": "Розовое вино Ронда",
+          "summary": "Розовое, Ронда, 150 мл"
+        },
+        "pt-BR": {
+          "name": "Ronda Rosado",
+          "summary": "Rosé, Ronda, 150 ml"
+        }
+      },
+      "allergens": [
+        "Sulphites"
+      ],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 119,
+        "protein": 0,
+        "carbs": 4,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "wines",
+      "price": 14,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 590,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1400,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-cava",
+      "restaurantId": "cala-luma",
+      "name": "Penedès Brut",
+      "summary": "Cava, Penedès, 125 ml",
+      "components": [
+        "Cava",
+        "Penedès",
+        "125 ml"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/cava.webp",
+        "explore": "assets/cala-luma/cava.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/cava.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Penedès Brut",
+          "summary": "Cava, Penedès, 125 ml"
+        },
+        "es": {
+          "name": "Penedès Brut",
+          "summary": "Cava, Penedès, 125 ml"
+        },
+        "fr": {
+          "name": "Penedès Brut",
+          "summary": "Cava, Penedès, 125 ml"
+        },
+        "ru": {
+          "name": "Пенедес брют",
+          "summary": "Кава, Пенедес, 125 мл"
+        },
+        "pt-BR": {
+          "name": "Penedès Brut",
+          "summary": "Cava, Penedès, 125 ml"
+        }
+      },
+      "allergens": [
+        "Sulphites"
+      ],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 92,
+        "protein": 0,
+        "carbs": 2,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "wines",
+      "price": 15,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 600,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1500,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-green",
+      "restaurantId": "cala-luma",
+      "name": "Garden Cooler",
+      "summary": "Cucumber, green apple, mint",
+      "components": [
+        "Cucumber",
+        "green apple",
+        "mint"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/green.webp",
+        "explore": "assets/cala-luma/green.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/green.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Garden Cooler",
+          "summary": "Gurke, grüner Apfel, Minze"
+        },
+        "es": {
+          "name": "Refresco de huerta",
+          "summary": "Pepino, manzana verde y menta"
+        },
+        "fr": {
+          "name": "Fraîcheur du jardin",
+          "summary": "Concombre, pomme verte et menthe"
+        },
+        "ru": {
+          "name": "Садовый кулер",
+          "summary": "Огурец, зелёное яблоко и мята"
+        },
+        "pt-BR": {
+          "name": "Refresco do jardim",
+          "summary": "Pepino, maçã verde e hortelã"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 103,
+        "protein": 1,
+        "carbs": 24,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "juices",
+      "price": 11,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 610,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1100,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    },
+    {
+      "id": "luma-mango",
+      "restaurantId": "cala-luma",
+      "name": "Mango & Carrot",
+      "summary": "Mango, carrot",
+      "components": [
+        "Mango",
+        "carrot"
+      ],
+      "media": {
+        "overview": "assets/cala-luma/mango.webp",
+        "explore": "assets/cala-luma/mango.webp",
+        "exploreFrame": {
+          "image": "assets/cala-luma/mango.webp",
+          "position": "50% 50%",
+          "scale": 1
+        }
+      },
+      "translations": {
+        "de": {
+          "name": "Mango und Karotte",
+          "summary": "Mango, Karotte"
+        },
+        "es": {
+          "name": "Mango y zanahoria",
+          "summary": "Mango y zanahoria"
+        },
+        "fr": {
+          "name": "Mangue et carotte",
+          "summary": "Mangue et carotte"
+        },
+        "ru": {
+          "name": "Манго и морковь",
+          "summary": "Манго и морковь"
+        },
+        "pt-BR": {
+          "name": "Manga e cenoura",
+          "summary": "Manga e cenoura"
+        }
+      },
+      "allergens": [],
+      "dietary": {},
+      "nutrition": {
+        "kcal": 127,
+        "protein": 2,
+        "carbs": 29,
+        "fat": 0,
+        "serving": "1 glass",
+        "source": "sample"
+      },
+      "raw": false,
+      "category": "juices",
+      "price": 10,
+      "kind": "drink",
+      "live": true,
+      "featured": false,
+      "source": "CALA LUMA concept",
+      "allergensVerified": false,
+      "dietaryVerified": false,
+      "mainMenuCollections": [
+        "drinks"
+      ],
+      "editorialOrder": 620,
+      "organizationRevision": 1,
+      "serving": {
+        "format": "glass",
+        "status": "proposed_from_photo"
+      },
+      "pricing": {
+        "currency": "EUR",
+        "priceCents": 1000,
+        "source": "proposed_demo",
+        "verified": false
+      }
+    }
+  ],
+  "demoFoodProfile": {
+    "revision": 2,
+    "items": {
+      "luma-ceviche": {
+        "allergens": [
+          "Fish"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-granita": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-cod": {
+        "allergens": [
+          "Fish",
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-padron": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-toast": {
+        "allergens": [
+          "Gluten"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-gazpacho": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-bravas": {
+        "allergens": [
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 3
+      },
+      "luma-tacos": {
+        "allergens": [
+          "Fish",
+          "Gluten",
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-fig": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-fritters": {
+        "allergens": [
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-melon": {
+        "allergens": [
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-peach": {
+        "allergens": [
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-quinoa": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-crab": {
+        "allergens": [
+          "Crustaceans"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-nicoise": {
+        "allergens": [
+          "Fish",
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-fennel": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-chicken": {
+        "allergens": [
+          "Gluten"
+        ],
+        "recipe": {
+          "preferences": [
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-makis": {
+        "allergens": [
+          "Crustaceans",
+          "Gluten",
+          "Eggs",
+          "Soy",
+          "Sesame"
+        ],
+        "recipe": {
+          "preferences": [
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-vegmaki": {
+        "allergens": [
+          "Gluten",
+          "Soy"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-tuna": {
+        "allergens": [
+          "Fish",
+          "Gluten",
+          "Soy",
+          "Sesame"
+        ],
+        "recipe": {
+          "preferences": [
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-salmon": {
+        "allergens": [
+          "Fish"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 2
+      },
+      "luma-oyster": {
+        "allergens": [
+          "Molluscs",
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-scallop": {
+        "allergens": [
+          "Molluscs"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-sardine": {
+        "allergens": [
+          "Fish"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-bream": {
+        "allergens": [
+          "Fish"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-mussels": {
+        "allergens": [
+          "Molluscs",
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-lobster": {
+        "allergens": [
+          "Crustaceans",
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-octo": {
+        "allergens": [
+          "Molluscs"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-clams": {
+        "allergens": [
+          "Molluscs",
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-sole": {
+        "allergens": [
+          "Fish",
+          "Gluten",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-beef": {
+        "allergens": [
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-falafel": {
+        "allergens": [
+          "Gluten",
+          "Sesame"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-club": {
+        "allergens": [
+          "Gluten",
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-lamb": {
+        "allergens": [
+          "Gluten",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 2
+      },
+      "luma-aubergine": {
+        "allergens": [
+          "Tree nuts",
+          "Sesame"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-steak": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-pasta": {
+        "allergens": [
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-rice": {
+        "allergens": [
+          "Molluscs",
+          "Fish",
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-mezze": {
+        "allergens": [
+          "Gluten",
+          "Sesame"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-paella": {
+        "allergens": [
+          "Molluscs",
+          "Crustaceans",
+          "Fish"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-board": {
+        "allergens": [
+          "Milk",
+          "Tree nuts"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-tomato": {
+        "allergens": [
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-fries": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-carrot": {
+        "allergens": [
+          "Milk",
+          "Tree nuts"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-beans": {
+        "allergens": [
+          "Tree nuts"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-potato": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 1
+      },
+      "luma-tart": {
+        "allergens": [
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-basque": {
+        "allergens": [
+          "Gluten",
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-sorbet": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-churro": {
+        "allergens": [
+          "Gluten",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-pavlova": {
+        "allergens": [
+          "Eggs",
+          "Milk"
+        ],
+        "recipe": {
+          "preferences": [
+            "vegetarian",
+            "glutenFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        },
+        "spice": 0
+      },
+      "luma-hugo": {
+        "allergens": [
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-citrus": {
+        "allergens": [
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-basil": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-coco": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-sour": {
+        "allergens": [
+          "Eggs"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-berry": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-mule": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-rose": {
+        "allergens": [
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-cava": {
+        "allergens": [
+          "Sulphites"
+        ],
+        "recipe": {
+          "preferences": [
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-green": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree",
+            "kosher",
+            "halal"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      },
+      "luma-mango": {
+        "allergens": [],
+        "recipe": {
+          "preferences": [
+            "vegan",
+            "vegetarian",
+            "glutenFree",
+            "lactoseFree"
+          ],
+          "note": "Fictional recipe for the CALA LUMA preview. Ingredients, sourcing and preparation are unverified."
+        }
+      }
+    }
+  },
+  "type": "Beach club",
+  "palette": "Lagoon"
+}

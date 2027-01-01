@@ -5,9 +5,9 @@ export const mainMenuCopy={
  de:{title:'Hauptmenü',subtitle:'Mediterrane Seele. Japanische Handwerkskunst.',open:'Entdecken',full:'Gesamte Karte'},
  es:{title:'Menú principal',subtitle:'Alma mediterránea. Arte japonés.',open:'Descubrir',full:'Toda la carta'},
 "ru":{ title: "\u0413\u043B\u0430\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E", subtitle: "\u0421\u0440\u0435\u0434\u0438\u0437\u0435\u043C\u043D\u043E\u043C\u043E\u0440\u0441\u043A\u0430\u044F \u0434\u0443\u0448\u0430. \u042F\u043F\u043E\u043D\u0441\u043A\u043E\u0435 \u043C\u0430\u0441\u0442\u0435\u0440\u0441\u0442\u0432\u043E.", open: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C", full: "\u0412\u0441\u0451 \u043C\u0435\u043D\u044E" },"fr":{ title: "Menu principal", subtitle: "Une \u00E2me m\u00E9diterran\u00E9enne. Un savoir-faire japonais.", open: "D\u00E9couvrir", full: "Toute la carte" },"pt-BR":{ title: "Menu principal", subtitle: "Alma mediterr\u00E2nea. Arte japonesa.", open: "Descobrir", full: "Card\u00E1pio completo" }};
-export function renderMainMenu(structure:MenuStructure,language:MenuLanguage,escape:(value:string)=>string):string{
+export function renderMainMenu(structure:MenuStructure,language:MenuLanguage,escape:(value:string)=>string,subtitle?:string):string{
  const text=mainMenuCopy[language];
- return `<div class="main-menu-scroll" id="main-menu-scroll" tabindex="-1"><div class="main-menu-heading"><h1>${text.title}</h1><p>${text.subtitle}</p></div><div class="cinematic-menu">${structure.collections.map((card,index)=>{
+ return `<div class="main-menu-scroll" id="main-menu-scroll" tabindex="-1"><div class="main-menu-heading"><h1>${text.title}</h1><p>${escape(subtitle??text.subtitle)}</p></div><div class="cinematic-menu">${structure.collections.map((card,index)=>{
   const title=language==='en'?card.name:card[language]||card.name;
   return `<button type="button" class="cinematic-category" data-act="main-collection" data-value="${escape(card.id)}" aria-label="${escape(text.open+' · '+title)}" style="--category-focus:${escape(card.position)}"><img class="category-poster" src="${escape(card.poster)}" alt="" width="960" height="720" ${index?'loading="lazy"':'fetchpriority="high"'} draggable="false"><video data-main-video data-src="${escape(card.video)}" poster="${escape(card.poster)}" muted playsinline webkit-playsinline preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback></video><span class="category-atmosphere" aria-hidden="true"></span><span class="category-copy"><span class="category-index" aria-hidden="true">0${index+1}</span><strong>${escape(title)}</strong><span class="category-discover">${text.open}</span></span></button>`;
  }).join('')}</div></div>`;
@@ -52,7 +52,7 @@ export class MainMenuVideoController{
      }
      this.select();
     },{root:scroll,threshold:Array.from({length:21},(_,i)=>i/20)});
-    for(const video of scroll.querySelectorAll<HTMLVideoElement>('[data-main-video]')){
+    for(const video of scroll.querySelectorAll<HTMLVideoElement>('[data-main-video]:not([data-src=""])')){
      video.muted=true;video.defaultMuted=true;video.volume=0;
      video.addEventListener('playing',()=>{
       if(this.current===video&&this.eligible()){video.classList.add('is-playing');}else video.pause();

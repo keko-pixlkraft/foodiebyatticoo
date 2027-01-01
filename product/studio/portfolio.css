@@ -199,3 +199,5 @@ body.venue-portal[data-surface=owner]{
  .vp-top #vp-jump svg{display:none}
  .vp-actions :is(a,button),.venue-portal #app .vp-actions .vp-primary{font-size:11px}
 }
+
+.vp-venue[data-palette="Lagoon"] .vp-mark{background:linear-gradient(140deg,#267672,#103f42)}

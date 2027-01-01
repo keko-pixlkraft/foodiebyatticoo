@@ -3,7 +3,7 @@ const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const num=(n:number)=>n.toLocaleString('en-US');
 export const rate=(n:number,d:number)=>d?(n*100/d).toFixed(1).replace(/\.0$/,'')+'%':'—';
 const seconds=(ms:number,n:number)=>n?(ms/n/1000).toFixed(1)+'s':'—';
-const money=(n:number)=>'$'+n.toFixed(2).replace(/\.00$/,'');
+
 const count=(n:number,unit:string)=>num(n)+' '+unit+(n===1?'':'s');
 const barValue=(n:number)=>n<10000?num(n):new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n);
 const dayLabel=(date:string)=>new Date(date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
@@ -44,7 +44,8 @@ function highlights(s:Insight){
  }
  return cards.length?'<div class="sig-highlights">'+cards.join('')+'</div>':'';
 }
-export function ownerSignals(s:Insight,source:string,illustration?:(name:string)=>string){
+export function ownerSignals(s:Insight,source:string,illustration?:(name:string)=>string,currency='USD'){
+ const money=(n:number)=>(currency==='EUR'?'€':'$')+n.toFixed(2).replace(/\.00$/,'');
  const title=source==='empty'?'Empty preview':'Guest activity';
  const rows=s.ranked.map(d=>`<tr><th scope="row"><div>${d.photo?'<img loading="lazy" src="'+esc(d.photo)+'" alt="">':''}${esc(d.name)}</div></th><td>${num(d.views)}</td><td>${num(d.adds)}</td><td>${d.views?`<span class="sig-meter" style="--level:${100*d.adds/d.views}%">${rate(d.adds,d.views)}</span>`:'—'}</td><td>${seconds(d.ms,d.explores)}</td><td>${num(d.likes)}</td></tr>`).join('');
  const changes=s.changes.map(c=>{

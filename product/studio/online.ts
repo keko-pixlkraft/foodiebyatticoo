@@ -17,7 +17,7 @@ function expand(id:string,history:History[]){
     result.push({revision:1,payload:{...common,event_type:kind,ms:Number(value)}});return;
    }
    const metadata=kind==='menu_open'?{language:value}:kind==='dish_impression'?{mode:'overview',visible_ratio:.85,visible_ms:1200}
-    :kind==='dish_interaction'?{kind:'open'}:{quantity_before:0,quantity_after:1,unit_price:value,currency:'USD'};
+    :kind==='dish_interaction'?{kind:'open'}:{quantity_before:0,quantity_after:1,unit_price:value,currency:id==='cala-luma'?'EUR':'USD'};
    result.push({revision:1,payload:{...common,event_type:kind,schema_version:1,table_id:tbl,table_visit_id:sid,metadata} as AnalyticsEvent});
   });
  }
@@ -26,12 +26,17 @@ function expand(id:string,history:History[]){
 export function activity(id:string,data:Report,days:number){
  if(data.history)baseline.set(id,expand(id,data.history));
  const period=analyticsPeriod(days,Date.now(),data.zone);
+ // Only rebase the immutable club preview. Recorded visits keep their original timestamps.
+ const base=baseline.get(id)??[];
+ const last=id==='cala-luma'?base.reduce((t,e)=>Math.max(t,Date.parse(e.payload.occurred_at)),0):0;
+ const offset=last?Math.max(0,Date.parse(period.end)-Date.parse(localDateKey(last,data.zone))):0;
+ const initialRows=offset?base.map(r=>({...r,payload:{...r.payload,occurred_at:new Date(Date.parse(r.payload.occurred_at)+offset).toISOString()}})):base;
  const rows:Observation[]=[],events:AnalyticsEvent[]=[];
- const previous=(data.prices??[]).filter(p=>!data.changes.some(c=>c.item===p.item));
+ const previous=(data.prices??[]).map(p=>offset?{...p,day:new Date(Date.parse(p.day)+offset).toISOString().slice(0,10)}:p).filter(p=>!data.changes.some(c=>c.item===p.item));
  const byItem=new Map(previous.map(c=>[c.item,c]));
  const clock=new Intl.DateTimeFormat('en-US',{timeZone:data.zone,hourCycle:'h23',hour:'2-digit'});
  const start=Date.parse(period.start)-86400000;
- for(const {payload:e,revision} of [...baseline.get(id)??[],...data.activity]){
+ for(const {payload:e,revision} of [...initialRows,...data.activity]){
   const time=Date.parse(e.occurred_at);
   if(time<start)continue;
   const day=localDateKey(time,data.zone);

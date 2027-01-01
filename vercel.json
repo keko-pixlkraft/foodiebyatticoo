@@ -7,6 +7,7 @@
     "api/foodie.mjs": { "includeFiles": "product/{package.json,public/sales-demo.html}" }
   },
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "cala-luma-foodie.vercel.app" }], "destination": "/app.html" },
     { "source": "/local/:route", "destination": "/api/foodie?route=:route" },
     { "source": "/atticoo", "destination": "/portfolio.html" },
     { "source": "/sales-demo", "destination": "/sales-demo.html" },

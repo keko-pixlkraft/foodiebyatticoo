@@ -11,8 +11,8 @@ import {previewReport,previewReactions,mizoraZone} from './showcase.js';
 import {ownerSignals} from './signals.js';
 import {renderAnalyticsView} from './analytics-view.js';
 import {menuOpportunities,minimumQualifiedViews,eventsInPeriod} from './analytics.js';
-import {searchSnapshot,summarizeFilters,previewFilters,dimensions} from './filter-intelligence.js';
-import {attribution, pairKey, summarizePairings, previewPairings, withMenu} from './pairing-analytics.js';
+import {searchSnapshot,summarizeFilters,combineFilters,previewFilters,dimensions} from './filter-intelligence.js';
+import {attribution, pairKey, summarizePairings, combinePairings, previewPairings, withMenu} from './pairing-analytics.js';
 import {pairingView} from './pairing-view.js';
 import {filterView,describeFilters} from './filter-view.js';
 import {changeLog,comparisonDays,measureChange,illustrativeResults,replacement,coverageEdit} from './opportunity-impact.js';
@@ -22,6 +22,8 @@ import {previewSelections,recordedSelections} from './selection-intelligence.js'
 import {selectionView} from './selection-view.js';
 import {menuVisibility} from './menu-visibility.js';
 import {menuVisibilityView} from './menu-visibility-view.js';
+import {serviceIntelligence} from './service-intelligence.js';
+import {serviceView} from './service-view.js';
 import {browserStorage,resolveSalesContext} from './sales-session.js';
 import {ExploreMediaController,refreshMenuPresentation,momentImagePresentation} from './explore-media.js';
 import {mizoraWelcome,fadeWelcome} from './guest-welcome.js';
@@ -33,16 +35,18 @@ import {renderChargeSettings,renderChargeBreakdown,renderChargeDisclosure} from 
 import {LocalMomentsRepository,initialMoments,activeCampaigns,firstFeatureDay,campaignStatus,campaignConflicts,validateCampaign,replacePairings,pairingLimit,pairingsFor,itemPrice,itemAvailable,validTimeZone} from './moments.js';
 
 const studio=window.foodieStudio;
-const restaurantId = studio?.profile.id || (new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora');
-const restaurantProfile = studio?.profile || (restaurantId === 'mizora' ? await fetch('./mizora.json').then(response => {
-  if (!response.ok) throw new Error('Unable to load MIZORA menu');
+import {beachPanel,clubAreas,positionLabel} from './club-view.js';
+const club=studio?studio.profile.id==='cala-luma':new URLSearchParams(location.search).get('restaurant')==='cala-luma' && document.documentElement.dataset.online!=='true';
+const restaurantId = studio?.profile.id || (club?'cala-luma':new URLSearchParams(location.search).get('restaurant') === 'aurel-house' ? 'aurel-house' : 'mizora');
+const restaurantProfile = studio?.profile || ((club||restaurantId === 'mizora') ? await fetch('./'+restaurantId+'.json').then(response => {
+  if (!response.ok) throw new Error('Unable to load venue menu');
   return response.json();
 }) : null);
-const drinkCatalog=restaurantProfile&&!studio?await fetch('./mizora-drinks.json').then(r=>{if(!r.ok)throw Error('Unable to load drink inventory');return r.json();}):null;
+const drinkCatalog=restaurantProfile&&!studio&&!club?await fetch('./mizora-drinks.json').then(r=>{if(!r.ok)throw Error('Unable to load drink inventory');return r.json();}):null;
 if(drinkCatalog){restaurantProfile.dishes.push(...drinkCatalog.dishes);restaurantProfile.categories.push(...drinkCatalog.categories);}
 const iconManifest=restaurantProfile?await fetch('./assets/icons-v2/ICON_MANIFEST.json').then(response=>{if(!response.ok)throw Error('Unable to load approved icon manifest');return response.json();}):null;
 const defaultTheme = restaurantProfile?.theme || aurelTheme;
-const themePresets = restaurantProfile ? [{name:'MIZORA',theme:defaultTheme},...sharedPresets.slice(1)] : sharedPresets;
+const themePresets = restaurantProfile ? [{name:restaurantProfile.name,theme:defaultTheme},...sharedPresets.slice(1)] : sharedPresets;
 
 await (async () => {
 'use strict';
@@ -55,12 +59,20 @@ catch {
 const localStorage=salesContext?salesContext.storage:browserStorage(window,'localStorage');
 const sessionStorage=salesContext?salesContext.sessionStorage:browserStorage(window,'sessionStorage');
 const momentsRepository=new LocalMomentsRepository(localStorage,restaurantId);
-const defaultMomentsPreview=restaurantId==='mizora';
+const defaultMomentsPreview=club||restaurantId==='mizora';
 let moments=studio?.settings.moments||momentsRepository.load(defaultMomentsPreview);
+if(club&&!studio&&moments.campaigns.some(c=>c.id==='luma-golden'&&c.items.some(i=>i.itemId==='luma-drink-19'))){
+ const current=initialMoments(restaurantId,true);
+ const retired=id=>id.startsWith('luma-')&&!restaurantProfile.dishes.some(d=>d.id===id);
+ moments.pairings=[...moments.pairings.filter(p=>!retired(p.sourceId)&&!retired(p.targetId)&&!p.id.startsWith('luma-pair-')),...current.pairings];
+ moments.campaigns=moments.campaigns.map(c=>c.id==='luma-golden'?current.campaigns[0]:c);
+
+ momentsRepository.save(moments);
+}
 let momentGeneration=0,momentStamp='',momentPrices=new Map(),momentActive=[];
 function currentMomentOffers(){const stamp=momentGeneration+':'+Math.floor(Date.now()/1000);if(stamp!==momentStamp){momentStamp=stamp;momentPrices.clear();momentActive=activeCampaigns(moments,Date.now());}return momentActive;}
 if(salesContext)document.body.dataset.salesDemo='true';
-const DB_KEY = studio?'foodie:studio:'+(studio.preview?studio.source+':':'')+restaurantId:restaurantProfile ? 'foodie:attico:mizora:demo:v1' : 'foodie.menu:aurel:demo:v8';
+const DB_KEY = studio?'foodie:studio:'+(studio.preview?studio.source+':':'')+restaurantId:restaurantProfile ? 'foodie:attico:'+restaurantId+':demo:v1' : 'foodie.menu:aurel:demo:v8';
 const M0_DB_KEY = 'foodie.menu:aurel:demo:v1';
 const AUREL_CATS = [
  {id:'all',name:'All'}, {id:'raw',name:'Raw & Sushi'},
@@ -336,7 +348,7 @@ const WISHLIST_I18N={
  es:{wishlist:'Favoritos',saveDish:'Guardar en favoritos',removeDish:'Quitar de favoritos',savedDish:'Guardado en favoritos',removedDish:'Eliminado de favoritos',wishlistEmpty:'Tus próximos favoritos',wishlistHint:'Guarda los platos que te gustaría probar.',menuReturn:'Menú',shareDish:'Compartir plato',linkCopied:'Enlace copiado',shareFailed:'No se pudo compartir ni copiar el enlace',unavailable:'No disponible actualmente'}
 ,"ru":{ wishlist: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", saveDish: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", removeDish: "\u0423\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E", savedDish: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435", removedDish: "\u0423\u0434\u0430\u043B\u0435\u043D\u043E \u0438\u0437 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E", wishlistEmpty: "\u0412\u0430\u0448\u0438 \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u043B\u044E\u0431\u0438\u043C\u044B\u0435 \u0431\u043B\u044E\u0434\u0430", wishlistHint: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u0431\u043B\u044E\u0434\u0430, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0445\u043E\u0442\u0438\u0442\u0435 \u043F\u043E\u043F\u0440\u043E\u0431\u043E\u0432\u0430\u0442\u044C.", menuReturn: "\u041C\u0435\u043D\u044E", shareDish: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F \u0431\u043B\u044E\u0434\u043E\u043C", linkCopied: "\u0421\u0441\u044B\u043B\u043A\u0430 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0430", shareFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0438\u043B\u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443", unavailable: "\u0421\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E" },"fr":{ wishlist: "Envies", saveDish: "Ajouter aux envies", removeDish: "Retirer des envies", savedDish: "Ajout\u00E9 aux envies", removedDish: "Retir\u00E9 des envies", wishlistEmpty: "Vos prochains coups de c\u0153ur", wishlistHint: "Gardez les plats que vous aimeriez go\u00FBter.", menuReturn: "Carte", shareDish: "Partager ce plat", linkCopied: "Lien copi\u00E9", shareFailed: "Impossible de partager ou copier ce lien", unavailable: "Actuellement indisponible" },"pt-BR":{ wishlist: "Favoritos", saveDish: "Adicionar aos favoritos", removeDish: "Remover dos favoritos", savedDish: "Adicionado aos favoritos", removedDish: "Removido dos favoritos", wishlistEmpty: "Seus pr\u00F3ximos favoritos", wishlistHint: "Salve os pratos que gostaria de provar.", menuReturn: "Card\u00E1pio", shareDish: "Compartilhar prato", linkCopied: "Link copiado", shareFailed: "N\u00E3o foi poss\u00EDvel compartilhar ou copiar o link", unavailable: "Indispon\u00EDvel no momento" }};
 const EXPLORE_I18N={en:{swipe:'Swipe up / down',previousDish:'Previous dish',nextDish:'Next dish'},de:{swipe:'Nach oben / unten wischen',previousDish:'Vorheriges Gericht',nextDish:'Nächstes Gericht'},es:{swipe:'Desliza arriba / abajo',previousDish:'Plato anterior',nextDish:'Siguiente plato'},"ru":{ swipe: "\u041B\u0438\u0441\u0442\u0430\u0439\u0442\u0435 \u0432\u0432\u0435\u0440\u0445 / \u0432\u043D\u0438\u0437", previousDish: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0435 \u0431\u043B\u044E\u0434\u043E", nextDish: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0435 \u0431\u043B\u044E\u0434\u043E" },"fr":{ swipe: "Balayez vers le haut / le bas", previousDish: "Plat pr\u00E9c\u00E9dent", nextDish: "Plat suivant" },"pt-BR":{ swipe: "Deslize para cima / baixo", previousDish: "Prato anterior", nextDish: "Pr\u00F3ximo prato" }};
-function tr(key){if(reactions&&key==='saveDish')return reactions.labels[ui.lang][1];if(key==='kosher')return guestIconEntry('kosher')?.short[ui.lang]||'Kosher';if(key==='backTo')return {en:'Back to',de:'Zurück zu',es:'Volver a',"ru":"\u041D\u0430\u0437\u0430\u0434:","fr":"Retour :","pt-BR":"Voltar para"}[ui.lang];return ICON_COPY[ui.lang]?.[key] || WISHLIST_I18N[ui.lang]?.[key] || EXPLORE_I18N[ui.lang]?.[key] || (restaurantProfile && MIZORA_I18N[ui.lang]?.[key]) || NUTRITION_I18N[ui.lang]?.[key]||UI_I18N[ui.lang]?.[key]||ICON_COPY.en?.[key]||WISHLIST_I18N.en?.[key]||EXPLORE_I18N.en?.[key]||(restaurantProfile&&MIZORA_I18N.en?.[key])||NUTRITION_I18N.en?.[key]||UI_I18N.en[key]||key;}
+function tr(key){if(club&&key==='demoMenu')return MIZORA_I18N[ui.lang].demoMenu.replace('USD','EUR');if(reactions&&key==='saveDish')return reactions.labels[ui.lang][1];if(key==='kosher')return guestIconEntry('kosher')?.short[ui.lang]||'Kosher';if(key==='backTo')return {en:'Back to',de:'Zurück zu',es:'Volver a',"ru":"\u041D\u0430\u0437\u0430\u0434:","fr":"Retour :","pt-BR":"Voltar para"}[ui.lang];return ICON_COPY[ui.lang]?.[key] || WISHLIST_I18N[ui.lang]?.[key] || EXPLORE_I18N[ui.lang]?.[key] || (restaurantProfile && MIZORA_I18N[ui.lang]?.[key]) || NUTRITION_I18N[ui.lang]?.[key]||UI_I18N[ui.lang]?.[key]||ICON_COPY.en?.[key]||WISHLIST_I18N.en?.[key]||EXPLORE_I18N.en?.[key]||(restaurantProfile&&MIZORA_I18N.en?.[key])||NUTRITION_I18N.en?.[key]||UI_I18N.en[key]||key;}
 function dishText(d,key){const saved=d?.translations?.[ui.lang]?.[key]||DISH_I18N[d?.id]?.[ui.lang]?.[key];if(saved)return saved;const seed=SEED.find(item=>item.id===d?.id);return (seed&&d?.[key]===seed[key]?seed.translations?.[ui.lang]?.[key]:null)||d?.[key]||'';}
 function catCollectionLabel(id){const c=restaurantProfile.mainMenu.collections.find(c=>c.id===id);return c?.[ui.lang]||c?.name||'';}
 function catLabel(id){const category=CATS.find(c=>c.id===id);return restaurantProfile ? category?.[ui.lang] || category?.name || id : tr(id)||catsName(id);}
@@ -405,7 +417,7 @@ function loadDB() {
       stored.dishes = baseline.dishes.map(d => {
         const previous=oldDishes.find(item=>item.id===d.id);
         return {...d,...(previous?.customPhoto ? {customPhoto:previous.customPhoto} : {}),live:previous?.live ?? d.live};
-      }).concat(oldDishes.filter(d=>!baseline.dishes.some(seed=>seed.id===d.id)));
+      }).concat(oldDishes.filter(d=>(!club||!d.id.startsWith('luma-'))&&!baseline.dishes.some(seed=>seed.id===d.id)));
       stored.menuRevision=restaurantProfile.menuRevision;
     }
     const { studioLooks, ...content } = stored;
@@ -437,7 +449,7 @@ function loadDB() {
   } catch { return baseline; }
 }
 let db=loadDB();
-const presentation=!studio&&restaurantId==='mizora';
+const presentation=!studio&&(club||restaurantId==='mizora');
 const reportPreview=studio?.previewData??(presentation?previewReport(restaurantId):null);
 const reactions=studio?.engagement??(presentation?previewReactions(restaurantId,()=>db.dishes):null);
 if(presentation)await reactions.refresh();
@@ -447,7 +459,8 @@ const entryLanguage=['en','de','es','ru','fr','pt-BR'].includes(entryParams.get(
 const queryTable=(()=>{try{return new URLSearchParams(location.search).get('table')}catch{return null}})();
 const embedMode=studio?.mode||(()=>{try{const x=new URLSearchParams(location.search).get('embed');return x==='guest'||x==='owner'?x:location.pathname==='/guest'?'guest':location.pathname==='/owner'?'owner':''}catch{return ''}})();
 document.body.dataset.embed=embedMode;
-document.body.dataset.restaurant=studio?'mizora':restaurantId;
+document.body.dataset.restaurant=studio||club?'mizora':restaurantId;
+if(club){document.body.dataset.club='cala-luma';document.title='CALA LUMA · '+(embedMode==='owner'?'Owner Control':'Beach Club Marbella');}
 const simpleVenue=studio&&!restaurantProfile.mainMenu.collections.length;
 if(simpleVenue) document.body.dataset.simple='true';
 const backgroundPreview=entryParams.get('background');
@@ -457,7 +470,7 @@ if(typePreview!=='current')document.body.dataset.typePreview=typePreview==='geor
 document.title='Foodie by Atticoo · '+(restaurantProfile?.name || 'Aurel House');
 let ui = {
   lang: entryLanguage || (['en','de','es','ru','fr','pt-BR'].includes(db.guestLang) ? db.guestLang : 'en'), guestFilters: emptyFilters(),
-  surface: 'guest', mode: restaurantProfile&&!entryDish?(entryParams.get('view')==='overview'?'overview':'main-menu'):'explore', category: 'all', selected: entryDish?.id || (restaurantProfile ? 'mizora-03' : 'roasted-salmon'), table: Number(queryTable) || 7,
+  surface: 'guest', mode: restaurantProfile&&!entryDish?(entryParams.get('view')==='overview'?'overview':'main-menu'):'explore', category: 'all', selected: entryDish?.id || (restaurantProfile ? (club?SEED[0].id:'mizora-03') : 'roasted-salmon'), table: Number(queryTable) || 7,
   ownerTab: 'menu', filter: 'all', search: '', editor: null, modal: null,
   overviewScroll: 0, categoryScroll: 0, toast: '', filterScroll: 0, filterResetOverview: false,
   appearanceDraft: null, appearanceStatus: '', mediaDish: null, detailTab: 'allergens', viewAdded: false,
@@ -777,7 +790,7 @@ function wishlistButton(d,className){
 }
 async function shareDish(){
  if(ui.sharePending||!chosen())return;
- const d=chosen(),data={title:db.restaurant,text:dishText(d,'name'),url:guestLink(location.origin,restaurantId,{dish:d.id,lang:ui.lang})};
+ const d=chosen(),data={title:db.restaurant,text:dishText(d,'name'),url:guestLink(studio?.guestOrigin||location.origin,restaurantId,{dish:d.id,lang:ui.lang})};
  ui.sharePending=true;render();
  try{
   if(navigator.share){try{await navigator.share(data);return;}catch(error){if(error.name==='AbortError')return;}}
@@ -874,7 +887,7 @@ function languageFlag(language) {
 }
 
 function venueLogo(){
- const logo=studio?restaurantProfile.logo:'assets/mizora/logo-transparent.png';
+ const logo=studio||club?restaurantProfile.logo:'assets/mizora/logo-transparent.png';
  return logo?'<img src="'+e(logo)+'" alt="'+e(db.restaurant)+'">':'<b class="studio-wordmark">'+e(db.restaurant)+'</b>';
 }
 function mizoraHeader() {
@@ -1130,7 +1143,7 @@ function eventDateLabel(item) {
 }
 function mizoraInformation() {
  const copy={...INFORMATION_COPY[ui.lang]};
- if(studio){
+ if(studio||club){
   copy.invite=copy.invite.replaceAll('MIZORA',()=>db.restaurant);
   [copy.local,copy.saved]={
    en:['Private feedback is saved in this local workspace.','Your feedback has been saved.'],
@@ -1222,7 +1235,7 @@ function mizoraWishlist(){
  const prices=new Map(items.map(({d})=>[d.id,guestPrice(d)]));
  const charges=normalizeChargeSettings(db.charges),estimate=selectionEstimate(Object.fromEntries(items.map(({d,quantity})=>[d.id,quantity])),prices,visit?.currency||restaurantProfile.currency,charges);
  const count=items.reduce((sum,item)=>sum+item.quantity,0);
- const table=ui.table===null?'':` · ${tr('changeTable')} ${pad(ui.table)}`;
+ const table=ui.table===null?'':club?' · '+positionLabel(ui.table):` · ${tr('changeTable')} ${pad(ui.table)}`;
  const quantityButton=(action,description,d,mark,disabled=false)=>`<button type="button" data-act="${action}" data-id="${e(d.id)}" aria-label="${e(description+' · '+dishText(d,'name'))}" ${disabled?'disabled':''}>${icon(mark)}</button>`;
  const selected=items.length?`<ul class="gx-wishlist-items">${items.map(({d,quantity})=>`<li class="wishlist-item gx-wishlist-item">
   <button class="wishlist-item-open" data-act="open" data-id="${e(d.id)}" ${itemAvailable(d,moments,Date.now())?'':'disabled'}>${dishPhoto(d,'overview',{alt:''})}<span><strong>${e(dishText(d,'name'))}</strong><small><span class="money">${e(fmt(guestPrice(d)))}</span> · ${e(tr('each'))}</small></span></button><strong class="gx-line-total">${e(fmt(selectionTotal({[d.id]:quantity},prices,visit.currency)))}</strong>
@@ -1238,7 +1251,7 @@ function mizoraReview() {
   const copy=MIZORA_CART_COPY[ui.lang];
   const available=validReviewUrl(reviewLink());
   return `<div class="guest-modal-backdrop mizora-review-backdrop" data-act="close-modal"><section class="mizora-review-card" role="dialog" aria-modal="true" aria-label="${e(copy.reviewTitle)}"><button class="icon-close" data-act="close-modal" aria-label="${e(tr('dismiss'))}">${icon('close')}</button>
-    ${googleBrandMark()}<p class="review-eyebrow">${e(copy.reviewLabel)}</p><h2>${e(copy.reviewHeading)}</h2><p class="review-copy">${e(studio?copy.reviewCopy.replaceAll('MIZORA',()=>db.restaurant):copy.reviewCopy)}</p>
+    ${googleBrandMark()}<p class="review-eyebrow">${e(copy.reviewLabel)}</p><h2>${e(copy.reviewHeading)}</h2><p class="review-copy">${e(studio||club?copy.reviewCopy.replaceAll('MIZORA',()=>db.restaurant):copy.reviewCopy)}</p>
     ${available?`<button class="review-open" data-act="open-review">${e(copy.reviewOpen)}${icon('arrow')}</button>`:`<p class="review-availability" role="status">${e(copy.reviewUnavailable)}</p>`}
     <button class="review-back" data-act="guest-information">${icon('back')}${e(INFORMATION_COPY[ui.lang].back)}</button>
   </section></div>`;
@@ -1274,7 +1287,7 @@ function guestThemeAttributes(theme) {
   if (accent === defaultTheme.accent && surface === defaultTheme.surface && button === defaultTheme.button) return '';
   return `data-guest-theme="${button}" style="--guest-accent:${accent};--guest-surface:${surface};--guest-accent-ink:${readableInk(accent)};--guest-surface-ink:${readableInk(surface)}"`;
 }
-function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang,studio?venueLogo():undefined,studio?e(db.restaurant):undefined):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='main-menu'?renderMainMenu(restaurantProfile.mainMenu,ui.lang,e):ui.mode==='overview'?guestOverview():''}${guestCartBar()}${drinksShortcut()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
+function guest(){return `<main class="guest-stage" lang="${ui.lang}"><div class="device-frame"><div class="phone-screen ${ui.welcome?'welcome':ui.mode}" ${guestThemeAttributes(db.theme)}>${ui.welcome?mizoraWelcome(ui.lang,studio||club?venueLogo():undefined,studio||club?e(db.restaurant):undefined,club?'assets/cala-luma/marbella.webp':undefined):`${ui.mode==='explore'?heroExplore():''}${headerGuest()}${ui.mode==='main-menu'?renderMainMenu(restaurantProfile.mainMenu,ui.lang,e,club?db.tagline:undefined):ui.mode==='overview'?guestOverview():''}${guestCartBar()}${drinksShortcut()}${guestModal()}${ui.toast?`<div class="floating-toast" role="status">${e(ui.toast)}</div>`:''}`}</div></div></main>`}
 
 const MOMENT_COPY={
  en:{heading:'Foodie Moments',happy:'Happy Hour',pick:"Chef’s Pick",active:'Active',scheduled:'Scheduled',demo:'Demo preview',demoPrice:'Proposed demo price',pair:'Pairs beautifully with',suggestion:'Curated suggestion · unverified',back:'Back to dish',view:'View selection',regular:'Current menu prices apply. Offers are not locked.',expired:'An offer has ended or changed. Your estimated total uses current prices.',clear:'Full menu',glass:'Glass',bottle:'Bottle',can:'Can',pour:'Pour'},
@@ -1516,7 +1529,7 @@ function ownerOffers(){
 const ownerNav = [
   ['menu','Menu editing','menuBook','Menu'],
   ['offers','Offers & Specials','offers','Offers'],
-  ['media','Media requests','camera','Media'], ['events','Events','calendar','Events'], ['qr','QR & tables','qr','Tables'],
+  ['media','Media requests','camera','Media'], ['events','Events','calendar','Events'], ['qr',club?'QR & sunbeds':'QR & tables','qr',club?'Locations':'Tables'],
   ['analytics','Analytics','chart','Insights'], ['settings','Settings','settings','Settings'],
 ];
 
@@ -1534,7 +1547,7 @@ function ownerSide() {
 
 function ownerGuestPreview(label='Preview menu',className='secondary-btn') {
   const content=icon('eye')+' '+e(label);
-  if(studio)return '<a class="'+className+'" href="/guest?restaurant='+restaurantId+'&source='+ui.analyticsSource+'&table='+(ui.table||'')+'" target="_blank" rel="noopener">'+content+'</a>';
+  if(studio||club)return '<a class="'+className+'" href="'+(club&&studio?.online?studio.guestOrigin:'')+'/guest?restaurant='+restaurantId+'&source='+ui.analyticsSource+'&table='+(ui.table||'')+'" target="_blank" rel="noopener">'+content+'</a>';
   if(salesContext)return `<button class="${className}" data-act="sales-guest-preview">${content}</button>`;
   return embedMode==='owner'
     ? `<a class="${className}" href="?restaurant=${restaurantId}&embed=guest&table=${ui.table===null?'':pad(ui.table)}" target="_blank" rel="noopener noreferrer">${content}</a>`
@@ -1550,7 +1563,7 @@ function ownerDishTiles(dishes) {
 }
 
 function guestPreview(profile) {
-  const d = allLive().find(item => item.id === (restaurantProfile ? 'mizora-03' : 'roasted-salmon')) || allLive()[0];
+  const d = allLive().find(item => item.id === (restaurantProfile ? (club?SEED[0].id:'mizora-03') : 'roasted-salmon')) || allLive()[0];
   if (!d) return '<p class="owner-empty">Publish a dish to preview its appearance here.</p>';
   return `<div class="preview-phone" ${guestThemeAttributes(profile.theme)}>
     <div class="preview-photo">${dishPhoto(d,'explore',{position:EXPLORE_FOCUS[d.id] || 'center'})}
@@ -1605,7 +1618,7 @@ const mediaActions = {ready:'Request an update',requested:'Mark in production',p
 
 const mediaChangeOptions=[['lighting','Lighting','Improve light, contrast and depth','sun'],['crop','Crop & framing','Refine composition and focus','crop'],['background','Background & styling','Adjust the surface or table setting','image'],['presentation','Garnish & presentation','Keep the served dish and ingredients accurate','leaf'],['color','Color grading','Balance colors and the overall look','palette'],['retouching','Retouching','Remove distractions and minor imperfections','wand'],['motion','Motion / video','Request a professionally produced clip','video']];
 function mediaRequests() {
-  const current=dish(ui.mediaDish)||dish(restaurantProfile?'mizora-03':'roasted-salmon')||db.dishes[0];
+  const current=dish(ui.mediaDish)||dish(restaurantProfile?(club?SEED[0].id:'mizora-03'):'roasted-salmon')||db.dishes[0];
   const log=db.mediaRequestLog||[];
   const mode=ui.mediaFilter||'all';
   const requests=log.filter(r=>mode==='all'||(mode==='open'?r.status==='requested':mode==='production'?r.status==='production':r.status==='approved'));
@@ -1618,6 +1631,7 @@ function mediaRequests() {
 }
 
 function tableQrAsset(number) {
+  if(club&&!studio)return '/club-qr?table='+number;
   if(studio)return '/local/qr?restaurant='+restaurantId+'&table='+number;
   return restaurantProfile ? 'assets/qr-mizora/table-'+pad(number)+'.svg' : 'assets/qr/table-'+pad(number)+'.png';
 }
@@ -1631,13 +1645,13 @@ async function downloadQr(number) {
   } catch {renderToastOnly('Unable to download this QR image');}
 }
 function qrPage() {
-  const qrDestination=restaurantProfile?new URL(studio?studio.guestOrigin||location.origin:publicGuestOrigin).host:'';
+  const qrDestination=restaurantProfile?new URL(studio?studio.guestOrigin||location.origin:club?location.origin:publicGuestOrigin).host:'';
   const active=db.tables.filter(t=>t.active).length,filter=ui.qrFilter||'all';
-  const tables=db.tables.filter(t=>(filter==='all'||(filter==='active'?t.active:!t.active))&&(!ui.qrSearch||('table '+pad(t.number)).includes(ui.qrSearch.toLowerCase())));
-  return `${ownerToolbar('Table QR codes','Preview each table’s menu, copy its link or download its QR code for printing.',`<button class="primary-btn" data-act="new-table" ${db.tables.length>=24?'disabled':''}>${icon('plus')} Add table</button>`)}
-    <div class="qr-intro panel"><div class="qr-intro-title">${icon('qr')}<div><h2>${db.tables.length} tables · ${e(db.restaurant)}</h2><p>${studio?.online?'Guests can scan these codes from any network. Table links open the current menu.':studio?.connected&&studio.guestOrigin!==location.origin?'Scan on the same Wi-Fi network. Keep the local server running.':studio?'Local preview · links work only on this computer.':restaurantProfile?'Codes open the public demo menu for each table. Local edits stay on this device.':'Local previews · QR destinations are placeholders, not live restaurant links.'}</p></div></div><div class="qr-summary">${ownerMetric('Total tables',db.tables.length,'table')}${ownerMetric('Active',active,'check')}${ownerMetric('Paused',db.tables.length-active,'pause')}</div></div>
-    <div class="owner-section-tools qr-tools"><nav class="status-tabs" aria-label="Table status">${[['all','All tables',db.tables.length],['active','Active',active],['paused','Paused',db.tables.length-active]].map(([key,label,count])=>`<button data-act="qr-filter" data-value="${key}" aria-pressed="${filter===key}">${label}<small>${count}</small></button>`).join('')}</nav><div class="qr-search-tools"><div class="search-wrap">${icon('search')}<input id="table-search" type="search" placeholder="Search tables…" aria-label="Search tables" value="${e(ui.qrSearch||'')}"></div><div class="layout-switch" aria-label="Table layout"><button data-act="qr-layout" data-value="grid" aria-pressed="${ui.qrLayout!=='list'}" aria-label="Table grid">${icon('grid')}</button><button data-act="qr-layout" data-value="list" aria-pressed="${ui.qrLayout==='list'}" aria-label="Table list">${icon('menu')}</button></div></div></div>
-    <div class="qr-grid ${ui.qrLayout==='list'?'qr-list-layout':''}">${tables.map(t=>{const cart=restaurantProfile?null:db.carts[pad(t.number)]||{};return `<article class="table-qr panel"><div class="table-qr-head"><span class="table-number">Table ${pad(t.number)}</span><span class="status-pill ${t.active?'':'paused'}"><i></i>${t.active?'Active':'Paused'}</span></div><img class="qr-image" src="${tableQrAsset(t.number)}" alt="${e(db.restaurant)} · Table ${pad(t.number)} · ${restaurantProfile?'menu QR':'placeholder QR'}">${restaurantProfile?`<div class="qr-stats qr-destination">${icon('globe')}<span>${e(qrDestination)}</span></div>`:`<div class="qr-stats"><span>${icon('dish')}<span>Menu items <b>${Object.values(cart).reduce((sum,quantity)=>sum+quantity,0)}</b></span></span><span>${icon('receipt')}<span>Subtotal <b>${moneyText(cartAmount(cart))}</b></span></span></div>`}<div class="qr-actions"><button class="tiny-action" data-act="test-table" data-value="${t.number}" ${t.active?'':'disabled'}>${icon('eye')} Preview</button><button class="tiny-action" data-act="download-qr" data-value="${t.number}" aria-label="Download table ${pad(t.number)} QR as PNG">${icon('download')} PNG</button><a class="tiny-action" href="${tableQrAsset(t.number)}" download="${restaurantId}_Table_${pad(t.number)}_DEMO.${restaurantProfile?'svg':'png'}" aria-label="Download original table QR">${icon('download')} ${restaurantProfile?'SVG':'File'}</a><button class="tiny-action" data-act="copy-qr" data-value="${t.number}" aria-label="${restaurantProfile?'Copy guest menu link':'Copy placeholder destination'}">${icon('copy')} Copy</button><button class="qr-pause" data-act="toggle-table" data-value="${t.number}">${icon(t.active?'pause':'check')} ${t.active?'Pause table':'Activate table'}</button></div></article>`;}).join('')}</div>${!tables.length?'<p class="owner-empty">No tables match your selection.</p>':''}`;
+  const tables=db.tables.filter(t=>(filter==='all'||(filter==='active'?t.active:!t.active))&&(!ui.qrSearch||((club?positionLabel(t.number)+' ':'')+'table '+pad(t.number)).toLowerCase().includes(ui.qrSearch.toLowerCase())));
+  return `${ownerToolbar(club?'Sunbed & cabana QR codes':'Table QR codes',club?'Preview a location or copy its local menu link.':'Preview each table’s menu, copy its link or download its QR code for printing.',`<button class="primary-btn" data-act="new-table" ${db.tables.length>=24?'disabled':''}>${icon('plus')} ${club?'Add location':'Add table'}</button>`)}
+    <div class="qr-intro panel"><div class="qr-intro-title">${icon('qr')}<div><h2>${db.tables.length} ${club?'locations':'tables'} · ${e(db.restaurant)}</h2><p>${studio?.online?(club?'Scan a location code to open the beach club menu.':'Guests can scan these codes from any network. Table links open the current menu.'):studio?.connected&&studio.guestOrigin!==location.origin?'Scan on the same Wi-Fi network. Keep the local server running.':studio||club?'Local preview · links work only on this computer.':restaurantProfile?'Codes open the public demo menu for each table. Local edits stay on this device.':'Local previews · QR destinations are placeholders, not live restaurant links.'}</p></div></div><div class="qr-summary">${ownerMetric(club?'Locations':'Total tables',db.tables.length,'table')}${ownerMetric('Active',active,'check')}${ownerMetric('Paused',db.tables.length-active,'pause')}</div></div>
+    <div class="owner-section-tools qr-tools"><nav class="status-tabs" aria-label="Table status">${[['all',club?'All locations':'All tables',db.tables.length],['active','Active',active],['paused','Paused',db.tables.length-active]].map(([key,label,count])=>`<button data-act="qr-filter" data-value="${key}" aria-pressed="${filter===key}">${label}<small>${count}</small></button>`).join('')}</nav><div class="qr-search-tools"><div class="search-wrap">${icon('search')}<input id="table-search" type="search" placeholder="${club?'Search locations…':'Search tables…'}" aria-label="Search tables" value="${e(ui.qrSearch||'')}"></div><div class="layout-switch" aria-label="Table layout"><button data-act="qr-layout" data-value="grid" aria-pressed="${ui.qrLayout!=='list'}" aria-label="Table grid">${icon('grid')}</button><button data-act="qr-layout" data-value="list" aria-pressed="${ui.qrLayout==='list'}" aria-label="Table list">${icon('menu')}</button></div></div></div>
+    <div class="qr-grid ${ui.qrLayout==='list'?'qr-list-layout':''}">${tables.map(t=>{const cart=restaurantProfile?null:db.carts[pad(t.number)]||{};return `<article class="table-qr panel"><div class="table-qr-head"><span class="table-number">${club?positionLabel(t.number):"Table "+pad(t.number)}</span><span class="status-pill ${t.active?'':'paused'}"><i></i>${t.active?'Active':'Paused'}</span></div><img class="qr-image" src="${tableQrAsset(t.number)}" alt="${e(db.restaurant)} · Table ${pad(t.number)} · ${restaurantProfile?'menu QR':'placeholder QR'}">${restaurantProfile?`<div class="qr-stats qr-destination">${icon('globe')}<span>${e(qrDestination)}</span></div>`:`<div class="qr-stats"><span>${icon('dish')}<span>Menu items <b>${Object.values(cart).reduce((sum,quantity)=>sum+quantity,0)}</b></span></span><span>${icon('receipt')}<span>Subtotal <b>${moneyText(cartAmount(cart))}</b></span></span></div>`}<div class="qr-actions"><button class="tiny-action" data-act="test-table" data-value="${t.number}" ${t.active?'':'disabled'}>${icon('eye')} Preview</button><button class="tiny-action" data-act="download-qr" data-value="${t.number}" aria-label="Download table ${pad(t.number)} QR as PNG">${icon('download')} PNG</button><a class="tiny-action" href="${tableQrAsset(t.number)}" download="${restaurantId}_Table_${pad(t.number)}_DEMO.${restaurantProfile?'svg':'png'}" aria-label="Download original table QR">${icon('download')} ${restaurantProfile?'SVG':'File'}</a><button class="tiny-action" data-act="copy-qr" data-value="${t.number}" aria-label="${restaurantProfile?'Copy guest menu link':'Copy placeholder destination'}">${icon('copy')} Copy</button><button class="qr-pause" data-act="toggle-table" data-value="${t.number}">${icon(t.active?'pause':'check')} ${t.active?'Pause table':'Activate table'}</button></div></article>`;}).join('')}</div>${!tables.length?'<p class="owner-empty">No tables match your selection.</p>':''}`;
 }
 // The hosted event schema currently accepts only the existing event types.
 const filterReportsEnabled=!!restaurantProfile&&(document.documentElement.dataset.online!=='true'||!!studio?.supportsReports||!!studio?.reports);
@@ -1647,11 +1661,19 @@ const inPairReport=()=>filterReportsEnabled&&ui.analyticsPage==='pairings';
 const inOpportunities=()=>filterReportsEnabled&&ui.analyticsPage==='opportunities';
 const inSelection=()=>filterReportsEnabled&&ui.analyticsPage==='selection';
 const inVisibility=()=>filterReportsEnabled&&ui.analyticsPage==='visibility';
-const reportPages=['filters','pairings','selection','opportunities','visibility'];
+const inService=()=>filterReportsEnabled&&ui.analyticsPage==='service';
+const reportPages=['filters','pairings','selection','opportunities','visibility','service',...(club?['beach']:[])];
+let beachArea='all';
+let serviceArea='all';
+function selectAnalyticsPage(value){
+  ui.analyticsPage=reportPages.includes(value)?value:'overview';
+  if(presentation&&(ui.analyticsPage==='overview'||ui.analyticsPage==='beach'))ui.analyticsSource='example';
+}
 const visibilityState={categoryId:restaurantId==='mizora'?'desserts':'',audience:'all',sort:'most'};
 const selectionState={selected:'',sort:'removed',expanded:false,showPOS:true,preview:!!studio?.selectionPreview};
 const pairReportState={source:'',sort:'added'};
 if(ui.surface==='owner'){
+ if(club&&entryParams.get('tab')==='analytics')ui.ownerTab='analytics';
  if(entryParams.get('tab')==='offers'&&restaurantProfile)ui.ownerTab='offers';
  if(ui.ownerTab==='analytics'&&reportPages.includes(entryParams.get('report'))){
   ui.analyticsPage=entryParams.get('report');
@@ -1669,11 +1691,11 @@ let impactMenu=localImpact?db.dishes.map(d=>({...d})):[];
 function recordChanges(changes,feature=null){
  if(!localImpact||ui.surface!=='owner')return;
  try{
-  const log=impactLog(),day=analyticsPeriod(7,Date.now(),mizoraZone).end;
+  const log=impactLog(),day=analyticsPeriod(7,Date.now(),restaurantProfile?.zone||mizoraZone).end;
   if(feature)log.stopFeature(feature.id,day);
   for(const change of changes()){
    if(!change)continue;
-   const start=feature?firstFeatureDay(feature,Date.now(),mizoraZone):day;
+   const start=feature?firstFeatureDay(feature,Date.now(),restaurantProfile?.zone||mizoraZone):day;
    if(!start)continue;
    log.record(change,start,feature?.id);impactIndex=0;
    setToast((start>day?'Comparison scheduled':'Comparison started')+' · Analytics → Opportunities');
@@ -1686,7 +1708,7 @@ function checkCoverage(previous){
  if(!filters.length)return [];
  const labels={category:id=>CATS.find(c=>c.id===id)?.name||id,collection:id=>id};
  for(const days of [7,14,30]){
-  const interval=analyticsPeriod(days,now,mizoraZone);
+  const interval=analyticsPeriod(days,now,restaurantProfile?.zone||mizoraZone);
   for(const row of summarizeFilters(eventsInPeriod(filters,restaurantId,interval)).combinations){
    const f=row.criteria;
    if(f.special||row.visits<5||f.currency!==restaurantProfile.currency)continue;
@@ -1721,7 +1743,7 @@ function focusComparison(){
  panel?.focus({preventScroll:true});panel?.scrollIntoView({block:'nearest'});
 }
 function analyticsSnapshot(){
- const now=Date.now(),timeZone=studio?.profile.zone||(presentation?mizoraZone:Intl.DateTimeFormat().resolvedOptions().timeZone);
+ const now=Date.now(),timeZone=studio?.profile.zone||restaurantProfile?.zone||(presentation?mizoraZone:Intl.DateTimeFormat().resolvedOptions().timeZone);
  const period=analyticsPeriod(ui.analyticsDays||30,now,timeZone),source=ui.analyticsSource||'local';
  const preview=reportPreview&&source!=='local'?reportPreview(db.dishes,period,source==='empty'):null;
  let events=[],unavailable=source==='local'&&!analyticsRecorder.available,value=null;
@@ -1736,11 +1758,21 @@ function analyticsSnapshot(){
  if(filterReportsEnabled){
    const saved=source==='local'&&studio?.reports?.days===period.days?studio.reports:null;
    includesPreview=!!saved?.includesPreview;
-   const illustrative=source==='example'&&restaurantId==='mizora';
+   const illustrative=source==='example'&&(club||restaurantId==='mizora');
    const scope=moments.previewDemo?'demo':'restaurant';
    const pairs=moments.pairings.filter(p=>p.scope===scope&&p.published&&dish(p.sourceId)?.live&&dish(p.targetId)?.live);
-   filters=saved?.filters??summarizeFilters(eventsInPeriod(illustrative?previewFilters(events,describeFilterSearch):events.filter(event=>event.event_type==='filters_applied'),restaurantId,period));
+   filters=saved?.filters??summarizeFilters(eventsInPeriod(illustrative?previewFilters(events,club?(criteria,category)=>describeFilterSearch(criteria,category==='starters'?'bites':category):describeFilterSearch):events.filter(event=>event.event_type==='filters_applied'),restaurantId,period));
    pairings=withMenu(saved?.pairings??(illustrative?previewPairings(events,pairs):summarizePairings(eventsInPeriod(events.filter(attribution),restaurantId,period))),pairs);
+   if(club&&studio?.online&&saved&&!saved.includesPreview){
+     // Only the venue's seeded sessions contribute to illustrative search and pairing activity.
+     const seeded=events.filter(ev=>ev.guest_session_id.startsWith('luma-initial-'));
+     if(seeded.length){
+       const searches=previewFilters(seeded,(criteria,category)=>describeFilterSearch(criteria,category==='starters'?'bites':category));
+       filters=combineFilters(summarizeFilters(searches),saved.filters);
+       pairings=withMenu(combinePairings(previewPairings(seeded,pairs),saved.pairings),pairs);
+       includesPreview=true;
+     }
+   }
    events=events.filter(event=>!['filters_applied','pairing_opened','pairing_seen'].includes(event.event_type));
  }
  return {impactEvents,reports:studio?.reports,events,period,source,filters,pairings,includesPreview,unavailable,engagement:preview?.insights??studio?.insights,summary:aggregateAnalytics(events,preview?db.dishes.filter(d=>d.live):db.dishes,restaurantId,period,inOpportunities()?'all':ui.analyticsCategory||'all'),value};
@@ -1751,15 +1783,19 @@ function selectionsFor(snapshot){
  if(restaurantId==='mizora'&&(snapshot.source==='example'||(studio?.connected&&inSelection()&&selectionState.preview))){
   return previewSelections(snapshot.period.days,db.dishes,blocked,studio?.selectionPreview);
  }
- const rows=studio?.recordedEvents??snapshot.events;
+ const rows=club?snapshot.events:studio?.recordedEvents??snapshot.events;
  return recordedSelections(eventsInPeriod(rows,restaurantId,snapshot.period),db.dishes,blocked,Date.now());
 }
 function analytics() {
  const snapshot=analyticsSnapshot();
+ const service=inService()?serviceIntelligence(
+   eventsInPeriod(!club&&studio?.recordedEvents&&snapshot.source==='local'?studio.recordedEvents:snapshot.events,restaurantId,snapshot.period),
+   db.dishes,restaurantId,snapshot.period.timeZone,snapshot.source==='example'||!!(club&&studio?.online),club?clubAreas:undefined
+ ):null;
  const selections=inSelection()||inOpportunities()?selectionsFor(snapshot):null;
  const combo=selections?.organic[0];
  const selectionPanel=inSelection()?selectionView(selections,{
-  ...selectionState,connectedDemo:!!studio?.connected&&restaurantId==='mizora',
+  ...selectionState,simulated:club&&(studio?.online||snapshot.source==="example"),connectedDemo:!!studio?.connected&&restaurantId==='mizora',
   escape:e,money:fmt,name:id=>dish(id)?.name||'Removed item',photo:id=>pairPhoto(dish(id)),
   canDraft:id=>pairingGroup(id).length<pairingLimit
  }):'';
@@ -1791,11 +1827,14 @@ function analytics() {
        name:id=>dish(id)?.name||'Removed item',photo:id=>pairPhoto(dish(id))})+changePanel(snapshot);
    }
  }
- const detailReport=inFilterReport()||inPairReport()||inOpportunities()||inSelection()||inVisibility();
+ const detailReport=inFilterReport()||inPairReport()||inOpportunities()||inSelection()||inVisibility()||inService();
  return ownerToolbar('Analytics','See what guests view, like and add to their selection.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
+  club,beachPanel:club&&ui.analyticsPage==='beach'?beachPanel(snapshot.period,beachArea,!!studio?.online||snapshot.source==='example'):'',
   filterEnabled:filterReportsEnabled,visibilityPanel,filterPanel,pairPanel,opportunityPanel,showBrowserSource:presentation&&!salesContext&&detailReport,
-  selectionPanel,selectionLabel:inSelection()?(selections.preview?'MIZORA Preview · Illustrative activity':snapshot.source==='empty'?'Empty preview':'Recorded selections'):'',
-  ...snapshot,includesPreview:snapshot.includesPreview&&detailReport,insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
+  servicePanel:service?serviceView(service,{area:serviceArea,escape:e,icon}):'',
+  serviceLabel:service?(service.preview?db.restaurant+' Preview · Illustrative service data':snapshot.source==='empty'?'Empty preview':'Recorded activity'):'',
+  selectionPanel,selectionLabel:inSelection()?(club&&studio?.online?'CALA LUMA Preview · Initial activity + new visits':snapshot.source==='example'?db.restaurant+' Preview · Illustrative activity':snapshot.source==='empty'?'Empty preview':'Recorded selections'):'',
+  ...snapshot,includesPreview:snapshot.includesPreview&&detailReport,insights:snapshot.engagement?ownerSignals(snapshot.engagement,snapshot.source,ownerGlyph,restaurantProfile?.currency):'',connected:!!studio?.connected,shared:!!reportPreview,presentation,mizora:restaurantId==='mizora',categories:CATS.map(c=>({id:c.id,name:c.name})),category:ui.analyticsCategory||'all',sort:ui.analyticsSort||'views',selected:ui.analyticsDish||null,
   feedback:studio&&snapshot.source!=='local'?[]:readFeedback(),tables:db.tables,legacy:Number(db.events.views)>0,
   escape:e,icon,money:fmt,photo:dishPhoto,
  });
@@ -2098,9 +2137,22 @@ switch(act){
   break;
  case 'analytics-retry':analyticsRecorder.available=true;render();break;
  case 'analytics-page':
-  ui.analyticsPage=reportPages.includes(val)?val:'overview';
-  if(presentation&&ui.analyticsPage==='overview')ui.analyticsSource='example';
+  selectAnalyticsPage(val);
   render();root.querySelector('[data-act="analytics-page"][aria-pressed="true"]')?.focus({preventScroll:true});break;
+ case 'service-area':{
+  if(ui.surface!=='owner'||!inService())break;
+  serviceArea=val;
+  const expanded=root.querySelector('.sr-pos')?.open;
+  render();
+  const pos=root.querySelector('.sr-pos');
+  if(pos&&expanded!==undefined)pos.open=expanded;
+  const detail=root.querySelector('#sr-detail');
+  if(detail&&detail.offsetTop>=detail.previousElementSibling.offsetTop+detail.previousElementSibling.offsetHeight){
+   detail.focus({preventScroll:true});
+   detail.scrollIntoView({block:'start',behavior:'instant'});
+  }else root.querySelector('.sr-line[aria-pressed=true]')?.focus({preventScroll:true});
+  break;
+ }
  case 'mv-category':{
   if(ui.surface!=='owner'||!inVisibility())break;
   visibilityState.categoryId=id;
@@ -2240,18 +2292,20 @@ switch(act){
   if (ui.table === null && table.active) ui.table = table.number;
   save();render();break;
  }
- case 'test-table':{const table=db.tables.find(t=>t.number===Number(val));if(!table?.active){alert('This table is paused. Activate it to open the guest preview.');break;}if(studio){window.open(guestLink(location.origin,restaurantId,{table:Number(val)}),'_blank','noopener');return;}ui.table=Number(val);ui.mode=restaurantProfile?'overview':ui.mode;ui.modal=null;db.events.qrPreviews++;save();flipSurface('guest');break}
- case 'copy-qr':{const link=restaurantProfile?guestLink(studio?studio.guestOrigin||location.origin:publicGuestOrigin,restaurantId,{table:Number(val)}):`https://example.com/${restaurantId}?table=${pad(val)}`;try{const copied=await copyText(link);renderToastOnly(copied===false?'Unable to copy the link':restaurantProfile?'Copied guest menu link':'Copied placeholder link');}catch{renderToastOnly('Unable to copy the link');}break}
+ case 'test-table':{const table=db.tables.find(t=>t.number===Number(val));if(!table?.active){alert('This table is paused. Activate it to open the guest preview.');break;}if(studio||club){window.open(guestLink(studio?.guestOrigin||location.origin,restaurantId,{table:Number(val)}),'_blank','noopener');return;}ui.table=Number(val);ui.mode=restaurantProfile?'overview':ui.mode;ui.modal=null;db.events.qrPreviews++;save();flipSurface('guest');break}
+ case 'copy-qr':{const link=restaurantProfile?guestLink(studio?studio.guestOrigin||location.origin:club?location.origin:publicGuestOrigin,restaurantId,{table:Number(val)}):`https://example.com/${restaurantId}?table=${pad(val)}`;try{const copied=await copyText(link);renderToastOnly(copied===false?'Unable to copy the link':restaurantProfile?'Copied guest menu link':'Copied placeholder link');}catch{renderToastOnly('Unable to copy the link');}break}
  case 'analytics-export':{const snapshot=analyticsSnapshot();downloadPayload({schema_version:1,restaurant_id:restaurantId,exported_at:new Date().toISOString(),...snapshot},'Foodie_Atticoo_'+restaurantId+'_'+snapshot.source+'_Analytics.json');break;}
  case 'owner-translations':ui.editor=db.dishes[0]?.id||'new';render();root.querySelector('.editor-language-group')?.scrollIntoView({block:'start'});break;
  case 'export':downloadJSON();break;
- case 'reset':if(studio)return;if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);if(localImpact)impactMenu=db.dishes.map(d=>({...d}));moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? 'mizora-03' : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
+ case 'reset':if(studio)return;if(confirm('Reset all saved menu edits, feedback, selections, events and requests for '+db.restaurant+' in this browser? Versioned analytics history and other restaurant profiles will remain unchanged.')){db=clone(DEFAULT_DB);if(localImpact)impactMenu=db.dishes.map(d=>({...d}));moments=initialMoments(restaurantId,defaultMomentsPreview);persistMoments();if(restaurantProfile){localStorage.removeItem(feedbackKey);localStorage.removeItem(tableWishlistKey);ui.feedbackSaved=false;}ui.overviewReturn=null;ui.detailReturn=null;ui.mainMenuCollection=null;ui.category='all';ui.selected=restaurantProfile ? (club?SEED[0].id:'mizora-03') : 'roasted-salmon';ui.table=7;ui.filter='all';ui.search='';ui.guestFilters=emptyFilters();ui.appearanceDraft=null;ui.appearanceStatus='';ui.mediaDish=null;ui.mediaDraft=null;ui.mediaError='';ui.mediaFilter='all';ui.eventEditor=null;ui.eventDraft=null;ui.eventFilter='all';ui.qrFilter='all';ui.qrSearch='';ui.viewAdded=false;ui.lang='en';save();render()}break;
  default:break;
 }}
 root.addEventListener('change',ev=>{
   const input=ev.target;
   if(input.dataset.analyticsControl&&ui.surface==='owner'&&ui.ownerTab==='analytics'){
    const control=input.dataset.analyticsControl;
+   if(control==='club-area'&&club)beachArea=input.value;
+   if(control==='report')selectAnalyticsPage(input.value);
    if(control==='mv-audience')visibilityState.audience=input.value;
    if(control==='mv-sort')visibilityState.sort=input.value;
    if(control==='si-sort'){selectionState.sort=input.value;selectionState.selected='';}
@@ -2284,7 +2338,7 @@ root.addEventListener('submit',ev=>{
  const fail=message=>{const error=form.querySelector('#offer-error');error.textContent=message;error.hidden=false;error.focus();};
  const itemIds=fd.getAll('item');
  const items=[];
- for(const itemId of itemIds){const raw=String(fd.get('promo_'+itemId)||'').trim();if(raw&&!/^\d+(?:\.\d{1,2})?$/.test(raw)){fail('Use a USD price with no more than two decimal places.');return;}items.push({itemId,promotionalCents:raw?Math.round(Number(raw)*100):null});}
+ for(const itemId of itemIds){const raw=String(fd.get('promo_'+itemId)||'').trim();if(raw&&!/^\d+(?:\.\d{1,2})?$/.test(raw)){fail('Use a price with no more than two decimal places.');return;}items.push({itemId,promotionalCents:raw?Math.round(Number(raw)*100):null});}
  const campaign={id:ui.momentEditor||restaurantId+':'+scope+':offer:'+crypto.randomUUID(),restaurantId,scope,title:String(fd.get('title')||'').trim(),kind:String(fd.get('kind')),status:String(fd.get('status')),visible:fd.has('visible'),priority:Number(fd.get('priority')),schedule:{timeZone:String(fd.get('timeZone')||'').trim()||null,weekdays:fd.getAll('weekday').map(Number),start:String(fd.get('start')),end:String(fd.get('end')),startDate:String(fd.get('startDate')||'')||null,endDate:String(fd.get('endDate')||'')||null},items};
  const error=validateCampaign(campaign,db.dishes,moments.campaigns,restaurantId);
  if(error){fail(error);return;}

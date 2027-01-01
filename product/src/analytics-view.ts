@@ -5,6 +5,7 @@ import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
   visibilityPanel?:string;
+  club?:boolean; beachPanel?:string; servicePanel?:string; serviceLabel?:string;
   selectionPanel?:string; selectionLabel?:string;
   filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; opportunityPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
@@ -141,6 +142,18 @@ function tablesPanel(options: AnalyticsViewOptions) {
 export function renderAnalyticsView(options: AnalyticsViewOptions) {
   if(options.unavailable) return `<section class="panel ai-dashboard"><h2>Analytics unavailable</h2><p>Browser storage could not be read reliably. No activity totals can be shown.</p><button class="secondary-btn" data-act="analytics-retry">Try again</button><button class="secondary-btn" data-act="analytics-source" data-value="example">View illustrative example</button></section>`;
   const {summary:s,escape:e,icon,period} = options;
+  const reports=[
+    ['overview','chart','Overview',''],
+    ['visibility','eye','Menu visibility',options.visibilityPanel],
+    ['filters','search','Filters',options.filterPanel],
+    ['pairings','dish','Pairings',options.pairPanel],
+    ['selection','heart','Selections',options.selectionPanel],
+    ...(options.club?[['beach','beach','Beach club',options.beachPanel] as const]:[]),
+    ['service','clock','Service',options.servicePanel],
+    ['opportunities','spark','Opportunities',options.opportunityPanel]
+  ] as const;
+  const active=reports.find(r=>r[3])??reports[0];
+  const detailLabel=options.serviceLabel||options.selectionLabel||(options.club&&options.connected?'CALA LUMA Preview · Initial activity + new visits':options.club&&options.source==='example'?'CALA LUMA Preview · Illustrative activity':'');
   const metrics=[
     ['Menu opens',number(s.menuViews),'book',`${s.sessions} visits`],
     ['Dish details',number(s.interactions),'search','Opens and detail taps'],
@@ -149,20 +162,16 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Only available for recorded visits'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
-    <div class="ai-toolbar"><p>${options.selectionLabel?e(options.selectionLabel):options.includesPreview?'MIZORA Preview · Starting figures + new visits':options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
+    <div class="ai-toolbar"><p>${detailLabel?e(detailLabel):options.includesPreview?'MIZORA Preview · Starting figures + new visits':options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
       ${(options.presentation&&!options.showBrowserSource)||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
     ${options.filterEnabled?`<nav class="fi-nav" aria-label="Analytics reports">
-      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel&&!options.opportunityPanel&&!options.selectionPanel&&!options.visibilityPanel}">${icon('chart')}Overview</button>
-      <button data-act="analytics-page" data-value="visibility" aria-pressed="${!!options.visibilityPanel}">${icon('eye')}Menu visibility</button>
-      <button data-act="analytics-page" data-value="filters" aria-pressed="${!!options.filterPanel}">${icon('search')}Filter intelligence</button>
-      <button data-act="analytics-page" data-value="pairings" aria-pressed="${!!options.pairPanel}">${icon('dish')}Pairing analytics</button>
-      <button data-act="analytics-page" data-value="selection" aria-pressed="${!!options.selectionPanel}">${icon('heart')}Selection insights</button>
-      <button data-act="analytics-page" data-value="opportunities" aria-pressed="${!!options.opportunityPanel}">${icon('spark')}Opportunities</button>
+      ${reports.map(([id,glyph,label])=>`<button data-act="analytics-page" data-value="${id}" aria-pressed="${id===active[0]}">${icon(glyph)}${label}</button>`).join('')}
+      <label>Report<select data-analytics-control="report">${reports.map(([id,,label])=>`<option value="${id}" ${id===active[0]?'selected':''}>${label}</option>`).join('')}</select></label>
     </nav>`:''}
-    ${options.visibilityPanel||options.selectionPanel||options.opportunityPanel||options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    ${active[3]||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${options.insights??''}
     ${options.presentation?(options.feedback.length?feedbackPanel(options):''):options.shared&&options.source!=='local'?'':feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>

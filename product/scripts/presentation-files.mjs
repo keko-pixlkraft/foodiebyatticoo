@@ -1,5 +1,11 @@
 // Only browser-side presentation modules. Keep the studio API and local operator tools private.
 export const presentationFiles={
+ 'club-view.js':'../src/club-view.ts',
+ 'cala-luma.json':'../public/cala-luma.json',
+ 'cala-luma.css':'../public/cala-luma.css',
+ 'service-intelligence.js':'../src/service-intelligence.ts',
+ 'service-view.js':'../src/service-view.ts',
+ 'service.css':'../public/service.css',
  'menu-visibility.js':'../src/menu-visibility.ts',
  'menu-visibility-view.js':'../src/menu-visibility-view.ts',
  'menu-visibility.css':'../public/menu-visibility.css',

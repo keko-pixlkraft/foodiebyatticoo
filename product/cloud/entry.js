@@ -1,4 +1,8 @@
 const query=new URLSearchParams(location.search);
+if(location.hostname==='cala-luma-foodie.vercel.app'&&!query.has('salesSession')){
+ query.set('restaurant','cala-luma');
+ history.replaceState(null,'',location.pathname+'?'+query+location.hash);
+}
 if(query.has('salesSession')){
  const result=await fetch('/local/sales-access',{cache:'no-store'});
  if(result.ok)await import('/app.js');

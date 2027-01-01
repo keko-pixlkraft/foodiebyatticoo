@@ -33,10 +33,10 @@
 #sync-error a,.owner-breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .studio-wordmark{display:block;color:ivory;font:normal 22px Georgia,serif;line-height:1.05;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-simple] .mizora-dock{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-body[data-surface=guest][data-palette]:not([data-palette=Champagne]) .phone-screen:is(.overview,.main-menu){
+body[data-surface=guest][data-palette]:not([data-palette=Champagne]):not([data-club][data-palette=Lagoon]) .phone-screen:is(.overview,.main-menu){
  background:linear-gradient(165deg,var(--tone),var(--tint) 32%,#fff5e8 85%)!important}
-body[data-surface=guest][data-palette]:not([data-palette=Champagne]) :is(.quick-tab.is-active,.mizora-dock){background:var(--tone)!important}
-body[data-surface=guest][data-palette]:not([data-palette=Champagne]) .mizora-dock button:not(.is-active){background:#0002!important}
+body[data-surface=guest][data-palette]:not([data-palette=Champagne]):not([data-club][data-palette=Lagoon]) :is(.quick-tab.is-active,.mizora-dock){background:var(--tone)!important}
+body[data-surface=guest][data-palette]:not([data-palette=Champagne]):not([data-club][data-palette=Lagoon]) .mizora-dock button:not(.is-active){background:#0002!important}
 @media(max-width:900px){
  .studio .swatches,.studio .fields{grid-template-columns:1fr 1fr}
  .studio .fields>label{grid-column:1/-1}

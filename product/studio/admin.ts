@@ -81,7 +81,15 @@ rows.addEventListener('click',event=>{
 form.onsubmit=async e=>{
  e.preventDefault();submit.disabled=true;
  try{
-  const data={...Object.fromEntries(new FormData(form)),logo,revision:editing?.revision};
+  let image=logo;
+  if(logo==='assets/cala-luma/logo.svg'){
+   // The existing branding endpoint accepts raster uploads only.
+   const img=new Image();img.src='/'+logo;await img.decode();
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=384;
+   canvas.getContext('2d')!.drawImage(img,0,0,1080,384);
+   image=canvas.toDataURL('image/png');
+  }
+  const data={...Object.fromEntries(new FormData(form)),logo:image,revision:editing?.revision};
   await request((editing?'profile':'venues')+'?restaurant='+encodeURIComponent(input('id').value),data);
   dialog.close();search.value='';lastQuery='';await refresh();
  }catch(e){error.textContent=(e as Error).message;}

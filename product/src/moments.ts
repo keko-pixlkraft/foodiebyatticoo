@@ -172,7 +172,17 @@ export function upgradePairings(state:MomentsState):MomentsState{
 }
 export function initialMoments(restaurantId:string,previewDemo=false):MomentsState{
  // Explicitly illustrative New York schedule; never a confirmed MIZORA timezone or promotion.
- const schedule:Schedule={timeZone:'America/New_York',weekdays:[0,1,2,3,4,5,6],start:'17:00',end:'19:00',startDate:null,endDate:null};
+ const schedule:Schedule={timeZone:restaurantId==='cala-luma'?'Europe/Madrid':'America/New_York',weekdays:[0,1,2,3,4,5,6],start:'17:00',end:'19:00',startDate:null,endDate:null};
+ if(restaurantId==='cala-luma')return {
+  version:1,visibilityRevision:2,demoSeedRevision:4,restaurantId,timeZone:'Europe/Madrid',previewDemo,
+  campaigns:[
+   {id:'luma-golden',restaurantId,scope:'demo',kind:'happy_hour',title:'Golden Hour',status:'published',visible:true,priority:10,schedule:{...schedule,start:'16:00',end:'18:00'},items:[{itemId:'luma-granita',promotionalCents:900},{itemId:'luma-citrus',promotionalCents:1400},{itemId:'luma-rose',promotionalCents:1100}]},
+   {id:'luma-chef',restaurantId,scope:'demo',kind:'featured',title:"Chef’s Pick",status:'published',visible:true,priority:5,schedule:{...schedule,start:'00:00',end:'23:59'},items:[{itemId:'luma-ceviche',promotionalCents:null}]}
+  ],pairingRevision:2,quotes:[],
+  pairings:[['ceviche','rose'],['cod','granita'],['makis','cava'],['bream','hugo'],['beef','fries'],['oyster','cava'],['lamb','tomato'],['gazpacho','toast'],['paella','citrus'],['tuna','green'],['lobster','cava'],['basil','padron']].map(([from,to])=>({
+    id:'luma-pair-'+from,restaurantId,scope:'demo',sourceId:'luma-'+from,targetId:'luma-'+to,published:true,verified:false
+  }))
+ };
  return {version:1,visibilityRevision:2,demoSeedRevision:4,restaurantId,timeZone:null,previewDemo,campaigns:restaurantId!=='mizora'?[]:[
   {id:'mizora-demo-happy-hour',restaurantId,scope:'demo',kind:'happy_hour',title:'Sip & Saver',status:'published',visible:true,priority:10,schedule,items:[{itemId:'mizora-drink-01',promotionalCents:1800},{itemId:'mizora-drink-12',promotionalCents:1600},{itemId:'mizora-drink-19',promotionalCents:1700},{itemId:'mizora-drink-16',promotionalCents:1800},{itemId:'mizora-drink-22',promotionalCents:1600},{itemId:'mizora-drink-04',promotionalCents:2400}]},
   {id:'mizora-demo-chefs-pick',restaurantId,scope:'demo',kind:'featured',title:"Chef’s Pick",status:'published',visible:true,priority:5,schedule:{...schedule,start:'00:00',end:'23:59'},items:[{itemId:'mizora-03',promotionalCents:null}]},

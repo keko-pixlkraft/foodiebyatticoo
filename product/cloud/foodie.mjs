@@ -5,6 +5,8 @@ import qr from '../scripts/vendor/qrcode-generator.cjs';
 const base='https://vyykiktxpggpuoawtlqr.supabase.co';
 const apikey='sb_publishable_4pwyAorbS07QPp983nT6Ew_uK_wrvcf';
 const site='https://foodiebyatticoo.vercel.app';
+const clubSite='https://cala-luma-foodie.vercel.app';
+const publicSites=new Set([site,clubSite,'https://foodiebyattico.vercel.app']);
 const secret=process.env.FOODIE_GATEWAY?.trim();
 const workspace=jwt=>fetch(base+'/rest/v1/rpc/foodie_workspace',{method:'POST',
  headers:{apikey,Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:'{}',redirect:'error',signal:AbortSignal.timeout(8000)});
@@ -13,7 +15,7 @@ const cookie=(name,value,age)=>'__Host-'+name+'='+value+'; Path=/; Secure; HttpO
 const auth=(path,body,jwt)=>fetch(base+'/auth/v1/'+path,{method:'POST',headers:{apikey,'content-type':'application/json',...(jwt?{Authorization:'Bearer '+jwt}:{})},body:JSON.stringify(body),redirect:'error'});
 function code(id,table){
  const symbol=qr(0,'M');
- symbol.addData(site+'/guest?restaurant='+id+'&table='+table);symbol.make();
+ symbol.addData((id==='cala-luma'?clubSite:site)+'/guest?restaurant='+id+'&table='+table);symbol.make();
  const n=symbol.getModuleCount();let path='';
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(symbol.isDark(i,j))path+='M'+(j+4)+' '+(i+4)+'h1v1h-1z';
  return '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 '+(n+8)+' '+(n+8)+'"><rect width="100%" height="100%" fill="white"/><path d="'+path+'"/></svg>';
@@ -26,10 +28,11 @@ export default async function handler(req,res){
   if(!secret)return reply(503,{error:'Service not configured.'});
   const post=req.method==='POST';
   if(!post&&req.method!=='GET')return reply(405,{error:'Unsupported method.'});
-  if((post&&req.headers.origin!==site)||req.headers['sec-fetch-site']==='cross-site')return reply(403,{error:'Invalid origin.'});
+  const origin='https://'+req.headers.host;
+  if((post&&(!publicSites.has(origin)||req.headers.origin!==origin))||req.headers['sec-fetch-site']==='cross-site')return reply(403,{error:'Invalid origin.'});
   const url=new URL(req.url,site),q=url.searchParams;
   const path=req.query?.route||q.get('route')||url.pathname.split('/').pop();
-  const id=q.get('restaurant')||'mizora',days=Number(q.get('days')||7);
+  const id=q.get('restaurant')||(origin===clubSite?'cala-luma':'mizora'),days=Number(q.get('days')||7);
   if(!/^[a-z][a-z0-9-]{1,39}$/.test(id)||![7,14,30].includes(days))return reply(400,{error:'Invalid request.'});
   if(path==='qr'&&!post&&/^\d{1,3}$/.test(q.get('table'))){
    res.setHeader('Content-Type','image/svg+xml');return res.end(code(id,q.get('table')));

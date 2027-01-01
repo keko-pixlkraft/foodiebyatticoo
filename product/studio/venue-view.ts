@@ -100,9 +100,9 @@ function venueRow(v:Venue,open:boolean,source:Source,days:number,local:boolean){
    </button>
    <div class="vp-actions">
     ${local?`<button data-edit="${id}">${icon('palette')}Branding</button>`:''}
-    <a href="/guest${url}" target="_blank" rel="noopener">${icon('book')}Guest view</a>
+    <a href="${id==='cala-luma'&&document.documentElement.dataset.online==='true'?'https://cala-luma-foodie.vercel.app':''}/guest${url}" target="_blank" rel="noopener">${icon('book')}Guest view</a>
     <a href="/owner${url}&amp;days=${days}">${icon('menuBook')}Owner Control</a>
-    <a class="vp-primary" href="/owner${url}&amp;days=${days}&amp;tab=analytics">${icon('chart')}Analytics</a>
+    <a class="vp-primary" href="/owner${url}&amp;days=${days}&amp;tab=analytics${id==='cala-luma'?'&amp;report=beach':''}">${icon('chart')}Analytics</a>
    </div>
   </div>
   <section class="vp-detail" id="activity-${id}" aria-label="${name} guest activity" ${open?'':'hidden'}>${detail(v)}</section>
@@ -143,7 +143,7 @@ export function venueView(local:boolean){
     <label class="vp-search" hidden>${icon('search')}<input type="search" aria-label="Search venues" placeholder="Search venues"></label>
    </div>
    <div id="rows"></div><p role="status" id="vp-status"></p>
-   <footer class="vp-data-note">${connected?'MIZORA Preview includes initial activity and new visits. · ':local?'':'MIZORA Preview · Simulated guest activity · '}<span>Version __FOODIE_VERSION__</span></footer>
+   <footer class="vp-data-note">${connected?'Demo venues include initial activity and new visits. · ':local?'':'Preview · Simulated guest activity · '}<span>Version __FOODIE_VERSION__</span></footer>
   </main>`;
  const search=el<HTMLInputElement>('.vp-search input'),rows=el('#rows');
  function syncUrl(){

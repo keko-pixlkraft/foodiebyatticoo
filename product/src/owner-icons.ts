@@ -49,6 +49,10 @@ const art:Record<string,string>={
    path('ivory','M3 10h26v6a3 3 0 0 0 0 6v6H3v-6a3 3 0 0 0 0-6Z')+
    line('M21 11v2m0 4v3m0 4v3')+line('m9 23 8-8','#9e4724',2.2)+dot(10.4,15.7,1.9)+dot(16.1,22.4,1.9)+glint(26,6,10),
   camera,
+  beach:oval('gold',24,8,5)+line('M16 4 10 26',edge,2.4)+
+    path('ivory','M2 12Q8 1 17 5 27 8 28 20Z')+path('salmon','M8 14Q13 5 17 5 21 9 21 18L15 16Q17 10 17 5 13 10 13 15Z')+
+    line('M2 12 28 20')+path('gold','M3 28Q10 19 25 28Z')+
+    line('M17 25q3-3 6 0t6 0M19 29q3-3 6 0t5 0','#287c79',1.8),
   calendar:box('ivory',3,6,26,23,4)+path('copper','M3 13V9q0-3 4-3h18q4 0 4 3v4Z')+
    box('gold',8,2,3.5,8,1.7)+box('gold',20.5,2,3.5,8,1.7)+
    dot(9,18,1.6)+dot(15,18,1.6)+dot(9,24,1.6)+glint(22,21,13),
@@ -160,7 +164,9 @@ export function ownerGlyph(name:string):string{
  return `<svg class="ic owner-glyph" data-glyph="${name}" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="${edge}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${art[name]}</g></svg>`;
 }
 
-const categoryAliases:Record<string,string>={pasta:'signatures',classics:'dish',bowls:'salads',drinks:'house-drinks'};
+const categoryAliases:Record<string,string>={
+ grill:'earth',sides:'vegetables',bites:'tapas',seafood:'water',sharing:'dish',frozen:'house-drinks',wines:'wine',bottles:'spirits',juices:'soft-drinks',
+ pasta:'signatures',classics:'dish',bowls:'salads',drinks:'house-drinks'};
 export function categoryGlyph(id:string){
  return ownerGlyph(categoryAliases[id]??id)||ownerGlyph('book');
 }
