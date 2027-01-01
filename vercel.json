@@ -3,16 +3,24 @@
   "framework": null,
   "buildCommand": "npm --prefix product run build",
   "outputDirectory": "product/dist",
+  "functions": {
+    "api/foodie.mjs": { "includeFiles": "product/{package.json,public/sales-demo.html}" }
+  },
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "cala-luma-foodie.vercel.app" }], "destination": "/guest", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/local/:route", "destination": "/api/foodie?route=:route" },
     { "source": "/atticoo", "destination": "/portfolio.html" },
     { "source": "/sales-demo", "destination": "/sales-demo.html" },
     { "source": "/guest", "destination": "/app.html" },
     { "source": "/owner", "destination": "/app.html" }
   ],
   "headers": [
+    { "source": "/sign-in.html", "headers": [
+      { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Cache-Control", "value": "private, no-store" }
+    ] },
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
