@@ -5,7 +5,8 @@ export const online=document.documentElement.dataset.online==='true';
 const baseline=new Map<string,Entry[]>();
 type History={sid:string;tbl:string;rows:[number,string,string|null,string|number|null][]};
 type Entry={revision:number;payload:AnalyticsEvent|{event_id:string;event_type:'explore_time'|'qr_entry';guest_session_id:string;occurred_at:string;dish_id:string|null;table_id?:string;ms?:number}};
-type Report={zone:string;products:Product[];activity:Entry[];history?:History[];prices:Change[]|null;changes:Change[];version:string};
+type Report={zone:string;products:Product[];activity:Entry[];history?:History[];prices:Change[]|null;changes:Change[];version:string;
+ selectionPreview?:ReturnType<typeof import('../src/selection-intelligence.ts').mizoraSelectionPreview>};
 export const initial=()=>baseline.size?'':'&initial=1';
 function expand(id:string,history:History[]){
  const result:Entry[]=[];
@@ -40,7 +41,12 @@ export function activity(id:string,data:Report,days:number){
    day,hour:Number(clock.format(time)),ms:'ms' in e?e.ms??0:0,revision:price?(day<price.day?1:2):revision});
   if(e.event_type!=='explore_time'&&e.event_type!=='qr_entry')events.push(e as AnalyticsEvent);
  }
- return {events,insights:summarize(rows,data.products,[...data.changes,...previous],period)};
+ // Selection sequences require the original quantities. Baseline rows are lossy.
+ const recordedEvents=data.activity.flatMap(({payload})=>
+   payload.event_type==='explore_time'||payload.event_type==='qr_entry'?[]:[payload as AnalyticsEvent]);
+ // Initial owner response only. Subsequent refreshes retain the same fixture.
+ const preview=id==='mizora'&&data.selectionPreview?{selectionPreview:data.selectionPreview}:{};
+ return {events,recordedEvents,...preview,insights:summarize(rows,data.products,[...data.changes,...previous],period)};
 }
 export function venues(list:({id:string;report:Report})[],days:number){
  return list.map(({report,...v})=>({...v,...venueSummary(activity(v.id,report,days).insights)}));

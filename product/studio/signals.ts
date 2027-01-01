@@ -4,6 +4,8 @@ const num=(n:number)=>n.toLocaleString('en-US');
 export const rate=(n:number,d:number)=>d?(n*100/d).toFixed(1).replace(/\.0$/,'')+'%':'—';
 const seconds=(ms:number,n:number)=>n?(ms/n/1000).toFixed(1)+'s':'—';
 const money=(n:number)=>'$'+n.toFixed(2).replace(/\.00$/,'');
+const count=(n:number,unit:string)=>num(n)+' '+unit+(n===1?'':'s');
+const barValue=(n:number)=>n<10000?num(n):new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n);
 const dayLabel=(date:string)=>new Date(date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const icons={
  session:'M3 5h18v14H3z M3 9h18 M6 7h.5 M9 7h.5',
@@ -15,28 +17,27 @@ const icons={
 function stat(icon:keyof typeof icons,label:string,value:string,note:string,glyph?:string){
  return `<div class="sig-stat"><span>${glyph||`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[icon]}"/></svg>`}${label}</span><strong>${value}</strong><small>${note}</small></div>`;
 }
-function bars(values:number[],labels:string[],unit:string,short:string[],leaders:(string|null|undefined)[]=[]){
- const max=Math.max(...values,1);
- return `<div class="sig-bars">${values.map((v,i)=>`<div class="sig-col" tabindex="0" aria-label="${labels[i]}, ${num(v)} ${unit}">
- <span style="height:${v/max*100}%" class="${v===max?'peak':''}"></span><small>${short[i]||''}</small>
- <b>${labels[i]} · ${num(v)} ${v===1?unit.slice(0,-1):unit}${leaders[i]?'<br>'+esc(leaders[i]!):''}</b></div>`).join('')}</div>`;
-}
 function service(periods:Summary['periods']){
  const labels=['00','04','08','12','16','20'];
  const high=Math.max(...periods.map(p=>p.views)),top=periods.filter(p=>p.views===high);
  const times=labels.map((v,i)=>v+':00 – '+(labels[i+1]||'24')+':00');
  const peak=periods.indexOf(top[0]);
- return `<div class="sig-service"><div class="sig-eyebrow">Venue local time</div><h3>Views by time of day</h3>
- ${bars(periods.map(p=>p.views),times,'views',labels.map(v=>v+':00'),periods.map(p=>p.leader))}
- <p>${!high?'Dish views will appear here by time of day.':top.length>1?'Shared peak · '+num(high)+' views in '+top.length+' time windows':times[peak]+' · '+num(high)+' view'+(high===1?'':'s')+(top[0].leader?' · '+esc(top[0].leader):'')}</p></div>`;
+ return `<div class="sig-service"><div class="sig-eyebrow">4-hour windows · Local time</div><h3>Dish views by time of day</h3>
+ <div class="sig-bars">${periods.map(({views,leader},i)=>{
+   const detail=times[i]+' · '+count(views,'view')+(leader?' · Most viewed dish · '+esc(leader):'');
+   return `<div class="sig-col" role="img" tabindex="0" aria-label="${detail}">
+     <span style="height:${high?views/high*100:0}%" class="${high&&views===high?'peak':''}"><em>${barValue(views)}</em></span>
+     <small>${labels[i]}:00</small><b aria-hidden="true">${detail}</b></div>`;
+ }).join('')}</div>
+ <p>${!high?'Dish views will appear here by time of day.':top.length>1?'Peak periods · '+count(high,'view')+' in each of '+top.length+' time windows':'Peak · '+times[peak]+' · '+count(high,'view')+(top[0].leader?'<br>Most viewed then · '+esc(top[0].leader):'')}</p></div>`;
 }
 function highlights(s:Insight){
  type Dish=Insight['ranked'][number];
  const cards=[];
  for(const [label,score,caption] of [
-  ['Most viewed',(d:Dish)=>d.views,(d:Dish)=>num(d.views)+' views'],
-  ['Most selected',(d:Dish)=>d.adds,(d:Dish)=>num(d.adds)+' selections'],
-  ['Most liked',(d:Dish)=>d.likes,(d:Dish)=>num(d.likes)+' likes in total']
+  ['Most viewed',(d:Dish)=>d.views,(d:Dish)=>count(d.views,'view')],
+  ['Most saved',(d:Dish)=>d.adds,(d:Dish)=>count(d.adds,'save')+' after viewing'],
+  ['Most liked',(d:Dish)=>d.likes,(d:Dish)=>count(d.likes,'like')+' in total']
  ] as const){
   const dish=s.ranked.filter(d=>score(d)>0).sort((a,b)=>score(b)-score(a))[0];
   if(dish)cards.push(`<div class="sig-feature">${dish.photo?'<img src="'+esc(dish.photo)+'" alt="">':''}<div><small>${label}</small><strong>${esc(dish.name)}</strong><span>${caption(dish)}</span></div></div>`);
@@ -45,23 +46,25 @@ function highlights(s:Insight){
 }
 export function ownerSignals(s:Insight,source:string,illustration?:(name:string)=>string){
  const title=source==='empty'?'Empty preview':'Guest activity';
- const rows=s.ranked.map(d=>`<tr><th scope="row"><div>${d.photo?'<img loading="lazy" src="'+esc(d.photo)+'" alt="">':''}${esc(d.name)}</div></th><td>${d.views}</td><td>${d.adds}</td><td><span class="sig-meter" style="--level:${d.views?100*d.adds/d.views:0}%">${rate(d.adds,d.views)}</span></td><td>${seconds(d.ms,d.explores)}</td><td>${d.likes}</td></tr>`).join('');
+ const rows=s.ranked.map(d=>`<tr><th scope="row"><div>${d.photo?'<img loading="lazy" src="'+esc(d.photo)+'" alt="">':''}${esc(d.name)}</div></th><td>${num(d.views)}</td><td>${num(d.adds)}</td><td>${d.views?`<span class="sig-meter" style="--level:${100*d.adds/d.views}%">${rate(d.adds,d.views)}</span>`:'—'}</td><td>${seconds(d.ms,d.explores)}</td><td>${num(d.likes)}</td></tr>`).join('');
  const changes=s.changes.map(c=>{
   const cohort=(a:typeof c.before)=>a.views?rate(a.adds,a.views)+' <small>('+a.adds+' of '+a.views+')</small>':'—';
-  const diff=c.before.views>=30&&c.after.views>=30?(c.after.adds/c.after.views-c.before.adds/c.before.views)*100:null;
-  return `<tr><th scope="row">${esc(c.name)} <small>· ${dayLabel(c.day)}</small></th><td>${money(c.old)} → ${money(c.price)}</td><td>${cohort(c.before)}</td><td>${cohort(c.after)}</td><td>${diff===null?'Waiting for more views':'<b class="sig-change '+(diff>=0?'up':'down')+'">'+(diff>0?'+':'')+diff.toFixed(1)+(Math.abs(diff)===1?' point':' points')+'</b>'}</td></tr>`;
+  const diff=c.before.views>=30&&c.after.views>=30?Number(((c.after.adds/c.after.views-c.before.adds/c.before.views)*100).toFixed(1)):null;
+  const delta=diff===null?'Waiting for more views':diff===0?'About the same':
+    '<b class="sig-change '+(diff>0?'up':'down')+'">'+(diff>0?'+':'')+diff.toFixed(1)+(Math.abs(diff)===1?' point':' points')+'</b>';
+  return `<tr><th scope="row">${esc(c.name)} <small>· ${dayLabel(c.day)}</small></th><td>${money(c.old)} → ${money(c.price)}</td><td>${cohort(c.before)}</td><td>${cohort(c.after)}</td><td>${delta}</td></tr>`;
  }).join('');
  return `<section class="sig-owner panel" aria-label="Guest engagement"><div class="sig-eyebrow">${title} · All dishes</div><h2>What catches your guests’ attention?</h2>
  ${highlights(s)}
  <div class="sig-charts"><div class="sig-stats">
  ${stat('time','Viewing time',seconds(s.ms,s.explores),'Average per dish in Explore',illustration?.('clock'))}
- ${stat('heart','Selected after viewing',rate(s.adds,s.views),num(s.adds)+' of '+num(s.views)+' dish views',illustration?.('heart'))}
+ ${stat('heart','Save rate',rate(s.adds,s.views),num(s.adds)+' saves from '+count(s.views,'view'),illustration?.('heart'))}
  ${stat('like','Likes',num(s.likes),'Current total',illustration?.('like'))}
  </div>${service(s.periods)}</div>
- <h3>Dish performance</h3><p>A view counts once per visit when at least half the dish is visible for a second. Viewing time pauses when guests leave the screen or stop interacting for 30 seconds.</p>
- ${rows?`<div class="sig-table" tabindex="0"><table><thead><tr><th>Dish</th><th>Views</th><th>Selected</th><th>Selected after view</th><th>Avg. time</th><th>Likes now</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="sig-empty">Dish results appear here once guests start exploring the menu.</div>'}
+ <h3>Dish performance</h3><p>A view counts once per visit when at least half the dish is visible for a second. Save rate shows the share of those views followed by a save in the same visit, even if the dish was later removed.</p>
+ ${rows?`<div class="sig-table" role="region" aria-label="Dish performance" tabindex="0"><table><thead><tr><th>Dish</th><th>Views</th><th>Saves</th><th>Save rate</th><th>Avg. Explore time</th><th>Likes now</th></tr></thead><tbody>${rows}</tbody></table></div><p>Explore time pauses when guests leave the screen or stop interacting for 30 seconds. Likes show the current total across all dates.</p>`:'<div class="sig-empty">Dish results appear here once guests start exploring the menu.</div>'}
  <h3>Did guests save the dish more often after a price change?</h3>
- ${changes?`<p>Of the guests who viewed each dish, what share saved it? A rise from 10% to 15% means 5 more saves per 100 views. We show the difference after 30 views at each price. Offers and menu changes may also affect it.</p>
- <div class="sig-table" tabindex="0"><table><thead><tr><th>Dish</th><th>Old → new price</th><th>Saved before</th><th>Saved after</th><th>Change in rate</th></tr></thead><tbody>${changes}</tbody></table></div>`:'<p>Menu prices stayed the same during this period.</p>'}
+ ${changes?`<p>Compare saves per 100 dish views. A rise from 10% to 15% is a gain of 5 percentage points. Each price needs at least 30 views. Offers and menu placement may also affect the result.</p>
+ <div class="sig-table" role="region" aria-label="Save rates before and after price changes" tabindex="0"><table><thead><tr><th>Dish</th><th>Old → new price</th><th>Saved before</th><th>Saved after</th><th>Change in rate</th></tr></thead><tbody>${changes}</tbody></table></div>`:'<p>No price changes recorded for this period.</p>'}
  </section>`;
 }

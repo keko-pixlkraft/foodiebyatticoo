@@ -2,6 +2,7 @@ import type {MenuOpportunities} from './analytics.ts';
 import type {FilterReport} from './filter-intelligence.ts';
 
 type Context = {
+  selection?:{source:string;target:string;lift:number;count:number;total:number};
   escape:(value:unknown)=>string; icon:(key:string)=>string; photo:(id:string)=>string;
   name:(id:string)=>string; category:(id:string)=>string;
   describe:(row:FilterReport['combinations'][number])=>{name:string;scope:string};
@@ -51,6 +52,13 @@ export function opportunitiesView({feature,pairing,gap}:MenuOpportunities, ctx:C
       'Check availability and menu details before adding a new option.',
       bar(label,row[metric]/row.visits)+`<button class="op-link" data-act="op-filters" data-value="${metric}">View filter results</button>`,
       `<button class="secondary-btn" data-act="fi-review" data-value="${e(row.criteria.category??'all')}">${icon('menuBook')}Review menu</button>`);
+  }
+  if(ctx.selection){
+    const {source,target,lift,count,total}=ctx.selection;
+    entry('Chosen together',name(source)+' + '+name(target),photo(source)+photo(target),
+      `${number(count)} of ${number(total)} selections keeping ${name(source)} also kept ${name(target)}. That is ${number(lift)}× the rate without it.`,
+      'Review the combination and try it as a pairing.',bar('Kept together',count/total),
+      `<button class="secondary-btn" data-act="analytics-page" data-value="selection">${icon('heart')}Selection insights</button>`);
   }
   return `<section class="panel op-review" aria-label="Menu opportunities">
     <header><div><small>${ctx.days===7?'Weekly menu brief':'Menu brief · '+ctx.days+' days'}${ctx.preview?' · Illustrative preview':''}</small>

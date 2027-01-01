@@ -310,6 +310,78 @@
 .fi-nav button {display:flex;align-items:center;gap:9px;padding:8px 4px 12px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
 .fi-nav button[aria-pressed=true] {border-color:#934425;font-weight:650}
 .fi-nav .ic {width:23px;height:23px}
+/* Selection insights · keep POS-only evidence within the item detail. */
+.si {container:selection / inline-size;display:grid;grid-template-columns:100%;gap:16px;--pad:clamp(16px,2.1cqi,30px);font-variant-numeric:tabular-nums}
+.si-layout,.si-patterns {display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+.si-patterns {grid-template-columns:1fr 1fr;align-items:stretch}
+.owner-main .ai-dashboard .si .panel {padding:var(--pad);background:linear-gradient(120deg,#fff8eb,#f3dec7);border:1px solid #fff3de;box-shadow:0 10px 24px #562e1910,inset 0 1px #fff8}
+.si header,.si-tools,.si-pos>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.si header>div {flex:1 1 270px}
+.si small {display:block;text-transform:uppercase;letter-spacing:.11em;line-height:1.5;color:#8f421f;font-size:11px;font-weight:650}
+.owner-main .ai-dashboard .si h2 {margin-top:7px;font-size:clamp(24px,2.5cqi,37px)}
+.owner-main .ai-dashboard .si p {font-size:clamp(13px,1.1cqi,15px);line-height:1.48;margin:8px 0 0}
+.si-tools {margin:20px 0 12px;color:#66422c}
+.si-tools select {background:#fffaf0;border-color:#bf9d82;min-height:38px}
+.si-row {display:grid;grid-template-columns:minmax(0,1fr) 12% 16% 16%;align-items:center;width:100%;padding:10px 12px;gap:6px;border:1px solid transparent;text-align:right}
+.si-row>span:first-child {display:flex;align-items:center;gap:12px;text-align:left;overflow-wrap:anywhere}
+.ai-dashboard button.si-row {background:transparent;font-size:clamp(13px,1.05cqi,16px);border-radius:11px;transition:background .16s ease}
+.ai-dashboard button.si-row:hover {background:#e8cdb46b}
+.ai-dashboard .si-row[aria-pressed=true],.ai-dashboard .si-row[aria-pressed=true]:hover {background:#efcfaf8a;border-color:#cb916d;box-shadow:inset 3px 0 #9c4524}
+.si-row .pair-photo {width:52px;height:46px}
+.si-row span:first-child,.si-row span:last-child {font-weight:600}
+.si-labels {font-size:12px;color:var(--ai-muted)}
+.si i {display:block;border-radius:4px;height:5px;background:#d9bfa6a1;overflow:hidden}
+.si i b {display:block;height:100%;background:#687846;border-radius:inherit}
+.si-row i {margin-top:5px}
+.ai-dashboard .si-more {margin-top:8px;border:0;border-bottom:1px solid var(--ai-line);background:none;width:100%;padding:11px 0 17px;color:#823d20;text-decoration:underline;text-underline-offset:4px}
+.owner-main .ai-dashboard .si .si-detail {padding:0;overflow:hidden;position:sticky;top:10px}
+.si-detail:focus-visible {outline:2px solid #884223;outline-offset:3px}
+.si-hero {display:grid;isolation:isolate;position:relative;align-items:end;min-height:clamp(155px,15cqi,225px);background:#351e14}
+.si-hero .pair-photo,.si-hero:after {position:absolute;inset:0;width:100%;height:100%;border-radius:0;z-index:-1}
+.si-hero:after {content:"";background:linear-gradient(0deg,#1d0c05eb,transparent 85%)}
+.si-hero img {width:100%;height:100%;object-fit:cover}
+.owner-main .ai-dashboard .si h3 {font:400 clamp(20px,1.75cqi,27px)/1.16 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.owner-main .ai-dashboard .si-hero h3 {color:#fff3dc;margin:var(--pad);font-size:clamp(23px,2.2cqi,33px)}
+.si-copy,.si-pos {padding:var(--pad)}
+.si-metrics {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.si-metrics>div+div {border-left:1px solid #ad876155;padding-left:16px}
+.si-metrics strong {display:block;font:400 clamp(25px,2.3cqi,38px)/1.1 Georgia,serif;overflow-wrap:anywhere;margin-top:3px}
+.owner-main .ai-dashboard .si-metrics p {font-size:12px;margin:3px 0 5px}
+.si-pos {background:radial-gradient(ellipse at 100% 0%,#79452d,transparent 77%),#3d271b;color:#fff4e2}
+.si-pos small,.owner-main .ai-dashboard .si-pos p {color:#f6debf}
+.owner-main .ai-dashboard .si-pos h3 {margin:12px 0 14px;color:#fff3dc}
+.si-pos button {background:#ffe5ba;color:#4f2914;border:1px solid #fff2d6;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:650;min-height:34px}
+.si-pos button span {margin-left:5px}
+.ai-dashboard .si-pos button:focus-visible {outline-color:#fff1d2}
+.si-patterns article {margin-top:19px;border-top:1px solid var(--ai-line);padding:18px 0 0}
+.si-pics {display:flex;margin-bottom:12px}
+.si-pics .pair-photo {width:76px;height:56px;border:2px solid #fff7ec}
+.si-pics .pair-photo+.pair-photo {margin-left:-11px;transform:translateY(4px)}
+.si-compare {display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.si-compare+.si-compare b {background:#a77253}
+.si-receipt {background:#ebd1b890;padding:10px 12px;border-radius:10px}
+.si-receipt strong {display:inline-block;background:#613922;color:#fff4db;font-size:11px;padding:3px 8px;border-radius:12px;margin:0 6px 3px 0}
+.si-patterns details {margin-top:12px}
+.ai-dashboard .si .secondary-btn {margin-top:14px;min-height:42px;padding:10px 16px;border:1px solid #9a5c3c70;background:#fffbf1;color:#73381e}
+.ai-dashboard .si .secondary-btn:hover {background:#f9ddc0}
+.ai-dashboard .si summary {font-size:14px;font-weight:600}
+@container selection (max-width:900px){
+ .si-layout,.si-patterns {grid-template-columns:1fr}
+ .owner-main .ai-dashboard .si .si-detail {position:static;scroll-margin-block:12px calc(88px + env(safe-area-inset-bottom))}
+ .si-hero {min-height:195px}
+}
+@container selection (max-width:530px){
+ .si-row {padding:9px 5px;grid-template-columns:1fr 42px 57px 49px;gap:3px}
+ .si-row>span:first-child {gap:6px}
+ .si-row .pair-photo {width:34px;height:34px}
+ .si-labels {font-size:10px}
+ .ai-dashboard button.si-row {font-size:12px;min-height:54px}
+ .si-tools {margin-top:13px}
+}
+@container selection (max-width:395px){
+ .si-row .pair-photo {display:none}
+ .si-row {grid-template-columns:1fr 32px 49px 44px}
+}
 .fi {container-type:inline-size;display:grid;grid-template-columns:100%;gap:16px;line-height:1.45}
 .fi button:focus-visible,.fi-nav button:focus-visible {outline:3px solid #874124;outline-offset:3px}
 .owner-main .ai-dashboard .fi .panel {background:linear-gradient(115deg,#fff8eb,#f5e1cb);border-color:#fffaee;box-shadow:0 6px 21px #53311c0c,inset 0 1px #fff8;border-radius:18px;padding:clamp(16px,2.1cqw,28px)}

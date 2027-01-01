@@ -4,6 +4,8 @@ import {guestFeedbackCategories, summarizeGuestFeedback} from './prototype.js';
 import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
+  visibilityPanel?:string;
+  selectionPanel?:string; selectionLabel?:string;
   filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; opportunityPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
   category: string; sort: 'views' | 'interactions' | 'uniqueAdds' | 'addRate'; selected: string | null;
@@ -46,17 +48,18 @@ function feedbackPanel(options: AnalyticsViewOptions) {
 
 function trafficPanel(options: AnalyticsViewOptions) {
   const {summary:s,escape:e,period} = options;
-  const max=Math.max(1,...s.daily.map(day=>day.value));
+  // Use whole, distinct tick labels even for a single open or an odd peak.
+  const max=2*Math.ceil(Math.max(1,...s.daily.map(day=>day.value))/2);
   const points=s.daily.map((day,index)=>({x:42+index*520/Math.max(1,s.daily.length-1),y:166-day.value/max*136,...day}));
   const path=points.map(({x,y},index)=>(index?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join(' ');
   const labels=[0,Math.floor((points.length-1)/2),points.length-1];
   return `<section class="panel ai-traffic"><div class="panel-top"><div><h2>Menu traffic</h2><p>Menu opens · ${period.days} calendar days</p></div><span class="ai-source">${sourceLabel(options)}</span></div>
-    <div class="ai-traffic-total"><strong>${number(s.menuViews)}</strong><span>opens · ${number(s.sessions)} unique sessions</span></div>
+    <div class="ai-traffic-total"><strong>${number(s.menuViews)}</strong><span>opens · ${number(s.sessions)} menu visits</span></div>
     <svg class="ai-traffic-chart" viewBox="0 0 580 204" role="img" aria-label="${e(sourceLabel(options))} menu opens from ${period.start} to ${period.end}">
       ${[0,.5,1].map(t=>`<path d="M42 ${166-t*136}H562" class="ai-gridline"/><text x="32" y="${170-t*136}" text-anchor="end">${number(max*t)}</text>`).join('')}
       <path d="${path}L562 166H42Z" class="ai-chart-area"/><path d="${path}" class="ai-chart-line"/>
       ${points.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3" class="ai-chart-dot"><title>${p.date}: ${p.value} menu opens</title></circle>`).join('')}
-      ${labels.map(index=>`<text x="${points[index].x}" y="194" text-anchor="${index===0?'start':index===points.length-1?'end':'middle'}">${e(points[index].date.slice(5))}</text>`).join('')}
+      ${labels.map(index=>`<text x="${points[index].x}" y="194" text-anchor="${index===0?'start':index===points.length-1?'end':'middle'}">${new Date(points[index].date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}</text>`).join('')}
     </svg><details class="ai-traffic-values"><summary>Daily values · ${e(period.timeZone)}</summary><table><thead><tr><th>Date</th><th>Menu opens</th></tr></thead><tbody>${s.daily.map(day=>`<tr><td>${day.date}</td><td>${day.value}</td></tr>`).join('')}</tbody></table></details>
   </section>`;
 }
@@ -101,10 +104,10 @@ function engineeringPanel(options: AnalyticsViewOptions) {
  const positions=markerPositions(eligible,s.thresholds.views??1,s.thresholds.rate??0);
  const current=s.dishes.find(d=>d.id===selected);
  const quadrants=[
-  {name:'Hidden Gems',style:'ai-gems',glyph:'spark',measure:'Fewer views · higher add rate',meaning:'A higher share of viewing sessions saved these dishes, but fewer sessions discovered them.',action:'Try a clearer category position or a featured placement, then compare discovery.'},
+  {name:'Hidden Gems',style:'ai-gems',glyph:'spark',measure:'Fewer views · higher add rate',meaning:'Fewer visits reached these dishes. Those that did were more likely to save them.',action:'Feature one dish in Chef’s Pick, then compare views and saves.'},
   {name:'Stars',style:'ai-stars',glyph:'star',measure:'More views · higher add rate',meaning:'Guests see these dishes often and are more likely to select them.',action:'Keep them easy to discover and check that their imagery and details stay current.'},
-  {name:'Quiet',style:'ai-quiet',glyph:'search',measure:'Fewer views · lower add rate',meaning:'These dishes get fewer views and fewer guests select them after viewing.',action:'Check visibility, image clarity and the description before drawing a conclusion.'},
-  {name:'Viewed, Not Added',style:'ai-viewed',glyph:'eye',measure:'More views · lower add rate',meaning:'Guests view these dishes more often, but a smaller share save them.',action:'Review the presentation and ask for feedback. Guests may still remember or choose them.'},
+  {name:'Quiet',style:'ai-quiet',glyph:'search',measure:'Fewer views · lower add rate',meaning:'Fewer visits reached these dishes and a smaller share saved them.',action:'Start by checking whether the dish is in the category guests would expect.'},
+  {name:'Viewed, Not Added',style:'ai-viewed',glyph:'eye',measure:'More views · lower add rate',meaning:'Guests view these dishes more often, but a smaller share save them.',action:'Try a clearer photo or portion description. Change one thing at a time.'},
  ] as const;
  return `<section class="panel ai-engineering" id="menu-engineering" aria-labelledby="engineering-title">
  <header class="panel-top ai-engineering-heading"><div><span class="ai-engineering-eyebrow">Views and selections</span><h2 id="engineering-title">Menu Engineering</h2><p>Understand how dishes are discovered and saved.</p></div><div class="ai-engineering-controls"><span class="ai-source">${sourceLabel(options)}</span><label class="ai-category"><span>Compare within</span><select data-analytics-control="category">${options.categories.map(c=>`<option value="${e(c.id)}" ${options.category===c.id?'selected':''}>${e(c.name)}</option>`).join('')}</select></label></div></header>
@@ -117,7 +120,7 @@ function engineeringPanel(options: AnalyticsViewOptions) {
  ${!eligible.length?'<p class="ai-scatter-empty">Not enough qualified activity to compare dishes yet.<br>Every dish is available in the data list below.</p>':''}</div>
  <div class="ai-x-scale" aria-hidden="true"><span>Fewer views</span><span>Median ${s.thresholds.views===null?'—':number(s.thresholds.views)}</span><span>More views</span></div><p class="ai-x-axis">Qualified dish views ${icon('arrow')}</p></div>
  <dl class="ai-median-values"><div><dt>Median qualified views</dt><dd>${s.thresholds.views===null?'—':number(s.thresholds.views)}</dd></div><div><dt>Median item add rate</dt><dd>${rate(s.thresholds.rate)}</dd></div><div><dt>Eligible dishes</dt><dd>${number(s.thresholds.cohort)}</dd></div></dl>
- <details class="ai-scale-help" id="engineering-scale-note"><summary>How to read this chart</summary><p>X counts unique sessions with a qualified dish view: at least 50% visibility for one continuous second. Y divides sessions that subsequently add that dish by its qualified-view sessions in this period.</p><p>Center lines are category medians, with equal values on the high side. Photo positions show each side of the category medians. Select a dish for its exact values.</p><p>Comparison requires at least ${minimumQualifiedViews} qualified views per dish and two eligible dishes. The menu-open session ${options.shared?'selection':'Wishlist'} rate above uses a different denominator.</p></details></div>
+ <details class="ai-scale-help" id="engineering-scale-note"><summary>How to read this chart</summary><p>Right means more visits saw the dish. Higher means a greater share of those visits saved it. For example, 8 saves after 40 views gives a 20% add rate.</p><p>The middle lines split the dishes by their median views and add rate. Ties count on the higher side. Photos are spaced for readability. Select one to see exact figures.</p><p>At least two dishes need ${minimumQualifiedViews} views each. A view counts once per visit when half the dish stays on screen for at least one second.</p></details></div>
  <aside class="ai-engineering-guide" aria-labelledby="engineering-guide-title"><div class="ai-guide-heading"><span>Read the signals</span><h3 id="engineering-guide-title">From insight to action</h3></div><div>${quadrants.map(q=>{const count=eligible.filter(d=>d.quadrant===q.name).length;return `<section class="ai-guide-item ${q.style}"><div><h4>${icon(q.glyph)}${q.name}</h4><span>${count} ${count===1?'dish':'dishes'}</span></div><p>${q.meaning}</p><small>${q.action}</small></section>`;}).join('')}</div></aside></div>
  <div class="ai-signal-note">${icon('heart')}<p><strong>A ${options.shared?'selection':'wishlist'} is one engagement signal.</strong> Guests may view or remember a dish without saving it. A lower add rate is not evidence of poor quality or low sales. These data do not measure revenue, margin or profit.</p></div>
  <p class="ai-footnote">${options.period.start} – ${options.period.end} · ${e(categoryName(options.category,options))} · ${sourceLabel(options)}</p>
@@ -146,18 +149,20 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     options.shared?['Dish views',number(options.engagement?.views??s.dishes.reduce((n,d)=>n+d.views,0)),'eye','Once per dish per visit']:['Estimated wishlist value',options.value?options.money(options.value.value):'—','layers',options.value?`${options.value.units} units in current active selections`:'Only available for recorded visits'],
   ];
   return `<div class="ai-dashboard" data-analytics-source="${options.source}">
-    <div class="ai-toolbar"><p>${options.includesPreview?'MIZORA Preview · Starting figures + new visits':options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
+    <div class="ai-toolbar"><p>${options.selectionLabel?e(options.selectionLabel):options.includesPreview?'MIZORA Preview · Starting figures + new visits':options.connected&&options.mizora?'MIZORA Preview · Initial activity + new visits':options.source==='example'?(options.mizora?'MIZORA Preview':'Preview'):options.source==='empty'?'Empty preview · No activity shown':options.shared?'Recorded guest activity':'Recorded guest activity · on this device'}<span>${period.start} – ${period.end} · ${e(period.timeZone)}</span></p><div>
       ${(options.presentation&&!options.showBrowserSource)||options.connected?'':`<div class="ai-source-switch" role="group" aria-label="Analytics data source">${[['local','Recorded activity'],['example','Preview'],...(options.shared&&!options.mizora?[['empty','Empty preview']]:[])].map(([key,title])=>`<button data-act="analytics-source" data-value="${key}" aria-pressed="${options.source===key}">${title}</button>`).join('')}</div>`}
       <label><span class="visually-hidden">Analytics period</span><select data-analytics-control="days">${[7,14,30].map(days=>`<option value="${days}" ${days===period.days?'selected':''}>Last ${days} days</option>`).join('')}</select></label>
     </div></div>
     ${options.unavailable?'<p class="ai-storage-error" role="status">Browser analytics storage is unavailable. Values cannot be read reliably.</p>':''}
     ${options.filterEnabled?`<nav class="fi-nav" aria-label="Analytics reports">
-      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel&&!options.opportunityPanel}">${icon('chart')}Overview</button>
+      <button data-act="analytics-page" data-value="overview" aria-pressed="${!options.filterPanel&&!options.pairPanel&&!options.opportunityPanel&&!options.selectionPanel&&!options.visibilityPanel}">${icon('chart')}Overview</button>
+      <button data-act="analytics-page" data-value="visibility" aria-pressed="${!!options.visibilityPanel}">${icon('eye')}Menu visibility</button>
       <button data-act="analytics-page" data-value="filters" aria-pressed="${!!options.filterPanel}">${icon('search')}Filter intelligence</button>
       <button data-act="analytics-page" data-value="pairings" aria-pressed="${!!options.pairPanel}">${icon('dish')}Pairing analytics</button>
+      <button data-act="analytics-page" data-value="selection" aria-pressed="${!!options.selectionPanel}">${icon('heart')}Selection insights</button>
       <button data-act="analytics-page" data-value="opportunities" aria-pressed="${!!options.opportunityPanel}">${icon('spark')}Opportunities</button>
     </nav>`:''}
-    ${options.opportunityPanel||options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
+    ${options.visibilityPanel||options.selectionPanel||options.opportunityPanel||options.pairPanel||options.filterPanel||`<section class="ai-kpis panel" aria-label="${sourceLabel(options)} activity"><h2>${sourceLabel(options)}</h2><div>${metrics.map(([label,value,glyph,note])=>`<article>${icon(glyph)}<div><span>${label}</span><strong class="${label=== 'Estimated wishlist value'||label==='Selection on this device'?'money':''}">${options.unavailable?'—':value}</strong><small>${note}</small></div></article>`).join('')}</div></section>
     ${options.insights??''}
     ${options.presentation?(options.feedback.length?feedbackPanel(options):''):options.shared&&options.source!=='local'?'':feedbackPanel(options)}
     <div class="ai-top-grid">${trafficPanel(options)}${languagesPanel(options)}${popularPanel(options)}</div>

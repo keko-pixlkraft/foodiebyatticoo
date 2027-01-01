@@ -37,7 +37,7 @@ export function renderChargeBreakdown(estimate:Estimate,settings:ChargeSettings,
 }
 export function renderChargeSettings(settings:ChargeSettings,e:Escape,glyph:string,check:string):string{
  const tax=settings.salesTax,service=settings.serviceCharge;
- return `<section class="panel charge-settings"><div class="settings-card-heading">${glyph}<div><h2>Taxes & Gratuity</h2><p>A transparent estimate, configured by your restaurant.</p></div></div>
+ return `<section class="panel charge-settings"><div class="settings-card-heading">${glyph}<div><h2>Taxes & Gratuity</h2><p>Choose how tax and gratuity appear in the guest’s estimated total.</p></div></div>
  <form id="charge-settings-form"><div class="charge-settings-grid">
   <fieldset><legend>Sales tax</legend><label class="charge-enable"><span>Apply sales tax</span><input type="checkbox" role="switch" name="taxEnabled" ${tax.enabled?'checked':''}></label>
    <label class="form-field">Sales tax percentage<span class="percentage-field"><input name="taxRate" type="number" min="0" max="100" step="0.0001" required inputmode="decimal" value="${tax.ratePpm/10000}"><span>%</span></span></label>
@@ -50,6 +50,6 @@ export function renderChargeSettings(settings:ChargeSettings,e:Escape,glyph:stri
    <p class="settings-hint">Calculated from the pre-tax food & drinks amount. This mandatory service charge is distinct from a voluntary tip.</p>
    <label class="charge-approval"><input type="checkbox" name="serviceApproved" ${service.approved?'checked':''}> I confirm the restaurant’s charge policy and applicable tax treatment.</label>
   </fieldset>
- </div><p class="settings-hint">The restaurant must approve the settings before production use. Amounts round to the nearest cent, half up, per calculation line. Percentages support four decimal places.</p>
+ </div><p class="settings-hint">Confirm these settings before sharing your menu. Each amount rounds to the nearest cent. Rates can include up to four decimal places.</p>
  <p id="charge-settings-error" class="charge-error" role="alert" hidden></p><p id="charge-settings-status" class="charge-saved" role="status"></p><button class="primary-btn" type="submit">${check} Save taxes & gratuity</button></form></section>`;
 }

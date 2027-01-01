@@ -466,3 +466,26 @@ html:has(body[data-surface="owner"]) { scrollbar-gutter:stable; }body[data-surfa
   .owner-shell .offer-list-item > .owner-glyph { width: 26px; height: 26px; }
   .owner-shell .sig-owner .sig-stat .owner-glyph { width: 24px; height: 24px; }
 }
+/* Distinguish the active request, event or table filter from its neighbours. */
+[data-background="warm"] .owner-shell .status-tabs button[aria-pressed="true"] {
+  color:var(--owner-inverse);
+  background:var(--owner-active-fill);
+  border-color:#874624;
+  box-shadow:inset 0 1px #ffffff38;
+  font-weight:650;
+}
+[data-background="warm"] .owner-shell .status-tabs button[aria-pressed="true"] small {
+  background:#fff3dd;
+  color:#64331f;
+}
+.owner-shell .owner-menu-table th.publish-label { padding-inline:5px; letter-spacing:.04em; }
+.owner-shell .offer-list-item b { align-self:flex-start; font-size:11px; font-weight:650; }
+.owner-shell .offer-list-item small { font-size:12px; overflow-wrap:anywhere; }
+.owner-shell .qr-stats.qr-destination { justify-content:center; gap:7px; }
+.owner-shell .qr-stats.qr-destination > span { flex:0 1 auto; overflow-wrap:anywhere; font-size:12px; }
+.owner-shell .qr-destination .owner-glyph { width:20px; height:20px; }
+@media (max-width:760px) {
+  .owner-shell .owner-menu-table th.publish-label { padding-inline:2px; }
+  .owner-shell .owner-mobile-bar button span { font-size:clamp(9px,2.5vw,11px); }
+  .owner-shell .qr-actions .tiny-action { min-height:42px; }
+}

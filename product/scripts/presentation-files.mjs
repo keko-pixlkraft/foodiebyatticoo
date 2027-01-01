@@ -1,5 +1,10 @@
 // Only browser-side presentation modules. Keep the studio API and local operator tools private.
 export const presentationFiles={
+ 'menu-visibility.js':'../src/menu-visibility.ts',
+ 'menu-visibility-view.js':'../src/menu-visibility-view.ts',
+ 'menu-visibility.css':'../public/menu-visibility.css',
+ 'selection-view.js':'../src/selection-view.ts',
+ 'selection-intelligence.js':'../src/selection-intelligence.ts',
  'opportunity-impact.js':'../src/opportunity-impact.ts',
  'impact-view.js':'../src/impact-view.ts',
  'opportunities-view.js':'../src/opportunities-view.ts',
