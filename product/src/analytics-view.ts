@@ -157,7 +157,9 @@ export function renderAnalyticsView(options: AnalyticsViewOptions) {
     ['opportunities','spark','Opportunities',options.opportunityPanel]
   ] as const;
   const active=reports.find(r=>r[3])??reports[0];
-  const detailLabel=options.serviceLabel||options.selectionLabel||(options.club&&options.connected?'CALA LUMA Preview · Initial activity + new visits':options.club&&options.source==='example'?'CALA LUMA Preview · Illustrative activity':'');
+  const detailLabel=options.beachPanel&&(options.connected||options.source==='example')
+    ?'CALA LUMA Preview · Simulated bookings and sales'
+    :options.serviceLabel||options.selectionLabel||(options.club&&options.connected?'CALA LUMA Preview · Initial activity + new visits':options.club&&options.source==='example'?'CALA LUMA Preview · Illustrative activity':'');
   const metrics=[
     ['Menu opens',number(s.menuViews),'book',`${s.sessions} visits`],
     ['Dish details',number(s.interactions),'search','Opens and detail taps'],

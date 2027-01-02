@@ -1831,7 +1831,7 @@ function analytics() {
  }
  const detailReport=inFilterReport()||inPairReport()||inOpportunities()||inSelection()||inVisibility()||inService();
  return ownerToolbar('Analytics','See what guests view, like and add to their selection.','<button class="secondary-btn" data-act="analytics-export">'+icon('download')+' Export analytics</button>')+renderAnalyticsView({
-  club,positionLabel:club?positionLabel:undefined,beachPanel:club&&ui.analyticsPage==='beach'?beachPanel(snapshot.period,beachArea,!!studio?.online||snapshot.source==='example'):'',
+  club,positionLabel:club?positionLabel:undefined,beachPanel:club&&ui.analyticsPage==='beach'?beachPanel(snapshot.period,beachArea,!!studio?.online||snapshot.source==='example',studio?.online?(studio.sunbedPreview??null):undefined):'',
   filterEnabled:filterReportsEnabled,visibilityPanel,filterPanel,pairPanel,opportunityPanel,showBrowserSource:presentation&&!salesContext&&detailReport,
   servicePanel:service?serviceView(service,{area:serviceArea,escape:e,icon}):'',
   serviceLabel:service?(service.preview?db.restaurant+' Preview · Illustrative service data':snapshot.source==='empty'?'Empty preview':'Recorded activity'):'',
