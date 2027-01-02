@@ -13,7 +13,7 @@ export function selectionView(report:SelectionReport,ctx:SelectionContext){
   const name=(id:string)=>e(ctx.name(id));
   const {dishes,organic,alternatives,preview}=report;
   const toggle=ctx.connectedDemo?`<button class="secondary-btn" data-act="si-source">${preview?'Recorded selections':'MIZORA preview'}</button>`:'';
-  const header=`<header><div><small>${preview?'MIZORA · Illustrative selections':ctx.simulated?'Illustrative selections':'Recorded selections'}</small>
+  const header=`<header><div><small>${preview?'MIZORA · Illustrative selections':ctx.simulated?'CALA LUMA Preview · Selections':'Recorded selections'}</small>
     <h2>What stays on the shortlist?</h2>
     <p>Each dish counts once per selection. Choose a dish to follow it from first save to final choice.</p></div>${toggle}</header>`;
   if(!dishes.length)return `<section class="si"><div class="panel">${header}

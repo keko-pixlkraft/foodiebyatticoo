@@ -19,7 +19,11 @@ const number = (value: number) => new Intl.NumberFormat('en',{maximumFractionDig
 const rate = (value: number | null) => value === null ? '—' : new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:1}).format(value);
 const topics = ['Service','Food','Waiting time','Bill','Other'];
 const categoryName = (id:string, options:AnalyticsViewOptions) => options.categories.find(c=>c.id===id)?.name ?? id;
-const sourceLabel = (options:AnalyticsViewOptions) => options.connected&&options.mizora?'MIZORA Preview':options.source==='example' ? 'Menu activity' : options.source==='empty'?'Empty preview':'Recorded activity';
+const sourceLabel = (options:AnalyticsViewOptions) => {
+  if(options.connected&&options.club)return 'CALA LUMA Preview';
+  if(options.connected&&options.mizora)return 'MIZORA Preview';
+  return options.source==='example' ? 'Menu activity' : options.source==='empty'?'Empty preview':'Recorded activity';
+};
 
 function feedbackPanel(options: AnalyticsViewOptions) {
   const {escape:e, icon, period} = options;

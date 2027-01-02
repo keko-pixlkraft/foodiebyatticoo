@@ -196,6 +196,9 @@ export function formatGuestPriceLimit(limit: number | null, currency: string, lo
 }
 
 type DeclaredFilterDish = {
+  id?: string;
+  restaurantId?: string;
+  demoFoodRevision?: number;
   price?: unknown;
   allergens?: readonly string[] | null;
   allergensVerified?: boolean;
@@ -232,7 +235,13 @@ export function matchesDeclaredGuestFilters(dish: DeclaredFilterDish, filters: D
         !(dish.demoRecipe && dish.allergensComplete === true)) return false;
   }
   if (filters.spice !== null) {
-    const spice = dish.dietary?.spice;
+    let spice = dish.dietary?.spice;
+    // The original club seed used a fourth heat level and rated a frozen drink as mild.
+    // Read existing demo records without rewriting owner data or analytics history.
+    if (mizoraDemo && dish.restaurantId === 'cala-luma' && dish.demoFoodRevision === 2 && !dish.dietaryVerified) {
+      if (dish.id === 'luma-granita' && spice === 0) return false;
+      if (dish.id === 'luma-bravas' && spice === 3) spice = 2;
+    }
     if (typeof spice !== 'number' || !Number.isFinite(spice) || spice < 0 || (mizoraDemo ? spice !== filters.spice : spice > filters.spice)) return false;
   }
   return matchesCalorieLimit(dish.nutrition, filters.calorie) && matchesDishPriceLimit(dish.price, filters.price);
