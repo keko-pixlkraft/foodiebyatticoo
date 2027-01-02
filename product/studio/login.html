@@ -8,11 +8,46 @@ main{width:min(420px,92vw);padding:clamp(22px,6vw,42px);border:1px solid #fff9eb
 img{width:125px}h1{font:normal 34px Georgia;margin:30px 0 20px;letter-spacing:-.03em}
 input,button{display:block;width:100%;margin:5px 0 17px;border-radius:10px;font:inherit;padding:12px;border:1px solid #97533563;background:#fff9ef;color:inherit}
 button{color:white;background:#854427;cursor:pointer;font-weight:600;margin:24px 0 0}button:disabled{opacity:.6}p{color:#8e3717}p:empty{margin:0}
+.identity{display:flex;align-items:center;gap:clamp(12px,4vw,24px)}
+.identity img{width:42%;max-width:128px;height:auto}
+.identity span{font:normal 21px Georgia;color:#8f6446}
+.identity img:last-child{filter:brightness(0);width:40%}
+.identity [hidden]{display:none}
+small{display:block;color:#765541;margin-top:18px;font-size:12px}
+input:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body[data-club]{color:#123d3d;background:radial-gradient(ellipse at 86% 0%,#a7d6ca99,transparent 58%),linear-gradient(125deg,#faf7ed,#e4f0e9 74%,#c9e6e1)}
+[data-club] main{background:linear-gradient(145deg,#fffef9,#f4fbf7);border-color:#fff;box-shadow:0 16px 52px #1549401d}
+[data-club] .identity img:last-child{filter:brightness(0) saturate(100%) invert(24%) sepia(22%) saturate(1250%) hue-rotate(129deg)}
+[data-club] small,[data-club] .identity span{color:#446b65}
+[data-club] input{background:#fff;border-color:#8eb5aa}
+[data-club] button{background:#125954;border-color:#125954}
+button:focus-visible{outline-color:#184743}
 </style></head>
-<body><main><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo">
+<body><main><div class="identity"><img src="/assets/brand/foodie-logo-final-transparent.png" alt="Foodie by Atticoo"><span hidden aria-hidden="true">×</span><img hidden alt=""></div>
+<script>
+// Only select known artwork. Authentication and the return URL are handled separately.
+{
+ const url=new URL(location.href);
+ let target=url;
+ try{target=new URL(url.searchParams.get('return')||url.href,url.origin)}catch{}
+ const owner=target.origin===url.origin&&target.pathname==='/owner';
+ const venue=owner?target.searchParams.get('restaurant'):null;
+ const clubHost=url.hostname==='cala-luma-foodie.vercel.app';
+ const club=venue?venue==='cala-luma':clubHost;
+ if((owner&&(!venue||['mizora','cala-luma'].includes(venue)))||target.pathname==='/sales-demo'||(url.pathname==='/sign-in.html'&&!url.searchParams.has('return'))){
+  const logo=document.querySelector('.identity img:last-child');
+  const beach=club&&target.pathname!=='/sales-demo';
+  if(beach)document.body.dataset.club='cala-luma';
+  logo.alt=beach?'CALA LUMA':'MIZORA';
+  logo.src=beach?'/assets/cala-luma/logo.svg':'/assets/mizora/logo-transparent.png';
+  logo.hidden=logo.previousElementSibling.hidden=false;
+  document.title=logo.alt+' · Sign in · Foodie by Atticoo';
+ }
+}
+</script>
 <h1>Sign in</h1><form><label>Email<input type="email" name="email" autocomplete="username" required></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-<button>Continue</button><p role="alert"></p></form><small style="color:#765541">Version __FOODIE_VERSION__</small></main>
+<button>Continue</button><p role="alert"></p></form><small>Version __FOODIE_VERSION__</small></main>
 <script type="module">
 const form=document.querySelector('form');
 async function enter(data){

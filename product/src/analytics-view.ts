@@ -5,7 +5,7 @@ import type {GuestFeedback} from './prototype.js';
 
 export type AnalyticsViewOptions = {
   visibilityPanel?:string;
-  club?:boolean; beachPanel?:string; servicePanel?:string; serviceLabel?:string;
+  club?:boolean; positionLabel?:(id:number)=>string; beachPanel?:string; servicePanel?:string; serviceLabel?:string;
   selectionPanel?:string; selectionLabel?:string;
   filterEnabled?:boolean; filterPanel?:string; pairPanel?:string; opportunityPanel?:string; showBrowserSource?:boolean; includesPreview?:boolean;
   connected?:boolean; shared?:boolean; presentation?:boolean; mizora?:boolean; engagement?:{views:number;qrEntries?:Record<string,number>}; insights?:string; summary: AnalyticsSummary; period: Period; source: 'local' | 'example' | 'empty'; categories: {id:string; name:string}[];
@@ -133,10 +133,10 @@ function engineeringPanel(options: AnalyticsViewOptions) {
 function tablesPanel(options: AnalyticsViewOptions) {
   const recorded = new Map(options.summary.tables.map(table=>[table.id,table]));
   const ids=[...new Set([...options.tables.map(t=>String(t.number)),...recorded.keys()])].sort((a,b)=>Number(a)-Number(b));
-  return `<section class="panel ai-tables"><div class="panel-top"><div><h2>Table activity</h2><p>${sourceLabel(options)} · selected period</p></div></div><div class="ai-table-grid">${ids.map(id=>{
+  return `<section class="panel ai-tables"><div class="panel-top"><div><h2>${options.club?'Sunbed & cabana activity':'Table activity'}</h2><p>${sourceLabel(options)} · selected period</p></div></div><div class="ai-table-grid">${ids.map(id=>{
     const table=recorded.get(id);
-    return `<div class="${table?.opens?'has-activity':''}"><span>Table ${id.padStart(2,'0')}</span><strong>${table?.opens??0}</strong><small>${table?.visits??0} visits · ${table?.sessions??0} sessions</small>${options.connected?`<small>${options.engagement?.qrEntries?.[id]??0} table link opens</small>`:''}</div>`;
-  }).join('')}</div><p class="ai-footnote">Menu opens and separate table visits during the selected period.</p></section>`;
+    return `<div class="${table?.opens?'has-activity':''}"><span>${options.positionLabel?options.escape(options.positionLabel(Number(id))):'Table '+id.padStart(2,'0')}</span><strong>${table?.opens??0}</strong><small>${table?.visits??0} visits · ${table?.sessions??0} sessions</small>${options.connected?`<small>${options.engagement?.qrEntries?.[id]??0} ${options.club?'QR':'table'} link opens</small>`:''}</div>`;
+  }).join('')}</div><p class="ai-footnote">Menu opens and separate visits per ${options.club?'sunbed or cabana':'table'} during the selected period.</p></section>`;
 }
 
 export function renderAnalyticsView(options: AnalyticsViewOptions) {

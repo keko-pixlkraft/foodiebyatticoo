@@ -119,3 +119,130 @@ body[data-club] .owner-shell .owner-menu-table tr:hover td{background:#dcefe8}
 body[data-club] .owner-shell :is(.search-wrap,.dish-row-price label) input{background:transparent}
 body[data-club] .owner-shell .owner-menu-table{border-color:var(--owner-line)}
 body[data-club] .owner-shell .owner-filter-tabs button:not(.active):hover{border-color:#49887d}
+
+/* Guest overlays use the shared control tokens, including focus and selection. */
+body[data-club][data-surface=guest] .guest-stage {
+ --warm-ink:#123e3c; --warm-muted:#416560; --warm-border:#32695f40;
+ --warm-control:#ffffffbd; --warm-hover:#e3f3ec; --warm-focus:#005852;
+ --warm-selected:#d1ede4; --warm-selected-ink:#094f4a; --warm-selected-line:#22746c;
+ --warm-action:#fafffa; --lightgold:#22756d;
+ background:radial-gradient(ellipse at 75% 15%,#f7f5e9,transparent 58%),linear-gradient(125deg,#afcfc7,#dcebe3 68%,#b4d2cc);
+}
+body[data-club][data-surface=guest] .phone-screen .guest-modal-backdrop {
+ background:#072f324f;
+}
+body[data-club][data-surface=guest] .phone-screen :is(.nutrition-card,.icon-filter-sheet) {
+ background:linear-gradient(148deg,#fffef7,#f3faf5 50%,#dcefe9);
+ box-shadow:0 12px 32px #052d3140,inset 0 1px #fff;
+ border-color:#fffef8;scrollbar-color:#75a399 transparent;
+}
+body[data-club] .phone-screen :is(.nutrition-card,.icon-filter-sheet) * {scrollbar-color:#75a399 transparent}
+body[data-club][data-surface=guest] .phone-screen :is(.nutrition-card,.icon-filter-sheet) .icon-close,
+body[data-club] .phone-screen .restaurant-information-sheet .gx-confirmation {
+ background:#deeee7;border-color:var(--warm-border);color:var(--warm-ink)
+}
+body[data-club] .phone-screen .icon-filter-sheet .filter-sheet-actions {background:#e8f4ee}
+body[data-club] .phone-screen .language-sheet .language-choices button[aria-pressed=true] {
+ background:var(--warm-selected);border-color:var(--warm-selected-line);color:var(--warm-selected-ink)
+}
+body[data-club] .phone-screen :is(.gx-wishlist-empty .ic,.charge-breakdown .estimate-total dd,.gx-line-total,.icon-filter-sheet .filter-reset) {color:var(--lagoon)}
+body[data-club] .phone-screen :is(.gx-scroll,.gx-wishlist-totals,.charge-breakdown,.guest-events,.gx-message-meta) {border-color:var(--warm-border)}
+body[data-club][data-surface=guest] .phone-screen :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn) {
+ color:#fffef4;background:var(--lagoon);border-color:transparent
+}
+body[data-club][data-surface=guest] .phone-screen :is(.gx-sheet .gx-primary,.icon-filter-sheet .filter-sheet-actions .primary-btn):not(:disabled):hover {background:#176d65}
+body[data-club] .phone-screen :is(.moment-featured,.moment-hero) {background:linear-gradient(125deg,#175b56,#0d3a3b)}
+body[data-club] .phone-screen .card-quick-add {background:#fffdf6;color:#124c48;border-color:#accfc2}
+body[data-club] .phone-screen .wishlist-plus {background:#114f4b;color:#fff}
+
+/* Offers, pairings and the settings workspace */
+body[data-club] .owner-shell {
+ --cl-edge:#b7d4cb; --cl-card:linear-gradient(130deg,#fffef9,#f6fbf7);
+ --cl-tint:#edf6f1; --cl-highlight:#d9efe8; --cl-rule:#c7ddd5;
+ --cl-rail:#daebe4; --cl-fill:linear-gradient(90deg,#17645f,#47998c);
+ --cl-deep:radial-gradient(ellipse at 95% 0%,#29716a,transparent 70%),#103c40;
+ --owner-copper:#16615c; accent-color:var(--lagoon); scrollbar-color:#81a99e transparent
+}
+body[data-club] .owner-shell :is(.offers-mode,.offer-list-item,button.pair-row,.pair-preview,.offer-weekdays span,.settings-action-row,.image-caption) {
+ background:var(--cl-tint);border-color:var(--cl-edge);color:var(--owner-ink)
+}
+body[data-club] .owner-shell :is(.offer-list-item,button.pair-row):is(:hover,:focus-visible,[aria-pressed=true],.active) {
+ background:var(--cl-highlight);border-color:#518f85;box-shadow:inset 3px 0 var(--lagoon)
+}
+body[data-club] .owner-shell :is(.offers-mode p,.offer-list-item small,.offer-list-item span,.pair-row small,.offer-items small,.pair-preview small,.media-state) {color:var(--owner-muted)}
+body[data-club] .owner-shell :is(.offer-items,.offer-items label,.charge-settings fieldset,.charge-approval) {border-color:var(--cl-rule)}
+body[data-club] .owner-shell .charge-enable input {background:#a5c1bb;border-color:#78a29a}
+body[data-club] .owner-shell :is(.offer-weekdays input:checked+span,.charge-enable input:checked,.data-tag) {
+ background:var(--lagoon);border-color:var(--lagoon);color:#fffef9
+}
+body[data-club] .owner-shell :is(.settings-layout,.offer-weekdays) :focus-visible {outline-color:var(--lagoon)}
+body[data-club] .owner-shell .settings-layout {align-items:start;gap:18px}
+body[data-club] .owner-shell .settings-layout>.panel {padding:clamp(16px,1.5vw,24px)}
+body[data-club] .settings-layout .settings-card-heading {gap:14px;margin-bottom:16px}
+body[data-club] .settings-layout .charge-settings-grid {gap:20px;margin:16px 0 12px}
+body[data-club] .settings-layout .charge-settings fieldset {gap:10px}
+body[data-club] .settings-layout .charge-settings legend {margin-bottom:10px}
+body[data-club] .settings-layout .settings-action-row {padding:12px;min-height:0}
+body[data-club] .settings-layout .preferences-list>div {padding-block:12px}
+
+/* Reports share surfaces and scale colors. Keep the four engineering quadrants distinct. */
+body[data-club] .owner-main .ai-dashboard .panel {
+ background:var(--cl-card);border-color:var(--cl-edge);box-shadow:0 6px 22px #164c4410,inset 0 1px #fff
+}
+body[data-club] .owner-shell .ai-dashboard {--ai-paper:#fffef9;--ai-line:var(--cl-rule)}
+body[data-club] .ai-dashboard .sr-service {--sr-accent:#14625b;--sr-herb:#306552;--sr-rule:var(--cl-rule)}
+body[data-club] .ai-dashboard .mv {--mv-edge:var(--cl-rule)}
+body[data-club] .ai-dashboard :is(.ai-kpis>div,.ai-source-switch,.ai-source,.ai-definitions,.ai-ranked-dish>span:first-child,.ai-feedback-recent article,
+ .fi-metrics button,.fi-results footer button,.mv-action,.si-receipt,.im-options,.op-visual,.op-evidence,.sig-table thead th,.sig-owner .sig-stats) {
+ background:var(--cl-tint);border-color:var(--cl-edge);color:var(--ai-ink)
+}
+body[data-club] .owner-main .ai-dashboard :is(.fi-metrics button,button.mv-row,button.si-row,button.sr-line,.ai-source-switch button,.im-options button):is(:hover,[aria-pressed=true]){
+ background:var(--cl-highlight);color:var(--lagoon);border-color:#76a99f;box-shadow:inset 3px 0 var(--lagoon)
+}
+body[data-club] .ai-dashboard :is(.si-hero,.sig-feature,.pair-photo,.mv-image) {background-color:#124645}
+body[data-club] .ai-dashboard :is(.si-hero,.sig-feature,.mv-image)::after {background:linear-gradient(0deg,#032a2cec,transparent 83%)}
+body[data-club] .ai-dashboard :is(.sig-feature small,.sr-pos summary b,.si-pos button) {background:#fffdf4;color:#123e3c}
+body[data-club] .ai-dashboard :is(.sig-service,.fi-focus,.pr aside,.sr-pos,.si-pos,.im-body aside,.si-receipt strong) {background:var(--cl-deep);color:#fffdf4}
+body[data-club] .ai-dashboard .op-review header {background:linear-gradient(118deg,#fafcf6,#d9eee8)}
+body[data-club] .ai-dashboard :is(.op-review small,.op-link,.fi small,.mv small,.si small,.pr small,.sig-eyebrow,.sig-range button,.fi-nav button) {color:var(--lagoon)}
+body[data-club] .ai-dashboard :is(.sig-service,.fi-focus,.pr aside,.si-pos) :is(small,.sig-eyebrow) {color:#cef0e5}
+body[data-club] .ai-dashboard :is(.ai-track,.sr-line i,.mv-row i,.si i,.pr i,.fi-bars i,.op-bar>i,.im-cell i,.mv-compare i) {background:var(--cl-rail)}
+body[data-club] .ai-dashboard :is(.ai-track i,.sr-line i b,.mv-row i b,.mv-compare b,.si i b,.op-bar i i),
+body[data-club] .ai-dashboard :is(.fi-bars i,.pr i,.im-cell i)::before {background:var(--cl-fill)}
+body[data-club] .ai-dashboard :is(.op-ref i i,.mv-compare>div+div b,.si-compare+.si-compare b),
+body[data-club] .ai-dashboard :is(.pr-steps>div:last-child i,.pr-line i,.im-cell+.im-cell i)::before {background:#767b42}
+body[data-club] .ai-dashboard .fi-dial {background:conic-gradient(#14665d,#43978b var(--gap),var(--cl-rail) var(--gap))}
+body[data-club] .ai-dashboard .fi-dial::before {background:var(--ai-paper)}
+body[data-club] .ai-dashboard .sr-hours {background:repeating-linear-gradient(0deg,var(--cl-rule) 0 1px,transparent 1px 33%)}
+body[data-club] .ai-dashboard :is(.sr-hours b,.sig-col span) {background:linear-gradient(#6fb2a4,#358578)}
+body[data-club] .ai-dashboard :is(.sr-hours .is-peak,.sig-col .peak) {background:var(--lagoon)}
+body[data-club] .ai-dashboard .sig-service .sig-col span {background:linear-gradient(#c0eddf,#68b5a9)}
+body[data-club] .ai-dashboard .sig-service .sig-col .peak {background:#ffedc8}
+
+/* Four positions per area. Adapt to the report width, including embedded dashboards. */
+body[data-club] .ai-tables {container:locations / inline-size}
+body[data-club] .ai-table-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-club] .ai-table-grid>div {
+ grid-template-columns:1fr auto;align-content:center;
+ padding:12px 14px;gap:4px 8px;background:var(--cl-tint);border-color:var(--cl-edge)
+}
+body[data-club] .ai-table-grid .has-activity {background:linear-gradient(110deg,#f3faf6,#e2f2eb)}
+body[data-club] .ai-table-grid span {font-size:14px;font-weight:600}
+body[data-club] .ai-table-grid small {font-size:12px;line-height:1.35;grid-column:1/-1}
+body[data-club] .ai-table-grid strong {grid-area:1/2;font-size:23px}
+@container locations (min-width:800px){body[data-club] .ai-table-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container locations (min-width:1250px){body[data-club] .ai-table-grid {grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container locations (max-width:380px){body[data-club] .ai-table-grid>div {padding:9px;gap:3px}body[data-club] .ai-table-grid span {font-size:12px}body[data-club] .ai-table-grid strong {font-size:19px}}
+
+body[data-club] .ai-dashboard :is(.pr aside button,.pr aside p,.fi-focus button) {color:#ebfff5;border-color:#94c5b9}
+body[data-club] .ai-dashboard .fi-metrics button span:last-child {color:var(--ai-muted)}
+body[data-club] .owner-shell .pair-photo {background-color:#deeee7}
+body[data-club] .owner-shell :is(.charge-settings,.feedback-settings) .form-field {margin-bottom:4px}
+body[data-club] .settings-layout .workspace-note {padding:10px 12px;margin:12px 0 0;background:var(--cl-tint);border-color:var(--cl-edge)}
+@media(min-width:1101px){
+ body[data-club] .settings-layout .feedback-settings {grid-row:span 2}
+ body[data-club] .settings-layout .preferences-settings {grid-column:1/-1}
+ body[data-club] .settings-layout .preferences-list {display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+ body[data-club] .settings-layout .preferences-list>div {display:grid;justify-content:start;gap:8px;align-content:start}
+ body[data-club] .settings-layout .preferences-list dd {text-align:left}
+}
